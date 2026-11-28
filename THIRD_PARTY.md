@@ -9,4 +9,4 @@
 
 Exercism exercises are imported with `scripts/import_exercises.py`. As in Aider's benchmark, skipped tests are
 un-skipped (`xtest` → `test` in JS, `TEST_IGNORE()` removed in C, `--include-ignored` in Rust) and `.meta/example.*`
-is kept as `reference/` to validate each task. The front-end tasks are original to this repository (MIT).
+is kept as `reference/` to validate each task. The front-end tasks are original to this repository (PolyForm Noncommercial 1.0.0).

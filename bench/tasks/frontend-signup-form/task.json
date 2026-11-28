@@ -4,7 +4,7 @@
   "language": "html/css/js",
   "source": "ornith-selftrain custom (Playwright + axe-core WCAG 2 A/AA)",
   "source_url": "https://github.com/hexstudio-tech/ornith-selftrain/tree/main/bench/tasks/frontend-signup-form",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "solution_files": ["index.html", "style.css", "app.js"],
   "context_files": [],
   "test_cmd": "npx playwright test",

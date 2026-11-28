@@ -17,10 +17,13 @@ checking the results. Not independent: a human stays in charge.
 
 | Phase | What | Status |
 |---|---|---|
-| 1 | Baseline benchmark: 17 automatically verified tasks, mostly public | ✅ this repo |
-| 2 | Inference-side fixes (KV-cache precision, sampling, instructions), measured with the same benchmark | planned |
-| 3 | Self-generated training data: best-of-N solutions filtered by tests, never by an LLM judge | planned |
-| 4 | Fine-tuning (rejection-sampling SFT, then DPO on pass/fail pairs), re-measured on the benchmark | planned |
+| 1 | Baseline benchmark: 17 automatically verified tasks, mostly public | ✅ done |
+| 2 | Inference config: reasoning budget, KV-cache precision, sampling | ▶ next |
+| 3 | Steering and weight editing against overthinking ([weight-space programming](docs/weight-space-programming.md), with Claude Opus 5.5 as the "weight programmer") | planned |
+| 4 | Self-generated training data: best-of-N solutions filtered by tests, never by an LLM judge | planned |
+| 5 | Fine-tuning (rejection-sampling SFT, then DPO on pass/fail pairs), re-measured on the benchmark | planned |
+
+Details, goals and pass criteria for every phase: [docs/ROADMAP.md](docs/ROADMAP.md) (Italian).
 
 Verification is **objective only**: unit tests, compilers, Playwright and axe-core. No LLM-as-judge, so the model cannot
 learn to please a judge instead of solving the task.
@@ -101,4 +104,15 @@ Results land in `results/<model>/<date>/`.
 
 ## License
 
-MIT for the code and the original tasks. Third-party tasks keep their licenses: see [THIRD_PARTY.md](THIRD_PARTY.md).
+Free to use, copy, modify and share for any **non-commercial** purpose (personal use, study, research, teaching,
+non-profit organisations). Commercial use is not allowed.
+
+| What | License |
+|---|---|
+| Code (`bench/`, `scripts/`) and the original front-end tasks | [PolyForm Noncommercial 1.0.0](LICENSE) |
+| Documentation and text (`README.md`, `docs/`, `results/`) | [CC BY-NC 4.0](LICENSE-DOCS) |
+| Third-party tasks (Exercism, ARC-AGI, AIME) | their own licenses, see [THIRD_PARTY.md](THIRD_PARTY.md) |
+
+Two licenses because each is built for its kind of content: PolyForm for software, Creative Commons for text.
+Note that non-commercial licenses are not "open source" in the OSI sense. Copies obtained before 28 Nov 2026
+(commit `5e1b758`) remain under MIT.

@@ -2,7 +2,7 @@
   "name": "ornith-selftrain-bench",
   "private": true,
   "description": "Shared test dependencies for the benchmark tasks (Exercism JS tasks + front-end tasks).",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
     "@babel/core": "^7.25.2",
