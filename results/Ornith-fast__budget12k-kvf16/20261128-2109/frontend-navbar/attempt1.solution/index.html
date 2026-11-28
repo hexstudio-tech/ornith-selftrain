@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Accessible Header</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="#home">Acme Co.</a>
+    <nav aria-label="Main">
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-controls="primary-nav"
+        aria-expanded="false">
+        <span aria-hidden="true">☰</span>Menu
+      </button>
+      <ul id="primary-nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Welcome to Acme Co.</h1>
+    <p>Resize the browser window to see the header adapt. Below 768px the
+       navigation collapses behind the “Menu” button, which opens and closes
+       the link list. Press Escape while the menu is open to close it.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

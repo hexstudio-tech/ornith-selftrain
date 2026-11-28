@@ -1,0 +1,77 @@
+error[E0308]: mismatched types
+  --> src/lib.rs:87:20
+   |
+71 | impl<T> LinkedList<T> {
+   |      - expected this type parameter
+...
+87 |         LinkedList(list)
+   |         ---------- ^^^^ expected `List<T>`, found `List<()>`
+   |         |
+   |         arguments to this struct are incorrect
+   |
+   = note: expected struct `List<T>`
+              found struct `List<()>`
+note: tuple struct defined here
+  --> src/lib.rs:48:12
+   |
+48 | pub struct LinkedList<T>(List<T>);
+   |            ^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/lib.rs:216:18
+    |
+147 | impl<T> Cursor<'_, T> {
+    |      - expected this type parameter
+...
+216 |             Some(data)
+    |             ---- ^^^^ expected type parameter `T`, found `MaybeUninit<T>`
+    |             |
+    |             arguments to this enum variant are incorrect
+    |
+    = note: expected type parameter `T`
+                        found union `MaybeUninit<T>`
+help: the type constructed contains `MaybeUninit<T>` due to the type of the argument passed
+   --> src/lib.rs:216:13
+    |
+216 |             Some(data)
+    |             ^^^^^----^
+    |                  |
+    |                  this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:279:22
+    |
+263 | impl<'a, T> Iterator for Iter<'a, T> {
+    |          - expected this type parameter
+...
+279 |                 Some(&node.data)
+    |                 ---- ^^^^^^^^^^ expected `&T`, found `&MaybeUninit<T>`
+    |                 |
+    |                 arguments to this enum variant are incorrect
+    |
+    = note: expected reference `&T`
+               found reference `&MaybeUninit<T>`
+help: the type constructed contains `&MaybeUninit<T>` due to the type of the argument passed
+   --> src/lib.rs:279:17
+    |
+279 |                 Some(&node.data)
+    |                 ^^^^^----------^
+    |                      |
+    |                      this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> src/lib.rs:222:31
+    |
+222 |         self.insert_before_of((*self.current).next, element);
+    |                               ^^^^^^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+Some errors have detailed explanations: E0133, E0308.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `doubly-linked-list` (lib) due to 4 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 4 previous errors

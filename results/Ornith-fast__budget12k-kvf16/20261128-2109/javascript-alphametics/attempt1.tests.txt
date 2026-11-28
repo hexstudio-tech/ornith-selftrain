@@ -1,0 +1,153 @@
+FAIL ./alphametics.spec.js
+  Solve the alphametics puzzle
+    ✕ puzzle with three letters (1 ms)
+    ✕ solution must have unique value for each letter (1 ms)
+    ✕ leading zero solution is invalid
+    ✕ puzzle with four letters
+    ✕ puzzle with six letters
+    ✕ puzzle with seven letters (1 ms)
+    ✕ puzzle with eight letters
+    ✕ puzzle with ten letters
+    ✕ puzzle with ten letters and 199 addends (1 ms)
+
+  ● Solve the alphametics puzzle › puzzle with three letters
+
+    No solution found
+
+      100 |
+      101 |   if (result === null) {
+    > 102 |     throw new Error('No solution found');
+          |           ^
+      103 |   }
+      104 |
+      105 |   return result;
+
+      at solve (alphametics.js:102:11)
+      at Object.<anonymous> (alphametics.spec.js:11:17)
+
+  ● Solve the alphametics puzzle › solution must have unique value for each letter
+
+    expect(received).toBeNull()
+
+    Received: {"A": 9, "B": 9}
+
+      14 |   test('solution must have unique value for each letter', () => {
+      15 |     const puzzle = 'A == B';
+    > 16 |     expect(solve(puzzle)).toBeNull();
+         |                           ^
+      17 |   });
+      18 |
+      19 |   test('leading zero solution is invalid', () => {
+
+      at Object.toBeNull (alphametics.spec.js:16:27)
+
+  ● Solve the alphametics puzzle › leading zero solution is invalid
+
+    No solution found
+
+      100 |
+      101 |   if (result === null) {
+    > 102 |     throw new Error('No solution found');
+          |           ^
+      103 |   }
+      104 |
+      105 |   return result;
+
+      at solve (alphametics.js:102:11)
+      at Object.<anonymous> (alphametics.spec.js:21:17)
+
+  ● Solve the alphametics puzzle › puzzle with four letters
+
+    No solution found
+
+      100 |
+      101 |   if (result === null) {
+    > 102 |     throw new Error('No solution found');
+          |           ^
+      103 |   }
+      104 |
+      105 |   return result;
+
+      at solve (alphametics.js:102:11)
+      at Object.<anonymous> (alphametics.spec.js:32:17)
+
+  ● Solve the alphametics puzzle › puzzle with six letters
+
+    No solution found
+
+      100 |
+      101 |   if (result === null) {
+    > 102 |     throw new Error('No solution found');
+          |           ^
+      103 |   }
+      104 |
+      105 |   return result;
+
+      at solve (alphametics.js:102:11)
+      at Object.<anonymous> (alphametics.spec.js:45:17)
+
+  ● Solve the alphametics puzzle › puzzle with seven letters
+
+    No solution found
+
+      100 |
+      101 |   if (result === null) {
+    > 102 |     throw new Error('No solution found');
+          |           ^
+      103 |   }
+      104 |
+      105 |   return result;
+
+      at solve (alphametics.js:102:11)
+      at Object.<anonymous> (alphametics.spec.js:59:17)
+
+  ● Solve the alphametics puzzle › puzzle with eight letters
+
+    No solution found
+
+      100 |
+      101 |   if (result === null) {
+    > 102 |     throw new Error('No solution found');
+          |           ^
+      103 |   }
+      104 |
+      105 |   return result;
+
+      at solve (alphametics.js:102:11)
+      at Object.<anonymous> (alphametics.spec.js:74:17)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters
+
+    No solution found
+
+      100 |
+      101 |   if (result === null) {
+    > 102 |     throw new Error('No solution found');
+          |           ^
+      103 |   }
+      104 |
+      105 |   return result;
+
+      at solve (alphametics.js:102:11)
+      at Object.<anonymous> (alphametics.spec.js:91:17)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters and 199 addends
+
+    No solution found
+
+      100 |
+      101 |   if (result === null) {
+    > 102 |     throw new Error('No solution found');
+          |           ^
+      103 |   }
+      104 |
+      105 |   return result;
+
+      at solve (alphametics.js:102:11)
+      at Object.<anonymous> (alphametics.spec.js:109:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       9 failed, 9 total
+Snapshots:   0 total
+Time:        0.322 s, estimated 1 s
+Ran all test suites.

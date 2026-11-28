@@ -2,7 +2,8 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE2.it.md)
 
-Status: **in progress** (28 Nov 2026). This page is the full lab notebook for phase 2. Updated as runs finish.
+Status: **in progress** (28 Nov 2026). Experiments 2.1 and 2.2 are done (4 runs); 2.3 and 2.4 are running.
+This page is the full lab notebook for phase 2, updated as runs finish.
 
 The idea of phase 2 is simple. The **tests never change**: always the same 17 tasks of the phase-1 benchmark.
 Only the **configuration of the model** changes (llama.cpp server flags). If the score moves, the configuration moved it.
@@ -99,52 +100,54 @@ configuration**. Without the repeat we would mistake luck for progress — and i
 | Budget 12k | 1 | 9/17 (53%) | 13/17 (76%) | 0 / 25 | 2.4 h | 34.8 tok/s |
 | Budget 12k | 2 | 8/17 (47%) | 10/17 (59%) | 0 / 26 | 2.2 h | 34.6 tok/s |
 | Budget 12k + KV f16 | 1 | 9/17 (53%) | 12/17 (71%) | 1 / 25 | 2.4 h | 34.7 tok/s |
-| Budget 12k + KV f16 | 2 | *running* | | | | |
+| Budget 12k + KV f16 | 2 | 9/17 (53%) | 12/17 (71%) | 0 / 25 | 2.2 h | 35.2 tok/s |
 
 Per task (`1` = pass@1, `2` = pass@2, `✗` = fail):
 
-| Task | Baseline | 12k #1 | 12k #2 | 12k+f16 #1 |
-|---|---|---|---|---|
-| c-react | 2 | 1 | ✗ | ✗ |
-| c-wordy | ✗ | 1 | 1 | 1 |
-| frontend-data-table | ✗ | 1 | 1 | 1 |
-| frontend-navbar | 1 | 1 | 2 | 1 |
-| frontend-pricing-grid | 1 | 2 | 1 | 1 |
-| frontend-signup-form | 2 | 2 | 1 | 2 |
-| frontend-todo-app | 2 | 1 | 2 | 1 |
-| javascript-alphametics | 2 | 2 | ✗ | ✗ |
-| javascript-zipper | 2 | 1 | 1 | 1 |
-| python-forth | ✗ | ✗ | ✗ | ✗ |
-| python-pov | 2 | ✗ | ✗ | 2 |
-| python-sgf-parsing | ✗ | 2 | ✗ | 2 |
-| reasoning-aime2025-i-05 | 1 | 1 | 1 | 1 |
-| reasoning-aime2025-i-08 | 1 | 1 | 1 | 1 |
-| reasoning-arc-0c786b71 | 1 | 1 | 1 | 1 |
-| rust-decimal | ✗ | ✗ | ✗ | ✗ |
-| rust-doubly-linked-list | ✗ | ✗ | ✗ | ✗ |
+| Task | Baseline | 12k #1 | 12k #2 | 12k+f16 #1 | 12k+f16 #2 |
+|---|---|---|---|---|---|
+| c-react | 2 | 1 | ✗ | ✗ | 1 |
+| c-wordy | ✗ | 1 | 1 | 1 | 1 |
+| frontend-data-table | ✗ | 1 | 1 | 1 | 2 |
+| frontend-navbar | 1 | 1 | 2 | 1 | 1 |
+| frontend-pricing-grid | 1 | 2 | 1 | 1 | 1 |
+| frontend-signup-form | 2 | 2 | 1 | 2 | 1 |
+| frontend-todo-app | 2 | 1 | 2 | 1 | 2 |
+| javascript-alphametics | 2 | 2 | ✗ | ✗ | 2 |
+| javascript-zipper | 2 | 1 | 1 | 1 | 1 |
+| python-forth | ✗ | ✗ | ✗ | ✗ | ✗ |
+| python-pov | 2 | ✗ | ✗ | 2 | ✗ |
+| python-sgf-parsing | ✗ | 2 | ✗ | 2 | ✗ |
+| reasoning-aime2025-i-05 | 1 | 1 | 1 | 1 | 1 |
+| reasoning-aime2025-i-08 | 1 | 1 | 1 | 1 | 1 |
+| reasoning-arc-0c786b71 | 1 | 1 | 1 | 1 | 1 |
+| rust-decimal | ✗ | ✗ | ✗ | ✗ | ✗ |
+| rust-doubly-linked-list | ✗ | ✗ | ✗ | ✗ | ✗ |
 
 Raw replies, reasoning traces, test output and final files of every attempt:
 [`results/Ornith-fast__budget12k/`](../results/Ornith-fast__budget12k/) and
 [`results/Ornith-fast__budget12k-kvf16/`](../results/Ornith-fast__budget12k-kvf16/).
 
-### What the numbers say (provisional)
+### What the numbers say (2.1 and 2.2, four runs)
 
 1. **The budget removes the main defect.** Attempts cut at the cap with no code went from 11 of 29 to 0 in every run.
    The only cut in the f16 run is a different case: on `rust-doubly-linked-list` the model had already closed its
    reasoning and was writing a long file when it crossed the 24,000-token total.
-2. **Pass@1 clearly improves**: from 5 to 8–9 in all three finished runs. That is larger than the noise.
-3. **Pass@2 is not yet a proven gain**: 13, 10, 12 against 11. Two identical runs differ by 3 tasks, so
-   "equal or slightly better" is all we can claim for now.
-4. **Stable strengths and weaknesses.** Reasoning 3/3 and front-end 5/5 in every budget run (4/5 in the baseline).
+2. **Pass@1 clearly improves**: 9, 8, 9, 9 against 5, in all four runs. That is larger than the noise.
+3. **Pass@2 is not a proven gain**: 13, 10, 12, 12 against 11 (mean 11.75). Two identical runs differ by up to
+   3 tasks, so "equal or slightly better" is all we can claim.
+4. **Stable strengths and weaknesses.** Reasoning 3/3 and front-end 5/5 in all four budget runs (front-end 4/5 in the baseline).
    Rust 0/2 and `python-forth` fail everywhere, now **with code that is wrong**, not with no code: that is a
    missing capability, which a budget cannot fix (phases 4–5).
 5. **Speed.** The budget does not slow generation; whole runs finish ~40% sooner (13.6 → ~8.2 minutes per task)
    because no 24,000-token replies are wasted. KV f16 costs no speed (~35 tok/s, like q4_0) and ~0.2 GB of VRAM.
    Tokens/s are higher than the baseline mostly because replies are shorter (generation slows as context grows).
 6. **The budget is almost always binding.** In 15–17 of ~25 attempts per run the reasoning reached 12,000 tokens and
-   was closed by the message. Forced attempts pass less often (17 of 48, 35%) than spontaneous ones (18 of 28, 64%),
+   was closed by the message. Forced attempts pass less often (21 of 63, 33%) than spontaneous ones (26 of 38, 68%),
    but this is confounded: the hard tasks are exactly the ones that hit the budget. This is why 2.4 (other budgets) matters.
-7. **KV f16 vs q4_0:** no difference visible with one run. The second f16 run decides.
+7. **KV f16 vs q4_0: no measurable difference in quality.** Pass@1 9, 9 (f16) vs 9, 8 (q4_0); pass@2 12, 12 vs 13, 10.
+   f16 looks a little steadier, but two runs cannot prove it. It costs no speed and ~0.2 GB of VRAM, so it is kept:
+   **budget 12k + KV f16 is the new reference configuration** for 2.3 and 2.4.
 
 ---
 
@@ -152,12 +155,12 @@ Raw replies, reasoning traces, test output and final files of every attempt:
 
 | # | Test | Why |
 |---|---|---|
-| 2.2 | Second f16 run | Without it, q4_0 vs f16 cannot be told apart from noise. |
-| 2.3 | Temperature 1.0 vs 0.6 | The GGUF declares 1.0 as default; 0.6 is the value recommended for Qwen. Measure, don't guess. |
-| 2.4 | Budgets 6k and 18k | 12k was a first guess, and it binds in most attempts. Find the point where the model has enough time to reason but not enough to get lost. |
+| 2.3 | Temperature 1.0 vs 0.6 (on budget 12k + f16, 2 runs) | The GGUF declares 1.0 as default; 0.6 is the value recommended for Qwen. Measure, don't guess. |
+| 2.4 | Budgets 6k and 18k (with f16, 2 runs each) | 12k was a first guess, and it binds in most attempts. Find the point where the model has enough time to reason but not enough to get lost. |
 
 **Criterion to move to phase 3** (from the [roadmap](ROADMAP.md#phase-2--inference-config-)): truncation rate below
-10% (met: 0–4%) and pass@2 at least equal to the baseline (met on average, within noise).
+10% (met: 0–4%) and pass@2 at least equal to the baseline (met on average, within noise). Phase 2 still ends
+with 2.3 and 2.4, to pick the best configuration to start phase 3 from.
 
 **Expected output of phase 2:** a recommended server configuration for everyday use, with the numbers behind it.
 Phase 3 then tries to fix the overthinking *inside* the model instead of capping it from outside

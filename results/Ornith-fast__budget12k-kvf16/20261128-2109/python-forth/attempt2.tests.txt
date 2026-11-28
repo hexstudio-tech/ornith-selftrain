@@ -1,0 +1,58 @@
+.............................................F....FF..                   [100%]
+=================================== FAILURES ===================================
+_ ForthTest.test_user_defined_words_can_define_word_that_uses_word_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_define_word_that_uses_word_with_the_same_name>
+
+    def test_user_defined_words_can_define_word_that_uses_word_with_the_same_name(self):
+>       self.assertEqual(evaluate([": foo 10 ;", ": foo foo 1 + ;", "foo"]), [11])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:171: in evaluate
+    return forth.evaluate(input_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+forth.py:81: in evaluate
+    self._execute(tokens)
+forth.py:160: in _execute
+    self._execute(self.definitions[value])
+forth.py:160: in _execute
+    self._execute(self.definitions[value])
+forth.py:160: in _execute
+    self._execute(self.definitions[value])
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+______ ForthTest.test_user_defined_words_cannot_redefine_negative_numbers ______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": -1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot define a number as a word' != 'illegal operation'
+E       - cannot define a number as a word
+E       + illegal operation
+
+forth_test.py:239: AssertionError
+____ ForthTest.test_user_defined_words_cannot_redefine_non_negative_numbers ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_non_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_non_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": 1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot define a number as a word' != 'illegal operation'
+E       - cannot define a number as a word
+E       + illegal operation
+
+forth_test.py:233: AssertionError
+=========================== short test summary info ============================
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_define_word_that_uses_word_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_non_negative_numbers
+3 failed, 51 passed in 0.04s

@@ -76,8 +76,8 @@ What the baseline shows:
 Next target: make it commit to an answer sooner, first with a reasoning budget (phase 2), then with steering (phase 3).
 
 **Phase 2 so far** (full details in [docs/PHASE2.md](docs/PHASE2.md)): a 12,000-token reasoning budget brings attempts
-cut with no code from 11/29 to 0, pass@1 from 5 to 8–9, and makes runs ~40% faster. Pass@2 (13, 10, 12 vs 11) is
-not yet a proven gain: two identical runs differ by 3 tasks.
+cut with no code from 11/29 to 0, pass@1 from 5 to 8–9 (four runs), and makes runs ~40% faster. Pass@2 (13, 10, 12, 12 vs 11)
+is not a proven gain: two identical runs differ by up to 3 tasks. KV cache f16 instead of q4_0: same quality, same speed.
 
 Raw replies, reasoning traces, test outputs and final files for every attempt are in [`results/`](results/).
 

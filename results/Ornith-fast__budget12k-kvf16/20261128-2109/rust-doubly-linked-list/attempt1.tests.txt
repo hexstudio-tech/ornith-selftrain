@@ -1,0 +1,77 @@
+error[E0308]: mismatched types
+  --> src/lib.rs:76:25
+   |
+76 |             (*s).head = s;
+   |             ---------   ^ expected `*mut Node<T>`, found `*mut Sentinel<T>`
+   |             |
+   |             expected due to the type of this binding
+   |
+   = note: expected raw pointer `*mut Node<T>`
+              found raw pointer `*mut Sentinel<T>`
+
+error[E0308]: mismatched types
+  --> src/lib.rs:77:25
+   |
+77 |             (*s).tail = s;
+   |             ---------   ^ expected `*mut Node<T>`, found `*mut Sentinel<T>`
+   |             |
+   |             expected due to the type of this binding
+   |
+   = note: expected raw pointer `*mut Node<T>`
+              found raw pointer `*mut Sentinel<T>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:120:13
+    |
+120 |             next,
+    |             ^^^^ expected `Option<*const Node<T>>`, found `Option<&Node<T>>`
+    |
+    = note: expected enum `Option<*const Node<T>>`
+               found enum `Option<&Node<T>>`
+
+error[E0503]: cannot use `self.0.head` because it was mutably borrowed
+  --> src/lib.rs:96:22
+   |
+93 |       pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+   |                           - let's call the lifetime of this reference `'1`
+94 | /         Cursor {
+95 | |             list: &mut self.0,
+   | |                   ----------- `self.0` is borrowed here
+96 | |             current: self.0.head,
+   | |                      ^^^^^^^^^^^ use of borrowed `self.0`
+97 | |             _marker: PhantomData,
+98 | |         }
+   | |_________- returning this value requires that `self.0` is borrowed for `'1`
+
+error[E0503]: cannot use `self.0.tail` because it was mutably borrowed
+   --> src/lib.rs:105:22
+    |
+102 |       pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+    |                          - let's call the lifetime of this reference `'1`
+103 | /         Cursor {
+104 | |             list: &mut self.0,
+    | |                   ----------- `self.0` is borrowed here
+105 | |             current: self.0.tail,
+    | |                      ^^^^^^^^^^^ use of borrowed `self.0`
+106 | |             _marker: PhantomData,
+107 | |         }
+    | |_________- returning this value requires that `self.0` is borrowed for `'1`
+
+warning: unnecessary `unsafe` block
+   --> src/lib.rs:241:23
+    |
+241 |         let new_ptr = unsafe { Box::into_raw(new_node) };
+    |                       ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary `unsafe` block
+   --> src/lib.rs:244:20
+    |
+244 |         let left = unsafe { (*anchor).prev };
+    |                    ^^^^^^ unnecessary `unsafe` block
+
+Some errors have detailed explanations: E0308, E0503.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `doubly-linked-list` (lib) due to 5 previous errors; 2 warnings emitted
+error: could not compile `doubly-linked-list` (lib test) due to 5 previous errors; 2 warnings emitted

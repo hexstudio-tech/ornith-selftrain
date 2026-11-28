@@ -1,0 +1,184 @@
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #4a4a4a;
+  --border: #cbd5e1;
+  --row-alt: #f7fafc;
+  --row-hover: #edf2f7;
+  --header-bg: #2d3748;
+  --header-text: #ffffff;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --disabled-bg: #a0aec0;
+  --disabled-text: #1a1a1a;
+  --focus: #1d4ed8;
+  --focus-ring: #1d4ed8;
+  --focus-ring-header: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  font-weight: 600;
+}
+
+#filter {
+  padding: 0.5rem 0.65rem;
+  font-size: 1rem;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 240px;
+}
+
+#filter::placeholder {
+  color: var(--muted);
+}
+
+#filter:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+caption {
+  padding: 0.5rem 0.25rem;
+  font-weight: 600;
+  text-align: left;
+  caption-side: top;
+}
+
+thead th {
+  background: var(--header-bg);
+  color: var(--header-text);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--header-bg);
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+thead th button {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+thead th button:hover {
+  text-decoration: underline;
+}
+
+thead th button:focus-visible {
+  outline: 3px solid var(--focus-ring-header);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.sort-indicator {
+  margin-left: 0.25rem;
+}
+
+/* Arrow lives outside the button so the button's accessible name stays exactly
+   "Name"/"Age"/"City"; the th's aria-sort communicates the sort state. */
+thead th[aria-sort="ascending"] .sort-indicator::before {
+  content: " \2191";
+}
+
+thead th[aria-sort="descending"] .sort-indicator::before {
+  content: " \2193";
+}
+
+tbody td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--row-alt);
+}
+
+tbody tr:hover {
+  background: var(--row-hover);
+}
+
+tbody tr.no-results td {
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pagination button:not(:disabled):hover {
+  background: var(--accent-hover);
+}
+
+.pagination button:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  cursor: not-allowed;
+}
+
+.pagination button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+#page-info {
+  font-weight: 600;
+}

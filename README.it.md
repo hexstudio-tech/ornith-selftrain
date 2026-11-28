@@ -80,8 +80,9 @@ Cosa mostra il baseline:
 Prossimo obiettivo: farlo consegnare prima, prima con un budget di ragionamento (fase 2), poi con lo steering (fase 3).
 
 **La fase 2 finora** (tutti i dettagli in [docs/PHASE2.it.md](docs/PHASE2.it.md)): un budget di ragionamento di
-12.000 token porta i tentativi tagliati senza codice da 11/29 a 0, il pass@1 da 5 a 8–9, e rende i run ~40% più
-veloci. Il pass@2 (13, 10, 12 contro 11) non è ancora un guadagno dimostrato: due run identici differiscono di 3 task.
+12.000 token porta i tentativi tagliati senza codice da 11/29 a 0, il pass@1 da 5 a 8–9 (quattro run), e rende i run ~40%
+più veloci. Il pass@2 (13, 10, 12, 12 contro 11) non è un guadagno dimostrato: due run identici differiscono fino a 3
+task. KV-cache f16 invece di q4_0: stessa qualità, stessa velocità.
 
 Risposte grezze, ragionamenti, output dei test e file finali di ogni tentativo sono in [`results/`](results/).
 

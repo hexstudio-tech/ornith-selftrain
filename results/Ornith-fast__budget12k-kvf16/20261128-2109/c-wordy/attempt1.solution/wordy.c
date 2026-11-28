@@ -1,0 +1,118 @@
+#include "wordy.h"
+#include <string.h>
+#include <ctype.h>
+
+/* Parse a (possibly negative) integer starting at *pp.
+ * Leading spaces are skipped. The number must be terminated by a
+ * space, a '?' or the end of string. Advances *pp past the number. */
+static bool parse_number(const char **pp, long *result) {
+    const char *p = *pp;
+
+    while (*p == ' ') p++;
+    if (*p == '\0') return false;
+
+    bool negative = false;
+    if (*p == '-') {
+        negative = true;
+        p++;
+    }
+
+    if (!isdigit((unsigned char)*p)) return false;
+
+    long value = 0;
+    while (isdigit((unsigned char)*p)) {
+        value = value * 10 + (*p - '0');
+        p++;
+    }
+
+    if (negative) value = -value;
+
+    if (*p != '\0' && *p != ' ' && *p != '?') return false;
+
+    *result = value;
+    *pp = p;
+    return true;
+}
+
+bool answer(const char *question, int *result) {
+    if (question == NULL || result == NULL) {
+        return false;
+    }
+
+    const char *p = question;
+    const char *prefix = "What is ";
+    size_t prefix_len = strlen(prefix);
+
+    /* Must be a math question with the expected prefix. */
+    if (strncmp(p, prefix, prefix_len) != 0) {
+        return false;
+    }
+    p += prefix_len;
+
+    long current;
+    if (!parse_number(&p, &current)) {
+        return false;
+    }
+
+    for (;;) {
+        while (*p == ' ') p++;
+
+        /* Expression ended cleanly (no trailing junk). */
+        if (*p == '\0') {
+            *result = (int)current;
+            return true;
+        }
+
+        /* A trailing '?' is only valid at the very end of the question. */
+        if (*p == '?') {
+            p++;
+            if (*p == '\0') {
+                *result = (int)current;
+                return true;
+            }
+            return false;
+        }
+
+        /* Recognize an operation keyword. */
+        const char *op = NULL;
+        if (strncmp(p, "plus", 4) == 0) {
+            op = "plus";
+        } else if (strncmp(p, "minus", 5) == 0) {
+            op = "minus";
+        } else if (strncmp(p, "multiplied by", 13) == 0) {
+            op = "multiplied by";
+        } else if (strncmp(p, "divided by", 10) == 0) {
+            op = "divided by";
+        }
+
+        /* Unknown operation keyword or invalid syntax. */
+        if (op == NULL) {
+            return false;
+        }
+
+        p += strlen(op);
+
+        /* An operation must be followed by a space and then a number. */
+        if (*p != ' ') {
+            return false;
+        }
+
+        long next;
+        if (!parse_number(&p, &next)) {
+            return false;
+        }
+
+        if (strcmp(op, "plus") == 0) {
+            current += next;
+        } else if (strcmp(op, "minus") == 0) {
+            current -= next;
+        } else if (strcmp(op, "multiplied by") == 0) {
+            current *= next;
+        } else { /* divided by */
+            if (next == 0) {
+                return false;
+            }
+            current /= next;
+        }
+    }
+}
