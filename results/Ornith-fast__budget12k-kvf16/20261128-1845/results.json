@@ -1,0 +1,577 @@
+{
+  "model": "Ornith-fast__budget12k-kvf16",
+  "base_url": "http://127.0.0.1:9102/v1",
+  "started": "2026-11-28 18:45",
+  "server": "fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20) + overrides: --reasoning-budget 12000 --reasoning-budget-message \n\nTime is up. Stop thinking and write the final answer now. -ctk f16 -ctv f16",
+  "tasks": [
+    {
+      "id": "c-react",
+      "category": "c",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 13964,
+            "prompt_tokens": 456,
+            "total_tokens": 14420,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 395.7,
+          "reasoning_chars": 45897,
+          "files_written": [],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 14017,
+            "prompt_tokens": 3828,
+            "total_tokens": 17845,
+            "prompt_tokens_details": {
+              "cached_tokens": 452
+            }
+          },
+          "seconds": 410.5,
+          "reasoning_chars": 46394,
+          "files_written": [
+            "react.c"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "c-wordy",
+      "category": "c",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11761,
+            "prompt_tokens": 454,
+            "total_tokens": 12215,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 332.0,
+          "reasoning_chars": 37980,
+          "files_written": [
+            "wordy.c"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "frontend-data-table",
+      "category": "frontend",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 14914,
+            "prompt_tokens": 1637,
+            "total_tokens": 16551,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 428.8,
+          "reasoning_chars": 40074,
+          "files_written": [
+            "app.js",
+            "index.html",
+            "style.css"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "frontend-navbar",
+      "category": "frontend",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 13808,
+            "prompt_tokens": 504,
+            "total_tokens": 14312,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 391.2,
+          "reasoning_chars": 42271,
+          "files_written": [
+            "app.js",
+            "index.html",
+            "style.css"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "frontend-pricing-grid",
+      "category": "frontend",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 14023,
+            "prompt_tokens": 626,
+            "total_tokens": 14649,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 398.5,
+          "reasoning_chars": 40604,
+          "files_written": [
+            "app.js",
+            "index.html",
+            "style.css"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "frontend-signup-form",
+      "category": "frontend",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 13884,
+            "prompt_tokens": 647,
+            "total_tokens": 14531,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 394.3,
+          "reasoning_chars": 43042,
+          "files_written": [
+            "app.js",
+            "index.html",
+            "style.css"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 14048,
+            "prompt_tokens": 4136,
+            "total_tokens": 18184,
+            "prompt_tokens_details": {
+              "cached_tokens": 643
+            }
+          },
+          "seconds": 411.7,
+          "reasoning_chars": 50611,
+          "files_written": [
+            "app.js",
+            "index.html",
+            "style.css"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "frontend-todo-app",
+      "category": "frontend",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 15088,
+            "prompt_tokens": 685,
+            "total_tokens": 15773,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 429.8,
+          "reasoning_chars": 35820,
+          "files_written": [
+            "app.js",
+            "index.html",
+            "style.css"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "javascript-alphametics",
+      "category": "javascript",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 6899,
+            "prompt_tokens": 357,
+            "total_tokens": 7256,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 194.4,
+          "reasoning_chars": 19654,
+          "files_written": [
+            "alphametics.js"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 13621,
+            "prompt_tokens": 2525,
+            "total_tokens": 16146,
+            "prompt_tokens_details": {
+              "cached_tokens": 353
+            }
+          },
+          "seconds": 394.1,
+          "reasoning_chars": 37521,
+          "files_written": [
+            "alphametics.js"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "javascript-zipper",
+      "category": "javascript",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 12668,
+            "prompt_tokens": 739,
+            "total_tokens": 13407,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 360.7,
+          "reasoning_chars": 41658,
+          "files_written": [
+            "zipper.js"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "python-forth",
+      "category": "python",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 12940,
+            "prompt_tokens": 823,
+            "total_tokens": 13763,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 368.3,
+          "reasoning_chars": 46524,
+          "files_written": [
+            "forth.py"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 13250,
+            "prompt_tokens": 2884,
+            "total_tokens": 16134,
+            "prompt_tokens_details": {
+              "cached_tokens": 819
+            }
+          },
+          "seconds": 384.1,
+          "reasoning_chars": 52717,
+          "files_written": [
+            "forth.py"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "python-pov",
+      "category": "python",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 12744,
+            "prompt_tokens": 923,
+            "total_tokens": 13667,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 364.8,
+          "reasoning_chars": 39204,
+          "files_written": [
+            "pov.py"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1067,
+            "prompt_tokens": 2693,
+            "total_tokens": 3760,
+            "prompt_tokens_details": {
+              "cached_tokens": 919
+            }
+          },
+          "seconds": 36.7,
+          "reasoning_chars": 1525,
+          "files_written": [
+            "pov.py"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "python-sgf-parsing",
+      "category": "python",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 13049,
+            "prompt_tokens": 1545,
+            "total_tokens": 14594,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 373.5,
+          "reasoning_chars": 42346,
+          "files_written": [
+            "sgf_parsing.py"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11546,
+            "prompt_tokens": 3046,
+            "total_tokens": 14592,
+            "prompt_tokens_details": {
+              "cached_tokens": 1541
+            }
+          },
+          "seconds": 332.7,
+          "reasoning_chars": 29356,
+          "files_written": [
+            "sgf_parsing.py"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "reasoning-aime2025-i-05",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9323,
+            "prompt_tokens": 131,
+            "total_tokens": 9454,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 262.7,
+          "reasoning_chars": 18994,
+          "answer": "279",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-aime2025-i-08",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 2782,
+            "prompt_tokens": 159,
+            "total_tokens": 2941,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 78.8,
+          "reasoning_chars": 4758,
+          "answer": "77",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-arc-0c786b71",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 5781,
+            "prompt_tokens": 727,
+            "total_tokens": 6508,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 164.7,
+          "reasoning_chars": 8909,
+          "answer": "[[5, 8, 5, 5, 5, 5, 8, 5], [8, 8, 7, 7, 7, 7, 8, 8], [8, 7, 5, 8, 8, 5, 7, 8], [8, 7, 5, 8, 8, 5, 7, 8], [8, 8, 7, 7, 7, 7, 8, 8], [5, 8, 5, 5, 5, 5, 8, 5]]",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "rust-decimal",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 15393,
+            "prompt_tokens": 591,
+            "total_tokens": 15984,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 436.1,
+          "reasoning_chars": 38977,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 3134,
+            "prompt_tokens": 4375,
+            "total_tokens": 7509,
+            "prompt_tokens_details": {
+              "cached_tokens": 587
+            }
+          },
+          "seconds": 100.4,
+          "reasoning_chars": 108,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "rust-doubly-linked-list",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "length",
+          "usage": {
+            "completion_tokens": 24000,
+            "prompt_tokens": 2239,
+            "total_tokens": 26239,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 683.7,
+          "reasoning_chars": 44910,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 15706,
+            "prompt_tokens": 15443,
+            "total_tokens": 31149,
+            "prompt_tokens_details": {
+              "cached_tokens": 2235
+            }
+          },
+          "seconds": 496.5,
+          "reasoning_chars": 44543,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    }
+  ]
+}

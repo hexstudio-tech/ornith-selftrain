@@ -16,7 +16,7 @@ checking the results. Not independent: a human stays in charge.
 | Phase | What | Status |
 |---|---|---|
 | 1 | Baseline benchmark: 17 automatically verified tasks, mostly public | ✅ done |
-| 2 | Inference config: reasoning budget, KV-cache precision, sampling | ▶ next |
+| 2 | Inference config: reasoning budget, KV-cache precision, sampling ([lab notebook](docs/PHASE2.md)) | ▶ in progress |
 | 3 | Steering and weight editing against overthinking ([weight-space programming](docs/weight-space-programming.md), with Claude Opus 5.5 as the "weight programmer") | planned |
 | 4 | Self-generated training data: best-of-N solutions filtered by tests, never by an LLM judge | planned |
 | 5 | Fine-tuning (rejection-sampling SFT, then DPO on pass/fail pairs), re-measured on the benchmark | planned |
@@ -74,6 +74,10 @@ What the baseline shows:
 - **Contamination is visible**: on `c-react` the trace recalls the upstream Exercism header from memory.
 
 Next target: make it commit to an answer sooner, first with a reasoning budget (phase 2), then with steering (phase 3).
+
+**Phase 2 so far** (full details in [docs/PHASE2.md](docs/PHASE2.md)): a 12,000-token reasoning budget brings attempts
+cut with no code from 11/29 to 0, pass@1 from 5 to 8–9, and makes runs ~40% faster. Pass@2 (13, 10, 12 vs 11) is
+not yet a proven gain: two identical runs differ by 3 tasks.
 
 Raw replies, reasoning traces, test outputs and final files for every attempt are in [`results/`](results/).
 

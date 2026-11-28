@@ -1,0 +1,139 @@
+/* Reset & base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: #111827;
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Header */
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #1f2937; /* dark slate - high contrast with white text */
+  color: #ffffff;
+}
+
+.site-name {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.site-name:hover,
+.site-name:focus-visible {
+  text-decoration: underline;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+}
+
+/* Toggle button (visible on small screens) */
+#menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #374151; /* high contrast with white text */
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#menu-toggle:hover,
+#menu-toggle:focus-visible {
+  background-color: #4b5563;
+}
+
+/* Navigation list (hidden by default on small screens) */
+#primary-nav {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  background-color: #1f2937;
+}
+
+#primary-nav a {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+#primary-nav a:hover,
+#primary-nav a:focus-visible {
+  background-color: #374151;
+}
+
+/* Mobile: show the list, stacked vertically, when toggled open */
+#primary-nav.is-open {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 12rem;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* Large screens: 768px and wider -> hide toggle, show links in a row */
+@media (min-width: 768px) {
+  #menu-toggle {
+    display: none;
+  }
+
+  #primary-nav {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    min-width: auto;
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  #primary-nav a {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+/* Page content */
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+h1 {
+  margin-top: 0;
+}

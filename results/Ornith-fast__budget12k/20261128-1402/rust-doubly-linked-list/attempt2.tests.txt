@@ -1,0 +1,106 @@
+error[E0308]: mismatched types
+   --> src/lib.rs:115:9
+    |
+112 | impl<T> Cursor<'_, T> {
+    |      - expected this type parameter
+113 |     /// Take a mutable reference to the current element
+114 |     pub fn peek_mut(&mut self) -> Option<&mut T> {
+    |                                   -------------- expected `Option<&mut T>` because of return type
+115 |         self.current.map(|node| unsafe { &mut *node.as_ptr() })
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<&mut T>`, found `Option<&mut Node<T>>`
+    |
+    = note: expected enum `Option<&mut T>`
+               found enum `Option<&mut Node<T>>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:124:9
+    |
+112 | impl<T> Cursor<'_, T> {
+    |      - expected this type parameter
+...
+121 |     pub fn next(&mut self) -> Option<&mut T> {
+    |                               -------------- expected `Option<&mut T>` because of return type
+...
+124 |         self.current.map(|node| unsafe { &mut *node.as_ptr() })
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<&mut T>`, found `Option<&mut Node<T>>`
+    |
+    = note: expected enum `Option<&mut T>`
+               found enum `Option<&mut Node<T>>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:132:9
+    |
+112 | impl<T> Cursor<'_, T> {
+    |      - expected this type parameter
+...
+129 |     pub fn prev(&mut self) -> Option<&mut T> {
+    |                               -------------- expected `Option<&mut T>` because of return type
+...
+132 |         self.current.map(|node| unsafe { &mut *node.as_ptr() })
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<&mut T>`, found `Option<&mut Node<T>>`
+    |
+    = note: expected enum `Option<&mut T>`
+               found enum `Option<&mut Node<T>>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:156:45
+    |
+156 |                     (*prev.as_ptr()).next = next;
+    |                     ---------------------   ^^^^ expected `Option<NonNull<Node<T>>>`, found `NonNull<Node<T>>`
+    |                     |
+    |                     expected due to the type of this binding
+    |
+    = note: expected enum `Option<NonNull<_>>`
+             found struct `NonNull<_>`
+help: try wrapping the expression in `Some`
+    |
+156 |                     (*prev.as_ptr()).next = Some(next);
+    |                                             +++++    +
+
+error[E0308]: mismatched types
+   --> src/lib.rs:157:45
+    |
+157 |                     (*next.as_ptr()).prev = prev;
+    |                     ---------------------   ^^^^ expected `Option<NonNull<Node<T>>>`, found `NonNull<Node<T>>`
+    |                     |
+    |                     expected due to the type of this binding
+    |
+    = note: expected enum `Option<NonNull<_>>`
+             found struct `NonNull<_>`
+help: try wrapping the expression in `Some`
+    |
+157 |                     (*next.as_ptr()).prev = Some(prev);
+    |                                             +++++    +
+
+error[E0599]: no method named `as_ptr` found for struct `Box<Node<T>>` in the current scope
+   --> src/lib.rs:202:64
+    |
+202 |         let new_box = unsafe { NonNull::new_unchecked(new_node.as_ptr()) };
+    |                                                                ^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+help: use associated function syntax instead
+    |
+202 -         let new_box = unsafe { NonNull::new_unchecked(new_node.as_ptr()) };
+202 +         let new_box = unsafe { NonNull::new_unchecked(Box::<Node<T>>::as_ptr(&new_node)) };
+    |
+
+error[E0599]: no method named `as_ptr` found for struct `Box<Node<T>>` in the current scope
+   --> src/lib.rs:232:64
+    |
+232 |         let new_box = unsafe { NonNull::new_unchecked(new_node.as_ptr()) };
+    |                                                                ^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+help: use associated function syntax instead
+    |
+232 -         let new_box = unsafe { NonNull::new_unchecked(new_node.as_ptr()) };
+232 +         let new_box = unsafe { NonNull::new_unchecked(Box::<Node<T>>::as_ptr(&new_node)) };
+    |
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `doubly-linked-list` (lib) due to 7 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 7 previous errors

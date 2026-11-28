@@ -1,0 +1,30 @@
+.......F.............F.                                                  [100%]
+=================================== FAILURES ===================================
+_ SgfParsingTest.test_mixing_various_kinds_of_whitespace_and_escaped_characters_in_property_value _
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_mixing_various_kinds_of_whitespace_and_escaped_characters_in_property_value>
+
+    def test_mixing_various_kinds_of_whitespace_and_escaped_characters_in_property_value(
+        self,
+    ):
+        input_string = "(;A[\\]b\nc\\\nd\t\te\\\\ \\\n\\]])"
+        expected = SgfTree(properties={"A": ["]b\ncd  e\\ ]"]})
+>       self.assertEqual(parse(input_string), expected)
+E       AssertionError: <sgf_parsing.SgfTree object at 0x7fbe5b4c4aa0> != <sgf_parsing.SgfTree object at 0x7fbe5b4c49b0>
+
+sgf_parsing_test.py:157: AssertionError
+____ SgfParsingTest.test_within_property_values_newlines_remain_as_newlines ____
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_within_property_values_newlines_remain_as_newlines>
+
+    def test_within_property_values_newlines_remain_as_newlines(self):
+        input_string = "(;A[hello\n\nworld])"
+        expected = SgfTree(properties={"A": ["hello\n\nworld"]})
+>       self.assertEqual(parse(input_string), expected)
+E       AssertionError: <sgf_parsing.SgfTree object at 0x7fbe5b509910> != <sgf_parsing.SgfTree object at 0x7fbe5b509a30>
+
+sgf_parsing_test.py:99: AssertionError
+=========================== short test summary info ============================
+FAILED sgf_parsing_test.py::SgfParsingTest::test_mixing_various_kinds_of_whitespace_and_escaped_characters_in_property_value
+FAILED sgf_parsing_test.py::SgfParsingTest::test_within_property_values_newlines_remain_as_newlines
+2 failed, 21 passed in 0.02s

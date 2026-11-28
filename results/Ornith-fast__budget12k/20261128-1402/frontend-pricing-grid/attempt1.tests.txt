@@ -1,0 +1,258 @@
+
+
+Running 8 tests using 1 worker
+
+[1/8] tests/pricing.spec.js:11:1 › structure and content
+
+
+
+  1) tests/pricing.spec.js:11:1 › structure and content ────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('main h1')
+    Expected: "Pricing"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('main h1') with timeout 5000ms
+      - waiting for locator('main h1')
+
+
+      11 | test('structure and content', async ({ page }) => {
+      12 |   await page.goto('/index.html');
+    > 13 |   await expect(page.locator('main h1')).toHaveText('Pricing');
+         |                                         ^
+      14 |   expect(await page.locator('.pricing').evaluate((el) => getComputedStyle(el).display)).toBe('grid');
+      15 |   const cards = page.locator('.pricing > article.card');
+      16 |   await expect(cards).toHaveCount(3);
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:13:41
+
+    Error Context: ../../test-results/pricing-structure-and-content/error-context.md
+
+
+[2/8] tests/pricing.spec.js:28:1 › featured card
+
+
+
+  2) tests/pricing.spec.js:28:1 › featured card ────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.pricing > .card').nth(1)
+    Expected pattern: /\bfeatured\b/
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveClass" locator('.pricing > .card').nth(1) with timeout 5000ms
+      - waiting for locator('.pricing > .card').nth(1)
+
+
+      29 |   await page.goto('/index.html');
+      30 |   const cards = page.locator('.pricing > .card');
+    > 31 |   await expect(cards.nth(1)).toHaveClass(/\bfeatured\b/);
+         |                              ^
+      32 |   await expect(page.locator('.card.featured')).toHaveCount(1);
+      33 |   await expect(cards.nth(1).locator('.badge')).toHaveText('Most popular');
+      34 |   await expect(cards.nth(1).locator('.badge')).toBeVisible();
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:31:30
+
+    Error Context: ../../test-results/pricing-featured-card/error-context.md
+
+
+[3/8] tests/pricing.spec.js:43:3 › desktop 1280 › three equal columns on one row
+
+
+
+  3) tests/pricing.spec.js:43:3 › desktop 1280 › three equal columns on one row ────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.pricing > .card')
+    Expected: 3
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.pricing > .card') with timeout 5000ms
+      - waiting for locator('.pricing > .card')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       5 | const boxes = async (page) => {
+       6 |   const cards = page.locator('.pricing > .card');
+    >  7 |   await expect(cards).toHaveCount(3);
+         |                       ^
+       8 |   return Promise.all([0, 1, 2].map((i) => cards.nth(i).boundingBox()));
+       9 | };
+      10 |
+        at boxes (/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:7:23)
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:45:21
+
+    Error Context: ../../test-results/pricing-desktop-1280-three-equal-columns-on-one-row/error-context.md
+
+
+[4/8] tests/pricing.spec.js:55:3 › desktop 1280 › cta touch target
+
+
+
+  4) tests/pricing.spec.js:55:3 › desktop 1280 › cta touch target ──────────────────────────────────
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for locator('.cta').first()
+
+
+      57 |     const ctas = page.locator('.cta');
+      58 |     for (let i = 0; i < 3; i++) {
+    > 59 |       const bb = await ctas.nth(i).boundingBox();
+         |                                    ^
+      60 |       expect(bb.height).toBeGreaterThanOrEqual(44);
+      61 |       expect(bb.width).toBeGreaterThanOrEqual(44);
+      62 |     }
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:59:36
+
+    Error Context: ../../test-results/pricing-desktop-1280-cta-touch-target/error-context.md
+
+
+[5/8] tests/pricing.spec.js:64:3 › desktop 1280 › no accessibility violations
+
+
+
+[6/8] tests/pricing.spec.js:73:3 › tablet 800 › two columns
+
+
+
+  5) tests/pricing.spec.js:73:3 › tablet 800 › two columns ─────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.pricing > .card')
+    Expected: 3
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.pricing > .card') with timeout 5000ms
+      - waiting for locator('.pricing > .card')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       5 | const boxes = async (page) => {
+       6 |   const cards = page.locator('.pricing > .card');
+    >  7 |   await expect(cards).toHaveCount(3);
+         |                       ^
+       8 |   return Promise.all([0, 1, 2].map((i) => cards.nth(i).boundingBox()));
+       9 | };
+      10 |
+        at boxes (/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:7:23)
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:75:21
+
+    Error Context: ../../test-results/pricing-tablet-800-two-columns/error-context.md
+
+
+[7/8] tests/pricing.spec.js:84:3 › mobile 375 › one column
+
+
+
+  6) tests/pricing.spec.js:84:3 › mobile 375 › one column ──────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.pricing > .card')
+    Expected: 3
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.pricing > .card') with timeout 5000ms
+      - waiting for locator('.pricing > .card')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       5 | const boxes = async (page) => {
+       6 |   const cards = page.locator('.pricing > .card');
+    >  7 |   await expect(cards).toHaveCount(3);
+         |                       ^
+       8 |   return Promise.all([0, 1, 2].map((i) => cards.nth(i).boundingBox()));
+       9 | };
+      10 |
+        at boxes (/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:7:23)
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:86:21
+
+    Error Context: ../../test-results/pricing-mobile-375-one-column/error-context.md
+
+
+[8/8] tests/pricing.spec.js:96:3 › narrow 320 › no horizontal scroll
+
+
+
+  7) tests/pricing.spec.js:96:3 › narrow 320 › no horizontal scroll ────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.pricing > .card')
+    Expected: 3
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.pricing > .card') with timeout 5000ms
+      - waiting for locator('.pricing > .card')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       96 |   test('no horizontal scroll', async ({ page }) => {
+       97 |     await page.goto('/index.html');
+    >  98 |     await expect(page.locator('.pricing > .card')).toHaveCount(3);
+          |                                                    ^
+       99 |     const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      100 |     expect(sw).toBeLessThanOrEqual(cw);
+      101 |   });
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:98:52
+
+    Error Context: ../../test-results/pricing-narrow-320-no-horizontal-scroll/error-context.md
+
+
+  7 failed
+    tests/pricing.spec.js:11:1 › structure and content ─────────────────────────────────────────────
+    tests/pricing.spec.js:28:1 › featured card ─────────────────────────────────────────────────────
+    tests/pricing.spec.js:43:3 › desktop 1280 › three equal columns on one row ─────────────────────
+    tests/pricing.spec.js:55:3 › desktop 1280 › cta touch target ───────────────────────────────────
+    tests/pricing.spec.js:73:3 › tablet 800 › two columns ──────────────────────────────────────────
+    tests/pricing.spec.js:84:3 › mobile 375 › one column ───────────────────────────────────────────
+    tests/pricing.spec.js:96:3 › narrow 320 › no horizontal scroll ─────────────────────────────────
+  1 passed (53.0s)
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:32] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:32] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:32] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:32] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:38] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:38] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:38] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:43] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:43] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:43] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:48] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:48] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:35:48] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:09] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:09] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:09] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:09] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:09] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:09] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:14] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:14] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:14] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:20] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:20] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 14:36:20] "GET /app.js HTTP/1.1" 200 -

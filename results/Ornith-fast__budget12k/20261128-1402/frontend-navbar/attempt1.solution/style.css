@@ -1,0 +1,150 @@
+:root {
+  --header-bg: #12253f;
+  --header-text: #f5f5f5;
+  --accent: #5aa9ff;
+  --accent-text: #12253f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #ffffff;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--header-bg);
+  color: var(--header-text);
+}
+
+.site-name {
+  color: var(--header-text);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.site-name:hover,
+.site-name:focus-visible {
+  color: var(--accent);
+}
+
+/* Toggle + list live on one row on desktop. */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+#menu-toggle {
+  display: none; /* hidden on desktop (768px+) */
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  color: var(--header-text);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+#menu-toggle:hover {
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+#menu-toggle:focus-visible {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+#primary-nav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.25rem;
+}
+
+#primary-nav a {
+  color: var(--header-text);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+
+#primary-nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+#primary-nav a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+main {
+  padding: 2rem 1.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+/* Mobile: up to 767px — toggle visible, list hidden until opened. */
+@media (max-width: 767px) {
+  .site-header {
+    position: relative;
+    flex-wrap: wrap;
+  }
+
+  #menu-toggle {
+    display: inline-block;
+  }
+
+  #primary-nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--header-bg);
+    padding: 0.5rem 1.5rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  #primary-nav.is-open {
+    display: flex;
+  }
+
+  #primary-nav a {
+    display: block;
+    min-height: 44px;
+    padding: 0.5rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}

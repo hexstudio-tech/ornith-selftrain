@@ -1,0 +1,152 @@
+FAIL ./alphametics.spec.js
+  Solve the alphametics puzzle
+    ✕ puzzle with three letters
+    ✕ solution must have unique value for each letter
+    ✕ leading zero solution is invalid
+    ✕ puzzle with four letters
+    ✕ puzzle with six letters
+    ✕ puzzle with seven letters
+    ✕ puzzle with eight letters
+    ✕ puzzle with ten letters
+    ✕ puzzle with ten letters and 199 addends (1 ms)
+
+  ● Solve the alphametics puzzle › puzzle with three letters
+
+    Invalid expression
+
+       7 |   const parts = expression.split('=');
+       8 |   if (parts.length !== 2) {
+    >  9 |     throw new Error('Invalid expression');
+         |           ^
+      10 |   }
+      11 |
+      12 |   const leftParts = parts[0]
+
+      at solve (alphametics.js:9:11)
+      at Object.<anonymous> (alphametics.spec.js:11:17)
+
+  ● Solve the alphametics puzzle › solution must have unique value for each letter
+
+    Invalid expression
+
+       7 |   const parts = expression.split('=');
+       8 |   if (parts.length !== 2) {
+    >  9 |     throw new Error('Invalid expression');
+         |           ^
+      10 |   }
+      11 |
+      12 |   const leftParts = parts[0]
+
+      at solve (alphametics.js:9:11)
+      at Object.<anonymous> (alphametics.spec.js:16:17)
+
+  ● Solve the alphametics puzzle › leading zero solution is invalid
+
+    Invalid expression
+
+       7 |   const parts = expression.split('=');
+       8 |   if (parts.length !== 2) {
+    >  9 |     throw new Error('Invalid expression');
+         |           ^
+      10 |   }
+      11 |
+      12 |   const leftParts = parts[0]
+
+      at solve (alphametics.js:9:11)
+      at Object.<anonymous> (alphametics.spec.js:21:17)
+
+  ● Solve the alphametics puzzle › puzzle with four letters
+
+    Invalid expression
+
+       7 |   const parts = expression.split('=');
+       8 |   if (parts.length !== 2) {
+    >  9 |     throw new Error('Invalid expression');
+         |           ^
+      10 |   }
+      11 |
+      12 |   const leftParts = parts[0]
+
+      at solve (alphametics.js:9:11)
+      at Object.<anonymous> (alphametics.spec.js:32:17)
+
+  ● Solve the alphametics puzzle › puzzle with six letters
+
+    Invalid expression
+
+       7 |   const parts = expression.split('=');
+       8 |   if (parts.length !== 2) {
+    >  9 |     throw new Error('Invalid expression');
+         |           ^
+      10 |   }
+      11 |
+      12 |   const leftParts = parts[0]
+
+      at solve (alphametics.js:9:11)
+      at Object.<anonymous> (alphametics.spec.js:45:17)
+
+  ● Solve the alphametics puzzle › puzzle with seven letters
+
+    Invalid expression
+
+       7 |   const parts = expression.split('=');
+       8 |   if (parts.length !== 2) {
+    >  9 |     throw new Error('Invalid expression');
+         |           ^
+      10 |   }
+      11 |
+      12 |   const leftParts = parts[0]
+
+      at solve (alphametics.js:9:11)
+      at Object.<anonymous> (alphametics.spec.js:59:17)
+
+  ● Solve the alphametics puzzle › puzzle with eight letters
+
+    Invalid expression
+
+       7 |   const parts = expression.split('=');
+       8 |   if (parts.length !== 2) {
+    >  9 |     throw new Error('Invalid expression');
+         |           ^
+      10 |   }
+      11 |
+      12 |   const leftParts = parts[0]
+
+      at solve (alphametics.js:9:11)
+      at Object.<anonymous> (alphametics.spec.js:74:17)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters
+
+    Invalid expression
+
+       7 |   const parts = expression.split('=');
+       8 |   if (parts.length !== 2) {
+    >  9 |     throw new Error('Invalid expression');
+         |           ^
+      10 |   }
+      11 |
+      12 |   const leftParts = parts[0]
+
+      at solve (alphametics.js:9:11)
+      at Object.<anonymous> (alphametics.spec.js:91:17)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters and 199 addends
+
+    Invalid expression
+
+       7 |   const parts = expression.split('=');
+       8 |   if (parts.length !== 2) {
+    >  9 |     throw new Error('Invalid expression');
+         |           ^
+      10 |   }
+      11 |
+      12 |   const leftParts = parts[0]
+
+      at solve (alphametics.js:9:11)
+      at Object.<anonymous> (alphametics.spec.js:109:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       9 failed, 9 total
+Snapshots:   0 total
+Time:        0.33 s
+Ran all test suites.

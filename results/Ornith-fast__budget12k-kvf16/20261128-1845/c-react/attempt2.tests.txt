@@ -1,0 +1,2 @@
+Compiling tests.out
+make: *** [makefile:22: test] Segmentation fault (core dumped)

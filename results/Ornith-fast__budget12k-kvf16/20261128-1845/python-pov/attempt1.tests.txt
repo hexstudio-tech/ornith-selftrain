@@ -1,0 +1,91 @@
+.........FFFF..                                                          [100%]
+=================================== FAILURES ===================================
+______________ PovTest.test_errors_if_destination_does_not_exist _______________
+
+self = <pov_test.PovTest testMethod=test_errors_if_destination_does_not_exist>
+
+    def test_errors_if_destination_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.path_to("x", "nonexistent")
+        self.assertEqual(type(err.exception), ValueError)
+    
+>       self.assertEqual(err.exception.args[0], "No path found")
+E       AssertionError: 'The node nonexistent is not in the tree' != 'No path found'
+E       - The node nonexistent is not in the tree
+E       + No path found
+
+pov_test.py:154: AssertionError
+_________________ PovTest.test_errors_if_source_does_not_exist _________________
+
+self = <pov_test.PovTest testMethod=test_errors_if_source_does_not_exist>
+
+    def test_errors_if_source_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.path_to("nonexistent", "x")
+        self.assertEqual(type(err.exception), ValueError)
+    
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'The node nonexistent is not in the tree' != 'Tree could not be reoriented'
+E       - The node nonexistent is not in the tree
+E       + Tree could not be reoriented
+
+pov_test.py:169: AssertionError
+_________ PovTest.test_errors_if_target_does_not_exist_in_a_large_tree _________
+
+self = <pov_test.PovTest testMethod=test_errors_if_target_does_not_exist_in_a_large_tree>
+
+    def test_errors_if_target_does_not_exist_in_a_large_tree(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.from_pov("nonexistent")
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'The node nonexistent is not in the tree' != 'Tree could not be reoriented'
+E       - The node nonexistent is not in the tree
+E       + Tree could not be reoriented
+
+pov_test.py:98: AssertionError
+_______ PovTest.test_errors_if_target_does_not_exist_in_a_singleton_tree _______
+
+self = <pov_test.PovTest testMethod=test_errors_if_target_does_not_exist_in_a_singleton_tree>
+
+    def test_errors_if_target_does_not_exist_in_a_singleton_tree(self):
+        tree = Tree("x")
+        with self.assertRaises(ValueError) as err:
+            tree.from_pov("nonexistent")
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'The node nonexistent is not in the tree' != 'Tree could not be reoriented'
+E       - The node nonexistent is not in the tree
+E       + Tree could not be reoriented
+
+pov_test.py:84: AssertionError
+=========================== short test summary info ============================
+FAILED pov_test.py::PovTest::test_errors_if_destination_does_not_exist - Asse...
+FAILED pov_test.py::PovTest::test_errors_if_source_does_not_exist - Assertion...
+FAILED pov_test.py::PovTest::test_errors_if_target_does_not_exist_in_a_large_tree
+FAILED pov_test.py::PovTest::test_errors_if_target_does_not_exist_in_a_singleton_tree
+4 failed, 11 passed in 0.02s

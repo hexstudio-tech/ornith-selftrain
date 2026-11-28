@@ -1,0 +1,143 @@
+FAIL ./alphametics.spec.js
+  Solve the alphametics puzzle
+    ✕ puzzle with three letters
+    ✕ solution must have unique value for each letter
+    ✕ leading zero solution is invalid
+    ✕ puzzle with four letters (1 ms)
+    ✕ puzzle with six letters
+    ✕ puzzle with seven letters
+    ✕ puzzle with eight letters
+    ✕ puzzle with ten letters
+    ✕ puzzle with ten letters and 199 addends
+
+  ● Solve the alphametics puzzle › puzzle with three letters
+
+    No solution exists
+
+      78 |     return assignment;
+      79 |   }
+    > 80 |   throw new Error('No solution exists');
+         |         ^
+      81 | };
+      82 |
+
+      at solve (alphametics.js:80:9)
+      at Object.<anonymous> (alphametics.spec.js:11:17)
+
+  ● Solve the alphametics puzzle › solution must have unique value for each letter
+
+    No solution exists
+
+      78 |     return assignment;
+      79 |   }
+    > 80 |   throw new Error('No solution exists');
+         |         ^
+      81 | };
+      82 |
+
+      at solve (alphametics.js:80:9)
+      at Object.<anonymous> (alphametics.spec.js:16:17)
+
+  ● Solve the alphametics puzzle › leading zero solution is invalid
+
+    No solution exists
+
+      78 |     return assignment;
+      79 |   }
+    > 80 |   throw new Error('No solution exists');
+         |         ^
+      81 | };
+      82 |
+
+      at solve (alphametics.js:80:9)
+      at Object.<anonymous> (alphametics.spec.js:21:17)
+
+  ● Solve the alphametics puzzle › puzzle with four letters
+
+    No solution exists
+
+      78 |     return assignment;
+      79 |   }
+    > 80 |   throw new Error('No solution exists');
+         |         ^
+      81 | };
+      82 |
+
+      at solve (alphametics.js:80:9)
+      at Object.<anonymous> (alphametics.spec.js:32:17)
+
+  ● Solve the alphametics puzzle › puzzle with six letters
+
+    No solution exists
+
+      78 |     return assignment;
+      79 |   }
+    > 80 |   throw new Error('No solution exists');
+         |         ^
+      81 | };
+      82 |
+
+      at solve (alphametics.js:80:9)
+      at Object.<anonymous> (alphametics.spec.js:45:17)
+
+  ● Solve the alphametics puzzle › puzzle with seven letters
+
+    No solution exists
+
+      78 |     return assignment;
+      79 |   }
+    > 80 |   throw new Error('No solution exists');
+         |         ^
+      81 | };
+      82 |
+
+      at solve (alphametics.js:80:9)
+      at Object.<anonymous> (alphametics.spec.js:59:17)
+
+  ● Solve the alphametics puzzle › puzzle with eight letters
+
+    No solution exists
+
+      78 |     return assignment;
+      79 |   }
+    > 80 |   throw new Error('No solution exists');
+         |         ^
+      81 | };
+      82 |
+
+      at solve (alphametics.js:80:9)
+      at Object.<anonymous> (alphametics.spec.js:74:17)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters
+
+    No solution exists
+
+      78 |     return assignment;
+      79 |   }
+    > 80 |   throw new Error('No solution exists');
+         |         ^
+      81 | };
+      82 |
+
+      at solve (alphametics.js:80:9)
+      at Object.<anonymous> (alphametics.spec.js:91:17)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters and 199 addends
+
+    No solution exists
+
+      78 |     return assignment;
+      79 |   }
+    > 80 |   throw new Error('No solution exists');
+         |         ^
+      81 | };
+      82 |
+
+      at solve (alphametics.js:80:9)
+      at Object.<anonymous> (alphametics.spec.js:109:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       9 failed, 9 total
+Snapshots:   0 total
+Time:        0.328 s, estimated 1 s
+Ran all test suites.

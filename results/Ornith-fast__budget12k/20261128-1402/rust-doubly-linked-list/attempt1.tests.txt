@@ -1,0 +1,420 @@
+error[E0308]: mismatched types
+   --> src/lib.rs:106:9
+    |
+103 | impl<T> Cursor<'_, T> {
+    |      - expected this type parameter
+104 |     /// Take a mutable reference to the current element
+105 |     pub fn peek_mut(&mut self) -> Option<&mut T> {
+    |                                   -------------- expected `Option<&mut T>` because of return type
+106 |         self.current.map(|node| unsafe { &mut *node.as_ptr() })
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<&mut T>`, found `Option<&mut Node<T>>`
+    |
+    = note: expected enum `Option<&mut T>`
+               found enum `Option<&mut Node<T>>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:118:9
+    |
+103 | impl<T> Cursor<'_, T> {
+    |      - expected this type parameter
+...
+112 |     pub fn next(&mut self) -> Option<&mut T> {
+    |                               -------------- expected `Option<&mut T>` because of return type
+...
+118 |         self.current.map(|node| unsafe { &mut *node.as_ptr() })
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<&mut T>`, found `Option<&mut Node<T>>`
+    |
+    = note: expected enum `Option<&mut T>`
+               found enum `Option<&mut Node<T>>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:129:9
+    |
+103 | impl<T> Cursor<'_, T> {
+    |      - expected this type parameter
+...
+123 |     pub fn prev(&mut self) -> Option<&mut T> {
+    |                               -------------- expected `Option<&mut T>` because of return type
+...
+129 |         self.current.map(|node| unsafe { &mut *node.as_ptr() })
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<&mut T>`, found `Option<&mut Node<T>>`
+    |
+    = note: expected enum `Option<&mut T>`
+               found enum `Option<&mut Node<T>>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:151:45
+    |
+151 |                     (*prev.as_ptr()).next = next;
+    |                     ---------------------   ^^^^ expected `Option<NonNull<Node<T>>>`, found `NonNull<Node<T>>`
+    |                     |
+    |                     expected due to the type of this binding
+    |
+    = note: expected enum `Option<NonNull<_>>`
+             found struct `NonNull<_>`
+help: try wrapping the expression in `Some`
+    |
+151 |                     (*prev.as_ptr()).next = Some(next);
+    |                                             +++++    +
+
+error[E0308]: mismatched types
+   --> src/lib.rs:152:45
+    |
+152 |                     (*next.as_ptr()).prev = prev;
+    |                     ---------------------   ^^^^ expected `Option<NonNull<Node<T>>>`, found `NonNull<Node<T>>`
+    |                     |
+    |                     expected due to the type of this binding
+    |
+    = note: expected enum `Option<NonNull<_>>`
+             found struct `NonNull<_>`
+help: try wrapping the expression in `Some`
+    |
+152 |                     (*next.as_ptr()).prev = Some(prev);
+    |                                             +++++    +
+
+error[E0599]: no method named `as_ptr` found for struct `Box<Node<T>>` in the current scope
+   --> src/lib.rs:183:39
+    |
+183 |             std::alloc::dealloc(boxed.as_ptr() as *mut u8, layout);
+    |                                       ^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+help: use associated function syntax instead
+    |
+183 -             std::alloc::dealloc(boxed.as_ptr() as *mut u8, layout);
+183 +             std::alloc::dealloc(Box::<Node<T>>::as_ptr(&boxed) as *mut u8, layout);
+    |
+
+error[E0308]: mismatched types
+   --> src/lib.rs:201:59
+    |
+201 |                     unsafe { (*next.as_ptr()).prev = Some(new_box) };
+    |                                                      ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                                      |
+    |                                                      arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:201:54
+    |
+201 |                     unsafe { (*next.as_ptr()).prev = Some(new_box) };
+    |                                                      ^^^^^-------^
+    |                                                           |
+    |                                                           this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:203:43
+    |
+203 |                     self.list.tail = Some(new_box);
+    |                                      ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                      |
+    |                                      arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:203:38
+    |
+203 |                     self.list.tail = Some(new_box);
+    |                                      ^^^^^-------^
+    |                                           |
+    |                                           this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:205:55
+    |
+205 |                 unsafe { (*node.as_ptr()).next = Some(new_box) };
+    |                                                  ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                                  |
+    |                                                  arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:205:50
+    |
+205 |                 unsafe { (*node.as_ptr()).next = Some(new_box) };
+    |                                                  ^^^^^-------^
+    |                                                       |
+    |                                                       this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:209:59
+    |
+209 |                     unsafe { (*head.as_ptr()).prev = Some(new_box) };
+    |                                                      ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                                      |
+    |                                                      arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:209:54
+    |
+209 |                     unsafe { (*head.as_ptr()).prev = Some(new_box) };
+    |                                                      ^^^^^-------^
+    |                                                           |
+    |                                                           this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:211:43
+    |
+211 |                     self.list.tail = Some(new_box);
+    |                                      ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                      |
+    |                                      arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:211:38
+    |
+211 |                     self.list.tail = Some(new_box);
+    |                                      ^^^^^-------^
+    |                                           |
+    |                                           this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:213:39
+    |
+213 |                 self.list.head = Some(new_box);
+    |                                  ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                  |
+    |                                  arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:213:34
+    |
+213 |                 self.list.head = Some(new_box);
+    |                                  ^^^^^-------^
+    |                                       |
+    |                                       this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:217:29
+    |
+217 |         self.current = Some(new_box);
+    |                        ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                        |
+    |                        arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:217:24
+    |
+217 |         self.current = Some(new_box);
+    |                        ^^^^^-------^
+    |                             |
+    |                             this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:233:59
+    |
+233 |                     unsafe { (*prev.as_ptr()).next = Some(new_box) };
+    |                                                      ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                                      |
+    |                                                      arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:233:54
+    |
+233 |                     unsafe { (*prev.as_ptr()).next = Some(new_box) };
+    |                                                      ^^^^^-------^
+    |                                                           |
+    |                                                           this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:235:43
+    |
+235 |                     self.list.head = Some(new_box);
+    |                                      ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                      |
+    |                                      arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:235:38
+    |
+235 |                     self.list.head = Some(new_box);
+    |                                      ^^^^^-------^
+    |                                           |
+    |                                           this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:237:55
+    |
+237 |                 unsafe { (*node.as_ptr()).prev = Some(new_box) };
+    |                                                  ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                                  |
+    |                                                  arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:237:50
+    |
+237 |                 unsafe { (*node.as_ptr()).prev = Some(new_box) };
+    |                                                  ^^^^^-------^
+    |                                                       |
+    |                                                       this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:241:59
+    |
+241 |                     unsafe { (*tail.as_ptr()).next = Some(new_box) };
+    |                                                      ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                                      |
+    |                                                      arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:241:54
+    |
+241 |                     unsafe { (*tail.as_ptr()).next = Some(new_box) };
+    |                                                      ^^^^^-------^
+    |                                                           |
+    |                                                           this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:243:43
+    |
+243 |                     self.list.head = Some(new_box);
+    |                                      ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                      |
+    |                                      arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:243:38
+    |
+243 |                     self.list.head = Some(new_box);
+    |                                      ^^^^^-------^
+    |                                           |
+    |                                           this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:245:39
+    |
+245 |                 self.list.tail = Some(new_box);
+    |                                  ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                                  |
+    |                                  arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:245:34
+    |
+245 |                 self.list.tail = Some(new_box);
+    |                                  ^^^^^-------^
+    |                                       |
+    |                                       this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:249:29
+    |
+249 |         self.current = Some(new_box);
+    |                        ---- ^^^^^^^ expected `NonNull<Node<T>>`, found `*mut Node<T>`
+    |                        |
+    |                        arguments to this enum variant are incorrect
+    |
+    = note:   expected struct `NonNull<Node<T>>`
+            found raw pointer `*mut Node<T>`
+help: the type constructed contains `*mut Node<T>` due to the type of the argument passed
+   --> src/lib.rs:249:24
+    |
+249 |         self.current = Some(new_box);
+    |                        ^^^^^-------^
+    |                             |
+    |                             this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0599]: no method named `as_ptr` found for struct `Box<Node<T>>` in the current scope
+   --> src/lib.rs:284:43
+    |
+284 |                 std::alloc::dealloc(boxed.as_ptr() as *mut u8, layout);
+    |                                           ^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+help: use associated function syntax instead
+    |
+284 -                 std::alloc::dealloc(boxed.as_ptr() as *mut u8, layout);
+284 +                 std::alloc::dealloc(Box::<Node<T>>::as_ptr(&boxed) as *mut u8, layout);
+    |
+
+error[E0503]: cannot use `self.head` because it was mutably borrowed
+  --> src/lib.rs:74:22
+   |
+71 |       pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+   |                           - let's call the lifetime of this reference `'1`
+72 | /         Cursor {
+73 | |             list: self,
+   | |                   ---- `*self` is borrowed here
+74 | |             current: self.head,
+   | |                      ^^^^^^^^^ use of borrowed `*self`
+75 | |         }
+   | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+error[E0503]: cannot use `self.tail` because it was mutably borrowed
+  --> src/lib.rs:82:22
+   |
+79 |       pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+   |                          - let's call the lifetime of this reference `'1`
+80 | /         Cursor {
+81 | |             list: self,
+   | |                   ---- `*self` is borrowed here
+82 | |             current: self.tail,
+   | |                      ^^^^^^^^^ use of borrowed `*self`
+83 | |         }
+   | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+warning: unnecessary `unsafe` block
+   --> src/lib.rs:261:28
+    |
+261 |                 let node = unsafe { node.as_ptr() };
+    |                            ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+Some errors have detailed explanations: E0308, E0503, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `doubly-linked-list` (lib) due to 23 previous errors; 1 warning emitted
+error: could not compile `doubly-linked-list` (lib test) due to 23 previous errors; 1 warning emitted

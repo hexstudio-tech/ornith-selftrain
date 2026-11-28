@@ -1,0 +1,125 @@
+
+
+Running 5 tests using 1 worker
+
+[1/5] tests/navbar.spec.js:10:3 › mobile › menu starts closed and toggles
+
+
+
+  1) tests/navbar.spec.js:10:3 › mobile › menu starts closed and toggles ───────────────────────────
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#primary-nav')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('#primary-nav') with timeout 5000ms
+      - waiting for locator('#primary-nav')
+        14 × locator resolved to <ul id="primary-nav" class="primary-nav">…</ul>
+           - unexpected value "visible"
+
+
+      15 |     await expect(toggle).toHaveAttribute('aria-controls', 'primary-nav');
+      16 |     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    > 17 |     await expect(page.locator('#primary-nav')).toBeHidden();
+         |                                                ^
+      18 |
+      19 |     await toggle.click();
+      20 |     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-navbar/tests/navbar.spec.js:17:48
+
+    Error Context: ../../test-results/navbar-mobile-menu-starts-closed-and-toggles/error-context.md
+
+
+[2/5] tests/navbar.spec.js:33:3 › mobile › Escape closes the menu and returns focus
+
+
+
+  2) tests/navbar.spec.js:33:3 › mobile › Escape closes the menu and returns focus ─────────────────
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#primary-nav')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('#primary-nav') with timeout 5000ms
+      - waiting for locator('#primary-nav')
+        14 × locator resolved to <ul id="primary-nav" class="primary-nav">…</ul>
+           - unexpected value "visible"
+
+
+      37 |     await page.keyboard.press('Escape');
+      38 |     await expect(page.locator('#menu-toggle')).toHaveAttribute('aria-expanded', 'false');
+    > 39 |     await expect(page.locator('#primary-nav')).toBeHidden();
+         |                                                ^
+      40 |     await expect(page.locator('#menu-toggle')).toBeFocused();
+      41 |   });
+      42 |
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-navbar/tests/navbar.spec.js:39:48
+
+    Error Context: ../../test-results/navbar-mobile-Escape-closes-the-menu-and-returns-focus/error-context.md
+
+
+[3/5] tests/navbar.spec.js:43:3 › mobile › no accessibility violations (closed and open)
+
+
+
+  3) tests/navbar.spec.js:43:3 › mobile › no accessibility violations (closed and open) ────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    + ]
+
+      45 |     expect(await axe(page)).toEqual([]);
+      46 |     await page.locator('#menu-toggle').click();
+    > 47 |     expect(await axe(page)).toEqual([]);
+         |                             ^
+      48 |   });
+      49 | });
+      50 |
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-navbar/tests/navbar.spec.js:47:29
+
+    Error Context: ../../test-results/navbar-mobile-no-accessibility-violations-closed-and-open-/error-context.md
+
+
+[4/5] tests/navbar.spec.js:54:3 › desktop › links in one row, toggle hidden
+
+
+
+[5/5] tests/navbar.spec.js:71:3 › desktop › no accessibility violations
+
+
+
+  3 failed
+    tests/navbar.spec.js:10:3 › mobile › menu starts closed and toggles ────────────────────────────
+    tests/navbar.spec.js:33:3 › mobile › Escape closes the menu and returns focus ──────────────────
+    tests/navbar.spec.js:43:3 › mobile › no accessibility violations (closed and open) ─────────────
+  2 passed (12.5s)
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:57:52] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:57:53] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:57:53] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:57:53] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:57:58] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:57:58] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:57:58] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:58:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:58:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:58:03] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:58:04] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:58:04] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:58:04] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:58:04] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:58:04] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [28/Nov/2026 16:58:04] "GET /style.css HTTP/1.1" 200 -

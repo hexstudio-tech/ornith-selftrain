@@ -1,0 +1,107 @@
+error: expected item after doc comment
+   --> src/lib.rs:360:5
+    |
+356 |   impl<T> Drop for Cursor<'_, T> {
+    |                                  - while parsing this item list starting here
+357 | /     /// The cursor does not own the list, so on drop it must not free anything.
+358 | |     /// The only thing it may have created is an unlinked node via
+359 | |     /// `Box::into_raw` that was never linked in — but `insert_at` always links
+    | |_______________________________________________________________________________- other attributes here
+360 |       /// the node it creates, so there is nothing to clean up here.
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this doc comment doesn't document anything
+361 |   }
+    |   - the item list ends here
+
+error[E0046]: not all trait items implemented, missing: `drop`
+   --> src/lib.rs:356:1
+    |
+356 | impl<T> Drop for Cursor<'_, T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `drop` in implementation
+    |
+    = help: implement the missing item: `fn drop(&mut self) { todo!() }`
+
+error[E0503]: cannot use `self.head` because it was mutably borrowed
+   --> src/lib.rs:102:22
+    |
+ 99 |       pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+    |                           - let's call the lifetime of this reference `'1`
+100 | /         Cursor {
+101 | |             list: self,
+    | |                   ---- `*self` is borrowed here
+102 | |             current: self.head,
+    | |                      ^^^^^^^^^ use of borrowed `*self`
+103 | |         }
+    | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+error[E0503]: cannot use `self.tail` because it was mutably borrowed
+   --> src/lib.rs:110:22
+    |
+107 |       pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+    |                          - let's call the lifetime of this reference `'1`
+108 | /         Cursor {
+109 | |             list: self,
+    | |                   ---- `*self` is borrowed here
+110 | |             current: self.tail,
+    | |                      ^^^^^^^^^ use of borrowed `*self`
+111 | |         }
+    | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+error[E0133]: call to unsafe function `NonNull::<T>::as_mut` is unsafe and requires unsafe function or block
+   --> src/lib.rs:297:17
+    |
+297 |                 new_ptr.as_mut().next = next;
+    |                 ^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `NonNull::<T>::as_mut` is unsafe and requires unsafe function or block
+   --> src/lib.rs:303:17
+    |
+303 |                 new_ptr.as_mut().prev = current;
+    |                 ^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `NonNull::<T>::as_mut` is unsafe and requires unsafe function or block
+   --> src/lib.rs:318:17
+    |
+318 |                 new_ptr.as_mut().prev = prev;
+    |                 ^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `NonNull::<T>::as_mut` is unsafe and requires unsafe function or block
+   --> src/lib.rs:324:17
+    |
+324 |                 new_ptr.as_mut().next = current;
+    |                 ^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0596]: cannot borrow `new_ptr` as mutable, as it is not declared as mutable
+   --> src/lib.rs:289:13
+    |
+289 |         let new_ptr = unsafe { NonNull::new_unchecked(new_ptr) };
+    |             ^^^^^^^ not mutable
+...
+297 |                 new_ptr.as_mut().next = next;
+    |                 ------- cannot borrow as mutable
+...
+303 |                 new_ptr.as_mut().prev = current;
+    |                 ------- cannot borrow as mutable
+...
+318 |                 new_ptr.as_mut().prev = prev;
+    |                 ------- cannot borrow as mutable
+...
+324 |                 new_ptr.as_mut().next = current;
+    |                 ------- cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+289 |         let mut new_ptr = unsafe { NonNull::new_unchecked(new_ptr) };
+    |             +++
+
+Some errors have detailed explanations: E0046, E0133, E0503, E0596.
+For more information about an error, try `rustc --explain E0046`.
+error: could not compile `doubly-linked-list` (lib) due to 9 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 9 previous errors

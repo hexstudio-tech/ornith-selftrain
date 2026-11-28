@@ -1,0 +1,46 @@
+error[E0382]: use of moved value: `self`
+  --> src/lib.rs:87:19
+   |
+84 |     pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+   |                         --------- move occurs because `self` has type `&mut LinkedList<T>`, which does not implement the `Copy` trait
+85 |         Cursor {
+86 |             list: NonNull::from(self),
+   |                                 ---- value moved here
+87 |             node: self.head,
+   |                   ^^^^^^^^^ value used here after move
+   |
+help: consider creating a fresh reborrow of `self` here
+   |
+86 |             list: NonNull::from(&mut *self),
+   |                                 ++++++
+
+error[E0382]: use of moved value: `self`
+  --> src/lib.rs:96:19
+   |
+93 |     pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+   |                        --------- move occurs because `self` has type `&mut LinkedList<T>`, which does not implement the `Copy` trait
+94 |         Cursor {
+95 |             list: NonNull::from(self),
+   |                                 ---- value moved here
+96 |             node: self.tail,
+   |                   ^^^^^^^^^ value used here after move
+   |
+help: consider creating a fresh reborrow of `self` here
+   |
+95 |             list: NonNull::from(&mut *self),
+   |                                 ++++++
+
+warning: unnecessary `unsafe` block
+   --> src/lib.rs:217:61
+    |
+211 |         unsafe {
+    |         ------ because it's nested under this `unsafe` block
+...
+217 |             let prev_of_current = self.node.and_then(|node| unsafe {
+    |                                                             ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `doubly-linked-list` (lib test) due to 2 previous errors; 1 warning emitted
+error: could not compile `doubly-linked-list` (lib) due to 2 previous errors; 1 warning emitted

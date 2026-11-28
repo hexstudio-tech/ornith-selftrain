@@ -17,7 +17,7 @@ Rules for every phase:
 | Phase | What | Cost | Status |
 |---|---|---|---|
 | 1 | Baseline benchmark (17 tasks) | — | ✅ done |
-| 2 | Inference config: reasoning budget, KV cache, sampling | hours | ▶ next |
+| 2 | Inference config: reasoning budget, KV cache, sampling | hours | ▶ in progress |
 | 3 | Steering and weight editing (*weight-space programming*) against overthinking | days | planned |
 | 4 | Self-generated data: best-of-N filtered by tests | nights of compute | planned |
 | 5 | Fine-tuning: rejection-sampling SFT, then DPO | rented GPU | planned |
@@ -50,6 +50,8 @@ Every later phase starts from this diagnosis.
 ---
 
 ## Phase 2 — Inference config ▶
+
+Full lab notebook, with every run, why it was done and its results: [`PHASE2.md`](PHASE2.md).
 
 **Is it worth doing?** Yes, and it comes first. It costs a few hours, does not touch the model, can be undone with a
 flag, and targets the main defect directly: 11 of 28 attempts produced no answer at all. Every attempt that gets to

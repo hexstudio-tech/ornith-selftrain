@@ -17,7 +17,7 @@ Regole che valgono per tutte le fasi:
 | Fase | Cosa | Costo | Stato |
 |---|---|---|---|
 | 1 | Benchmark di base (17 task) | — | ✅ fatto |
-| 2 | Configurazione di inferenza: budget di ragionamento, KV-cache, sampling | ore | ▶ prossima |
+| 2 | Configurazione di inferenza: budget di ragionamento, KV-cache, sampling | ore | ▶ in corso |
 | 3 | Steering e modifica dei pesi (*weight-space programming*) contro l'overthinking | giorni | pianificata |
 | 4 | Dati auto-generati: best-of-N filtrato dai test | notti di calcolo | pianificata |
 | 5 | Fine-tuning: SFT con rejection sampling, poi DPO | GPU a noleggio | pianificata |
@@ -50,6 +50,8 @@ Tutte le fasi successive partono da questa diagnosi.
 ---
 
 ## Fase 2 — Configurazione di inferenza ▶
+
+Quaderno di laboratorio completo, con ogni run, perché è stato fatto e i suoi risultati: [`PHASE2.it.md`](PHASE2.it.md).
 
 **Ha senso farla?** Sì, ed è la prima cosa da fare. Costa poche ore, non tocca il modello, è reversibile con un flag
 e colpisce direttamente il difetto principale: 11 tentativi su 28 non hanno prodotto nessuna risposta. Ogni tentativo
