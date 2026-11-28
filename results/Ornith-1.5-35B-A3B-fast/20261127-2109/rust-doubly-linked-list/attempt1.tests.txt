@@ -1,0 +1,136 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 17 tests
+basics_empty_list --- FAILED
+basics_push_back_pop_front --- FAILED
+basics_push_front_pop_back --- FAILED
+basics_push_pop_at_back --- FAILED
+basics_push_pop_at_front --- FAILED
+basics_single_element_back --- FAILED
+basics_single_element_front --- FAILED
+cursor_insert_after_in_middle --- FAILED
+cursor_insert_before_in_middle --- FAILED
+cursor_insert_before_on_empty_list --- FAILED
+cursor_next_and_peek --- FAILED
+cursor_prev_and_peek --- FAILED
+cursor_take --- FAILED
+drop_large_list --- FAILED
+drop_no_double_frees --- FAILED
+is_generic --- FAILED
+iter --- FAILED
+
+failures:
+
+---- basics_empty_list stdout ----
+
+thread 'basics_empty_list' (350684) panicked at src/lib.rs:14:9:
+not yet implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- basics_push_back_pop_front stdout ----
+
+thread 'basics_push_back_pop_front' (350685) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- basics_push_front_pop_back stdout ----
+
+thread 'basics_push_front_pop_back' (350686) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- basics_push_pop_at_back stdout ----
+
+thread 'basics_push_pop_at_back' (350687) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- basics_push_pop_at_front stdout ----
+
+thread 'basics_push_pop_at_front' (350688) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- basics_single_element_back stdout ----
+
+thread 'basics_single_element_back' (350689) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- basics_single_element_front stdout ----
+
+thread 'basics_single_element_front' (350690) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- cursor_insert_after_in_middle stdout ----
+
+thread 'cursor_insert_after_in_middle' (350691) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- cursor_insert_before_in_middle stdout ----
+
+thread 'cursor_insert_before_in_middle' (350692) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- cursor_insert_before_on_empty_list stdout ----
+
+thread 'cursor_insert_before_on_empty_list' (350693) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- cursor_next_and_peek stdout ----
+
+thread 'cursor_next_and_peek' (350694) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- cursor_prev_and_peek stdout ----
+
+thread 'cursor_prev_and_peek' (350695) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- cursor_take stdout ----
+
+thread 'cursor_take' (350696) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- drop_large_list stdout ----
+
+thread 'drop_large_list' (350697) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- drop_no_double_frees stdout ----
+
+thread 'drop_no_double_frees' (350698) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- is_generic stdout ----
+
+thread 'is_generic' (350699) panicked at src/lib.rs:14:9:
+not yet implemented
+
+---- iter stdout ----
+
+thread 'iter' (350700) panicked at src/lib.rs:14:9:
+not yet implemented
+
+
+failures:
+    basics_empty_list
+    basics_push_back_pop_front
+    basics_push_front_pop_back
+    basics_push_pop_at_back
+    basics_push_pop_at_front
+    basics_single_element_back
+    basics_single_element_front
+    cursor_insert_after_in_middle
+    cursor_insert_before_in_middle
+    cursor_insert_before_on_empty_list
+    cursor_next_and_peek
+    cursor_prev_and_peek
+    cursor_take
+    drop_large_list
+    drop_no_double_frees
+    is_generic
+    iter
+
+test result: FAILED. 0 passed; 17 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test doubly-linked-list`

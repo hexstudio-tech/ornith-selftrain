@@ -1,0 +1,12 @@
+{
+  "id": "frontend-data-table",
+  "category": "frontend",
+  "language": "html/css/js",
+  "source": "ornith-selftrain custom (Playwright + axe-core WCAG 2 A/AA)",
+  "source_url": "https://github.com/hexstudio-tech/ornith-selftrain/tree/main/bench/tasks/frontend-data-table",
+  "license": "MIT",
+  "solution_files": ["index.html", "style.css", "app.js"],
+  "context_files": ["data.js"],
+  "test_cmd": "npx playwright test",
+  "timeout": 180
+}

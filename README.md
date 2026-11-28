@@ -1,0 +1,104 @@
+# ornith-selftrain
+
+Can a small local model **train itself to be better**, autonomously, on a consumer PC?
+
+This project tries to make [Ornith 1.5 35B-A3B](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B) (a Mixture-of-Experts
+model with ~3B active parameters per token) match or beat **Qwen3.8 27B** (dense) on coding, front-end and reasoning,
+while keeping its speed advantage on modest hardware.
+
+"Autonomous" here means: the loop *generate → verify → retrain* runs by itself, with a human deciding what to run and
+checking the results. Not independent: a human stays in charge.
+
+> 🇮🇹 **In breve:** questo repo misura e poi migliora Ornith 35B-A3B in locale con un ciclo autonomo
+> (il modello genera soluzioni, test automatici le verificano, le migliori diventano dati di training).
+> Fase 1 = benchmark di base, pubblico e riproducibile.
+
+## Roadmap
+
+| Phase | What | Status |
+|---|---|---|
+| 1 | Baseline benchmark: 17 automatically verified tasks, mostly public | ✅ this repo |
+| 2 | Inference-side fixes (KV-cache precision, sampling, instructions), measured with the same benchmark | planned |
+| 3 | Self-generated training data: best-of-N solutions filtered by tests, never by an LLM judge | planned |
+| 4 | Fine-tuning (rejection-sampling SFT, then DPO on pass/fail pairs), re-measured on the benchmark | planned |
+
+Verification is **objective only**: unit tests, compilers, Playwright and axe-core. No LLM-as-judge, so the model cannot
+learn to please a judge instead of solving the task.
+
+## The benchmark (phase 1)
+
+17 tasks, all checked automatically. Coding tasks follow the [Aider Polyglot](https://aider.chat/docs/leaderboards/)
+method: the model sees the instructions and the files to edit (tests hidden), returns whole files, tests run;
+if they fail it sees the test output and gets **one** more attempt. We report pass@1 and pass@2 (after the retry).
+
+| Category | Tasks | Source | Checked with |
+|---|---|---|---|
+| Python | `forth`, `pov`, `sgf-parsing` | Aider Polyglot (Exercism) | pytest |
+| JavaScript | `alphametics`, `zipper` | Aider Polyglot (Exercism) | jest |
+| Rust | `decimal`, `doubly-linked-list` | Aider Polyglot (Exercism) | cargo test |
+| C | `react`, `wordy` | Exercism C track | Unity + `-Wall -Werror` |
+| Front-end | `navbar`, `pricing-grid`, `todo-app`, `signup-form`, `data-table` | original (this repo) | Playwright + axe-core (WCAG 2 A/AA) |
+| Reasoning | AIME 2025 I #5, #8; ARC-AGI-1 eval `0c786b71` | public | exact answer match |
+
+Why these: the public tasks can be compared with what other people report for the same exercises, and anyone can
+re-run them. No public front-end benchmark is both objective and small, so the 5 front-end tasks are original:
+plain HTML/CSS/JS with precise specs for behaviour, responsive layout, keyboard use and accessibility.
+
+Every task ships a reference solution. `--check-tasks` proves each task is valid: the reference passes, the stub fails.
+
+## Results
+
+Baseline, 27–28 Nov 2026: **Ornith 1.5 35B-A3B** (Q4_K_M, llama.cpp "fast" profile, KV cache q4_0, temp 0.6,
+thinking on) on an RTX 4060 8 GB + Ryzen 5 7600 + 32 GB DDR5, ~28 tokens/s.
+Full table: [`results/Ornith-1.5-35B-A3B-fast/20261127-2109/summary.md`](results/Ornith-1.5-35B-A3B-fast/20261127-2109/summary.md).
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| Reasoning | 3 | 3 | 3 |
+| Front-end | 5 | 2 | 4 |
+| JavaScript | 2 | 0 | 2 |
+| C | 2 | 0 | 1 |
+| Python | 3 | 0 | 1 |
+| Rust | 2 | 0 | 0 |
+| **Total** | **17** | **5 (29%)** | **11 (65%)** |
+
+What the baseline shows:
+
+- **Overthinking is the main failure.** 11 of 28 attempts hit the 24k-token cap while still reasoning, with no code
+  written. All 6 attempts on `python-sgf-parsing` and both Rust tasks ended this way. The traces are not plain loops:
+  the model "runs" its own code by hand, line by line, finds a bug, redrafts, and never commits (~25% repeated lines).
+- **It fixes well from test feedback**: pass@1 → pass@2 goes from 5 to 11. Most first-attempt failures were small
+  (2 of 9 jest tests in `alphametics`, 2 of 19 in `zipper`).
+- **Reasoning is solid** (3/3), and short when it works (2k–8k tokens).
+- **Contamination is visible**: on `c-react` the trace recalls the upstream Exercism header from memory.
+
+Phase-2 target: commit to an answer sooner (reasoning budget, then training on short successful traces).
+
+Raw replies, reasoning traces, test outputs and final files for every attempt are in [`results/`](results/).
+
+## Run it
+
+Requirements: Python 3.10+, Node 18+, Rust (`cargo`), `gcc` + `make`, and any OpenAI-compatible endpoint
+(llama.cpp `llama-server`, vLLM, Ollama, ...).
+
+```bash
+cd bench && npm install && npx playwright install chromium --only-shell && cd ..
+python3 bench/run.py --check-tasks                       # validate the benchmark itself
+python3 bench/run.py --base-url http://127.0.0.1:8002/v1 --model Ornith-1.5-35B-A3B-fast
+python3 bench/run.py --tasks python-forth,frontend-navbar  # a subset
+```
+
+The harness does not send sampling parameters: it uses the server defaults, recorded in each result's `summary.md`.
+Results land in `results/<model>/<date>/`.
+
+## Limits (read before quoting numbers)
+
+- **17 tasks is small**: one task = ~6 points. Use it to track progress of one setup over time, not to rank models.
+- **Contamination**: the public tasks (Exercism, AIME 2025, ARC-AGI) may be in the training data of any model.
+- A subset of Aider Polyglot is not the full 225-exercise leaderboard; the numbers are not directly comparable to it.
+- One run per task. Sampling noise is real; repeat runs before drawing conclusions from small differences.
+- Each reply is capped at 24,000 tokens (reasoning included). A reply that hits the cap without code counts as a failed attempt.
+
+## License
+
+MIT for the code and the original tasks. Third-party tasks keep their licenses: see [THIRD_PARTY.md](THIRD_PARTY.md).

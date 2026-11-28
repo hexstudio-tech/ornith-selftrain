@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Create your account</h1>
+    <form id="signup" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" autocomplete="name" aria-describedby="name-error">
+        <p id="name-error" class="error"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+        <p id="email-error" class="error"></p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-error">
+        <p id="password-error" class="error"></p>
+      </div>
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" aria-describedby="confirm-error">
+        <p id="confirm-error" class="error"></p>
+      </div>
+      <button type="submit">Create account</button>
+    </form>
+    <div id="success" role="status" hidden></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

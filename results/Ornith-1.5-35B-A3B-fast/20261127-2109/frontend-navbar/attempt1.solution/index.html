@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Accessible Header</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="#home" class="site-name">Acme Co</a>
+    <nav aria-label="Main">
+      <button
+        id="menu-toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Menu">Menu</button>
+      <ul id="primary-nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Welcome to Acme Co</h1>
+    <p>Resize the browser window to see the header switch between the
+       collapsible mobile menu (up to 767px) and the horizontal desktop
+       navigation (768px and wider).</p>
+    <p>Open the menu on a narrow viewport and press <kbd>Esc</kbd> to close
+       it and return focus to the toggle button.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

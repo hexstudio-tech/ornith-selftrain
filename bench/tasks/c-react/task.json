@@ -1,0 +1,15 @@
+{
+  "id": "c-react",
+  "category": "c",
+  "language": "c",
+  "source": "Exercism C track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/react",
+  "license": "MIT",
+  "solution_files": [
+    "react.c",
+    "react.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

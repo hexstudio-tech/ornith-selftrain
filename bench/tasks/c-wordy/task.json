@@ -1,0 +1,15 @@
+{
+  "id": "c-wordy",
+  "category": "c",
+  "language": "c",
+  "source": "Exercism C track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/wordy",
+  "license": "MIT",
+  "solution_files": [
+    "wordy.c",
+    "wordy.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

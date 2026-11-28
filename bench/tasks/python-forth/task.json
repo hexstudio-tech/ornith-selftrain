@@ -1,0 +1,14 @@
+{
+  "id": "python-forth",
+  "category": "python",
+  "language": "python",
+  "source": "Aider Polyglot benchmark (Exercism)",
+  "source_url": "https://github.com/Aider-AI/polyglot-benchmark/tree/main/python/exercises/practice/forth",
+  "license": "MIT",
+  "solution_files": [
+    "forth.py"
+  ],
+  "context_files": [],
+  "test_cmd": "python3 -m pytest -q",
+  "timeout": 300
+}
