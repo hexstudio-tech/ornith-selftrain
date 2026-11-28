@@ -1,5 +1,7 @@
 # ornith-selftrain
 
+🇬🇧 English · 🇮🇹 [Italiano](README.it.md)
+
 Can a small local model **train itself to be better**, autonomously, on a consumer PC?
 
 This project tries to make [Ornith 1.5 35B-A3B](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B) (a Mixture-of-Experts
@@ -8,10 +10,6 @@ while keeping its speed advantage on modest hardware.
 
 "Autonomous" here means: the loop *generate → verify → retrain* runs by itself, with a human deciding what to run and
 checking the results. Not independent: a human stays in charge.
-
-> 🇮🇹 **In breve:** questo repo misura e poi migliora Ornith 35B-A3B in locale con un ciclo autonomo
-> (il modello genera soluzioni, test automatici le verificano, le migliori diventano dati di training).
-> Fase 1 = benchmark di base, pubblico e riproducibile.
 
 ## Roadmap
 
@@ -23,7 +21,7 @@ checking the results. Not independent: a human stays in charge.
 | 4 | Self-generated training data: best-of-N solutions filtered by tests, never by an LLM judge | planned |
 | 5 | Fine-tuning (rejection-sampling SFT, then DPO on pass/fail pairs), re-measured on the benchmark | planned |
 
-Details, goals and pass criteria for every phase: [docs/ROADMAP.md](docs/ROADMAP.md) (Italian).
+Details, goals and pass criteria for every phase: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 Verification is **objective only**: unit tests, compilers, Playwright and axe-core. No LLM-as-judge, so the model cannot
 learn to please a judge instead of solving the task.
@@ -75,7 +73,7 @@ What the baseline shows:
 - **Reasoning is solid** (3/3), and short when it works (2k–8k tokens).
 - **Contamination is visible**: on `c-react` the trace recalls the upstream Exercism header from memory.
 
-Phase-2 target: commit to an answer sooner (reasoning budget, then training on short successful traces).
+Next target: make it commit to an answer sooner, first with a reasoning budget (phase 2), then with steering (phase 3).
 
 Raw replies, reasoning traces, test outputs and final files for every attempt are in [`results/`](results/).
 
@@ -110,7 +108,7 @@ non-profit organisations). Commercial use is not allowed.
 | What | License |
 |---|---|
 | Code (`bench/`, `scripts/`) and the original front-end tasks | [PolyForm Noncommercial 1.0.0](LICENSE) |
-| Documentation and text (`README.md`, `docs/`, `results/`) | [CC BY-NC 4.0](LICENSE-DOCS) |
+| Documentation and text (`README*.md`, `THIRD_PARTY*.md`, `docs/`, `results/`) | [CC BY-NC 4.0](LICENSE-DOCS) |
 | Third-party tasks (Exercism, ARC-AGI, AIME) | their own licenses, see [THIRD_PARTY.md](THIRD_PARTY.md) |
 
 Two licenses because each is built for its kind of content: PolyForm for software, Creative Commons for text.

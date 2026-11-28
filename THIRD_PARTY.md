@@ -1,5 +1,7 @@
 # Third-party material
 
+🇬🇧 English · 🇮🇹 [Italiano](THIRD_PARTY.it.md)
+
 | Material | Where | Source | Pinned commit | License |
 |---|---|---|---|---|
 | Python, JavaScript, Rust exercises (forth, pov, sgf-parsing, alphametics, zipper, decimal, doubly-linked-list) | `bench/tasks/{python,javascript,rust}-*` | [Aider-AI/polyglot-benchmark](https://github.com/Aider-AI/polyglot-benchmark) (from Exercism) | `7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f` | MIT (Exercism) |
