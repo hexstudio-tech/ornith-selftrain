@@ -82,6 +82,21 @@ help; a 6k budget gives almost the same results ~40% faster still. Recommended: 
 
 Raw replies, reasoning traces, test outputs and final files for every attempt are in [`results/`](results/).
 
+## Recommended setup (result of phase 2)
+
+The configuration that came out of phase 2, ready to use: [`configs/llama-35b-fast.sh`](configs/llama-35b-fast.sh).
+Compared with the usual Q4_K_M "fast" profile it changes three things:
+
+| Flag | Before | Now | Why |
+|---|---|---|---|
+| KV cache | `-ctk q4_0 -ctv q4_0` | `-ctk f16 -ctv f16` | Same speed, ~0.2 GB more VRAM, steadier results |
+| Reasoning budget | none | `--reasoning-budget 12000` + closing message | No more replies with no code; pass@1 from 5 to 9 |
+| Temperature | 0.6 | 0.6 (kept) | 1.0, the GGUF default, is clearly worse |
+
+For more speed in interactive use, `--reasoning-budget 6000`: about the same results, ~40% faster.
+The closing message starts with two newlines on purpose, so it is not glued to the last word of the reasoning.
+Measurements and reasons: [docs/PHASE2.md](docs/PHASE2.md).
+
 ## Run it
 
 Requirements: Python 3.10+, Node 18+, Rust (`cargo`), `gcc` + `make`, and any OpenAI-compatible endpoint
@@ -112,7 +127,7 @@ non-profit organisations). Commercial use is not allowed.
 
 | What | License |
 |---|---|
-| Code (`bench/`, `scripts/`) and the original front-end tasks | [PolyForm Noncommercial 1.0.0](LICENSE) |
+| Code (`bench/`, `scripts/`, `configs/`) and the original front-end tasks | [PolyForm Noncommercial 1.0.0](LICENSE) |
 | Documentation and text (`README*.md`, `THIRD_PARTY*.md`, `docs/`, `results/`) | [CC BY-NC 4.0](LICENSE-DOCS) |
 | Third-party tasks (Exercism, ARC-AGI, AIME) | their own licenses, see [THIRD_PARTY.md](THIRD_PARTY.md) |
 

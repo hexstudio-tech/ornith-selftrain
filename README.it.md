@@ -87,6 +87,21 @@ ancora ~40% più veloce. Consigliato: KV f16, temp 0.6, budget 12k (o 6k per la 
 
 Risposte grezze, ragionamenti, output dei test e file finali di ogni tentativo sono in [`results/`](results/).
 
+## Configurazione consigliata (risultato della fase 2)
+
+La configurazione uscita dalla fase 2, pronta all'uso: [`configs/llama-35b-fast.sh`](configs/llama-35b-fast.sh).
+Rispetto al solito profilo "fast" Q4_K_M cambia tre cose:
+
+| Flag | Prima | Ora | Perché |
+|---|---|---|---|
+| KV-cache | `-ctk q4_0 -ctv q4_0` | `-ctk f16 -ctv f16` | Stessa velocità, ~0,2 GB di VRAM in più, risultati più stabili |
+| Budget di ragionamento | nessuno | `--reasoning-budget 12000` + messaggio di chiusura | Niente più risposte senza codice; pass@1 da 5 a 9 |
+| Temperatura | 0.6 | 0.6 (invariata) | 1.0, il default del GGUF, è nettamente peggio |
+
+Per più velocità nell'uso interattivo, `--reasoning-budget 6000`: risultati quasi uguali, ~40% più veloce.
+Il messaggio di chiusura inizia apposta con due a capo, così non si attacca all'ultima parola del ragionamento.
+Misure e motivazioni: [docs/PHASE2.it.md](docs/PHASE2.it.md).
+
 ## Come eseguirlo
 
 Requisiti: Python 3.10+, Node 18+, Rust (`cargo`), `gcc` + `make` e un qualsiasi endpoint compatibile con OpenAI
@@ -119,7 +134,7 @@ ricerca, didattica, organizzazioni non profit). L'uso commerciale non è consent
 
 | Cosa | Licenza |
 |---|---|
-| Codice (`bench/`, `scripts/`) e task front-end originali | [PolyForm Noncommercial 1.0.0](LICENSE) |
+| Codice (`bench/`, `scripts/`, `configs/`) e task front-end originali | [PolyForm Noncommercial 1.0.0](LICENSE) |
 | Documentazione e testi (`README*.md`, `THIRD_PARTY*.md`, `docs/`, `results/`) | [CC BY-NC 4.0](LICENSE-DOCS) |
 | Task di terzi (Exercism, ARC-AGI, AIME) | le loro licenze, vedi [THIRD_PARTY.it.md](THIRD_PARTY.it.md) |
 

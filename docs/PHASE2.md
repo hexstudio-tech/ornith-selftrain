@@ -226,6 +226,9 @@ Raw data: [`results/Ornith-fast__budget6k-kvf16/`](../results/Ornith-fast__budge
 --reasoning-budget 12000 --reasoning-budget-message $'\n\nTime is up. Stop thinking and write the final answer now.'
 ```
 
+The project's everyday "fast" profile now uses exactly this configuration (29 Nov 2026):
+[`configs/llama-35b-fast.sh`](../configs/llama-35b-fast.sh).
+
 - **12k** is the quality choice: best and steadiest results (pass@1 9 · 9, pass@2 12 · 12).
 - **6k** is the speed choice: same pass@1, at most one task less at pass@2, ~40% faster. For interactive use in
   opencode, where waiting matters, it is a very reasonable alternative.
