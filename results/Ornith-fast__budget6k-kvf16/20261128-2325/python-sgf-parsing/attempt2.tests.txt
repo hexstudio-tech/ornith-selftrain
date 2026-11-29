@@ -1,0 +1,237 @@
+.........FF.FF.F...F...                                                  [100%]
+=================================== FAILURES ===================================
+_________________ SgfParsingTest.test_multiple_property_values _________________
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_multiple_property_values>
+
+    def test_multiple_property_values(self):
+        input_string = "(;A[b][c][d])"
+        expected = SgfTree(properties={"A": ["b", "c", "d"]})
+>       self.assertEqual(parse(input_string), expected)
+                         ^^^^^^^^^^^^^^^^^^^
+
+sgf_parsing_test.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sgf_parsing.py:121: in parse
+    return parse_tree()
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def parse_tree():
+        nonlocal pos
+        if pos >= n or text[pos] != '(':
+            raise ValueError("tree missing")
+        pos += 1  # consume '('
+    
+        if pos >= n or text[pos] != ';':
+            raise ValueError("tree with no nodes")
+    
+        root = parse_node()
+    
+        children = []
+        while pos < n and text[pos] == '(':
+            children.append(parse_tree())
+    
+        if pos >= n or text[pos] != ')':
+>           raise ValueError("tree missing")
+E           ValueError: tree missing
+
+sgf_parsing.py:52: ValueError
+_________________ SgfParsingTest.test_node_without_properties __________________
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_node_without_properties>
+
+    def test_node_without_properties(self):
+        input_string = "(;)"
+        expected = SgfTree()
+>       self.assertEqual(parse(input_string), expected)
+                         ^^^^^^^^^^^^^^^^^^^
+
+sgf_parsing_test.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sgf_parsing.py:121: in parse
+    return parse_tree()
+           ^^^^^^^^^^^^
+sgf_parsing.py:45: in parse_tree
+    root = parse_node()
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def parse_node():
+        nonlocal pos
+        # pos currently at ';'
+        pos += 1  # consume ';'
+    
+        properties = {}
+        while pos < n and (text[pos] == ';' or text[pos].isalpha()):
+            key, value = parse_property()
+            properties.setdefault(key, []).append(value)
+    
+        if not properties:
+>           raise ValueError("tree with no nodes")
+E           ValueError: tree with no nodes
+
+sgf_parsing.py:68: ValueError
+_ SgfParsingTest.test_opening_bracket_within_property_value_doesn_t_need_to_be_escaped _
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_opening_bracket_within_property_value_doesn_t_need_to_be_escaped>
+
+    def test_opening_bracket_within_property_value_doesn_t_need_to_be_escaped(self):
+        input_string = "(;A[x[y\\]z][foo]B[bar];C[baz])"
+        expected = SgfTree(
+            properties={"A": ["x[y]z", "foo"], "B": ["bar"]},
+            children=[SgfTree({"C": ["baz"]})],
+        )
+>       self.assertEqual(parse(input_string), expected)
+                         ^^^^^^^^^^^^^^^^^^^
+
+sgf_parsing_test.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sgf_parsing.py:121: in parse
+    return parse_tree()
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def parse_tree():
+        nonlocal pos
+        if pos >= n or text[pos] != '(':
+            raise ValueError("tree missing")
+        pos += 1  # consume '('
+    
+        if pos >= n or text[pos] != ';':
+            raise ValueError("tree with no nodes")
+    
+        root = parse_node()
+    
+        children = []
+        while pos < n and text[pos] == '(':
+            children.append(parse_tree())
+    
+        if pos >= n or text[pos] != ')':
+>           raise ValueError("tree missing")
+E           ValueError: tree missing
+
+sgf_parsing.py:52: ValueError
+__ SgfParsingTest.test_parentheses_in_property_value_don_t_need_to_be_escaped __
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_parentheses_in_property_value_don_t_need_to_be_escaped>
+
+    def test_parentheses_in_property_value_don_t_need_to_be_escaped(self):
+        input_string = "(;A[x(y)z][foo]B[bar];C[baz])"
+        expected = SgfTree(
+            properties={"A": ["x(y)z", "foo"], "B": ["bar"]},
+            children=[SgfTree({"C": ["baz"]})],
+        )
+>       self.assertEqual(parse(input_string), expected)
+                         ^^^^^^^^^^^^^^^^^^^
+
+sgf_parsing_test.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sgf_parsing.py:121: in parse
+    return parse_tree()
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def parse_tree():
+        nonlocal pos
+        if pos >= n or text[pos] != '(':
+            raise ValueError("tree missing")
+        pos += 1  # consume '('
+    
+        if pos >= n or text[pos] != ';':
+            raise ValueError("tree with no nodes")
+    
+        root = parse_node()
+    
+        children = []
+        while pos < n and text[pos] == '(':
+            children.append(parse_tree())
+    
+        if pos >= n or text[pos] != ')':
+>           raise ValueError("tree missing")
+E           ValueError: tree missing
+
+sgf_parsing.py:52: ValueError
+__ SgfParsingTest.test_semicolon_in_property_value_doesn_t_need_to_be_escaped __
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_semicolon_in_property_value_doesn_t_need_to_be_escaped>
+
+    def test_semicolon_in_property_value_doesn_t_need_to_be_escaped(self):
+        input_string = "(;A[a;b][foo]B[bar];C[baz])"
+        expected = SgfTree(
+            properties={"A": ["a;b", "foo"], "B": ["bar"]},
+            children=[SgfTree({"C": ["baz"]})],
+        )
+>       self.assertEqual(parse(input_string), expected)
+                         ^^^^^^^^^^^^^^^^^^^
+
+sgf_parsing_test.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sgf_parsing.py:121: in parse
+    return parse_tree()
+           ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def parse_tree():
+        nonlocal pos
+        if pos >= n or text[pos] != '(':
+            raise ValueError("tree missing")
+        pos += 1  # consume '('
+    
+        if pos >= n or text[pos] != ';':
+            raise ValueError("tree with no nodes")
+    
+        root = parse_node()
+    
+        children = []
+        while pos < n and text[pos] == '(':
+            children.append(parse_tree())
+    
+        if pos >= n or text[pos] != ')':
+>           raise ValueError("tree missing")
+E           ValueError: tree missing
+
+sgf_parsing.py:52: ValueError
+________________________ SgfParsingTest.test_two_nodes _________________________
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_two_nodes>
+
+    def test_two_nodes(self):
+        input_string = "(;A[B];B[C])"
+        expected = SgfTree(properties={"A": ["B"]}, children=[SgfTree({"B": ["C"]})])
+>       self.assertEqual(parse(input_string), expected)
+                         ^^^^^^^^^^^^^^^^^^^
+
+sgf_parsing_test.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sgf_parsing.py:121: in parse
+    return parse_tree()
+           ^^^^^^^^^^^^
+sgf_parsing.py:45: in parse_tree
+    root = parse_node()
+           ^^^^^^^^^^^^
+sgf_parsing.py:64: in parse_node
+    key, value = parse_property()
+                 ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def parse_property():
+        nonlocal pos
+        start = pos
+        while pos < n and text[pos].isalpha():
+            pos += 1
+        key = text[start:pos]
+    
+        if not key or not key.isupper():
+>           raise ValueError("property must be in uppercase")
+E           ValueError: property must be in uppercase
+
+sgf_parsing.py:80: ValueError
+=========================== short test summary info ============================
+FAILED sgf_parsing_test.py::SgfParsingTest::test_multiple_property_values - V...
+FAILED sgf_parsing_test.py::SgfParsingTest::test_node_without_properties - Va...
+FAILED sgf_parsing_test.py::SgfParsingTest::test_opening_bracket_within_property_value_doesn_t_need_to_be_escaped
+FAILED sgf_parsing_test.py::SgfParsingTest::test_parentheses_in_property_value_don_t_need_to_be_escaped
+FAILED sgf_parsing_test.py::SgfParsingTest::test_semicolon_in_property_value_doesn_t_need_to_be_escaped
+FAILED sgf_parsing_test.py::SgfParsingTest::test_two_nodes - ValueError: prop...
+6 failed, 17 passed in 0.04s

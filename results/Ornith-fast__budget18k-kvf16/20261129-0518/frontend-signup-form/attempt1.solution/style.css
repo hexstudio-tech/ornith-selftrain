@@ -1,0 +1,110 @@
+:root {
+  --color-text: #1a1a1a;
+  --color-bg: #ffffff;
+  --color-surface: #f7f7f7;
+  --color-input-bg: #ffffff;
+  --color-border: #333333;
+  --color-error: #7a0000;
+  --color-focus: #005fcc;
+  --color-success-bg: #e8f5e9;
+  --color-success-border: #2e7d32;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  padding: 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 1.625rem;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: var(--color-input-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+}
+
+input:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.error {
+  margin: 6px 0 0;
+  font-weight: 600;
+  color: var(--color-error);
+  min-height: 1.2em;
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-focus);
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #004494;
+}
+
+button:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+#success {
+  margin-top: 24px;
+  padding: 16px 18px;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-success-bg);
+  border: 2px solid var(--color-success-border);
+  border-radius: 4px;
+}
+
+#success[hidden] {
+  display: none;
+}

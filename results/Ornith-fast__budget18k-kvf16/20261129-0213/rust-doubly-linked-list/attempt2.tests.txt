@@ -1,0 +1,54 @@
+error[E0425]: cannot find type `ManuallyDrop` in this scope
+  --> src/lib.rs:36:11
+   |
+36 |     data: ManuallyDrop<T>,
+   |           ^^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+25 + use std::mem::ManuallyDrop;
+   |
+
+error[E0433]: cannot find type `ManuallyDrop` in this scope
+  --> src/lib.rs:49:19
+   |
+49 |             data: ManuallyDrop::new(data),
+   |                   ^^^^^^^^^^^^ use of undeclared type `ManuallyDrop`
+   |
+help: consider importing this struct
+   |
+25 + use std::mem::ManuallyDrop;
+   |
+
+error[E0433]: cannot find type `ManuallyDrop` in this scope
+   --> src/lib.rs:193:24
+    |
+193 |             let data = ManuallyDrop::into_inner(md);
+    |                        ^^^^^^^^^^^^ use of undeclared type `ManuallyDrop`
+    |
+help: consider importing this struct
+    |
+ 25 + use std::mem::ManuallyDrop;
+    |
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<_>>` is not satisfied
+  --> src/lib.rs:52:9
+   |
+52 |         NonNull::from(Box::into_raw(Box::new(node)))
+   |         ^^^^^^^ the trait `From<*mut Node<_>>` is not implemented for `NonNull<_>`
+   |
+help: `NonNull<T>` implements trait `From<T>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+   |
+   = note: `From<std::ptr::Unique<T>>`
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+   |
+   = note: `From<&mut T>`
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+   |
+   = note: `From<&T>`
+
+Some errors have detailed explanations: E0277, E0425, E0433.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `doubly-linked-list` (lib) due to 4 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 4 previous errors

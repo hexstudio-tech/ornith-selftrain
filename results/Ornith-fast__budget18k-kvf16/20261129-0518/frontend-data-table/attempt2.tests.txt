@@ -1,0 +1,128 @@
+
+
+Running 7 tests using 1 worker
+
+[1/7] tests/table.spec.js:15:1 › structure and first page
+
+
+
+
+  1) tests/table.spec.js:15:1 › structure and first page ───────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('#people tbody tr')
+    Expected: 10
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('#people tbody tr') with timeout 5000ms
+      - waiting for locator('#people tbody tr')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       5 | const people = (page) => page.evaluate(() => window.PEOPLE.map((p) => ({ ...p })));
+       6 | async function expectRows(page, list) {
+    >  7 |   await expect(rows(page)).toHaveCount(list.length);
+         |                            ^
+       8 |   const got = await rows(page).evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent.trim())));
+       9 |   expect(got).toEqual(list.map((p) => [p.name, String(p.age), p.city]));
+      10 | }
+        at expectRows (/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:7:28)
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:23:9
+
+    Error Context: ../../test-results/table-structure-and-first-page/error-context.md
+
+
+[2/7] tests/table.spec.js:29:1 › pagination
+
+
+
+  2) tests/table.spec.js:29:1 › pagination ─────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('#people tbody tr')
+    Expected: 10
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('#people tbody tr') with timeout 5000ms
+      - waiting for locator('#people tbody tr')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       5 | const people = (page) => page.evaluate(() => window.PEOPLE.map((p) => ({ ...p })));
+       6 | async function expectRows(page, list) {
+    >  7 |   await expect(rows(page)).toHaveCount(list.length);
+         |                            ^
+       8 |   const got = await rows(page).evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent.trim())));
+       9 |   expect(got).toEqual(list.map((p) => [p.name, String(p.age), p.city]));
+      10 | }
+        at expectRows (/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:7:28)
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:32:9
+
+    Error Context: ../../test-results/table-pagination/error-context.md
+
+
+[3/7] tests/table.spec.js:41:1 › sort by age numeric asc/desc with aria-sort
+
+
+
+[4/7] tests/table.spec.js:55:1 › sort by city is stable, then switch to name
+
+
+
+
+[5/7] tests/table.spec.js:66:1 › filter by name or city, keeps sort, resets page
+
+
+
+
+[6/7] tests/table.spec.js:84:1 › no results
+
+
+
+
+[7/7] tests/table.spec.js:93:1 › no accessibility violations
+
+
+
+
+  2 failed
+    tests/table.spec.js:15:1 › structure and first page ────────────────────────────────────────────
+    tests/table.spec.js:29:1 › pagination ──────────────────────────────────────────────────────────
+  5 passed (12.2s)
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:52:52] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:52:52] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:52:52] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:52:52] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:52:52] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:52:57] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:52:57] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:52:57] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:52:57] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 05:53:03] "GET /app.js HTTP/1.1" 200 -

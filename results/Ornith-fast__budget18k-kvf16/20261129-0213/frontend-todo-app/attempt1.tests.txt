@@ -1,0 +1,86 @@
+
+
+Running 6 tests using 1 worker
+
+[1/6] tests/todo.spec.js:15:1 › add items, trim, ignore empty, clear input
+
+
+
+
+
+
+[2/6] tests/todo.spec.js:29:1 › toggle, count and delete
+
+
+
+
+[3/6] tests/todo.spec.js:44:1 › filters with aria-pressed
+
+
+
+
+
+
+[4/6] tests/todo.spec.js:66:1 › clear completed
+
+
+
+
+
+
+[5/6] tests/todo.spec.js:77:1 › persists to localStorage and restores on reload
+
+
+
+
+
+
+
+
+
+[6/6] tests/todo.spec.js:92:1 › no accessibility violations
+
+
+
+
+
+
+  6 passed (1.7s)
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:42] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:42] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:42] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:42] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:42] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:42] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:42] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 03:38:43] "GET /app.js HTTP/1.1" 304 -

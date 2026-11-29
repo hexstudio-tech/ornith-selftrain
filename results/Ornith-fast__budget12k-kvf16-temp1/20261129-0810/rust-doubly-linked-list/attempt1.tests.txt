@@ -1,0 +1,248 @@
+error[E0308]: mismatched types
+  --> src/lib.rs:68:13
+   |
+57 | impl<T> LinkedList<T> {
+   |      - expected this type parameter
+...
+68 |             sentinel,
+   |             ^^^^^^^^ expected `*mut Node<T>`, found `*mut Node<u8>`
+   |
+   = note: expected raw pointer `*mut Node<T>`
+              found raw pointer `*mut Node<u8>`
+
+error[E0609]: no field `next` on type `*mut Node<T>`
+  --> src/lib.rs:89:33
+   |
+89 |             node: self.sentinel.next,
+   |                                 ^^^^ unknown field
+   |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+   |
+89 |             node: (*self.sentinel).next,
+   |                   ++             +
+
+error[E0609]: no field `prev` on type `*mut Node<T>`
+  --> src/lib.rs:97:33
+   |
+97 |             node: self.sentinel.prev,
+   |                                 ^^^^ unknown field
+   |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+   |
+97 |             node: (*self.sentinel).prev,
+   |                   ++             +
+
+error[E0609]: no field `next` on type `*mut Node<T>`
+   --> src/lib.rs:105:33
+    |
+105 |             next: self.sentinel.next,
+    |                                 ^^^^ unknown field
+    |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+    |
+105 |             next: (*self.sentinel).next,
+    |                   ++             +
+
+error[E0609]: no field `prev` on type `*mut Node<T>`
+   --> src/lib.rs:138:26
+    |
+138 |         if self.sentinel.prev.is_null() || prev_node == self.sentinel.prev {
+    |                          ^^^^ unknown field
+    |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+    |
+138 |         if (*self.sentinel).prev.is_null() || prev_node == self.sentinel.prev {
+    |            ++             +
+
+error[E0609]: no field `prev` on type `*mut Node<T>`
+   --> src/lib.rs:138:71
+    |
+138 |         if self.sentinel.prev.is_null() || prev_node == self.sentinel.prev {
+    |                                                                       ^^^^ unknown field
+    |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+    |
+138 |         if self.sentinel.prev.is_null() || prev_node == (*self.sentinel).prev {
+    |                                                         ++             +
+
+error[E0609]: no field `prev` on type `*mut Node<T>`
+   --> src/lib.rs:139:27
+    |
+139 |             self.sentinel.prev = new_node;
+    |                           ^^^^ unknown field
+    |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+    |
+139 |             (*self.sentinel).prev = new_node;
+    |             ++             +
+
+error[E0308]: mismatched types
+   --> src/lib.rs:152:32
+    |
+152 |         self.insert_after_node(&mut (*next_node).prev, element);
+    |              ----------------- ^^^^^^^^^^^^^^^^^^^^^^ expected `*mut Node<T>`, found `&mut *const Node<T>`
+    |              |
+    |              arguments to this method are incorrect
+    |
+    = note:    expected raw pointer `*mut Node<T>`
+            found mutable reference `&mut *const Node<T>`
+note: method defined here
+   --> src/lib.rs:122:15
+    |
+122 |     unsafe fn insert_after_node(&mut self, prev_node: *mut Node<T>, element: T) {
+    |               ^^^^^^^^^^^^^^^^^            -----------------------
+
+error[E0609]: no field `prev` on type `*mut Node<T>`
+   --> src/lib.rs:174:26
+    |
+174 |         if self.sentinel.prev == node_ptr {
+    |                          ^^^^ unknown field
+    |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+    |
+174 |         if (*self.sentinel).prev == node_ptr {
+    |            ++             +
+
+error[E0609]: no field `prev` on type `*mut Node<T>`
+   --> src/lib.rs:175:27
+    |
+175 |             self.sentinel.prev = prev;
+    |                           ^^^^ unknown field
+    |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+    |
+175 |             (*self.sentinel).prev = prev;
+    |             ++             +
+
+error[E0609]: no field `next` on type `*mut Node<T>`
+   --> src/lib.rs:188:34
+    |
+188 |         let head = self.sentinel.next;
+    |                                  ^^^^ unknown field
+    |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+    |
+188 |         let head = (*self.sentinel).next;
+    |                    ++             +
+
+error[E0609]: no field `next` on type `*mut Node<T>`
+   --> src/lib.rs:189:23
+    |
+189 |         self.sentinel.next = ptr::null();
+    |                       ^^^^ unknown field
+    |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+    |
+189 |         (*self.sentinel).next = ptr::null();
+    |         ++             +
+
+error[E0609]: no field `prev` on type `*mut Node<T>`
+   --> src/lib.rs:190:23
+    |
+190 |         self.sentinel.prev = ptr::null();
+    |                       ^^^^ unknown field
+    |
+help: `self.sentinel` is a raw pointer; try dereferencing it
+    |
+190 |         (*self.sentinel).prev = ptr::null();
+    |         ++             +
+
+error[E0308]: mismatched types
+   --> src/lib.rs:205:27
+    |
+205 |                 current = next;
+    |                           ^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut Node<T>`
+               found raw pointer `*const Node<T>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:210:34
+    |
+196 | impl<T> Drop for LinkedList<T> {
+    |      - found this type parameter
+...
+210 |             drop(ptr::read::<u8>(self.sentinel_data_mut()));
+    |                  --------------- ^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const u8`, found `&mut T`
+    |                  |
+    |                  arguments to this function are incorrect
+    |
+    = note:    expected raw pointer `*const u8`
+            found mutable reference `&mut T`
+note: function defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/mod.rs:1719:20
+
+error[E0308]: mismatched types
+   --> src/lib.rs:242:25
+    |
+242 |             self.node = ptr::null();
+    |                         ^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut Node<T>`
+               found raw pointer `*const _`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:245:21
+    |
+245 |         self.node = (*next).next;
+    |                     ^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut Node<T>`
+               found raw pointer `*const Node<T>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:254:25
+    |
+254 |             self.node = ptr::null();
+    |                         ^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut Node<T>`
+               found raw pointer `*const _`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:257:21
+    |
+257 |         self.node = (*prev).prev;
+    |                     ^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut Node<T>`
+               found raw pointer `*const Node<T>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:277:25
+    |
+277 |             self.node = new_pos;
+    |                         ^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut Node<T>`
+               found raw pointer `*const Node<T>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:317:21
+    |
+317 |         self.node = ptr::null();
+    |                     ^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut Node<T>`
+               found raw pointer `*const _`
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> src/lib.rs:232:23
+    |
+232 |             Some(&mut (*self.node).data)
+    |                       ^^^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+warning: unused variable: `next`
+   --> src/lib.rs:335:13
+    |
+335 |         let next = node.next;
+    |             ^^^^ help: if this is intentional, prefix it with an underscore: `_next`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+Some errors have detailed explanations: E0133, E0308, E0609.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `doubly-linked-list` (lib) due to 22 previous errors; 1 warning emitted
+error: could not compile `doubly-linked-list` (lib test) due to 22 previous errors; 1 warning emitted

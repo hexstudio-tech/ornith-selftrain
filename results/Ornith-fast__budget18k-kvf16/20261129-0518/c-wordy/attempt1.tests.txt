@@ -1,0 +1,8 @@
+Compiling tests.out
+./wordy.c: In function ‘answer’:
+./wordy.c:12:18: error: implicit declaration of function ‘strdup’; did you mean ‘strcmp’? [-Wimplicit-function-declaration]
+   12 |     char *copy = strdup(question);
+      |                  ^~~~~~
+      |                  strcmp
+./wordy.c:12:18: error: initialization of ‘char *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+make: *** [makefile:37: tests.out] Error 1

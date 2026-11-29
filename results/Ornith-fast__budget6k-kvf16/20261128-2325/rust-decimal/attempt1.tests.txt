@@ -1,0 +1,126 @@
+error[E0308]: mismatched types
+   --> src/lib.rs:122:20
+    |
+120 |     fn add_signed(&self, other: &BigInt) -> BigInt {
+    |                                             ------ expected `BigInt` because of return type
+121 |         if self.is_zero() {
+122 |             return other.clone();
+    |                    ^^^^^^^^^^^^^ expected `BigInt`, found `&BigInt`
+    |
+note: `BigInt` does not implement `Clone`, so `&BigInt` was cloned instead
+   --> src/lib.rs:122:20
+    |
+122 |             return other.clone();
+    |                    ^^^^^
+help: consider annotating `BigInt` with `#[derive(Clone)]`
+    |
+  8 + #[derive(Clone)]
+  9 | struct BigInt {
+    |
+
+error[E0308]: mismatched types
+   --> src/lib.rs:219:19
+    |
+217 |         let mut cur = self.clone();
+    |                       ------------ expected due to this value
+218 |         for _ in 0..k {
+219 |             cur = cur.mul_by_10();
+    |                   ^^^^^^^^^^^^^^^ expected `&BigInt`, found `BigInt`
+    |
+help: consider borrowing here
+    |
+219 |             cur = &cur.mul_by_10();
+    |                   +
+
+error[E0308]: mismatched types
+   --> src/lib.rs:221:9
+    |
+216 |     fn mul_by_pow10(&self, k: usize) -> BigInt {
+    |                                         ------ expected `BigInt` because of return type
+...
+221 |         cur
+    |         ^^^ expected `BigInt`, found `&BigInt`
+    |
+note: `BigInt` does not implement `Clone`, so `&BigInt` was cloned instead
+   --> src/lib.rs:217:23
+    |
+217 |         let mut cur = self.clone();
+    |                       ^^^^
+help: consider annotating `BigInt` with `#[derive(Clone)]`
+    |
+  8 + #[derive(Clone)]
+  9 | struct BigInt {
+    |
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:278:25
+    |
+  8 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+278 |             (self.coeff.clone(), other.coeff.clone(), self.scale)
+    |                         ^^^^^
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+help: there is a method `clone_abs` with a similar name
+    |
+278 |             (self.coeff.clone_abs(), other.coeff.clone(), self.scale)
+    |                              ++++
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:278:46
+    |
+  8 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+278 |             (self.coeff.clone(), other.coeff.clone(), self.scale)
+    |                                              ^^^^^
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+help: there is a method `clone_abs` with a similar name
+    |
+278 |             (self.coeff.clone(), other.coeff.clone_abs(), self.scale)
+    |                                                   ++++
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:280:37
+    |
+  8 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+280 |             let self_c = self.coeff.clone();
+    |                                     ^^^^^
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+help: there is a method `clone_abs` with a similar name
+    |
+280 |             let self_c = self.coeff.clone_abs();
+    |                                          ++++
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:285:39
+    |
+  8 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+285 |             let other_c = other.coeff.clone();
+    |                                       ^^^^^
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+help: there is a method `clone_abs` with a similar name
+    |
+285 |             let other_c = other.coeff.clone_abs();
+    |                                            ++++
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `decimal` (lib) due to 7 previous errors
+error: could not compile `decimal` (lib test) due to 7 previous errors

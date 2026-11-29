@@ -1,0 +1,14 @@
+error[E0428]: the name `LinkedList` is defined multiple times
+  --> src/lib.rs:32:1
+   |
+26 | struct LinkedList<T> {
+   | -------------------- previous definition of the type `LinkedList` here
+...
+32 | pub struct LinkedList<T> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^ `LinkedList` redefined here
+   |
+   = note: `LinkedList` must be defined only once in the type namespace of this module
+
+For more information about this error, try `rustc --explain E0428`.
+error: could not compile `doubly-linked-list` (lib test) due to 1 previous error
+error: could not compile `doubly-linked-list` (lib) due to 1 previous error

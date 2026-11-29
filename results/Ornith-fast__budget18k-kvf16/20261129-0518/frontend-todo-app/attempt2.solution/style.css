@@ -1,0 +1,178 @@
+:root {
+  --bg: #f4f4f4;
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --muted: #555555;
+  --border: #8a8a8a;
+  --accent: #1a1a1a;
+  --accent-text: #ffffff;
+  --danger: #7a1f1f;
+  --focus: #005cc5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+#todo-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Visually hidden but available to assistive tech */
+label[for="new-todo"] {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#new-todo {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+}
+
+#new-todo:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+button:hover {
+  background: #333333;
+  border-color: #333333;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+#todo-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+#todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #dddddd;
+}
+
+.toggle {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.text {
+  flex: 1;
+  word-break: break-word;
+}
+
+li.completed .text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.delete {
+  flex: none;
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.delete:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+#count {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+#filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#filters button {
+  flex: 1;
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+#filters button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+#clear-completed {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

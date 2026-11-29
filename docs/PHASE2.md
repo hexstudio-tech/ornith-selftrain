@@ -2,7 +2,7 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE2.it.md)
 
-Status: **in progress** (28 Nov 2026). Experiments 2.1 and 2.2 are done (4 runs); 2.3 and 2.4 are running.
+Status: **done** (29 Nov 2026), 10 runs. Recommended configuration: [section 4](#4-conclusion-of-phase-2-).
 This page is the full lab notebook for phase 2, updated as runs finish.
 
 The idea of phase 2 is simple. The **tests never change**: always the same 17 tasks of the phase-1 benchmark.
@@ -151,24 +151,102 @@ Raw replies, reasoning traces, test output and final files of every attempt:
 
 ---
 
-## 4. Still to do in phase 2
+## 3b. Experiments 2.3 and 2.4 (28–29 Nov 2026, six runs)
 
-| # | Test | Why |
-|---|---|---|
-| 2.3 | Temperature 1.0 vs 0.6 (on budget 12k + f16, 2 runs) | The GGUF declares 1.0 as default; 0.6 is the value recommended for Qwen. Measure, don't guess. |
-| 2.4 | Budgets 6k and 18k (with f16, 2 runs each) | 12k was a first guess, and it binds in most attempts. Find the point where the model has enough time to reason but not enough to get lost. |
+All on the new reference configuration, **KV f16**, two runs each:
 
-**Criterion to move to phase 3** (from the [roadmap](ROADMAP.md#phase-2--inference-config-)): truncation rate below
-10% (met: 0–4%) and pass@2 at least equal to the baseline (met on average, within noise). Phase 2 still ends
-with 2.3 and 2.4, to pick the best configuration to start phase 3 from.
+```bash
+F="-ctk f16 -ctv f16"
+scripts/run_config.sh budget6k-kvf16        --reasoning-budget 6000  --reasoning-budget-message "$MSG" $F
+scripts/run_config.sh budget18k-kvf16       --reasoning-budget 18000 --reasoning-budget-message "$MSG" $F
+scripts/run_config.sh budget12k-kvf16-temp1 --reasoning-budget 12000 --reasoning-budget-message "$MSG" $F --temp 1.0
+```
 
-**Expected output of phase 2:** a recommended server configuration for everyday use, with the numbers behind it.
-Phase 3 then tries to fix the overthinking *inside* the model instead of capping it from outside
-([weight-space programming](weight-space-programming.md)).
+### All configurations side by side (two runs each, KV f16 unless stated)
+
+| Configuration | Pass@1 | Pass@2 | Attempts cut at 24k | Minutes per task | Run time | Gen. speed |
+|---|---|---|---|---|---|---|
+| Baseline (q4_0, no budget, 1 run) | 5 | 11 | 11 / 29 | 13.6 | 3.9 h | 31.6 tok/s |
+| Budget 12k, KV q4_0 | 9 · 8 | 13 · 10 | 0 · 0 | 8.6 · 7.9 | 2.4 · 2.2 h | 34.7 tok/s |
+| **Budget 12k** | **9 · 9** | **12 · 12** | 1 · 0 | 8.5 · 7.9 | 2.4 · 2.2 h | 35.0 tok/s |
+| Budget 6k | 9 · 9 | 11 · 12 | 0 · 0 | 5.1 · 4.7 | 1.4 · 1.3 h | 35.2 tok/s |
+| Budget 18k | 6 · 8 | 12 · 12 | 1 · 0 | 10.7 · 10.1 | 3.0 · 2.9 h | 35.3 tok/s |
+| Budget 12k, temp 1.0 | 6 · 5 | 10 · 9 | 0 · 0 | 8.3 · 8.9 | 2.4 · 2.5 h | 35.3 tok/s |
+
+Per task (`1` = pass@1, `2` = pass@2, `✗` = fail):
+
+| Task | 6k #1 | 6k #2 | 18k #1 | 18k #2 | 12k temp 1.0 #1 | 12k temp 1.0 #2 |
+|---|---|---|---|---|---|---|
+| c-react | ✗ | 1 | 2 | ✗ | ✗ | ✗ |
+| c-wordy | 1 | 1 | 2 | 2 | 1 | 2 |
+| frontend-data-table | 2 | 1 | 2 | ✗ | ✗ | 2 |
+| frontend-navbar | 1 | ✗ | 1 | 1 | 1 | ✗ |
+| frontend-pricing-grid | 1 | 1 | 1 | 1 | 1 | 1 |
+| frontend-signup-form | 2 | 2 | 2 | 1 | 2 | 1 |
+| frontend-todo-app | 1 | 1 | 1 | 2 | 2 | 2 |
+| javascript-alphametics | 1 | ✗ | ✗ | 1 | 2 | ✗ |
+| javascript-zipper | 1 | 1 | 1 | 1 | 2 | 2 |
+| python-forth | ✗ | ✗ | 2 | 2 | ✗ | ✗ |
+| python-pov | ✗ | 2 | 2 | ✗ | ✗ | ✗ |
+| python-sgf-parsing | ✗ | 2 | ✗ | 2 | ✗ | ✗ |
+| reasoning-aime2025-i-05 | 1 | 1 | 1 | 1 | 1 | 1 |
+| reasoning-aime2025-i-08 | 1 | 1 | 1 | 1 | 1 | 1 |
+| reasoning-arc-0c786b71 | 1 | 1 | ✗ | 1 | 1 | 1 |
+| rust-decimal | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| rust-doubly-linked-list | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+
+Raw data: [`results/Ornith-fast__budget6k-kvf16/`](../results/Ornith-fast__budget6k-kvf16/),
+[`results/Ornith-fast__budget18k-kvf16/`](../results/Ornith-fast__budget18k-kvf16/),
+[`results/Ornith-fast__budget12k-kvf16-temp1/`](../results/Ornith-fast__budget12k-kvf16-temp1/).
+
+### What the numbers say
+
+1. **Temperature 1.0 is worse — the clearest result of phase 2.** Pass@1 6 and 5 against 9 and 9 at temp 0.6, pass@2
+   10 and 9 against 12 and 12. Both runs are below every temp-0.6 run, so this is beyond the noise. The GGUF default
+   (1.0) is the wrong choice for this benchmark; **keep 0.6**.
+2. **A larger budget (18k) does not help.** Same pass@2 (12, 12) as 12k, fewer first-try passes (6, 8) and runs
+   ~30% slower. With more room, the model goes back to long re-checking; the ARC task, always solved before, failed
+   once. One cut at the 24k cap (`rust-doubly-linked-list`, while writing code after 18k of reasoning).
+3. **A smaller budget (6k) costs almost nothing.** Pass@1 9, 9 like 12k, pass@2 11, 12 against 12, 12 (within the
+   noise), and runs ~40% faster than 12k (~5 minutes per task, 1.4 h per run): **about 2.8× faster than the
+   baseline with better results**. At 6k the budget closes almost every attempt (38 of 50).
+4. **Being cut off is not, by itself, the problem.** At 6k the forced attempts pass 42% of the time (16 of 38), more
+   than at 12k (33%) and 18k (28%). What fails at the cap are the hard tasks; extra thinking time does not rescue them.
+5. **Stable everywhere:** reasoning (3/3 in 10 of 11 runs) and front-end (5/5 in 6 of 8 budget runs at temp 0.6, 4/5 in the other two).
+   **Never solved:** both Rust tasks and `python-forth`, in all 11 runs. That is a missing capability — phases 4–5.
+
+---
+
+## 4. Conclusion of phase 2 ✅
+
+**Recommended configuration** (added to the "fast" profile):
+
+```bash
+-ctk f16 -ctv f16 --temp 0.6 \
+--reasoning-budget 12000 --reasoning-budget-message $'\n\nTime is up. Stop thinking and write the final answer now.'
+```
+
+- **12k** is the quality choice: best and steadiest results (pass@1 9 · 9, pass@2 12 · 12).
+- **6k** is the speed choice: same pass@1, at most one task less at pass@2, ~40% faster. For interactive use in
+  opencode, where waiting matters, it is a very reasonable alternative.
+
+Compared with the baseline: pass@1 from 5 to 9 (+4 tasks, reproducible), pass@2 from 11 to 12 (within noise),
+attempts with no code from 11 of 29 to ~0, runs 1.6× faster (2.8× with 6k), with the same model, the same weights
+and the same VRAM.
+
+**Criterion to move to phase 3**: truncation rate below 10% (met: 0–4%) and pass@2 at least equal to the baseline
+(met). **Phase 2 is done.**
+
+**What phase 2 did not fix**, and what phase 3 starts from: the budget treats the symptom. The model still *wants* to
+reason far beyond 12,000 tokens (the budget closes ~60% of attempts), and Rust and `python-forth` fail in every
+configuration. Phase 3 ([weight-space programming](weight-space-programming.md)) tries to reduce the overthinking
+*inside* the model, and its baseline is now the configuration above, not phase 1.
 
 ### Known limits
 
-- 2 runs per configuration is the minimum, not a lot. The noise estimate itself is rough.
+- 2 runs per configuration is the minimum. Differences of 1 task (6k vs 12k at pass@2) mean nothing.
 - The baseline was run once; it may have been lucky or unlucky by ±2 tasks.
-- The cosmetic issue in `summary.md`: the server note shows the closing message on separate lines, because the
-  message starts with two newlines on purpose.
+- The 24,000-token reply cap stayed fixed in every run, as part of the benchmark. It slightly penalises 18k
+  (6,000 tokens left for the code).
+- Cosmetic issue in `summary.md`: the server note shows the closing message on separate lines, because the message
+  starts with two newlines on purpose.

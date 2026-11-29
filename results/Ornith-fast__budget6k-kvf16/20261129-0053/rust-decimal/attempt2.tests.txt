@@ -1,0 +1,152 @@
+error[E0599]: no method named `is_zero` found for reference `&Decimal` in the current scope
+   --> src/lib.rs:300:17
+    |
+300 |         if self.is_zero() || other.is_zero() {
+    |                 ^^^^^^^ method not found in `&Decimal`
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+300 |         if self.coeff.is_zero() || other.is_zero() {
+    |                 ++++++
+
+error[E0599]: no method named `is_zero` found for reference `&Decimal` in the current scope
+   --> src/lib.rs:300:36
+    |
+300 |         if self.is_zero() || other.is_zero() {
+    |                                    ^^^^^^^ method not found in `&Decimal`
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+300 |         if self.is_zero() || other.coeff.is_zero() {
+    |                                    ++++++
+
+error[E0599]: no method named `is_zero` found for reference `&Decimal` in the current scope
+   --> src/lib.rs:301:25
+    |
+301 |             return self.is_zero() && other.is_zero();
+    |                         ^^^^^^^ method not found in `&Decimal`
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+301 |             return self.coeff.is_zero() && other.is_zero();
+    |                         ++++++
+
+error[E0599]: no method named `is_zero` found for reference `&Decimal` in the current scope
+   --> src/lib.rs:301:44
+    |
+301 |             return self.is_zero() && other.is_zero();
+    |                                            ^^^^^^^ method not found in `&Decimal`
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+301 |             return self.is_zero() && other.coeff.is_zero();
+    |                                            ++++++
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:303:44
+    |
+  6 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+303 |         let (mut c1, mut s1) = (self.coeff.clone(), self.scale);
+    |                                            ^^^^^ method not found in `BigInt`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:304:45
+    |
+  6 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+304 |         let (mut c2, mut s2) = (other.coeff.clone(), other.scale);
+    |                                             ^^^^^ method not found in `BigInt`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: no method named `is_zero` found for reference `&Decimal` in the current scope
+   --> src/lib.rs:326:17
+    |
+326 |         if self.is_zero() || other.is_zero() {
+    |                 ^^^^^^^ method not found in `&Decimal`
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+326 |         if self.coeff.is_zero() || other.is_zero() {
+    |                 ++++++
+
+error[E0599]: no method named `is_zero` found for reference `&Decimal` in the current scope
+   --> src/lib.rs:326:36
+    |
+326 |         if self.is_zero() || other.is_zero() {
+    |                                    ^^^^^^^ method not found in `&Decimal`
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+326 |         if self.is_zero() || other.coeff.is_zero() {
+    |                                    ++++++
+
+error[E0599]: no method named `is_zero` found for reference `&Decimal` in the current scope
+   --> src/lib.rs:327:25
+    |
+327 |             return self.is_zero().cmp(&other.is_zero());
+    |                         ^^^^^^^ method not found in `&Decimal`
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+327 |             return self.coeff.is_zero().cmp(&other.is_zero());
+    |                         ++++++
+
+error[E0599]: no method named `is_zero` found for reference `&Decimal` in the current scope
+   --> src/lib.rs:327:46
+    |
+327 |             return self.is_zero().cmp(&other.is_zero());
+    |                                              ^^^^^^^ method not found in `&Decimal`
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+327 |             return self.is_zero().cmp(&other.coeff.is_zero());
+    |                                              ++++++
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:332:44
+    |
+  6 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+332 |         let (mut c1, mut s1) = (self.coeff.clone(), self.scale);
+    |                                            ^^^^^ method not found in `BigInt`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:333:45
+    |
+  6 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+333 |         let (mut c2, mut s2) = (other.coeff.clone(), other.scale);
+    |                                             ^^^^^ method not found in `BigInt`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+warning: value assigned to `s2` is never read
+   --> src/lib.rs:264:13
+    |
+264 |             s2 = s1;
+    |             ^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `decimal` (lib test) due to 12 previous errors; 1 warning emitted
+error: could not compile `decimal` (lib) due to 12 previous errors; 1 warning emitted

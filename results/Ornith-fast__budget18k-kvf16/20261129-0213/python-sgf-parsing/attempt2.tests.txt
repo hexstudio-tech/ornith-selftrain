@@ -1,0 +1,73 @@
+............F..........                                                  [100%]
+=================================== FAILURES ===================================
+_ SgfParsingTest.test_opening_bracket_within_property_value_doesn_t_need_to_be_escaped _
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_opening_bracket_within_property_value_doesn_t_need_to_be_escaped>
+
+    def test_opening_bracket_within_property_value_doesn_t_need_to_be_escaped(self):
+        input_string = "(;A[x[y\\]z][foo]B[bar];C[baz])"
+        expected = SgfTree(
+            properties={"A": ["x[y]z", "foo"], "B": ["bar"]},
+            children=[SgfTree({"C": ["baz"]})],
+        )
+>       self.assertEqual(parse(input_string), expected)
+                         ^^^^^^^^^^^^^^^^^^^
+
+sgf_parsing_test.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sgf_parsing.py:31: in parse
+    return _Parser(input_string).parse_tree()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sgf_parsing.py:45: in parse_tree
+    node = self.parse_node()
+           ^^^^^^^^^^^^^^^^^
+sgf_parsing.py:65: in parse_node
+    values.append(self.parse_value())
+                  ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sgf_parsing._Parser object at 0x7fec7631c7d0>
+
+    def parse_value(self):
+        self.pos += 1  # consume '['
+        chars = []
+        depth = 0
+        while self.pos < len(self.s) and (self.s[self.pos] != ']' or depth > 0):
+            c = self.s[self.pos]
+            if c == '\\':
+                self.pos += 1
+                if self.pos >= len(self.s):
+                    raise ValueError("properties without delimiter")
+                nc = self.s[self.pos]
+                if nc == '\n':
+                    self.pos += 1
+                elif nc.isspace():
+                    chars.append(' ')
+                    self.pos += 1
+                else:
+                    chars.append(nc)
+                    self.pos += 1
+            elif c == '[':
+                depth += 1
+                chars.append(c)
+                self.pos += 1
+            elif c == ']':
+                depth -= 1
+                chars.append(c)
+                self.pos += 1
+            else:
+                if c == '\n':
+                    chars.append('\n')
+                elif c.isspace():
+                    chars.append(' ')
+                else:
+                    chars.append(c)
+                self.pos += 1
+        if self.pos >= len(self.s) or self.s[self.pos] != ']':
+>           raise ValueError("properties without delimiter")
+E           ValueError: properties without delimiter
+
+sgf_parsing.py:118: ValueError
+=========================== short test summary info ============================
+FAILED sgf_parsing_test.py::SgfParsingTest::test_opening_bracket_within_property_value_doesn_t_need_to_be_escaped
+1 failed, 22 passed in 0.02s

@@ -1,0 +1,230 @@
+:root {
+  --text: #1a1a1a;            /* on white: ~12.6:1 */
+  --text-completed: #555555;  /* on white: ~7.5:1 */
+  --accent: #0b66c2;          /* white on it: ~5.7:1 */
+  --accent-hover: #094f99;
+  --danger: #a12020;          /* white on it: ~7.7:1 */
+  --danger-hover: #841a1a;
+  --border: #767676;          /* on white: ~4.5:1 (UI component) */
+  --focus: #1a1a1a;
+  --card-bg: #ffffff;
+  --page-bg: #ececec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  padding: 2rem 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: var(--card-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#todo-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#todo-form label {
+  flex: 0 0 auto;
+  align-self: center;
+  font-weight: 600;
+}
+
+#new-todo {
+  flex: 1 1 14rem;
+  min-width: 12rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+}
+
+#new-todo::placeholder {
+  color: var(--text-completed);
+}
+
+#new-todo:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#todo-form button[type="submit"] {
+  flex: 0 0 auto;
+  padding: 0.6rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid transparent;
+  border-radius: 6px;
+}
+
+#todo-form button[type="submit"]:hover {
+  background: var(--accent-hover);
+}
+
+#todo-form button[type="submit"]:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#todo-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+#todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.25rem;
+  border-bottom: 1px solid #d4d4d4;
+}
+
+#todo-list li:last-child {
+  border-bottom: 0;
+}
+
+.toggle {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.toggle:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.text {
+  flex: 1 1 auto;
+  color: var(--text);
+  word-break: break-word;
+}
+
+li.completed .text {
+  color: var(--text-completed);
+  text-decoration: line-through;
+}
+
+.delete {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--danger);
+  border: 2px solid transparent;
+  border-radius: 6px;
+}
+
+.delete:hover {
+  background: var(--danger-hover);
+}
+
+.delete:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#count {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#filters button {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+}
+
+#filters button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--accent);
+  border-color: transparent;
+}
+
+#filters button:hover {
+  background: #e9e9e9;
+}
+
+#filters button[aria-pressed="true"]:hover {
+  background: var(--accent-hover);
+}
+
+#filters button:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#clear-completed {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid transparent;
+  border-radius: 6px;
+}
+
+#clear-completed:hover {
+  background: var(--accent-hover);
+}
+
+#clear-completed:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}

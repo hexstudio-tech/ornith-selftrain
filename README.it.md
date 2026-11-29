@@ -16,8 +16,8 @@ lanciare e controlla i risultati. Non indipendente: una persona resta al comando
 | Fase | Cosa | Stato |
 |---|---|---|
 | 1 | Benchmark di base: 17 task verificati automaticamente, quasi tutti pubblici | ✅ fatto |
-| 2 | Configurazione di inferenza: budget di ragionamento, precisione della KV-cache, sampling ([quaderno di laboratorio](docs/PHASE2.it.md)) | ▶ in corso |
-| 3 | Steering e modifica dei pesi contro l'overthinking ([weight-space programming](docs/weight-space-programming.it.md), con Claude Opus 5.5 come "programmatore dei pesi") | pianificata |
+| 2 | Configurazione di inferenza: budget di ragionamento, precisione della KV-cache, sampling ([quaderno di laboratorio](docs/PHASE2.it.md)) | ✅ fatto |
+| 3 | Steering e modifica dei pesi contro l'overthinking ([weight-space programming](docs/weight-space-programming.it.md), con Claude Opus 5.5 come "programmatore dei pesi") | ▶ prossima |
 | 4 | Dati di training auto-generati: soluzioni best-of-N filtrate dai test, mai da un LLM giudice | pianificata |
 | 5 | Fine-tuning (SFT con rejection sampling, poi DPO su coppie passa/fallisce), rimisurato sul benchmark | pianificata |
 
@@ -79,10 +79,11 @@ Cosa mostra il baseline:
 
 Prossimo obiettivo: farlo consegnare prima, prima con un budget di ragionamento (fase 2), poi con lo steering (fase 3).
 
-**La fase 2 finora** (tutti i dettagli in [docs/PHASE2.it.md](docs/PHASE2.it.md)): un budget di ragionamento di
-12.000 token porta i tentativi tagliati senza codice da 11/29 a 0, il pass@1 da 5 a 8–9 (quattro run), e rende i run ~40%
-più veloci. Il pass@2 (13, 10, 12, 12 contro 11) non è un guadagno dimostrato: due run identici differiscono fino a 3
-task. KV-cache f16 invece di q4_0: stessa qualità, stessa velocità.
+**La fase 2, conclusa** (tutti i dettagli in [docs/PHASE2.it.md](docs/PHASE2.it.md)): un budget di ragionamento di
+12.000 token porta i tentativi tagliati senza codice da 11/29 a 0, il pass@1 da 5 a 9 (riproducibile su 10 run), e rende i
+run 1,6 volte più veloci. Il pass@2 passa da 11 a 12, entro il rumore (due run identici differiscono fino a 3 task). La
+temperatura 1.0 è nettamente peggio di 0.6; un budget di 18k non aiuta; un budget di 6k dà quasi gli stessi risultati,
+ancora ~40% più veloce. Consigliato: KV f16, temp 0.6, budget 12k (o 6k per la velocità).
 
 Risposte grezze, ragionamenti, output dei test e file finali di ogni tentativo sono in [`results/`](results/).
 

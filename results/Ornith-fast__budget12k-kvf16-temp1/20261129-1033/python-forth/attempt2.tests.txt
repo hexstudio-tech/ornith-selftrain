@@ -1,0 +1,140 @@
+........................................FF........FFF.                   [100%]
+=================================== FAILURES ===================================
+_________ ForthTest.test_swap_errors_if_there_is_nothing_on_the_stack __________
+
+self = <forth_test.ForthTest testMethod=test_swap_errors_if_there_is_nothing_on_the_stack>
+
+    def test_swap_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+>           evaluate(["swap"])
+
+forth_test.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:150: in evaluate
+    return ForthEvaluator().evaluate(input_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+forth.py:29: in evaluate
+    self._execute(token)
+forth.py:67: in _execute
+    handler(self)
+forth.py:90: in <lambda>
+    "SWAP": lambda self: _binary_stack_op(self, _swap, "SWAP"),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+forth.py:110: in _binary_stack_op
+    return op()
+           ^^^^
+forth.py:109: in op
+    return fn(evaluator.stack)
+           ^^^^^^^^^^^^^^^^^^^
+forth.py:140: in _swap
+    first, second = _pop_two(stack)
+                    ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _pop_two(stack):
+>       second = stack.pop()
+                 ^^^^^^^^^^^
+E       IndexError: pop from empty list
+
+forth.py:114: IndexError
+______ ForthTest.test_swap_errors_if_there_is_only_one_value_on_the_stack ______
+
+self = <forth_test.ForthTest testMethod=test_swap_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_swap_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+>           evaluate(["1 swap"])
+
+forth_test.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:150: in evaluate
+    return ForthEvaluator().evaluate(input_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+forth.py:29: in evaluate
+    self._execute(token)
+forth.py:67: in _execute
+    handler(self)
+forth.py:90: in <lambda>
+    "SWAP": lambda self: _binary_stack_op(self, _swap, "SWAP"),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+forth.py:110: in _binary_stack_op
+    return op()
+           ^^^^
+forth.py:109: in op
+    return fn(evaluator.stack)
+           ^^^^^^^^^^^^^^^^^^^
+forth.py:140: in _swap
+    first, second = _pop_two(stack)
+                    ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _pop_two(stack):
+        second = stack.pop()
+>       first = stack.pop()
+                ^^^^^^^^^^^
+E       IndexError: pop from empty list
+
+forth.py:115: IndexError
+______ ForthTest.test_user_defined_words_cannot_redefine_negative_numbers ______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": -1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot redefine numbers' != 'illegal operation'
+E       - cannot redefine numbers
+E       + illegal operation
+
+forth_test.py:239: AssertionError
+____ ForthTest.test_user_defined_words_cannot_redefine_non_negative_numbers ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_non_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_non_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": 1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot redefine numbers' != 'illegal operation'
+E       - cannot redefine numbers
+E       + illegal operation
+
+forth_test.py:233: AssertionError
+__ ForthTest.test_user_defined_words_errors_if_executing_a_non_existent_word ___
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_errors_if_executing_a_non_existent_word>
+
+    def test_user_defined_words_errors_if_executing_a_non_existent_word(self):
+        with self.assertRaises(ValueError) as err:
+>           evaluate(["foo"])
+
+forth_test.py:243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:150: in evaluate
+    return ForthEvaluator().evaluate(input_data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+forth.py:29: in evaluate
+    self._execute(token)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _execute(self, token):
+        kind, payload = self._resolve(token)
+    
+        if kind == "number":
+            self.stack.append(payload)
+        elif kind == "builtin":
+>           handler = self._BUILTINS[payload]
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'FOO'
+
+forth.py:66: KeyError
+=========================== short test summary info ============================
+FAILED forth_test.py::ForthTest::test_swap_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_swap_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_non_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_errors_if_executing_a_non_existent_word
+5 failed, 49 passed in 0.05s

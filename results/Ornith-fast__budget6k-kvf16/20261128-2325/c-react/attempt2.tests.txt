@@ -1,0 +1,7 @@
+Compiling tests.out
+./react.c: In function ‘add_output’:
+./react.c:74:28: error: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Werror=sign-compare]
+   74 |     if (input->num_outputs == input->outputs_capacity) {
+      |                            ^~
+cc1: all warnings being treated as errors
+make: *** [makefile:37: tests.out] Error 1

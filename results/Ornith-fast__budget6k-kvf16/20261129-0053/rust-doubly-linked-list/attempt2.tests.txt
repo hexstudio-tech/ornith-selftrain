@@ -1,0 +1,41 @@
+error[E0308]: mismatched types
+   --> src/lib.rs:116:29
+    |
+116 |             .and_then(|ptr| ptr.as_mut())
+    |                             ^^^^^^^^^^^^ expected `Option<_>`, found `&mut Node<T>`
+    |
+    = note:           expected enum `Option<_>`
+            found mutable reference `&mut Node<T>`
+help: try wrapping the expression in `Some`
+    |
+116 |             .and_then(|ptr| Some(ptr.as_mut()))
+    |                             +++++            +
+
+error[E0133]: call to unsafe function `NonNull::<T>::new_unchecked` is unsafe and requires unsafe function or block
+   --> src/lib.rs:182:27
+    |
+182 |         let new_nonnull = NonNull::new_unchecked(new_ptr);
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> src/lib.rs:186:34
+    |
+186 |         if let Some(following) = (*new_ptr).next {
+    |                                  ^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe function or block
+   --> src/lib.rs:190:33
+    |
+190 |         if let Some(previous) = (*new_ptr).prev {
+    |                                 ^^^^^^^^^^ dereference of raw pointer
+    |
+    = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior
+
+Some errors have detailed explanations: E0133, E0308.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `doubly-linked-list` (lib) due to 4 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 4 previous errors

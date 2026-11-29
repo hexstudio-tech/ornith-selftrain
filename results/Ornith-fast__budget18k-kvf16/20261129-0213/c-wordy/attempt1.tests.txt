@@ -1,0 +1,13 @@
+Compiling tests.out
+./wordy.c: In function ‘parse_number’:
+./wordy.c:25:5: error: ‘errno’ undeclared (first use in this function)
+   25 |     errno = 0;
+      |     ^~~~~
+./wordy.c:4:1: note: ‘errno’ is defined in header ‘<errno.h>’; this is probably fixable by adding ‘#include <errno.h>’
+    3 | #include <stdlib.h>
+  +++ |+#include <errno.h>
+    4 | 
+./wordy.c:25:5: note: each undeclared identifier is reported only once for each function it appears in
+   25 |     errno = 0;
+      |     ^~~~~
+make: *** [makefile:37: tests.out] Error 1

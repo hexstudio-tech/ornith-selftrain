@@ -1,0 +1,55 @@
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:229:33
+    |
+  5 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+229 |         let mut ca = self.coeff.clone();
+    |                                 ^^^^^ method not found in `BigInt`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:230:32
+    |
+  5 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+230 |         let mut cb = rhs.coeff.clone();
+    |                                ^^^^^ method not found in `BigInt`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:297:33
+    |
+  5 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+297 |         let mut ca = self.coeff.clone();
+    |                                 ^^^^^ method not found in `BigInt`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: no method named `clone` found for struct `BigInt` in the current scope
+   --> src/lib.rs:298:34
+    |
+  5 | struct BigInt {
+    | ------------- method `clone` not found for this struct
+...
+298 |         let mut cb = other.coeff.clone();
+    |                                  ^^^^^ method not found in `BigInt`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `decimal` (lib test) due to 4 previous errors
+error: could not compile `decimal` (lib) due to 4 previous errors

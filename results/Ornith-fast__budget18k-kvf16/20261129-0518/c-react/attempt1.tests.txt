@@ -1,0 +1,35 @@
+Compiling tests.out
+./react.c: In function ‘cell_add_dep’:
+./react.c:76:15: error: passing argument 1 of ‘cell_push’ from incompatible pointer type [-Wincompatible-pointer-types]
+   76 |     cell_push(&c->deps, &c->ndeps, &c->cap_deps, d);
+      |               ^~~~~~~~
+      |               |
+      |               struct cell ***
+./react.c:67:37: note: expected ‘struct cell **’ but argument is of type ‘struct cell ***’
+   67 | static void cell_push(struct cell **arr, int *n, int *cap, struct cell *v) {
+      |                       ~~~~~~~~~~~~~~^~~
+./react.c: In function ‘cell_add_follower’:
+./react.c:80:15: error: passing argument 1 of ‘cell_push’ from incompatible pointer type [-Wincompatible-pointer-types]
+   80 |     cell_push(&parent->followers, &parent->nfollowers,
+      |               ^~~~~~~~~~~~~~~~~~
+      |               |
+      |               struct cell ***
+./react.c:67:37: note: expected ‘struct cell **’ but argument is of type ‘struct cell ***’
+   67 | static void cell_push(struct cell **arr, int *n, int *cap, struct cell *v) {
+      |                       ~~~~~~~~~~~~~~^~~
+./react.c: In function ‘reactor_add_cell’:
+./react.c:138:15: error: passing argument 1 of ‘cell_push’ from incompatible pointer type [-Wincompatible-pointer-types]
+  138 |     cell_push(&r->cells, &r->ncells, &r->cap_cells, c);
+      |               ^~~~~~~~~
+      |               |
+      |               struct cell ***
+./react.c:67:37: note: expected ‘struct cell **’ but argument is of type ‘struct cell ***’
+   67 | static void cell_push(struct cell **arr, int *n, int *cap, struct cell *v) {
+      |                       ~~~~~~~~~~~~~~^~~
+./react.c: In function ‘compute_topo’:
+./react.c:265:25: error: invalid operands to binary - (have ‘struct cell *’ and ‘struct cell **’)
+  265 |             int idx = f - r->cells;
+      |                         ^ ~~~~~~~~
+      |                            |
+      |                            struct cell **
+make: *** [makefile:37: tests.out] Error 1

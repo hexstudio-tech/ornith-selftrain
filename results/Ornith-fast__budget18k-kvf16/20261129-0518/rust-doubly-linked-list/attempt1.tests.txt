@@ -1,0 +1,47 @@
+error[E0428]: the name `LinkedList` is defined multiple times
+  --> src/lib.rs:23:1
+   |
+17 | struct LinkedList<T> {
+   | -------------------- previous definition of the type `LinkedList` here
+...
+23 | pub struct LinkedList<T> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^ `LinkedList` redefined here
+   |
+   = note: `LinkedList` must be defined only once in the type namespace of this module
+
+error[E0433]: cannot find `Box` in `ptr`
+   --> src/lib.rs:135:38
+    |
+135 |             let node_box = std::ptr::Box::from_raw(self.current);
+    |                                      ^^^ could not find `Box` in `ptr`
+    |
+help: consider importing this struct
+    |
+  4 + use std::boxed::Box;
+    |
+help: if you import `Box`, refer to it directly
+    |
+135 -             let node_box = std::ptr::Box::from_raw(self.current);
+135 +             let node_box = Box::from_raw(self.current);
+    |
+
+error[E0433]: cannot find `Box` in `ptr`
+   --> src/lib.rs:277:37
+    |
+277 |             unsafe { drop(std::ptr::Box::from_raw(current)) };
+    |                                     ^^^ could not find `Box` in `ptr`
+    |
+help: consider importing this struct
+    |
+  4 + use std::boxed::Box;
+    |
+help: if you import `Box`, refer to it directly
+    |
+277 -             unsafe { drop(std::ptr::Box::from_raw(current)) };
+277 +             unsafe { drop(Box::from_raw(current)) };
+    |
+
+Some errors have detailed explanations: E0428, E0433.
+For more information about an error, try `rustc --explain E0428`.
+error: could not compile `doubly-linked-list` (lib) due to 3 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 3 previous errors

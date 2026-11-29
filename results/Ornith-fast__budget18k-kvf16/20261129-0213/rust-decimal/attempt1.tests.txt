@@ -1,0 +1,47 @@
+error[E0432]: unresolved imports `std::ops::PartialEq`, `std::ops::PartialOrd`
+ --> src/lib.rs:2:31
+  |
+2 | use std::ops::{Add, Sub, Mul, PartialEq, PartialOrd};
+  |                               ^^^^^^^^^  ^^^^^^^^^^ no `PartialOrd` in `ops`
+  |                               |
+  |                               no `PartialEq` in `ops`
+  |
+  = help: consider importing this trait instead:
+          std::cmp::PartialEq
+  = help: consider importing this trait instead:
+          std::cmp::PartialOrd
+
+error[E0277]: can't compare `Decimal` with `Decimal`
+   --> src/lib.rs:256:13
+    |
+256 | impl Eq for Decimal {}
+    |             ^^^^^^^ no implementation for `Decimal == Decimal`
+    |
+    = help: the trait `PartialEq` is not implemented for `Decimal`
+note: required by a bound in `Eq`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/cmp.rs:353:0
+help: consider annotating `Decimal` with `#[derive(PartialEq)]`
+    |
+ 12 + #[derive(PartialEq)]
+ 13 | pub struct Decimal {
+    |
+
+error[E0277]: can't compare `Decimal` with `Decimal`
+   --> src/lib.rs:263:14
+    |
+263 | impl Ord for Decimal {
+    |              ^^^^^^^ no implementation for `Decimal < Decimal` and `Decimal > Decimal`
+    |
+    = help: the trait `PartialOrd` is not implemented for `Decimal`
+note: required by a bound in `Ord`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/cmp.rs:1045:0
+help: consider annotating `Decimal` with `#[derive(PartialOrd)]`
+    |
+ 12 + #[derive(PartialOrd)]
+ 13 | pub struct Decimal {
+    |
+
+Some errors have detailed explanations: E0277, E0432.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `decimal` (lib test) due to 3 previous errors
+error: could not compile `decimal` (lib) due to 3 previous errors

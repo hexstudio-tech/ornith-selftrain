@@ -1,0 +1,29 @@
+error[E0503]: cannot use `self.head` because it was mutably borrowed
+  --> src/lib.rs:80:22
+   |
+77 |       pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+   |                           - let's call the lifetime of this reference `'1`
+78 | /         Cursor {
+79 | |             list: self,
+   | |                   ---- `*self` is borrowed here
+80 | |             current: self.head,
+   | |                      ^^^^^^^^^ use of borrowed `*self`
+81 | |         }
+   | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+error[E0503]: cannot use `self.tail` because it was mutably borrowed
+  --> src/lib.rs:88:22
+   |
+85 |       pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+   |                          - let's call the lifetime of this reference `'1`
+86 | /         Cursor {
+87 | |             list: self,
+   | |                   ---- `*self` is borrowed here
+88 | |             current: self.tail,
+   | |                      ^^^^^^^^^ use of borrowed `*self`
+89 | |         }
+   | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+For more information about this error, try `rustc --explain E0503`.
+error: could not compile `doubly-linked-list` (lib) due to 2 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 2 previous errors

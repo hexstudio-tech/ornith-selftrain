@@ -1,0 +1,31 @@
+
+running 7 tests
+tests::big_numbers --- FAILED
+......
+failures:
+
+---- tests::big_numbers stdout ----
+
+thread 'tests::big_numbers' (73502) panicked at src/lib.rs:402:9:
+assertion `left == right` failed
+  left: Decimal { sign: false, mantissa: BigUint { limbs: [3295067296, 2453667839, 191231613, 3306789129, 3289015526, 684227] }, scale: 0 }
+ right: Decimal { sign: false, mantissa: BigUint { limbs: [3295967295, 2453667839, 191231613, 3306789129, 3289015526, 684227] }, scale: 0 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::big_numbers
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+warning: variable does not need to be mutable
+   --> src/lib.rs:211:13
+    |
+211 |         let mut mantissa = BigUint::from_str(&digits);
+    |             ----^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+error: test failed, to rerun pass `--lib`

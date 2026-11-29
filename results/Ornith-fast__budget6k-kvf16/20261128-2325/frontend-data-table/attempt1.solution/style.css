@@ -1,0 +1,161 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #404040;
+  --border: #1a1a1a;
+  --btn-bg: #0051a3;
+  --btn-fg: #ffffff;
+  --btn-active-bg: #003d7d;
+  --disabled-bg: #d4d4d4;
+  --disabled-fg: #333333;
+  --focus: #0b5cad;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+#filter {
+  min-width: 220px;
+  padding: 0.5rem 0.6rem;
+  font-size: 1rem;
+  color: var(--fg);
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+}
+
+#filter:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+caption {
+  padding: 0.5rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--fg);
+}
+
+thead th {
+  border-bottom: 2px solid var(--border);
+  text-align: left;
+  padding: 0;
+}
+
+thead th button {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+thead th button:hover {
+  background: var(--btn-active-bg);
+}
+
+thead th[aria-sort] button {
+  background: var(--btn-active-bg);
+}
+
+td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #b3b3b3;
+  color: var(--fg);
+}
+
+tbody tr:nth-child(even) {
+  background: #f5f5f5;
+}
+
+tbody tr.no-results td {
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pagination button {
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: var(--btn-active-bg);
+}
+
+.pagination button:disabled {
+  color: var(--disabled-fg);
+  background: var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+#page-info {
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+/* Visible focus for keyboard users on interactive elements */
+button:focus,
+input:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+button:focus:not(:focus-visible) {
+  outline: 3px solid var(--focus);
+}

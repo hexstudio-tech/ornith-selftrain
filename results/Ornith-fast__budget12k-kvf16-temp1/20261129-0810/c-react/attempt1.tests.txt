@@ -1,0 +1,11 @@
+Compiling tests.out
+./react.c: In function ‘new_cell’:
+./react.c:47:46: error: unused parameter ‘r’ [-Werror=unused-parameter]
+   47 | static struct cell *new_cell(struct reactor *r, int type)
+      |                              ~~~~~~~~~~~~~~~~^
+./react.c: In function ‘set_cell_value’:
+./react.c:169:26: error: ‘struct cell’ has no member named ‘reactor’
+  169 |     struct reactor *r = c->reactor;
+      |                          ^~
+cc1: all warnings being treated as errors
+make: *** [makefile:37: tests.out] Error 1

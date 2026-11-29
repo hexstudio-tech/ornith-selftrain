@@ -1,0 +1,141 @@
+
+
+Running 7 tests using 1 worker
+
+[1/7] tests/table.spec.js:15:1 › structure and first page
+
+
+
+
+[2/7] tests/table.spec.js:29:1 › pagination
+
+
+
+[3/7] tests/table.spec.js:41:1 › sort by age numeric asc/desc with aria-sort
+
+
+
+  1) tests/table.spec.js:41:1 › sort by age numeric asc/desc with aria-sort ────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('#people thead th').filter({ has: getByRole('button', { name: 'Age', exact: true }) })
+    Expected: "ascending"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#people thead th').filter({ has: getByRole('button', { name: 'Age', exact: true }) }) with timeout 5000ms
+      - waiting for locator('#people thead th').filter({ has: getByRole('button', { name: 'Age', exact: true }) })
+
+
+      46 |   await expectRows(page, asc.slice(0, 10));
+      47 |   await expect(page.locator('#page-info')).toHaveText('Page 1 of 3');
+    > 48 |   await expect(header(page, 'Age')).toHaveAttribute('aria-sort', 'ascending');
+         |                                     ^
+      49 |   for (const n of ['Name', 'City']) expect(['none', null]).toContain(await header(page, n).getAttribute('aria-sort'));
+      50 |   await page.getByRole('button', { name: 'Age', exact: true }).click();
+      51 |   await expectRows(page, [...asc].reverse().slice(0, 10));
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:48:37
+
+    Error Context: ../../test-results/table-sort-by-age-numeric-asc-desc-with-aria-sort/error-context.md
+
+
+[4/7] tests/table.spec.js:55:1 › sort by city is stable, then switch to name
+
+
+
+  2) tests/table.spec.js:55:1 › sort by city is stable, then switch to name ────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('#people thead th').filter({ has: getByRole('button', { name: 'Name', exact: true }) })
+    Expected: "ascending"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#people thead th').filter({ has: getByRole('button', { name: 'Name', exact: true }) }) with timeout 5000ms
+      - waiting for locator('#people thead th').filter({ has: getByRole('button', { name: 'Name', exact: true }) })
+
+
+      60 |   await page.getByRole('button', { name: 'Name', exact: true }).click();
+      61 |   await expectRows(page, [...data].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 10));
+    > 62 |   await expect(header(page, 'Name')).toHaveAttribute('aria-sort', 'ascending');
+         |                                      ^
+      63 |   expect(['none', null]).toContain(await header(page, 'City').getAttribute('aria-sort'));
+      64 | });
+      65 |
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:62:38
+
+    Error Context: ../../test-results/table-sort-by-city-is-stable-then-switch-to-name/error-context.md
+
+
+[5/7] tests/table.spec.js:66:1 › filter by name or city, keeps sort, resets page
+
+
+
+  3) tests/table.spec.js:66:1 › filter by name or city, keeps sort, resets page ────────────────────
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.click: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Age', exact: true })
+
+
+      74 |
+      75 |   await page.getByRole('button', { name: 'Age', exact: true }).click();
+    > 76 |   await page.getByRole('button', { name: 'Age', exact: true }).click();
+         |                                                                ^
+      77 |   await page.locator('#filter').fill('an');
+      78 |   const an = data.filter((p) => p.name.toLowerCase().includes('an') || p.city.toLowerCase().includes('an'))
+      79 |     .sort((a, b) => b.age - a.age);
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:76:64
+
+    Error Context: ../../test-results/table-filter-by-name-or-city-keeps-sort-resets-page/error-context.md
+
+
+[6/7] tests/table.spec.js:84:1 › no results
+
+
+
+
+[7/7] tests/table.spec.js:93:1 › no accessibility violations
+
+
+
+  3 failed
+    tests/table.spec.js:41:1 › sort by age numeric asc/desc with aria-sort ─────────────────────────
+    tests/table.spec.js:55:1 › sort by city is stable, then switch to name ─────────────────────────
+    tests/table.spec.js:66:1 › filter by name or city, keeps sort, resets page ─────────────────────
+  4 passed (32.6s)
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:57] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:02:58] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:04] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:04] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:04] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:04] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:09] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:09] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:09] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:09] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:29] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:29] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:29] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:29] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:29] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 11:03:29] "GET /app.js HTTP/1.1" 200 -

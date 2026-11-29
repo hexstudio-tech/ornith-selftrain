@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1a1a2e;
+  background: #ffffff;
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: #1a1a2e;
+  color: #ffffff;
+}
+
+.site-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.site-name:hover,
+.site-name:focus {
+  text-decoration: underline;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Toggle button: visible on mobile, hidden on desktop via media query */
+#menu-toggle {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #4c516a;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#menu-toggle:hover {
+  background-color: #5a6080;
+}
+
+#menu-toggle:focus {
+  outline: 3px solid #ffd54f;
+  outline-offset: 2px;
+}
+
+/* Navigation list: hidden on mobile until toggled open */
+#primary-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: none;
+  flex-direction: column;
+  min-width: 160px;
+}
+
+#primary-nav.is-open {
+  display: flex;
+}
+
+#primary-nav a {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+#primary-nav a:hover {
+  background-color: #4c516a;
+}
+
+#primary-nav a:focus {
+  outline: 3px solid #ffd54f;
+  outline-offset: -3px;
+}
+
+/* Mobile: stack the toggle and list vertically */
+@media (max-width: 767px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+}
+
+/* Desktop: hide toggle, show links in a single row */
+@media (min-width: 768px) {
+  #menu-toggle {
+    display: none;
+  }
+
+  #primary-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+}
+
+main {
+  padding: 2rem 1.5rem;
+}

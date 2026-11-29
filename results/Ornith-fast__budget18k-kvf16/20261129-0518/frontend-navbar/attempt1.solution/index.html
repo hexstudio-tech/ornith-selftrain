@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Co</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="#home">Acme Co</a>
+    <nav aria-label="Main">
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+      >Menu</button>
+      <ul id="primary-nav" class="primary-nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Welcome to Acme Co</h1>
+    <p>Resize the browser window to see the header switch between the
+       collapsible mobile menu (below 768px) and the horizontal navigation
+       row (768px and wider). Focus the menu button with the Tab key and
+       press Escape to close and return focus to the button.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

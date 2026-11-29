@@ -1,0 +1,143 @@
+FAIL ./alphametics.spec.js (40.589 s)
+  Solve the alphametics puzzle
+    ✕ puzzle with three letters (1 ms)
+    ✕ solution must have unique value for each letter
+    ✕ leading zero solution is invalid (1 ms)
+    ✕ puzzle with four letters
+    ✕ puzzle with six letters (1 ms)
+    ✕ puzzle with seven letters (7 ms)
+    ✕ puzzle with eight letters (481 ms)
+    ✕ puzzle with ten letters (6020 ms)
+    ✕ puzzle with ten letters and 199 addends (33840 ms)
+
+  ● Solve the alphametics puzzle › puzzle with three letters
+
+    There is no solution for this expression
+
+      80 |   }
+      81 |
+    > 82 |   throw new Error('There is no solution for this expression');
+         |         ^
+      83 | };
+      84 |
+
+      at solve (alphametics.js:82:9)
+      at Object.<anonymous> (alphametics.spec.js:11:17)
+
+  ● Solve the alphametics puzzle › solution must have unique value for each letter
+
+    There is no solution for this expression
+
+      80 |   }
+      81 |
+    > 82 |   throw new Error('There is no solution for this expression');
+         |         ^
+      83 | };
+      84 |
+
+      at solve (alphametics.js:82:9)
+      at Object.<anonymous> (alphametics.spec.js:16:17)
+
+  ● Solve the alphametics puzzle › leading zero solution is invalid
+
+    There is no solution for this expression
+
+      80 |   }
+      81 |
+    > 82 |   throw new Error('There is no solution for this expression');
+         |         ^
+      83 | };
+      84 |
+
+      at solve (alphametics.js:82:9)
+      at Object.<anonymous> (alphametics.spec.js:21:17)
+
+  ● Solve the alphametics puzzle › puzzle with four letters
+
+    There is no solution for this expression
+
+      80 |   }
+      81 |
+    > 82 |   throw new Error('There is no solution for this expression');
+         |         ^
+      83 | };
+      84 |
+
+      at solve (alphametics.js:82:9)
+      at Object.<anonymous> (alphametics.spec.js:32:17)
+
+  ● Solve the alphametics puzzle › puzzle with six letters
+
+    There is no solution for this expression
+
+      80 |   }
+      81 |
+    > 82 |   throw new Error('There is no solution for this expression');
+         |         ^
+      83 | };
+      84 |
+
+      at solve (alphametics.js:82:9)
+      at Object.<anonymous> (alphametics.spec.js:45:17)
+
+  ● Solve the alphametics puzzle › puzzle with seven letters
+
+    There is no solution for this expression
+
+      80 |   }
+      81 |
+    > 82 |   throw new Error('There is no solution for this expression');
+         |         ^
+      83 | };
+      84 |
+
+      at solve (alphametics.js:82:9)
+      at Object.<anonymous> (alphametics.spec.js:59:17)
+
+  ● Solve the alphametics puzzle › puzzle with eight letters
+
+    There is no solution for this expression
+
+      80 |   }
+      81 |
+    > 82 |   throw new Error('There is no solution for this expression');
+         |         ^
+      83 | };
+      84 |
+
+      at solve (alphametics.js:82:9)
+      at Object.<anonymous> (alphametics.spec.js:74:17)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters
+
+    There is no solution for this expression
+
+      80 |   }
+      81 |
+    > 82 |   throw new Error('There is no solution for this expression');
+         |         ^
+      83 | };
+      84 |
+
+      at solve (alphametics.js:82:9)
+      at Object.<anonymous> (alphametics.spec.js:91:17)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters and 199 addends
+
+    There is no solution for this expression
+
+      80 |   }
+      81 |
+    > 82 |   throw new Error('There is no solution for this expression');
+         |         ^
+      83 | };
+      84 |
+
+      at solve (alphametics.js:82:9)
+      at Object.<anonymous> (alphametics.spec.js:109:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       9 failed, 9 total
+Snapshots:   0 total
+Time:        40.614 s
+Ran all test suites.

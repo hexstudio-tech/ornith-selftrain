@@ -1,0 +1,18 @@
+Compiling tests.out
+./react.c: In function ‘propagate’:
+./react.c:89:28: error: ISO C forbids conversion of object pointer to function pointer type [-Werror=pedantic]
+   89 |                 new_val = ((compute1)c->compute)(c->in1->value);
+      |                            ^
+./react.c:91:28: error: ISO C forbids conversion of object pointer to function pointer type [-Werror=pedantic]
+   91 |                 new_val = ((compute2)c->compute)(c->in1->value, c->in2->value);
+      |                            ^
+./react.c: In function ‘create_compute1_cell’:
+./react.c:143:16: error: ISO C forbids assignment between function pointer and ‘void *’ [-Werror=pedantic]
+  143 |     c->compute = compute;
+      |                ^
+./react.c: In function ‘create_compute2_cell’:
+./react.c:157:16: error: ISO C forbids assignment between function pointer and ‘void *’ [-Werror=pedantic]
+  157 |     c->compute = compute;
+      |                ^
+cc1: all warnings being treated as errors
+make: *** [makefile:37: tests.out] Error 1

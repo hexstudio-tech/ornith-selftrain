@@ -1,0 +1,208 @@
+error[E0425]: cannot find type `PhantomData` in this scope
+  --> src/lib.rs:53:14
+   |
+53 |     _marker: PhantomData<&'a T>,
+   |              ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 9 + use std::marker::PhantomData;
+   |
+
+error[E0425]: cannot find value `PhantomData` in this scope
+  --> src/lib.rs:93:31
+   |
+93 |         Iter { next, _marker: PhantomData }
+   |                               ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this unit struct
+   |
+ 9 + use std::marker::PhantomData;
+   |
+
+error[E0309]: the parameter type `T` may not live long enough
+   --> src/lib.rs:276:5
+    |
+275 | impl<'a, T> Iterator for Iter<'a, T> {
+    |      -- the parameter type `T` must be valid for the lifetime `'a` as defined here...
+276 |     type Item = &'a T;
+    |     ^^^^^^^^^ ...so that the reference type `&'a T` does not outlive the data it points at
+    |
+help: consider adding an explicit lifetime bound
+    |
+275 | impl<'a, T: 'a> Iterator for Iter<'a, T> {
+    |           ++++
+
+error[E0606]: casting `&Node<T>` as `*mut Node<T>` is invalid
+  --> src/lib.rs:75:77
+   |
+75 |         let curr = self.head.as_deref().map_or(std::ptr::null_mut(), |node| node as *mut Node<T>);
+   |                                                                             ^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+  --> src/lib.rs:92:77
+   |
+92 |         let next = self.head.as_deref().map_or(std::ptr::null_mut(), |node| node as *const Node<T>);
+   |                                                                             ^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+   |
+   = note: expected raw pointer `*mut _`
+              found raw pointer `*const Node<T>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:119:25
+    |
+119 |             Box::as_ptr(boxed)
+    |             ----------- ^^^^^ expected `&Box<_, _>`, found `Box<Node<T>>`
+    |             |
+    |             arguments to this function are incorrect
+    |
+    = note: expected reference `&Box<_, _>`
+                  found struct `Box<Node<T>, std::alloc::Global>`
+note: associated function defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/alloc/src/boxed.rs:1900:11
+help: consider borrowing here
+    |
+119 |             Box::as_ptr(&boxed)
+    |                         +
+
+error[E0308]: mismatched types
+   --> src/lib.rs:119:13
+    |
+119 |             Box::as_ptr(boxed)
+    |             ^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut _`
+               found raw pointer `*const _`
+
+error[E0609]: no field `head` on type `&mut Cursor<'_, T>`
+   --> src/lib.rs:174:22
+    |
+174 |                 self.head = next_node;
+    |                      ^^^^ unknown field
+    |
+    = note: available fields are: `len`, `curr`
+
+error[E0609]: no field `tail` on type `&mut Cursor<'_, T>`
+   --> src/lib.rs:178:22
+    |
+178 |                 self.tail = prev_node;
+    |                      ^^^^ unknown field
+    |
+    = note: available fields are: `len`, `curr`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:184:36
+    |
+184 |                 Some(ref boxed) => Box::as_ptr(boxed),
+    |                                    ^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut Node<T>`
+               found raw pointer `*const Node<T>`
+
+error[E0599]: no method named `insert_between` found for mutable reference `&mut Cursor<'_, T>` in the current scope
+   --> src/lib.rs:196:23
+    |
+196 |         unsafe { self.insert_between(self.curr, element, false) };
+    |                       ^^^^^^^^^^^^^^
+    |
+help: there is a method `insert_before` with a similar name, but with different arguments
+   --> src/lib.rs:199:5
+    |
+199 |     pub fn insert_before(&mut self, element: T) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `insert_between` found for mutable reference `&mut Cursor<'_, T>` in the current scope
+   --> src/lib.rs:201:23
+    |
+201 |         unsafe { self.insert_between(self.curr, element, true) };
+    |                       ^^^^^^^^^^^^^^
+    |
+help: there is a method `insert_before` with a similar name, but with different arguments
+   --> src/lib.rs:199:5
+    |
+199 |     pub fn insert_before(&mut self, element: T) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0609]: no field `curr` on type `&mut LinkedList<T>`
+   --> src/lib.rs:232:18
+    |
+232 |             self.curr = self.tail;
+    |                  ^^^^ unknown field
+    |
+    = note: available fields are: `head`, `tail`, `len`
+
+error[E0614]: type `usize` cannot be dereferenced
+   --> src/lib.rs:233:13
+    |
+233 |             *self.len += 1;
+    |             ^^^^^^^^^ can't be dereferenced
+
+error[E0599]: the method `clone` exists for enum `Option<Box<Node<T>>>`, but its trait bounds were not satisfied
+   --> src/lib.rs:257:42
+    |
+257 |             (*node_ptr).next = successor.clone();
+    |                                          ^^^^^ method cannot be called on `Option<Box<Node<T>>>` due to unsatisfied trait bounds
+    |
+    = note: the following trait bounds were not satisfied:
+            `Box<Node<T>>: Clone`
+            which is required by `Option<Box<Node<T>>>: Clone`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:258:32
+    |
+258 |             (*node_ptr).prev = Some(Box::from_raw(curr));
+    |             ----------------   ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut Node<T>`, found `Option<Box<Node<T>>>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected raw pointer `*mut Node<T>`
+                      found enum `Option<Box<Node<T>>>`
+
+error[E0614]: type `usize` cannot be dereferenced
+   --> src/lib.rs:270:9
+    |
+270 |         *self.len += 1;
+    |         ^^^^^^^^^ can't be dereferenced
+    |
+help: parentheses are required to parse this as an expression
+    |
+244 ~         (if before {
+245 |             // New node goes between `predecessor` and `curr`.
+...
+265 |             }
+266 ~         })
+    |
+
+error[E0609]: no field `curr` on type `&mut LinkedList<T>`
+   --> src/lib.rs:271:14
+    |
+271 |         self.curr = node_ptr;
+    |              ^^^^ unknown field
+    |
+    = note: available fields are: `head`, `tail`, `len`
+
+error[E0606]: casting `&Node<T>` as `*mut Node<T>` is invalid
+   --> src/lib.rs:231:25
+    |
+231 |             self.tail = self.head.as_deref().unwrap() as *mut Node<T>;
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/lib.rs:286:21
+    |
+286 |                     boxed as *mut Node<T> as *const Node<T>
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ types differ in mutability
+    |
+    = note: expected raw pointer `*mut _`
+               found raw pointer `*const Node<T>`
+
+error[E0606]: casting `&Node<T>` as `*mut Node<T>` is invalid
+   --> src/lib.rs:286:21
+    |
+286 |                     boxed as *mut Node<T> as *const Node<T>
+    |                     ^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0308, E0309, E0425, E0599, E0606, E0609, E0614.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `doubly-linked-list` (lib) due to 21 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 21 previous errors

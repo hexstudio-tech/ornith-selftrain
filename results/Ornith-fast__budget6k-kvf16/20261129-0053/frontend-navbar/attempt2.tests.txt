@@ -1,0 +1,71 @@
+
+
+Running 5 tests using 1 worker
+
+[1/5] tests/navbar.spec.js:10:3 › mobile › menu starts closed and toggles
+
+
+
+[2/5] tests/navbar.spec.js:33:3 › mobile › Escape closes the menu and returns focus
+
+
+
+[3/5] tests/navbar.spec.js:43:3 › mobile › no accessibility violations (closed and open)
+
+
+
+[4/5] tests/navbar.spec.js:54:3 › desktop › links in one row, toggle hidden
+
+
+
+  1) tests/navbar.spec.js:54:3 › desktop › links in one row, toggle hidden ─────────────────────────
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#menu-toggle')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('#menu-toggle') with timeout 5000ms
+      - waiting for locator('#menu-toggle')
+        14 × locator resolved to <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+           - unexpected value "visible"
+
+
+      54 |   test('links in one row, toggle hidden', async ({ page }) => {
+      55 |     await page.goto('/index.html');
+    > 56 |     await expect(page.locator('#menu-toggle')).toBeHidden();
+         |                                                ^
+      57 |     await expect(page.locator('header nav[aria-label="Main"]')).toHaveCount(1);
+      58 |     const links = page.locator('#primary-nav a');
+      59 |     await expect(links).toHaveCount(4);
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-navbar/tests/navbar.spec.js:56:48
+
+    Error Context: ../../test-results/navbar-desktop-links-in-one-row-toggle-hidden/error-context.md
+
+
+[5/5] tests/navbar.spec.js:71:3 › desktop › no accessibility violations
+
+
+
+  1 failed
+    tests/navbar.spec.js:54:3 › desktop › links in one row, toggle hidden ──────────────────────────
+  4 passed (6.9s)
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:45] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:45] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:45] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:45] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:46] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:46] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:46] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:46] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:46] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:46] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:46] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:46] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:46] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:52] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:52] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [29/Nov/2026 01:11:52] "GET /app.js HTTP/1.1" 200 -

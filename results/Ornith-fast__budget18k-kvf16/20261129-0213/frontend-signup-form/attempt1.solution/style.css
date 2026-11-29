@@ -1,0 +1,101 @@
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --border: #595959;
+  --focus: #1a56db;
+  --error: #7f1d1d;
+  --success-bg: #ecfdf5;
+  --success-border: #047857;
+  --success-text: #065f46;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 1.5rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 1.25rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+input {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.6rem 0.75rem;
+}
+
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.error {
+  margin: 0;
+  min-height: 1.1em;
+  color: var(--error);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--focus);
+  border: 2px solid transparent;
+  border-radius: 0.375rem;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+button:hover {
+  background: #1445b8;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+#success {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--success-bg);
+  border: 2px solid var(--success-border);
+  border-radius: 0.375rem;
+  color: var(--success-text);
+  font-weight: 600;
+}

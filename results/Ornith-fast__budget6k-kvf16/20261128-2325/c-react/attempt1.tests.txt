@@ -1,0 +1,20 @@
+Compiling tests.out
+./test_react.c:318:test_input_cells_have_value:[42mPASS[00m
+./test_react.c:319:test_input_cells_value_can_be_set:[42mPASS[00m
+./test_react.c:320:test_compute_cells_calculate_initial_value:[42mPASS[00m
+./test_react.c:321:test_compute_cells_take_inputs_in_the_right_order:[42mPASS[00m
+./test_react.c:322:test_compute_cells_update_value_when_dependencies_are_changed:[42mPASS[00m
+./test_react.c:323:test_compute_cells_can_depend_on_other_compute_cells:[42mPASS[00m
+./test_react.c:152:test_compute_cells_fire_callbacks:[41mFAIL[00m: Expected 1 Was 0
+./test_react.c:171:test_callbacks_only_fire_on_change:[41mFAIL[00m: Expected 1 Was 0
+./test_react.c:187:test_callbacks_do_not_report_already_reported_values:[41mFAIL[00m: Expected 3 Was -1
+./test_react.c:209:test_callbacks_can_fire_from_multiple_cells:[41mFAIL[00m: Expected 11 Was -1
+./test_react.c:228:test_callbacks_can_be_added_and_removed:[41mFAIL[00m: Expected 32 Was -1
+./test_react.c:264:test_removing_a_callback_multiple_times_doesnt_interfere_with_other_callbacks:[41mFAIL[00m: Expected 1 Was 0
+./test_react.c:285:test_callbacks_only_called_once_even_if_multiple_dependencies_change:[41mFAIL[00m: Expected 1 Was 0
+./test_react.c:333:test_callbacks_not_called_if_dependencies_change_but_output_value_doesnt_change:[42mPASS[00m
+
+-----------------------
+14 Tests 7 Failures 0 Ignored 
+[41mFAIL[00m
+make: *** [makefile:22: test] Error 7

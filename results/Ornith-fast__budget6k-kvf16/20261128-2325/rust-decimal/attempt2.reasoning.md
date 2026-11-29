@@ -1,0 +1,1 @@
+The errors are simple: `BigInt` doesn't implement `Clone`. I need to add `#[derive(Clone)]` to the `BigInt` struct. Let me just add that derive.

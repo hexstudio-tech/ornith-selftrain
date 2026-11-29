@@ -1,0 +1,152 @@
+FAIL ./alphametics.spec.js
+  Solve the alphametics puzzle
+    ✕ puzzle with three letters (1 ms)
+    ✕ solution must have unique value for each letter
+    ✕ leading zero solution is invalid (1 ms)
+    ✕ puzzle with four letters
+    ✕ puzzle with six letters
+    ✕ puzzle with seven letters
+    ✕ puzzle with eight letters (1 ms)
+    ✕ puzzle with ten letters
+    ✕ puzzle with ten letters and 199 addends
+
+  ● Solve the alphametics puzzle › puzzle with three letters
+
+    Invalid puzzle format
+
+      12 |   const parts = puzzle.split('=');
+      13 |   if (parts.length !== 2) {
+    > 14 |     throw new Error('Invalid puzzle format');
+         |           ^
+      15 |   }
+      16 |
+      17 |   const [left, right] = parts.map(part => part.trim());
+
+      at solve (alphametics.js:14:11)
+      at Object.<anonymous> (alphametics.spec.js:11:17)
+
+  ● Solve the alphametics puzzle › solution must have unique value for each letter
+
+    Invalid puzzle format
+
+      12 |   const parts = puzzle.split('=');
+      13 |   if (parts.length !== 2) {
+    > 14 |     throw new Error('Invalid puzzle format');
+         |           ^
+      15 |   }
+      16 |
+      17 |   const [left, right] = parts.map(part => part.trim());
+
+      at solve (alphametics.js:14:11)
+      at Object.<anonymous> (alphametics.spec.js:16:17)
+
+  ● Solve the alphametics puzzle › leading zero solution is invalid
+
+    Invalid puzzle format
+
+      12 |   const parts = puzzle.split('=');
+      13 |   if (parts.length !== 2) {
+    > 14 |     throw new Error('Invalid puzzle format');
+         |           ^
+      15 |   }
+      16 |
+      17 |   const [left, right] = parts.map(part => part.trim());
+
+      at solve (alphametics.js:14:11)
+      at Object.<anonymous> (alphametics.spec.js:21:17)
+
+  ● Solve the alphametics puzzle › puzzle with four letters
+
+    Invalid puzzle format
+
+      12 |   const parts = puzzle.split('=');
+      13 |   if (parts.length !== 2) {
+    > 14 |     throw new Error('Invalid puzzle format');
+         |           ^
+      15 |   }
+      16 |
+      17 |   const [left, right] = parts.map(part => part.trim());
+
+      at solve (alphametics.js:14:11)
+      at Object.<anonymous> (alphametics.spec.js:32:17)
+
+  ● Solve the alphametics puzzle › puzzle with six letters
+
+    Invalid puzzle format
+
+      12 |   const parts = puzzle.split('=');
+      13 |   if (parts.length !== 2) {
+    > 14 |     throw new Error('Invalid puzzle format');
+         |           ^
+      15 |   }
+      16 |
+      17 |   const [left, right] = parts.map(part => part.trim());
+
+      at solve (alphametics.js:14:11)
+      at Object.<anonymous> (alphametics.spec.js:45:17)
+
+  ● Solve the alphametics puzzle › puzzle with seven letters
+
+    Invalid puzzle format
+
+      12 |   const parts = puzzle.split('=');
+      13 |   if (parts.length !== 2) {
+    > 14 |     throw new Error('Invalid puzzle format');
+         |           ^
+      15 |   }
+      16 |
+      17 |   const [left, right] = parts.map(part => part.trim());
+
+      at solve (alphametics.js:14:11)
+      at Object.<anonymous> (alphametics.spec.js:59:17)
+
+  ● Solve the alphametics puzzle › puzzle with eight letters
+
+    Invalid puzzle format
+
+      12 |   const parts = puzzle.split('=');
+      13 |   if (parts.length !== 2) {
+    > 14 |     throw new Error('Invalid puzzle format');
+         |           ^
+      15 |   }
+      16 |
+      17 |   const [left, right] = parts.map(part => part.trim());
+
+      at solve (alphametics.js:14:11)
+      at Object.<anonymous> (alphametics.spec.js:74:17)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters
+
+    Invalid puzzle format
+
+      12 |   const parts = puzzle.split('=');
+      13 |   if (parts.length !== 2) {
+    > 14 |     throw new Error('Invalid puzzle format');
+         |           ^
+      15 |   }
+      16 |
+      17 |   const [left, right] = parts.map(part => part.trim());
+
+      at solve (alphametics.js:14:11)
+      at Object.<anonymous> (alphametics.spec.js:91:17)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters and 199 addends
+
+    Invalid puzzle format
+
+      12 |   const parts = puzzle.split('=');
+      13 |   if (parts.length !== 2) {
+    > 14 |     throw new Error('Invalid puzzle format');
+         |           ^
+      15 |   }
+      16 |
+      17 |   const [left, right] = parts.map(part => part.trim());
+
+      at solve (alphametics.js:14:11)
+      at Object.<anonymous> (alphametics.spec.js:109:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       9 failed, 9 total
+Snapshots:   0 total
+Time:        0.325 s, estimated 1 s
+Ran all test suites.

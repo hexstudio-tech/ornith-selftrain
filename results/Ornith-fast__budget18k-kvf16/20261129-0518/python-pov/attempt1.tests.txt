@@ -1,0 +1,287 @@
+.....FFFFFFFFF.                                                          [100%]
+=================================== FAILURES ===================================
+_____________ PovTest.test_can_reroot_a_complex_tree_with_cousins ______________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_complex_tree_with_cousins>
+
+    def test_can_reroot_a_complex_tree_with_cousins(self):
+        tree = Tree(
+            "grandparent",
+            [
+                Tree(
+                    "parent",
+                    [
+                        Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                        Tree("sibling-0"),
+                        Tree("sibling-1"),
+                    ],
+                ),
+                Tree("uncle", [Tree("cousin-0"), Tree("cousin-1")]),
+            ],
+        )
+        expected = Tree(
+            "x",
+            [
+                Tree("kid-1"),
+                Tree("kid-0"),
+                Tree(
+                    "parent",
+                    [
+                        Tree("sibling-0"),
+                        Tree("sibling-1"),
+                        Tree(
+                            "grandparent",
+                            [Tree("uncle", [Tree("cousin-0"), Tree("cousin-1")])],
+                        ),
+                    ],
+                ),
+            ],
+        )
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:58: in from_pov
+    return build_tree(self._find(from_node), None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:55: in build_tree
+    new_children.append(build_tree(neighbor, node))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:54: in build_tree
+    if neighbor.label != parent:
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fab269e6f90>, other = 'grandparent'
+
+    def __eq__(self, other):
+>       return self.__dict__() == other.__dict__()
+                                  ^^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute '__dict__'. Did you mean: '__dir__'?
+
+pov.py:19: AttributeError
+________ PovTest.test_can_reroot_a_tree_with_a_parent_and_many_siblings ________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_a_parent_and_many_siblings>
+
+    def test_can_reroot_a_tree_with_a_parent_and_many_siblings(self):
+        tree = Tree("parent", [Tree("a"), Tree("x"), Tree("b"), Tree("c")])
+        expected = Tree("x", [Tree("parent", [Tree("a"), Tree("b"), Tree("c")])])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:58: in from_pov
+    return build_tree(self._find(from_node), None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:55: in build_tree
+    new_children.append(build_tree(neighbor, node))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:54: in build_tree
+    if neighbor.label != parent:
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fab26772b70>, other = 'a'
+
+    def __eq__(self, other):
+>       return self.__dict__() == other.__dict__()
+                                  ^^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute '__dict__'. Did you mean: '__dir__'?
+
+pov.py:19: AttributeError
+_________ PovTest.test_can_reroot_a_tree_with_a_parent_and_one_sibling _________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_a_parent_and_one_sibling>
+
+    def test_can_reroot_a_tree_with_a_parent_and_one_sibling(self):
+        tree = Tree("parent", [Tree("x"), Tree("sibling")])
+        expected = Tree("x", [Tree("parent", [Tree("sibling")])])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:58: in from_pov
+    return build_tree(self._find(from_node), None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:55: in build_tree
+    new_children.append(build_tree(neighbor, node))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:54: in build_tree
+    if neighbor.label != parent:
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fab267732f0>, other = 'x'
+
+    def __eq__(self, other):
+>       return self.__dict__() == other.__dict__()
+                                  ^^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute '__dict__'. Did you mean: '__dir__'?
+
+pov.py:19: AttributeError
+______ PovTest.test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree ______
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree>
+
+    def test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree(self):
+        tree = Tree(
+            "level-0",
+            [Tree("level-1", [Tree("level-2", [Tree("level-3", [Tree("x")])])])],
+        )
+        expected = Tree(
+            "x",
+            [Tree("level-3", [Tree("level-2", [Tree("level-1", [Tree("level-0")])])])],
+        )
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:58: in from_pov
+    return build_tree(self._find(from_node), None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:55: in build_tree
+    new_children.append(build_tree(neighbor, node))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:54: in build_tree
+    if neighbor.label != parent:
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fab26773950>, other = 'level-2'
+
+    def __eq__(self, other):
+>       return self.__dict__() == other.__dict__()
+                                  ^^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute '__dict__'. Did you mean: '__dir__'?
+
+pov.py:19: AttributeError
+______________ PovTest.test_errors_if_destination_does_not_exist _______________
+
+self = <pov_test.PovTest testMethod=test_errors_if_destination_does_not_exist>
+
+    def test_errors_if_destination_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.path_to("x", "nonexistent")
+        self.assertEqual(type(err.exception), ValueError)
+    
+>       self.assertEqual(err.exception.args[0], "No path found")
+E       AssertionError: 'No path from the start node to the end node' != 'No path found'
+E       - No path from the start node to the end node
+E       + No path found
+
+pov_test.py:154: AssertionError
+_________________ PovTest.test_errors_if_source_does_not_exist _________________
+
+self = <pov_test.PovTest testMethod=test_errors_if_source_does_not_exist>
+
+    def test_errors_if_source_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.path_to("nonexistent", "x")
+        self.assertEqual(type(err.exception), ValueError)
+    
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'No path from the start node to the end node' != 'Tree could not be reoriented'
+E       - No path from the start node to the end node
+E       + Tree could not be reoriented
+
+pov_test.py:169: AssertionError
+_________ PovTest.test_errors_if_target_does_not_exist_in_a_large_tree _________
+
+self = <pov_test.PovTest testMethod=test_errors_if_target_does_not_exist_in_a_large_tree>
+
+    def test_errors_if_target_does_not_exist_in_a_large_tree(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.from_pov("nonexistent")
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'Tree cannot be reoriented from this node' != 'Tree could not be reoriented'
+E       - Tree cannot be reoriented from this node
+E       + Tree could not be reoriented
+
+pov_test.py:98: AssertionError
+_______ PovTest.test_errors_if_target_does_not_exist_in_a_singleton_tree _______
+
+self = <pov_test.PovTest testMethod=test_errors_if_target_does_not_exist_in_a_singleton_tree>
+
+    def test_errors_if_target_does_not_exist_in_a_singleton_tree(self):
+        tree = Tree("x")
+        with self.assertRaises(ValueError) as err:
+            tree.from_pov("nonexistent")
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'Tree cannot be reoriented from this node' != 'Tree could not be reoriented'
+E       - Tree cannot be reoriented from this node
+E       + Tree could not be reoriented
+
+pov_test.py:84: AssertionError
+__ PovTest.test_moves_children_of_the_new_root_to_same_level_as_former_parent __
+
+self = <pov_test.PovTest testMethod=test_moves_children_of_the_new_root_to_same_level_as_former_parent>
+
+    def test_moves_children_of_the_new_root_to_same_level_as_former_parent(self):
+        tree = Tree("parent", [Tree("x", [Tree("kid-0"), Tree("kid-1")])])
+        expected = Tree("x", [Tree("kid-0"), Tree("kid-1"), Tree("parent")])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:58: in from_pov
+    return build_tree(self._find(from_node), None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:55: in build_tree
+    new_children.append(build_tree(neighbor, node))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:54: in build_tree
+    if neighbor.label != parent:
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fab267c15b0>, other = 'x'
+
+    def __eq__(self, other):
+>       return self.__dict__() == other.__dict__()
+                                  ^^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute '__dict__'. Did you mean: '__dir__'?
+
+pov.py:19: AttributeError
+=========================== short test summary info ============================
+FAILED pov_test.py::PovTest::test_can_reroot_a_complex_tree_with_cousins - At...
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_a_parent_and_many_siblings
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_a_parent_and_one_sibling
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree
+FAILED pov_test.py::PovTest::test_errors_if_destination_does_not_exist - Asse...
+FAILED pov_test.py::PovTest::test_errors_if_source_does_not_exist - Assertion...
+FAILED pov_test.py::PovTest::test_errors_if_target_does_not_exist_in_a_large_tree
+FAILED pov_test.py::PovTest::test_errors_if_target_does_not_exist_in_a_singleton_tree
+FAILED pov_test.py::PovTest::test_moves_children_of_the_new_root_to_same_level_as_former_parent
+9 failed, 6 passed in 0.04s
