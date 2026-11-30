@@ -1,0 +1,160 @@
+FAIL ./ocr-numbers.spec.js
+  ocr
+    ✓ recognizes zero (1 ms)
+    ✓ recognizes one
+    ✕ recognizes two (1 ms)
+    ✕ recognizes three (1 ms)
+    ✓ recognizes four
+    ✕ recognizes five
+    ✕ recognizes six
+    ✓ recognizes seven
+    ✕ recognizes eight
+    ✕ recognizes nine (4 ms)
+    ✓ recognizes ten (1 ms)
+    ✓ identifies garble
+    ✓ converts 110101100
+    ✓ identifies garble mixed in
+    ✕ converts 1234567890 (1 ms)
+    ✕ converts 123 456 789
+
+  ● ocr › recognizes two
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "2"
+    Received: "?"
+
+      35 |         '   '
+      36 |       ),
+    > 37 |     ).toBe('2');
+         |       ^
+      38 |   });
+      39 |
+      40 |   test('recognizes three', () => {
+
+      at Object.toBe (ocr-numbers.spec.js:37:7)
+
+  ● ocr › recognizes three
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "3"
+    Received: "?"
+
+      47 |         '   '
+      48 |       ),
+    > 49 |     ).toBe('3');
+         |       ^
+      50 |   });
+      51 |
+      52 |   test('recognizes four', () => {
+
+      at Object.toBe (ocr-numbers.spec.js:49:7)
+
+  ● ocr › recognizes five
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "5"
+    Received: "?"
+
+      71 |         '   '
+      72 |       ),
+    > 73 |     ).toBe('5');
+         |       ^
+      74 |   });
+      75 |
+      76 |   test('recognizes six', () => {
+
+      at Object.toBe (ocr-numbers.spec.js:73:7)
+
+  ● ocr › recognizes six
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "6"
+    Received: "?"
+
+      83 |         '   '
+      84 |       ),
+    > 85 |     ).toBe('6');
+         |       ^
+      86 |   });
+      87 |
+      88 |   test('recognizes seven', () => {
+
+      at Object.toBe (ocr-numbers.spec.js:85:7)
+
+  ● ocr › recognizes eight
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "8"
+    Received: "?"
+
+      107 |         '   '
+      108 |       ),
+    > 109 |     ).toBe('8');
+          |       ^
+      110 |   });
+      111 |
+      112 |   test('recognizes nine', () => {
+
+      at Object.toBe (ocr-numbers.spec.js:109:7)
+
+  ● ocr › recognizes nine
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "9"
+    Received: "?"
+
+      119 |         '   '
+      120 |       ),
+    > 121 |     ).toBe('9');
+          |       ^
+      122 |   });
+      123 |
+      124 |   test('recognizes ten', () => {
+
+      at Object.toBe (ocr-numbers.spec.js:121:7)
+
+  ● ocr › converts 1234567890
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "1234567890"
+    Received: "1??4??7??0"
+
+      179 |         '                              '
+      180 |       ),
+    > 181 |     ).toBe('1234567890');
+          |       ^
+      182 |   });
+      183 |
+      184 |   test('converts 123 456 789', () => {
+
+      at Object.toBe (ocr-numbers.spec.js:181:7)
+
+  ● ocr › converts 123 456 789
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "123,456,789"
+    Received: "1??,4??,7??"
+
+      199 |         '         '
+      200 |       ),
+    > 201 |     ).toBe('123,456,789');
+          |       ^
+      202 |   });
+      203 | });
+      204 |
+
+      at Object.toBe (ocr-numbers.spec.js:201:7)
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 8 passed, 16 total
+Snapshots:   0 total
+Time:        0.267 s, estimated 1 s
+Ran all test suites.

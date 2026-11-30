@@ -1,0 +1,1 @@
+The test wants `remove_callback` to not raise if the callback isn't in the list. Let me fix that.

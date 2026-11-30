@@ -1,0 +1,39 @@
+.............F                                                           [100%]
+=================================== FAILURES ===================================
+_ ReactTest.test_removing_a_callback_multiple_times_doesn_t_interfere_with_other_callbacks _
+
+self = <react_test.ReactTest testMethod=test_removing_a_callback_multiple_times_doesn_t_interfere_with_other_callbacks>
+
+    def test_removing_a_callback_multiple_times_doesn_t_interfere_with_other_callbacks(
+        self,
+    ):
+        input = InputCell(1)
+        output = ComputeCell(
+            [
+                input,
+            ],
+            lambda inputs: inputs[0] + 1,
+        )
+        cb1_observer = []
+        cb2_observer = []
+        callback1 = self.callback_factory(cb1_observer)
+        callback2 = self.callback_factory(cb2_observer)
+        output.add_callback(callback1)
+        output.add_callback(callback2)
+        output.remove_callback(callback1)
+>       output.remove_callback(callback1)
+
+react_test.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <react.ComputeCell object at 0x7fc4c446ce10>
+callback = functools.partial(<function ReactTest.callback_factory.<locals>.callback at 0x7fc4c4467ed0>, [])
+
+    def remove_callback(self, callback):
+>       self._callbacks.remove(callback)
+E       ValueError: list.remove(x): x not in list
+
+react.py:13: ValueError
+=========================== short test summary info ============================
+FAILED react_test.py::ReactTest::test_removing_a_callback_multiple_times_doesn_t_interfere_with_other_callbacks
+1 failed, 13 passed in 0.02s

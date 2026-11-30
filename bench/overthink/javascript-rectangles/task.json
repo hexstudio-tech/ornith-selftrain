@@ -1,0 +1,14 @@
+{
+  "id": "javascript-rectangles",
+  "category": "javascript",
+  "language": "javascript",
+  "source": "Aider Polyglot benchmark (Exercism)",
+  "source_url": "https://github.com/Aider-AI/polyglot-benchmark/tree/main/javascript/exercises/practice/rectangles",
+  "license": "MIT",
+  "solution_files": [
+    "rectangles.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

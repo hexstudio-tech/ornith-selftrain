@@ -1,0 +1,9 @@
+{
+  "id": "reasoning-math-counting-and-probability-015",
+  "category": "reasoning",
+  "language": "math",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 5, row 15",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 8788
+}

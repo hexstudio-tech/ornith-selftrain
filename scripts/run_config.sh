@@ -25,5 +25,15 @@ for _ in $(seq 300); do  # model load from SSD can take a few minutes
   sleep 2
 done
 
+if [ "${RUN:-bench}" = probe ]; then  # phase 3, stage A: cheap prompt-only probe + perplexity, no generation
+  # extra flags here must be common ones (-ncmoe, -ctk, --control-vector*): they go to llama-perplexity too
+  python3 -u scripts/phase3_probe.py --base-url "http://127.0.0.1:$PORT" --label "$LABEL"
+  kill $PID; wait $PID 2>/dev/null || true
+  "$(dirname "$SERVER")/llama-perplexity" -m "$MODEL" -ngl 99 -ncmoe 36 -fa on -t 6 -c 2048 --chunks 8 \
+    -f results/phase3/ppl.txt "$@" >"results/phase3/probe/$LABEL.ppl.log" 2>&1
+  grep "Final estimate" "results/phase3/probe/$LABEL.ppl.log"
+  exit
+fi
 python3 -u bench/run.py --base-url "http://127.0.0.1:$PORT/v1" --model "Ornith-fast__$LABEL" \
-  --server-note "fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20) + overrides: ${*:-none}"
+  --tasks-dir "${TASKS_DIR:-bench/tasks}" \
+  --server-note "fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: ${*:-none}"

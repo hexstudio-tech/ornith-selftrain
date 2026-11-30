@@ -32,8 +32,8 @@ path/to/file.ext
 Only the editable files listed above are used; do not add new files or new dependencies unless the task says so."""
 
 
-def load_tasks(selected):
-    tasks = [json.loads(p.read_text()) | {"dir": p.parent} for p in sorted((BENCH / "tasks").glob("*/task.json"))]
+def load_tasks(selected, tasks_dir=BENCH / "tasks"):
+    tasks = [json.loads(p.read_text()) | {"dir": p.parent} for p in sorted(Path(tasks_dir).glob("*/task.json"))]
     return [t for t in tasks if not selected or t["id"] in selected]
 
 
@@ -208,6 +208,7 @@ def main():
     ap.add_argument("--base-url", default="http://127.0.0.1:8002/v1")
     ap.add_argument("--model", default="Ornith-1.5-35B-A3B-fast")
     ap.add_argument("--tasks", default="", help="comma-separated task ids")
+    ap.add_argument("--tasks-dir", default=str(BENCH / "tasks"), help="folder of tasks (e.g. bench/overthink)")
     ap.add_argument("--attempts", type=int, default=2)
     ap.add_argument("--max-tokens", type=int, default=24000)
     ap.add_argument("--request-timeout", type=int, default=2400)
@@ -216,7 +217,7 @@ def main():
     ap.add_argument("--resume", default="", help="results dir of an interrupted run to continue")
     ap.add_argument("--redo", default="", help="with --resume: comma-separated task ids to run again")
     args = ap.parse_args()
-    tasks = load_tasks(set(filter(None, args.tasks.split(","))))
+    tasks = load_tasks(set(filter(None, args.tasks.split(","))), args.tasks_dir)
     if args.check_tasks:
         raise SystemExit(0 if check_tasks(tasks) else 1)
     urllib.request.urlopen(f"{args.base_url}/models", timeout=10)  # fail fast if the endpoint is down

@@ -85,6 +85,11 @@ run 1,6 volte più veloci. Il pass@2 passa da 11 a 12, entro il rumore (due run 
 temperatura 1.0 è nettamente peggio di 0.6; un budget di 18k non aiuta; un budget di 6k dà quasi gli stessi risultati,
 ancora ~40% più veloce. Consigliato: KV f16, temp 0.6, budget 12k (o 6k per la velocità).
 
+**Fase 3, in corso** ([docs/PHASE3.it.md](docs/PHASE3.it.md)): una direzione "consegna invece di ricontrollare"
+trovata nelle attivazioni del modello e aggiunta a runtime con `--control-vector`. Su un dev set di 21 problemi
+accorcia il ragionamento del 40% e porta gli interventi del budget dal 44% al 14%; sono in corso le run del benchmark e
+la ripetizione con il controllo casuale.
+
 Risposte grezze, ragionamenti, output dei test e file finali di ogni tentativo sono in [`results/`](results/).
 
 ## Configurazione consigliata (risultato della fase 2)

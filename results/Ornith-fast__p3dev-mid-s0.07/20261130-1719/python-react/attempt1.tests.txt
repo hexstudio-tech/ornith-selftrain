@@ -1,0 +1,164 @@
+FFFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+_______________ ReactTest.test_an_input_cell_s_value_can_be_set ________________
+
+self = <react_test.ReactTest testMethod=test_an_input_cell_s_value_can_be_set>
+
+    def test_an_input_cell_s_value_can_be_set(self):
+>       input = InputCell(4)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:20: TypeError
+______________ ReactTest.test_callback_cells_only_fire_on_change _______________
+
+self = <react_test.ReactTest testMethod=test_callback_cells_only_fire_on_change>
+
+    def test_callback_cells_only_fire_on_change(self):
+>       input = InputCell(1)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:97: TypeError
+______________ ReactTest.test_callbacks_can_be_added_and_removed _______________
+
+self = <react_test.ReactTest testMethod=test_callbacks_can_be_added_and_removed>
+
+    def test_callbacks_can_be_added_and_removed(self):
+>       input = InputCell(11)
+                ^^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:148: TypeError
+____________ ReactTest.test_callbacks_can_fire_from_multiple_cells _____________
+
+self = <react_test.ReactTest testMethod=test_callbacks_can_fire_from_multiple_cells>
+
+    def test_callbacks_can_fire_from_multiple_cells(self):
+>       input = InputCell(1)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:124: TypeError
+________ ReactTest.test_callbacks_do_not_report_already_reported_values ________
+
+self = <react_test.ReactTest testMethod=test_callbacks_do_not_report_already_reported_values>
+
+    def test_callbacks_do_not_report_already_reported_values(self):
+>       input = InputCell(1)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:108: TypeError
+_ ReactTest.test_callbacks_should_not_be_called_if_dependencies_change_but_output_value_doesn_t_change _
+
+self = <react_test.ReactTest testMethod=test_callbacks_should_not_be_called_if_dependencies_change_but_output_value_doesn_t_change>
+
+    def test_callbacks_should_not_be_called_if_dependencies_change_but_output_value_doesn_t_change(
+        self,
+    ):
+>       input = InputCell(1)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:234: TypeError
+_ ReactTest.test_callbacks_should_only_be_called_once_even_if_multiple_dependencies_change _
+
+self = <react_test.ReactTest testMethod=test_callbacks_should_only_be_called_once_even_if_multiple_dependencies_change>
+
+    def test_callbacks_should_only_be_called_once_even_if_multiple_dependencies_change(
+        self,
+    ):
+>       input = InputCell(1)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:199: TypeError
+_____________ ReactTest.test_compute_cells_calculate_initial_value _____________
+
+self = <react_test.ReactTest testMethod=test_compute_cells_calculate_initial_value>
+
+    def test_compute_cells_calculate_initial_value(self):
+>       input = InputCell(1)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:25: TypeError
+________ ReactTest.test_compute_cells_can_depend_on_other_compute_cells ________
+
+self = <react_test.ReactTest testMethod=test_compute_cells_can_depend_on_other_compute_cells>
+
+    def test_compute_cells_can_depend_on_other_compute_cells(self):
+>       input = InputCell(1)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:58: TypeError
+_________________ ReactTest.test_compute_cells_fire_callbacks __________________
+
+self = <react_test.ReactTest testMethod=test_compute_cells_fire_callbacks>
+
+    def test_compute_cells_fire_callbacks(self):
+>       input = InputCell(1)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:83: TypeError
+_________ ReactTest.test_compute_cells_take_inputs_in_the_right_order __________
+
+self = <react_test.ReactTest testMethod=test_compute_cells_take_inputs_in_the_right_order>
+
+    def test_compute_cells_take_inputs_in_the_right_order(self):
+>       one = InputCell(1)
+              ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:35: TypeError
+___ ReactTest.test_compute_cells_update_value_when_dependencies_are_changed ____
+
+self = <react_test.ReactTest testMethod=test_compute_cells_update_value_when_dependencies_are_changed>
+
+    def test_compute_cells_update_value_when_dependencies_are_changed(self):
+>       input = InputCell(1)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:47: TypeError
+___________________ ReactTest.test_input_cells_have_a_value ____________________
+
+self = <react_test.ReactTest testMethod=test_input_cells_have_a_value>
+
+    def test_input_cells_have_a_value(self):
+>       input = InputCell(10)
+                ^^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:16: TypeError
+_ ReactTest.test_removing_a_callback_multiple_times_doesn_t_interfere_with_other_callbacks _
+
+self = <react_test.ReactTest testMethod=test_removing_a_callback_multiple_times_doesn_t_interfere_with_other_callbacks>
+
+    def test_removing_a_callback_multiple_times_doesn_t_interfere_with_other_callbacks(
+        self,
+    ):
+>       input = InputCell(1)
+                ^^^^^^^^^^^^
+E       TypeError: InputCell.__init__() missing 1 required positional argument: 'initial_value'
+
+react_test.py:176: TypeError
+=========================== short test summary info ============================
+FAILED react_test.py::ReactTest::test_an_input_cell_s_value_can_be_set - Type...
+FAILED react_test.py::ReactTest::test_callback_cells_only_fire_on_change - Ty...
+FAILED react_test.py::ReactTest::test_callbacks_can_be_added_and_removed - Ty...
+FAILED react_test.py::ReactTest::test_callbacks_can_fire_from_multiple_cells
+FAILED react_test.py::ReactTest::test_callbacks_do_not_report_already_reported_values
+FAILED react_test.py::ReactTest::test_callbacks_should_not_be_called_if_dependencies_change_but_output_value_doesn_t_change
+FAILED react_test.py::ReactTest::test_callbacks_should_only_be_called_once_even_if_multiple_dependencies_change
+FAILED react_test.py::ReactTest::test_compute_cells_calculate_initial_value
+FAILED react_test.py::ReactTest::test_compute_cells_can_depend_on_other_compute_cells
+FAILED react_test.py::ReactTest::test_compute_cells_fire_callbacks - TypeErro...
+FAILED react_test.py::ReactTest::test_compute_cells_take_inputs_in_the_right_order
+FAILED react_test.py::ReactTest::test_compute_cells_update_value_when_dependencies_are_changed
+FAILED react_test.py::ReactTest::test_input_cells_have_a_value - TypeError: I...
+FAILED react_test.py::ReactTest::test_removing_a_callback_multiple_times_doesn_t_interfere_with_other_callbacks
+14 failed in 0.04s

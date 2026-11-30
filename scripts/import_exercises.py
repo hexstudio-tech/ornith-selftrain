@@ -2,6 +2,7 @@
 """Import the chosen Exercism exercises into bench/tasks/ (reproducible provenance).
 
 Usage: python3 scripts/import_exercises.py <polyglot-benchmark checkout> <exercism/c checkout>
+       python3 scripts/import_exercises.py <polyglot-benchmark checkout> - --dev   # phase-3 dev set -> bench/overthink/
 Sources: https://github.com/Aider-AI/polyglot-benchmark and https://github.com/exercism/c (MIT).
 Like Aider's benchmark, skipped tests are un-skipped so every test counts.
 """
@@ -19,6 +20,11 @@ PICKS = [  # (language, exercise, repo key)
     ("javascript", "alphametics", "polyglot"), ("javascript", "zipper", "polyglot"),
     ("rust", "decimal", "polyglot"), ("rust", "doubly-linked-list", "polyglot"),
     ("c", "react", "c"), ("c", "wordy", "c"),
+]
+DEV_PICKS = [  # phase 3 dev set: never in the benchmark, never used to tune on the benchmark
+    ("python", "bowling", "polyglot"), ("python", "book-store", "polyglot"), ("python", "two-bucket", "polyglot"),
+    ("python", "react", "polyglot"), ("javascript", "poker", "polyglot"), ("javascript", "ocr-numbers", "polyglot"),
+    ("javascript", "rectangles", "polyglot"), ("javascript", "word-search", "polyglot"),
 ]
 TEST_CMD = {
     "python": "python3 -m pytest -q",
@@ -44,12 +50,13 @@ def unskip(path: Path, lang: str):
     path.write_text(text)
 
 
-def main(polyglot, c_repo):
+def main(polyglot, c_repo, dev=False):
     repos = {"polyglot": Path(polyglot), "c": Path(c_repo)}
-    for lang, name, repo in PICKS:
+    tasks_dir = ROOT / "bench" / "overthink" if dev else TASKS
+    for lang, name, repo in (DEV_PICKS if dev else PICKS):
         src = src_dir(lang, name, repos)
         meta = json.loads((src / ".meta" / "config.json").read_text())["files"]
-        dst = TASKS / f"{lang}-{name}"
+        dst = tasks_dir / f"{lang}-{name}"
         shutil.rmtree(dst, ignore_errors=True)
         ws = dst / "workspace"
         shutil.copytree(src, ws, ignore=lambda d, names: [n for n in names if d == str(src) and n in SKIP])
@@ -89,4 +96,4 @@ def main(polyglot, c_repo):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:3], dev="--dev" in sys.argv)

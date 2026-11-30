@@ -1,0 +1,9 @@
+{
+  "id": "reasoning-math-number-theory-001",
+  "category": "reasoning",
+  "language": "math",
+  "source": "MATH (Hendrycks et al.), train split, number_theory, Level 5, row 1",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 105
+}

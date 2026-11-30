@@ -1,0 +1,1 @@
+The tests expect a tuple return `(moves, goalBucket, otherBucket)`, not a dict. Let me fix the return statements.

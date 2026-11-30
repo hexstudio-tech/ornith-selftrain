@@ -1,0 +1,14 @@
+{
+  "id": "python-react",
+  "category": "python",
+  "language": "python",
+  "source": "Aider Polyglot benchmark (Exercism)",
+  "source_url": "https://github.com/Aider-AI/polyglot-benchmark/tree/main/python/exercises/practice/react",
+  "license": "MIT",
+  "solution_files": [
+    "react.py"
+  ],
+  "context_files": [],
+  "test_cmd": "python3 -m pytest -q",
+  "timeout": 300
+}

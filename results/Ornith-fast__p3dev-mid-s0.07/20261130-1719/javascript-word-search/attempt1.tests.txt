@@ -1,0 +1,365 @@
+FAIL ./word-search.spec.js
+  single line grids
+    ✕ Should accept an initial game grid
+    ✕ can accept a target search word
+    ✕ should locate a word written left to right
+    ✕ can locate a left to right word in a different position
+    ✕ can locate a different left to right word
+    ✕ can locate that different left to right word in a different position
+  multi line grids
+    ✕ can locate a left to right word in a two line grid
+    ✕ can locate a left to right word in a different position in a two line grid
+    ✕ can locate a left to right word in a three line grid
+    ✕ can locate a left to right word in a ten line grid
+    ✕ can locate a left to right word in a different position in a ten line grid
+    ✕ can locate a different left to right word in a ten line grid
+  can find multiple words
+    ✕ can find two words written left to right
+  different directions
+    ✕ should locate a single word written right to left (1 ms)
+    ✕ should locate multiple words written in different horizontal directions
+  vertical directions
+    ✕ should locate words written top to bottom
+    ✕ should locate words written bottom to top
+    ✕ should locate words written top left to bottom right
+    ✕ should locate words written bottom right to top left (1 ms)
+    ✕ should locate words written bottom left to top right
+    ✕ should locate words written top right to bottom left
+    word doesn't exist
+      ✕ should fail to locate a word that is not in the puzzle
+
+  ● single line grids › Should accept an initial game grid
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:6:24)
+
+  ● single line grids › can accept a target search word
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:13:24)
+
+  ● single line grids › should locate a word written left to right
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:26:24)
+
+  ● single line grids › can locate a left to right word in a different position
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:39:24)
+
+  ● single line grids › can locate a different left to right word
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:52:24)
+
+  ● single line grids › can locate that different left to right word in a different position
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:64:24)
+
+  ● multi line grids › can locate a left to right word in a two line grid
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:81:24)
+
+  ● multi line grids › can locate a left to right word in a different position in a two line grid
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:93:24)
+
+  ● multi line grids › can locate a left to right word in a three line grid
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:105:24)
+
+  ● multi line grids › can locate a left to right word in a ten line grid
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:130:24)
+
+  ● multi line grids › can locate a left to right word in a different position in a ten line grid
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:155:24)
+
+  ● multi line grids › can locate a different left to right word in a ten line grid
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:178:24)
+
+  ● can find multiple words › can find two words written left to right
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:209:24)
+
+  ● different directions › should locate a single word written right to left
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:224:24)
+
+  ● different directions › should locate multiple words written in different horizontal directions
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:251:24)
+
+  ● vertical directions › should locate words written top to bottom
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:285:24)
+
+  ● vertical directions › should locate words written bottom to top
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:322:24)
+
+  ● vertical directions › should locate words written top left to bottom right
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:363:24)
+
+  ● vertical directions › should locate words written bottom right to top left
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:409:24)
+
+  ● vertical directions › should locate words written bottom left to top right
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:466:24)
+
+  ● vertical directions › should locate words written top right to bottom left
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:528:24)
+
+  ● vertical directions › word doesn't exist › should fail to locate a word that is not in the puzzle
+
+    TypeError: grid.split is not a function
+
+       6 | class WordSearch {
+       7 |   constructor(grid) {
+    >  8 |     this.grid = grid.split('\n').map(line => line.split(''));
+         |                      ^
+       9 |     this.rows = this.grid.length;
+      10 |     this.cols = this.grid[0].length;
+      11 |   }
+
+      at new split (word-search.js:8:22)
+      at Object.<anonymous> (word-search.spec.js:562:26)
+
+Test Suites: 1 failed, 1 total
+Tests:       22 failed, 22 total
+Snapshots:   0 total
+Time:        0.27 s, estimated 1 s
+Ran all test suites.

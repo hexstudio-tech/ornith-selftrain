@@ -101,8 +101,12 @@ In short, three steps from most reversible to most invasive:
    weights, then re-quantize to Q4_K_M with the same imatrix.
 3. **More targeted edits** (single experts or heads), only if the first two show a clear signal.
 
-**Criterion to move on:** fewer truncations than phase 2, **with no** drop in pass@2 and no regressions on the
-reasoning tasks.
+**Criterion to move on** (revised: phase 2 already has ~0 truncations): fewer **budget hits** (attempts in which
+the 12k budget had to close the reasoning) than phase 2, **with no** drop in pass@2 and no regressions on the
+reasoning tasks, and a random vector of the same norm must not give the same effect.
+
+**Status: in progress.** Step 1 is done as a "deliver" direction added with a positive scale (same idea, opposite
+sign). Lab notebook: [`PHASE3.md`](PHASE3.md).
 
 ---
 

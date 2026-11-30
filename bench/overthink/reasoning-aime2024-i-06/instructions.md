@@ -1,0 +1,3 @@
+Consider the paths of length $16$ that follow the lines from the lower left corner to the upper right corner on an $8\times 8$ grid. Find the number of such paths that change direction exactly four times, as in the examples shown below.
+
+The answer is an integer between 0 and 999.

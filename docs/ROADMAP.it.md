@@ -101,8 +101,12 @@ In breve, tre gradini dal più reversibile al più invasivo:
    riquantizza in Q4_K_M con la stessa imatrix.
 3. **Modifiche più mirate** (singoli esperti o teste), solo se le prime due mostrano un segnale chiaro.
 
-**Criterio per passare oltre:** meno troncamenti rispetto alla fase 2 **senza** calo di pass@2 e senza regressioni sui
-task di ragionamento.
+**Criterio per passare oltre** (rivisto: la fase 2 ha già ~0 troncamenti): meno **interventi del budget** (tentativi
+in cui il budget di 12k ha dovuto chiudere il ragionamento) rispetto alla fase 2, **senza** calo di pass@2 e senza
+regressioni sui task di ragionamento; inoltre un vettore casuale della stessa norma non deve dare lo stesso effetto.
+
+**Stato: in corso.** Il gradino 1 è fatto con una direzione "consegna" aggiunta con scala positiva (stessa idea, segno
+opposto). Diario: [`PHASE3.it.md`](PHASE3.it.md).
 
 ---
 

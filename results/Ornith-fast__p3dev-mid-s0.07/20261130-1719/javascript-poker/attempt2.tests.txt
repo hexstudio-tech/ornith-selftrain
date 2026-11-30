@@ -1,0 +1,216 @@
+FAIL ./poker.spec.js
+  Poker
+    ✓ single hand always wins (1 ms)
+    ✓ highest card out of all hands wins (1 ms)
+    ✓ a tie has multiple winners
+    ✓ multiple hands with the same high cards, tie compares next highest ranked, down to last card
+    ✓ one pair beats high card
+    ✓ highest pair wins (1 ms)
+    ✕ two pairs beats one pair
+    ✕ both hands have two pairs, highest ranked pair wins (1 ms)
+    ✕ both hands have two pairs, with the same highest ranked pair, tie goes to low pair
+    ✕ both hands have two identically ranked pairs, tie goes to remaining card (kicker)
+    ✕ three of a kind beats two pair (1 ms)
+    ✕ both hands have three of a kind, tie goes to highest ranked triplet
+    ✕ with multiple decks, two players can have same three of a kind, ties go to highest remaining cards
+    ✕ a straight beats three of a kind
+    ✕ aces can end a straight (10 J Q K A)
+    ✕ aces can start a straight (A 2 3 4 5)
+    ✓ both hands with a straight, tie goes to highest ranked card
+    ✓ even though an ace is usually high, a 5-high straight is the lowest-scoring straight
+    ✓ flush beats a straight
+    ✓ both hands have a flush, tie goes to high card, down to the last one if necessary (1 ms)
+    ✓ full house beats a flush
+    ✓ both hands have a full house, tie goes to highest-ranked triplet
+    ✓ with multiple decks, both hands have a full house with the same triplet, tie goes to the pair
+    ✓ four of a kind beats a full house
+    ✓ both hands have four of a kind, tie goes to high quad
+    ✓ with multiple decks, both hands with identical four of a kind, tie determined by kicker
+    ✓ straight flush beats four of a kind (1 ms)
+    ✓ both hands have straight flush, tie goes to highest-ranked card
+
+  ● Poker › two pairs beats one pair
+
+    TypeError: Cannot read properties of undefined (reading 'rank')
+
+      92 |   } else if (counts[0] === 2 && counts[1] === 2) {
+      93 |     category = 2;
+    > 94 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+         |                                                                              ^
+      95 |   } else if (counts[0] === 2) {
+      96 |     category = 1;
+      97 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+
+      at rank (poker.js:94:78)
+      at evaluate (poker.js:116:57)
+          at Array.map (<anonymous>)
+      at map (poker.js:116:27)
+      at Object.<anonymous> (poker.spec.js:48:21)
+
+  ● Poker › both hands have two pairs, highest ranked pair wins
+
+    TypeError: Cannot read properties of undefined (reading 'rank')
+
+      92 |   } else if (counts[0] === 2 && counts[1] === 2) {
+      93 |     category = 2;
+    > 94 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+         |                                                                              ^
+      95 |   } else if (counts[0] === 2) {
+      96 |     category = 1;
+      97 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+
+      at rank (poker.js:94:78)
+      at evaluate (poker.js:116:57)
+          at Array.map (<anonymous>)
+      at map (poker.js:116:27)
+      at Object.<anonymous> (poker.spec.js:54:21)
+
+  ● Poker › both hands have two pairs, with the same highest ranked pair, tie goes to low pair
+
+    TypeError: Cannot read properties of undefined (reading 'rank')
+
+      92 |   } else if (counts[0] === 2 && counts[1] === 2) {
+      93 |     category = 2;
+    > 94 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+         |                                                                              ^
+      95 |   } else if (counts[0] === 2) {
+      96 |     category = 1;
+      97 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+
+      at rank (poker.js:94:78)
+      at evaluate (poker.js:116:57)
+          at Array.map (<anonymous>)
+      at map (poker.js:116:27)
+      at Object.<anonymous> (poker.spec.js:60:21)
+
+  ● Poker › both hands have two identically ranked pairs, tie goes to remaining card (kicker)
+
+    TypeError: Cannot read properties of undefined (reading 'rank')
+
+      92 |   } else if (counts[0] === 2 && counts[1] === 2) {
+      93 |     category = 2;
+    > 94 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+         |                                                                              ^
+      95 |   } else if (counts[0] === 2) {
+      96 |     category = 1;
+      97 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+
+      at rank (poker.js:94:78)
+      at evaluate (poker.js:116:57)
+          at Array.map (<anonymous>)
+      at map (poker.js:116:27)
+      at Object.<anonymous> (poker.spec.js:66:21)
+
+  ● Poker › three of a kind beats two pair
+
+    TypeError: Cannot read properties of undefined (reading 'rank')
+
+      92 |   } else if (counts[0] === 2 && counts[1] === 2) {
+      93 |     category = 2;
+    > 94 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+         |                                                                              ^
+      95 |   } else if (counts[0] === 2) {
+      96 |     category = 1;
+      97 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+
+      at rank (poker.js:94:78)
+      at evaluate (poker.js:116:57)
+          at Array.map (<anonymous>)
+      at map (poker.js:116:27)
+      at Object.<anonymous> (poker.spec.js:72:21)
+
+  ● Poker › both hands have three of a kind, tie goes to highest ranked triplet
+
+    TypeError: Cannot read properties of undefined (reading 'rank')
+
+      89 |   } else if (counts[0] === 3) {
+      90 |     category = 3;
+    > 91 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+         |                                                                              ^
+      92 |   } else if (counts[0] === 2 && counts[1] === 2) {
+      93 |     category = 2;
+      94 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+
+      at rank (poker.js:91:78)
+      at evaluate (poker.js:116:57)
+          at Array.map (<anonymous>)
+      at map (poker.js:116:27)
+      at Object.<anonymous> (poker.spec.js:78:21)
+
+  ● Poker › with multiple decks, two players can have same three of a kind, ties go to highest remaining cards
+
+    TypeError: Cannot read properties of undefined (reading 'rank')
+
+      89 |   } else if (counts[0] === 3) {
+      90 |     category = 3;
+    > 91 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+         |                                                                              ^
+      92 |   } else if (counts[0] === 2 && counts[1] === 2) {
+      93 |     category = 2;
+      94 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+
+      at rank (poker.js:91:78)
+      at evaluate (poker.js:116:57)
+          at Array.map (<anonymous>)
+      at map (poker.js:116:27)
+      at Object.<anonymous> (poker.spec.js:84:21)
+
+  ● Poker › a straight beats three of a kind
+
+    TypeError: Cannot read properties of undefined (reading 'rank')
+
+      89 |   } else if (counts[0] === 3) {
+      90 |     category = 3;
+    > 91 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+         |                                                                              ^
+      92 |   } else if (counts[0] === 2 && counts[1] === 2) {
+      93 |     category = 2;
+      94 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+
+      at rank (poker.js:91:78)
+      at evaluate (poker.js:116:57)
+          at Array.map (<anonymous>)
+      at map (poker.js:116:27)
+      at Object.<anonymous> (poker.spec.js:90:21)
+
+  ● Poker › aces can end a straight (10 J Q K A)
+
+    TypeError: Cannot read properties of undefined (reading 'rank')
+
+      89 |   } else if (counts[0] === 3) {
+      90 |     category = 3;
+    > 91 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+         |                                                                              ^
+      92 |   } else if (counts[0] === 2 && counts[1] === 2) {
+      93 |     category = 2;
+      94 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+
+      at rank (poker.js:91:78)
+      at evaluate (poker.js:116:57)
+          at Array.map (<anonymous>)
+      at map (poker.js:116:27)
+      at Object.<anonymous> (poker.spec.js:96:21)
+
+  ● Poker › aces can start a straight (A 2 3 4 5)
+
+    TypeError: Cannot read properties of undefined (reading 'rank')
+
+      89 |   } else if (counts[0] === 3) {
+      90 |     category = 3;
+    > 91 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+         |                                                                              ^
+      92 |   } else if (counts[0] === 2 && counts[1] === 2) {
+      93 |     category = 2;
+      94 |     tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
+
+      at rank (poker.js:91:78)
+      at evaluate (poker.js:116:57)
+          at Array.map (<anonymous>)
+      at map (poker.js:116:27)
+      at Object.<anonymous> (poker.spec.js:102:21)
+
+Test Suites: 1 failed, 1 total
+Tests:       10 failed, 18 passed, 28 total
+Snapshots:   0 total
+Time:        0.271 s, estimated 1 s
+Ran all test suites.

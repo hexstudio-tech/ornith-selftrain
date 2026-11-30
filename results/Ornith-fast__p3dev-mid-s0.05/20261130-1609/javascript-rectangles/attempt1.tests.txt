@@ -1,0 +1,232 @@
+FAIL ./rectangles.spec.js
+  Rectangles
+    ✕ no rows (1 ms)
+    ✕ no columns
+    ✕ no rectangles
+    ✕ one rectangle
+    ✕ two rectangles without shared parts
+    ✕ five rectangles with shared parts (1 ms)
+    ✕ rectangle of height 1 is counted
+    ✕ rectangle of width 1 is counted
+    ✕ 1x1 square is counted
+    ✕ only complete rectangles are counted (1 ms)
+    ✕ rectangles can be of different sizes
+    ✕ corner is required for a rectangle to be complete
+    ✕ large input with many rectangles
+    ✕ rectangles must have four sides (1 ms)
+
+  ● Rectangles › no rows
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:6:25)
+
+  ● Rectangles › no columns
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:13:25)
+
+  ● Rectangles › no rectangles
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:20:25)
+
+  ● Rectangles › one rectangle
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:27:25)
+
+  ● Rectangles › two rectangles without shared parts
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:34:25)
+
+  ● Rectangles › five rectangles with shared parts
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:41:25)
+
+  ● Rectangles › rectangle of height 1 is counted
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:48:25)
+
+  ● Rectangles › rectangle of width 1 is counted
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:55:25)
+
+  ● Rectangles › 1x1 square is counted
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:62:25)
+
+  ● Rectangles › only complete rectangles are counted
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:69:25)
+
+  ● Rectangles › rectangles can be of different sizes
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:76:25)
+
+  ● Rectangles › corner is required for a rectangle to be complete
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:89:25)
+
+  ● Rectangles › large input with many rectangles
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:102:25)
+
+  ● Rectangles › rectangles must have four sides
+
+    TypeError: text.split is not a function
+
+       7 |   if (!text) return 0;
+       8 |
+    >  9 |   const grid = text.split('\n');
+         |                     ^
+      10 |   const rows = grid.length;
+      11 |   if (rows === 0) return 0;
+      12 |   const cols = grid[0].length;
+
+      at split (rectangles.js:9:21)
+      at Object.<anonymous> (rectangles.spec.js:118:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       14 failed, 14 total
+Snapshots:   0 total
+Time:        0.256 s, estimated 1 s
+Ran all test suites.

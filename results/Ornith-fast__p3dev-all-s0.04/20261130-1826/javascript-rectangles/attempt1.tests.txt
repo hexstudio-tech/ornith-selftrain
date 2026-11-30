@@ -1,0 +1,22 @@
+PASS ./rectangles.spec.js
+  Rectangles
+    ✓ no rows (1 ms)
+    ✓ no columns
+    ✓ no rectangles
+    ✓ one rectangle
+    ✓ two rectangles without shared parts (1 ms)
+    ✓ five rectangles with shared parts
+    ✓ rectangle of height 1 is counted
+    ✓ rectangle of width 1 is counted (4 ms)
+    ✓ 1x1 square is counted
+    ✓ only complete rectangles are counted
+    ✓ rectangles can be of different sizes
+    ✓ corner is required for a rectangle to be complete
+    ✓ large input with many rectangles
+    ✓ rectangles must have four sides
+
+Test Suites: 1 passed, 1 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        0.243 s, estimated 1 s
+Ran all test suites.

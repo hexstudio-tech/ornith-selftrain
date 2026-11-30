@@ -1,0 +1,440 @@
+[1/21] javascript-ocr-numbers
+  javascript-ocr-numbers attempt 1: fail (366.4s)
+  javascript-ocr-numbers attempt 2: fail (376.1s)
+[2/21] javascript-poker
+  javascript-poker attempt 1: fail (248.0s)
+  javascript-poker attempt 2: fail (52.0s)
+[3/21] javascript-rectangles
+  javascript-rectangles attempt 1: PASS (352.3s)
+[4/21] javascript-word-search
+  javascript-word-search attempt 1: fail (65.4s)
+  javascript-word-search attempt 2: fail (367.0s)
+[5/21] python-book-store
+  python-book-store attempt 1: fail (364.7s)
+  python-book-store attempt 2: PASS (31.1s)
+[6/21] python-bowling
+  python-bowling attempt 1: fail (371.1s)
+  python-bowling attempt 2: fail (372.8s)
+[7/21] python-react
+  python-react attempt 1: fail (352.7s)
+  python-react attempt 2: fail (28.3s)
+[8/21] python-two-bucket
+  python-two-bucket attempt 1: PASS (364.5s)
+[9/21] reasoning-aime2022-i-05
+  reasoning-aime2022-i-05 attempt 1: PASS (112.7s)
+[10/21] reasoning-aime2022-i-08
+  reasoning-aime2022-i-08 attempt 1: PASS (369.3s)
+[11/21] reasoning-aime2022-ii-06
+  reasoning-aime2022-ii-06 attempt 1: PASS (212.3s)
+[12/21] reasoning-aime2023-i-04
+  reasoning-aime2023-i-04 attempt 1: PASS (146.3s)
+[13/21] reasoning-aime2023-i-07
+  reasoning-aime2023-i-07 attempt 1: PASS (169.0s)
+[14/21] reasoning-aime2023-ii-06
+  reasoning-aime2023-ii-06 attempt 1: PASS (361.7s)
+[15/21] reasoning-aime2024-i-04
+  reasoning-aime2024-i-04 attempt 1: PASS (41.2s)
+[16/21] reasoning-aime2024-i-06
+  reasoning-aime2024-i-06 attempt 1: PASS (38.7s)
+[17/21] reasoning-aime2024-ii-05
+  reasoning-aime2024-ii-05 attempt 1: fail (371.8s)
+[18/21] reasoning-math-counting-and-probability-015
+  reasoning-math-counting-and-probability-015 attempt 1: PASS (13.0s)
+[19/21] reasoning-math-counting-and-probability-019
+  reasoning-math-counting-and-probability-019 attempt 1: PASS (354.5s)
+[20/21] reasoning-math-number-theory-001
+  reasoning-math-number-theory-001 attempt 1: PASS (32.6s)
+[21/21] reasoning-math-number-theory-002
+  reasoning-math-number-theory-002 attempt 1: PASS (29.2s)
+# Results: Ornith-fast__p3dev-base
+
+- Date: 2026-11-30 14:29
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 12000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now.
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| javascript | 4 | 1 | 1 |
+| python | 4 | 1 | 2 |
+| reasoning | 13 | 12 | 12 |
+| **Total** | **21** | **14 (67%)** | **15 (71%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| javascript-ocr-numbers | FAIL | 2 | 25574 | 742 |
+| javascript-poker | FAIL | 2 | 10285 | 300 |
+| javascript-rectangles | pass@1 | 1 | 12610 | 352 |
+| javascript-word-search | FAIL | 2 | 15162 | 432 |
+| python-book-store | pass@2 | 2 | 13807 | 396 |
+| python-bowling | FAIL | 2 | 26249 | 744 |
+| python-react | FAIL | 2 | 13371 | 381 |
+| python-two-bucket | pass@1 | 1 | 12969 | 364 |
+| reasoning-aime2022-i-05 | pass@1 | 1 | 4066 | 113 |
+| reasoning-aime2022-i-08 | pass@1 | 1 | 13206 | 369 |
+| reasoning-aime2022-ii-06 | pass@1 | 1 | 7654 | 212 |
+| reasoning-aime2023-i-04 | pass@1 | 1 | 5278 | 146 |
+| reasoning-aime2023-i-07 | pass@1 | 1 | 6108 | 169 |
+| reasoning-aime2023-ii-06 | pass@1 | 1 | 12976 | 362 |
+| reasoning-aime2024-i-04 | pass@1 | 1 | 1456 | 41 |
+| reasoning-aime2024-i-06 | pass@1 | 1 | 1379 | 39 |
+| reasoning-aime2024-ii-05 | FAIL | 1 | 13332 | 372 |
+| reasoning-math-counting-and-probability-015 | pass@1 | 1 | 437 | 13 |
+| reasoning-math-counting-and-probability-019 | pass@1 | 1 | 12706 | 354 |
+| reasoning-math-number-theory-001 | pass@1 | 1 | 1149 | 33 |
+| reasoning-math-number-theory-002 | pass@1 | 1 | 1033 | 29 |
+[1/21] javascript-ocr-numbers
+  javascript-ocr-numbers attempt 1: PASS (209.0s)
+[2/21] javascript-poker
+  javascript-poker attempt 1: fail (106.5s)
+  javascript-poker attempt 2: fail (108.9s)
+[3/21] javascript-rectangles
+  javascript-rectangles attempt 1: fail (353.3s)
+  javascript-rectangles attempt 2: fail (30.0s)
+[4/21] javascript-word-search
+  javascript-word-search attempt 1: fail (30.7s)
+  javascript-word-search attempt 2: PASS (26.5s)
+[5/21] python-book-store
+  python-book-store attempt 1: fail (53.3s)
+  python-book-store attempt 2: PASS (21.8s)
+[6/21] python-bowling
+  python-bowling attempt 1: fail (347.1s)
+  python-bowling attempt 2: fail (370.9s)
+[7/21] python-react
+  python-react attempt 1: fail (193.8s)
+  python-react attempt 2: fail (101.8s)
+[8/21] python-two-bucket
+  python-two-bucket attempt 1: fail (359.1s)
+  python-two-bucket attempt 2: PASS (25.9s)
+[9/21] reasoning-aime2022-i-05
+  reasoning-aime2022-i-05 attempt 1: PASS (90.3s)
+[10/21] reasoning-aime2022-i-08
+  reasoning-aime2022-i-08 attempt 1: PASS (362.9s)
+[11/21] reasoning-aime2022-ii-06
+  reasoning-aime2022-ii-06 attempt 1: PASS (144.0s)
+[12/21] reasoning-aime2023-i-04
+  reasoning-aime2023-i-04 attempt 1: fail (89.8s)
+[13/21] reasoning-aime2023-i-07
+  reasoning-aime2023-i-07 attempt 1: PASS (188.4s)
+[14/21] reasoning-aime2023-ii-06
+  reasoning-aime2023-ii-06 attempt 1: fail (329.1s)
+[15/21] reasoning-aime2024-i-04
+  reasoning-aime2024-i-04 attempt 1: PASS (24.0s)
+[16/21] reasoning-aime2024-i-06
+  reasoning-aime2024-i-06 attempt 1: PASS (49.9s)
+[17/21] reasoning-aime2024-ii-05
+  reasoning-aime2024-ii-05 attempt 1: fail (365.9s)
+[18/21] reasoning-math-counting-and-probability-015
+  reasoning-math-counting-and-probability-015 attempt 1: PASS (12.1s)
+[19/21] reasoning-math-counting-and-probability-019
+  reasoning-math-counting-and-probability-019 attempt 1: PASS (175.3s)
+[20/21] reasoning-math-number-theory-001
+  reasoning-math-number-theory-001 attempt 1: PASS (28.7s)
+[21/21] reasoning-math-number-theory-002
+  reasoning-math-number-theory-002 attempt 1: PASS (24.0s)
+# Results: Ornith-fast__p3dev-mid-s0.05
+
+- Date: 2026-11-30 16:09
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 12000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --control-vector-scaled results/phase3/vectors/deliver-mean-all.gguf:0.05 --control-vector-layer-range 10 25
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| javascript | 4 | 1 | 2 |
+| python | 4 | 0 | 2 |
+| reasoning | 13 | 10 | 10 |
+| **Total** | **21** | **11 (52%)** | **14 (67%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| javascript-ocr-numbers | pass@1 | 1 | 7470 | 209 |
+| javascript-poker | FAIL | 2 | 7441 | 215 |
+| javascript-rectangles | FAIL | 2 | 13462 | 383 |
+| javascript-word-search | pass@2 | 2 | 1746 | 57 |
+| python-book-store | pass@2 | 2 | 2377 | 75 |
+| python-bowling | FAIL | 2 | 25312 | 718 |
+| python-react | FAIL | 2 | 10433 | 296 |
+| python-two-bucket | pass@2 | 2 | 13409 | 385 |
+| reasoning-aime2022-i-05 | pass@1 | 1 | 3254 | 90 |
+| reasoning-aime2022-i-08 | pass@1 | 1 | 13003 | 363 |
+| reasoning-aime2022-ii-06 | pass@1 | 1 | 5190 | 144 |
+| reasoning-aime2023-i-04 | FAIL | 1 | 3239 | 90 |
+| reasoning-aime2023-i-07 | pass@1 | 1 | 6796 | 188 |
+| reasoning-aime2023-ii-06 | FAIL | 1 | 11811 | 329 |
+| reasoning-aime2024-i-04 | pass@1 | 1 | 829 | 24 |
+| reasoning-aime2024-i-06 | pass@1 | 1 | 1791 | 50 |
+| reasoning-aime2024-ii-05 | FAIL | 1 | 13111 | 366 |
+| reasoning-math-counting-and-probability-015 | pass@1 | 1 | 405 | 12 |
+| reasoning-math-counting-and-probability-019 | pass@1 | 1 | 6315 | 175 |
+| reasoning-math-number-theory-001 | pass@1 | 1 | 1013 | 29 |
+| reasoning-math-number-theory-002 | pass@1 | 1 | 844 | 24 |
+[1/21] javascript-ocr-numbers
+  javascript-ocr-numbers attempt 1: fail (209.4s)
+  javascript-ocr-numbers attempt 2: PASS (369.1s)
+[2/21] javascript-poker
+  javascript-poker attempt 1: fail (110.0s)
+  javascript-poker attempt 2: fail (82.1s)
+[3/21] javascript-rectangles
+  javascript-rectangles attempt 1: fail (147.1s)
+  javascript-rectangles attempt 2: fail (28.9s)
+[4/21] javascript-word-search
+  javascript-word-search attempt 1: fail (31.9s)
+  javascript-word-search attempt 2: fail (24.0s)
+[5/21] python-book-store
+  python-book-store attempt 1: fail (51.1s)
+  python-book-store attempt 2: PASS (22.1s)
+[6/21] python-bowling
+  python-bowling attempt 1: fail (60.0s)
+  python-bowling attempt 2: fail (376.1s)
+[7/21] python-react
+  python-react attempt 1: fail (55.4s)
+  python-react attempt 2: fail (34.3s)
+[8/21] python-two-bucket
+  python-two-bucket attempt 1: fail (364.9s)
+  python-two-bucket attempt 2: PASS (33.7s)
+[9/21] reasoning-aime2022-i-05
+  reasoning-aime2022-i-05 attempt 1: PASS (109.8s)
+[10/21] reasoning-aime2022-i-08
+  reasoning-aime2022-i-08 attempt 1: PASS (303.5s)
+[11/21] reasoning-aime2022-ii-06
+  reasoning-aime2022-ii-06 attempt 1: PASS (360.7s)
+[12/21] reasoning-aime2023-i-04
+  reasoning-aime2023-i-04 attempt 1: PASS (82.7s)
+[13/21] reasoning-aime2023-i-07
+  reasoning-aime2023-i-07 attempt 1: PASS (148.4s)
+[14/21] reasoning-aime2023-ii-06
+  reasoning-aime2023-ii-06 attempt 1: fail (358.3s)
+[15/21] reasoning-aime2024-i-04
+  reasoning-aime2024-i-04 attempt 1: PASS (21.9s)
+[16/21] reasoning-aime2024-i-06
+  reasoning-aime2024-i-06 attempt 1: PASS (30.7s)
+[17/21] reasoning-aime2024-ii-05
+  reasoning-aime2024-ii-05 attempt 1: fail (354.7s)
+[18/21] reasoning-math-counting-and-probability-015
+  reasoning-math-counting-and-probability-015 attempt 1: PASS (11.5s)
+[19/21] reasoning-math-counting-and-probability-019
+  reasoning-math-counting-and-probability-019 attempt 1: fail (141.5s)
+[20/21] reasoning-math-number-theory-001
+  reasoning-math-number-theory-001 attempt 1: PASS (30.5s)
+[21/21] reasoning-math-number-theory-002
+  reasoning-math-number-theory-002 attempt 1: PASS (34.4s)
+# Results: Ornith-fast__p3dev-mid-s0.07
+
+- Date: 2026-11-30 17:19
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 12000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --control-vector-scaled results/phase3/vectors/deliver-mean-all.gguf:0.07 --control-vector-layer-range 10 25
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| javascript | 4 | 0 | 1 |
+| python | 4 | 0 | 2 |
+| reasoning | 13 | 10 | 10 |
+| **Total** | **21** | **10 (48%)** | **13 (62%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| javascript-ocr-numbers | pass@2 | 2 | 20188 | 578 |
+| javascript-poker | FAIL | 2 | 6353 | 192 |
+| javascript-rectangles | FAIL | 2 | 5910 | 176 |
+| javascript-word-search | FAIL | 2 | 1681 | 56 |
+| python-book-store | pass@2 | 2 | 2232 | 73 |
+| python-bowling | FAIL | 2 | 14869 | 436 |
+| python-react | FAIL | 2 | 2777 | 90 |
+| python-two-bucket | pass@2 | 2 | 13678 | 399 |
+| reasoning-aime2022-i-05 | pass@1 | 1 | 3953 | 110 |
+| reasoning-aime2022-i-08 | pass@1 | 1 | 10864 | 304 |
+| reasoning-aime2022-ii-06 | pass@1 | 1 | 12910 | 361 |
+| reasoning-aime2023-i-04 | pass@1 | 1 | 2973 | 83 |
+| reasoning-aime2023-i-07 | pass@1 | 1 | 5352 | 148 |
+| reasoning-aime2023-ii-06 | FAIL | 1 | 12816 | 358 |
+| reasoning-aime2024-i-04 | pass@1 | 1 | 750 | 22 |
+| reasoning-aime2024-i-06 | pass@1 | 1 | 1084 | 31 |
+| reasoning-aime2024-ii-05 | FAIL | 1 | 12702 | 355 |
+| reasoning-math-counting-and-probability-015 | pass@1 | 1 | 379 | 12 |
+| reasoning-math-counting-and-probability-019 | FAIL | 1 | 5086 | 142 |
+| reasoning-math-number-theory-001 | pass@1 | 1 | 1073 | 30 |
+| reasoning-math-number-theory-002 | pass@1 | 1 | 1223 | 34 |
+[1/21] javascript-ocr-numbers
+  javascript-ocr-numbers attempt 1: fail (184.6s)
+  javascript-ocr-numbers attempt 2: fail (358.2s)
+[2/21] javascript-poker
+  javascript-poker attempt 1: PASS (85.8s)
+[3/21] javascript-rectangles
+  javascript-rectangles attempt 1: PASS (235.4s)
+[4/21] javascript-word-search
+  javascript-word-search attempt 1: fail (45.1s)
+  javascript-word-search attempt 2: fail (27.2s)
+[5/21] python-book-store
+  python-book-store attempt 1: fail (43.7s)
+  python-book-store attempt 2: fail (20.5s)
+[6/21] python-bowling
+  python-bowling attempt 1: fail (202.6s)
+  python-bowling attempt 2: fail (25.5s)
+[7/21] python-react
+  python-react attempt 1: fail (48.3s)
+  python-react attempt 2: fail (46.3s)
+[8/21] python-two-bucket
+  python-two-bucket attempt 1: fail (363.1s)
+  python-two-bucket attempt 2: PASS (26.3s)
+[9/21] reasoning-aime2022-i-05
+  reasoning-aime2022-i-05 attempt 1: PASS (72.4s)
+[10/21] reasoning-aime2022-i-08
+  reasoning-aime2022-i-08 attempt 1: fail (360.3s)
+[11/21] reasoning-aime2022-ii-06
+  reasoning-aime2022-ii-06 attempt 1: PASS (204.3s)
+[12/21] reasoning-aime2023-i-04
+  reasoning-aime2023-i-04 attempt 1: PASS (87.3s)
+[13/21] reasoning-aime2023-i-07
+  reasoning-aime2023-i-07 attempt 1: fail (128.6s)
+[14/21] reasoning-aime2023-ii-06
+  reasoning-aime2023-ii-06 attempt 1: PASS (365.0s)
+[15/21] reasoning-aime2024-i-04
+  reasoning-aime2024-i-04 attempt 1: PASS (18.1s)
+[16/21] reasoning-aime2024-i-06
+  reasoning-aime2024-i-06 attempt 1: PASS (26.3s)
+[17/21] reasoning-aime2024-ii-05
+  reasoning-aime2024-ii-05 attempt 1: fail (359.5s)
+[18/21] reasoning-math-counting-and-probability-015
+  reasoning-math-counting-and-probability-015 attempt 1: PASS (12.3s)
+[19/21] reasoning-math-counting-and-probability-019
+  reasoning-math-counting-and-probability-019 attempt 1: PASS (356.2s)
+[20/21] reasoning-math-number-theory-001
+  reasoning-math-number-theory-001 attempt 1: PASS (28.6s)
+[21/21] reasoning-math-number-theory-002
+  reasoning-math-number-theory-002 attempt 1: PASS (35.5s)
+# Results: Ornith-fast__p3dev-all-s0.04
+
+- Date: 2026-11-30 18:26
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 12000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --control-vector-scaled results/phase3/vectors/deliver-mean-all.gguf:0.04 --control-vector-layer-range 1 39
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| javascript | 4 | 2 | 2 |
+| python | 4 | 0 | 1 |
+| reasoning | 13 | 10 | 10 |
+| **Total** | **21** | **12 (57%)** | **13 (62%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| javascript-ocr-numbers | FAIL | 2 | 19094 | 543 |
+| javascript-poker | pass@1 | 1 | 3075 | 86 |
+| javascript-rectangles | pass@1 | 1 | 8453 | 235 |
+| javascript-word-search | FAIL | 2 | 2259 | 72 |
+| python-book-store | FAIL | 2 | 1979 | 64 |
+| python-bowling | FAIL | 2 | 7838 | 228 |
+| python-react | FAIL | 2 | 3208 | 95 |
+| python-two-bucket | pass@2 | 2 | 13534 | 389 |
+| reasoning-aime2022-i-05 | pass@1 | 1 | 2593 | 72 |
+| reasoning-aime2022-i-08 | FAIL | 1 | 12872 | 360 |
+| reasoning-aime2022-ii-06 | pass@1 | 1 | 7344 | 204 |
+| reasoning-aime2023-i-04 | pass@1 | 1 | 3140 | 87 |
+| reasoning-aime2023-i-07 | FAIL | 1 | 4635 | 129 |
+| reasoning-aime2023-ii-06 | pass@1 | 1 | 13039 | 365 |
+| reasoning-aime2024-i-04 | pass@1 | 1 | 612 | 18 |
+| reasoning-aime2024-i-06 | pass@1 | 1 | 926 | 26 |
+| reasoning-aime2024-ii-05 | FAIL | 1 | 12873 | 360 |
+| reasoning-math-counting-and-probability-015 | pass@1 | 1 | 414 | 12 |
+| reasoning-math-counting-and-probability-019 | pass@1 | 1 | 12730 | 356 |
+| reasoning-math-number-theory-001 | pass@1 | 1 | 1001 | 29 |
+| reasoning-math-number-theory-002 | pass@1 | 1 | 1259 | 36 |
+[1/21] javascript-ocr-numbers
+  javascript-ocr-numbers attempt 1: PASS (357.9s)
+[2/21] javascript-poker
+  javascript-poker attempt 1: fail (131.3s)
+  javascript-poker attempt 2: fail (46.4s)
+[3/21] javascript-rectangles
+  javascript-rectangles attempt 1: PASS (104.3s)
+[4/21] javascript-word-search
+  javascript-word-search attempt 1: fail (39.7s)
+  javascript-word-search attempt 2: fail (32.9s)
+[5/21] python-book-store
+  python-book-store attempt 1: fail (270.8s)
+  python-book-store attempt 2: PASS (22.9s)
+[6/21] python-bowling
+  python-bowling attempt 1: fail (368.7s)
+  python-bowling attempt 2: PASS (381.7s)
+[7/21] python-react
+  python-react attempt 1: fail (357.6s)
+  python-react attempt 2: PASS (25.0s)
+[8/21] python-two-bucket
+  python-two-bucket attempt 1: fail (372.6s)
+  python-two-bucket attempt 2: fail (37.4s)
+[9/21] reasoning-aime2022-i-05
+  reasoning-aime2022-i-05 attempt 1: PASS (176.4s)
+[10/21] reasoning-aime2022-i-08
+  reasoning-aime2022-i-08 attempt 1: PASS (362.0s)
+[11/21] reasoning-aime2022-ii-06
+  reasoning-aime2022-ii-06 attempt 1: PASS (318.9s)
+[12/21] reasoning-aime2023-i-04
+  reasoning-aime2023-i-04 attempt 1: PASS (90.6s)
+[13/21] reasoning-aime2023-i-07
+  reasoning-aime2023-i-07 attempt 1: PASS (198.1s)
+[14/21] reasoning-aime2023-ii-06
+  reasoning-aime2023-ii-06 attempt 1: PASS (306.5s)
+[15/21] reasoning-aime2024-i-04
+  reasoning-aime2024-i-04 attempt 1: PASS (39.3s)
+[16/21] reasoning-aime2024-i-06
+  reasoning-aime2024-i-06 attempt 1: PASS (41.0s)
+[17/21] reasoning-aime2024-ii-05
+  reasoning-aime2024-ii-05 attempt 1: PASS (362.1s)
+[18/21] reasoning-math-counting-and-probability-015
+  reasoning-math-counting-and-probability-015 attempt 1: PASS (12.6s)
+[19/21] reasoning-math-counting-and-probability-019
+  reasoning-math-counting-and-probability-019 attempt 1: PASS (362.9s)
+[20/21] reasoning-math-number-theory-001
+  reasoning-math-number-theory-001 attempt 1: PASS (38.0s)
+[21/21] reasoning-math-number-theory-002
+  reasoning-math-number-theory-002 attempt 1: PASS (21.2s)
+# Results: Ornith-fast__p3dev-mid-random-s0.07
+
+- Date: 2026-11-30 19:29
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 12000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --control-vector-scaled results/phase3/vectors/random-0.gguf:0.07 --control-vector-layer-range 10 25
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| javascript | 4 | 2 | 2 |
+| python | 4 | 0 | 3 |
+| reasoning | 13 | 13 | 13 |
+| **Total** | **21** | **15 (71%)** | **18 (86%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| javascript-ocr-numbers | pass@1 | 1 | 12728 | 358 |
+| javascript-poker | FAIL | 2 | 6016 | 178 |
+| javascript-rectangles | pass@1 | 1 | 3740 | 104 |
+| javascript-word-search | FAIL | 2 | 2289 | 73 |
+| python-book-store | pass@2 | 2 | 10174 | 294 |
+| python-bowling | pass@2 | 2 | 26334 | 750 |
+| python-react | pass@2 | 2 | 13492 | 383 |
+| python-two-bucket | FAIL | 2 | 14213 | 410 |
+| reasoning-aime2022-i-05 | pass@1 | 1 | 6354 | 176 |
+| reasoning-aime2022-i-08 | pass@1 | 1 | 12926 | 362 |
+| reasoning-aime2022-ii-06 | pass@1 | 1 | 11422 | 319 |
+| reasoning-aime2023-i-04 | pass@1 | 1 | 3253 | 91 |
+| reasoning-aime2023-i-07 | pass@1 | 1 | 7122 | 198 |
+| reasoning-aime2023-ii-06 | pass@1 | 1 | 10983 | 306 |
+| reasoning-aime2024-i-04 | pass@1 | 1 | 1386 | 39 |
+| reasoning-aime2024-i-06 | pass@1 | 1 | 1460 | 41 |
+| reasoning-aime2024-ii-05 | pass@1 | 1 | 12964 | 362 |
+| reasoning-math-counting-and-probability-015 | pass@1 | 1 | 420 | 13 |
+| reasoning-math-counting-and-probability-019 | pass@1 | 1 | 12737 | 363 |
+| reasoning-math-number-theory-001 | pass@1 | 1 | 1317 | 38 |
+| reasoning-math-number-theory-002 | pass@1 | 1 | 719 | 21 |
+| Run | Pass@1 | Pass@2 | Budget hits | Cut at 24k | Avg reasoning chars | Avg completion tokens | Min/task | By category (pass@2) |
+|---|---|---|---|---|---|---|---|---|
+| Ornith-fast__p3dev-all-s0.04/20261130-1826 | 12/21 | 13/21 | 6/27 (22%) | 0 | 9025 | 4921 | 3.0 | javascript 2/4, python 1/4, reasoning 10/13 |
+| Ornith-fast__p3dev-base/20261130-1429 | 14/21 | 15/21 | 12/27 (44%) | 0 | 19697 | 7807 | 4.7 | javascript 1/4, python 2/4, reasoning 12/13 |
+| Ornith-fast__p3dev-mid-random-s0.07/20261130-1929 | 15/21 | 18/21 | 8/27 (30%) | 0 | 15611 | 6372 | 3.9 | javascript 2/4, python 3/4, reasoning 13/13 |
+| Ornith-fast__p3dev-mid-s0.05/20261130-1609 | 11/21 | 14/21 | 4/28 (14%) | 0 | 11725 | 5330 | 3.4 | javascript 2/4, python 2/4, reasoning 10/13 |
+| Ornith-fast__p3dev-mid-s0.07/20261130-1719 | 10/21 | 13/21 | 6/29 (21%) | 0 | 8514 | 4788 | 3.2 | javascript 1/4, python 2/4, reasoning 10/13 |

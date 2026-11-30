@@ -1,0 +1,2 @@
+[1/21] javascript-ocr-numbers
+Terminated                 python3 -u bench/run.py --base-url "http://127.0.0.1:$PORT/v1" --model "Ornith-fast__$LABEL" --tasks-dir "${TASKS_DIR:-bench/tasks}" --server-note "fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: ${*:-none}"

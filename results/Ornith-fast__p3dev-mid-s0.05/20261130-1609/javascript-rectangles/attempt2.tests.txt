@@ -1,0 +1,90 @@
+FAIL ./rectangles.spec.js
+  Rectangles
+    ✓ no rows (2 ms)
+    ✓ no columns
+    ✓ no rectangles
+    ✓ one rectangle
+    ✓ two rectangles without shared parts
+    ✕ five rectangles with shared parts
+    ✓ rectangle of height 1 is counted
+    ✓ rectangle of width 1 is counted
+    ✓ 1x1 square is counted
+    ✓ only complete rectangles are counted
+    ✕ rectangles can be of different sizes (1 ms)
+    ✕ corner is required for a rectangle to be complete
+    ✕ large input with many rectangles (1 ms)
+    ✓ rectangles must have four sides
+
+  ● Rectangles › five rectangles with shared parts
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 5
+    Received: 3
+
+      41 |     const actual = count(['  +-+', '  | |', '+-+-+', '| | |', '+-+-+']);
+      42 |
+    > 43 |     expect(actual).toEqual(expected);
+         |                    ^
+      44 |   });
+      45 |
+      46 |   test('rectangle of height 1 is counted', () => {
+
+      at Object.toEqual (rectangles.spec.js:43:20)
+
+  ● Rectangles › rectangles can be of different sizes
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 3
+    Received: 1
+
+      82 |     ]);
+      83 |
+    > 84 |     expect(actual).toEqual(expected);
+         |                    ^
+      85 |   });
+      86 |
+      87 |   test('corner is required for a rectangle to be complete', () => {
+
+      at Object.toEqual (rectangles.spec.js:84:20)
+
+  ● Rectangles › corner is required for a rectangle to be complete
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 2
+    Received: 1
+
+       95 |     ]);
+       96 |
+    >  97 |     expect(actual).toEqual(expected);
+          |                    ^
+       98 |   });
+       99 |
+      100 |   test('large input with many rectangles', () => {
+
+      at Object.toEqual (rectangles.spec.js:97:20)
+
+  ● Rectangles › large input with many rectangles
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 60
+    Received: 10
+
+      111 |     ]);
+      112 |
+    > 113 |     expect(actual).toEqual(expected);
+          |                    ^
+      114 |   });
+      115 |
+      116 |   test('rectangles must have four sides', () => {
+
+      at Object.toEqual (rectangles.spec.js:113:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 10 passed, 14 total
+Snapshots:   0 total
+Time:        0.256 s, estimated 1 s
+Ran all test suites.

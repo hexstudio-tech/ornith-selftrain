@@ -1,0 +1,466 @@
+F.FFFFF......FF..FF.F.........F                                          [100%]
+=================================== FAILURES ===================================
+___________ BowlingTest.test_a_roll_cannot_score_more_than_10_points ___________
+
+self = <bowling_test.BowlingTest testMethod=test_a_roll_cannot_score_more_than_10_points>
+
+    def test_a_roll_cannot_score_more_than_10_points(self):
+        rolls = []
+        game = self.roll_new_game(rolls)
+>       with self.assertRaisesWithMessage(Exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Exception not raised
+
+bowling_test.py:109: AssertionError
+_ BowlingTest.test_a_spare_in_the_last_frame_gets_a_one_roll_bonus_that_is_counted_once _
+
+self = <bowling_test.BowlingTest testMethod=test_a_spare_in_the_last_frame_gets_a_one_roll_bonus_that_is_counted_once>
+
+    def test_a_spare_in_the_last_frame_gets_a_one_roll_bonus_that_is_counted_once(self):
+        rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3, 7]
+>       game = self.roll_new_game(rolls)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+bowling_test.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bowling_test.py:16: in roll_new_game
+    game.roll(roll)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7f1847f665d0>, pins = 7
+
+    def roll(self, pins):
+        if pins < 0:
+            raise ValueError("pins cannot be negative")
+    
+        n = len(self.rolls)
+    
+        if n == 18:
+            # Tenth frame, first ball.
+            if pins > 10:
+                raise ValueError("invalid roll for tenth frame first ball")
+        elif n == 19:
+            # Tenth frame, second ball.
+            first = self.rolls[18]
+            if first == 10:
+                # First ball was a strike; second can be anything 0-10.
+                if pins > 10:
+                    raise ValueError("invalid roll for tenth frame second ball")
+            else:
+                # Either completes a spare (pins == 10 - first) or an open frame.
+                if pins > 10 - first:
+                    raise ValueError("invalid roll for tenth frame second ball")
+        elif n == 20:
+            # Tenth frame, third ball.
+            first = self.rolls[18]
+            second = self.rolls[19]
+            if first == 10:
+                if second == 10:
+                    # Two strikes; third can be anything 0-10.
+                    if pins > 10:
+                        raise ValueError("invalid roll for tenth frame third ball")
+                else:
+                    # First strike, second completes a spare; third must complete spare.
+                    if pins != 10 - second:
+                        raise ValueError("invalid roll for tenth frame third ball")
+            else:
+                # First two balls were an open frame; no third ball allowed.
+>               raise ValueError("cannot throw bonus with an open tenth frame")
+E               ValueError: cannot throw bonus with an open tenth frame
+
+bowling.py:41: ValueError
+___ BowlingTest.test_a_strike_earns_ten_points_in_a_frame_with_a_single_roll ___
+
+self = <bowling_test.BowlingTest testMethod=test_a_strike_earns_ten_points_in_a_frame_with_a_single_roll>
+
+    def test_a_strike_earns_ten_points_in_a_frame_with_a_single_roll(self):
+        rolls = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        game = self.roll_new_game(rolls)
+>       self.assertEqual(game.score(), 10)
+                         ^^^^^^^^^^^^
+
+bowling_test.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7f18481c6780>
+
+    def score(self):
+        if len(self.rolls) < 17:
+            raise ValueError("game not complete")
+    
+        score = 0
+        idx = 0
+    
+        for frame in range(10):
+            if frame == 9:
+                t1 = self.rolls[18]
+>               t2 = self.rolls[19]
+                     ^^^^^^^^^^^^^^
+E               IndexError: list index out of range
+
+bowling.py:55: IndexError
+_ BowlingTest.test_a_strike_in_the_last_frame_gets_a_two_roll_bonus_that_is_counted_once _
+
+self = <bowling_test.BowlingTest testMethod=test_a_strike_in_the_last_frame_gets_a_two_roll_bonus_that_is_counted_once>
+
+    def test_a_strike_in_the_last_frame_gets_a_two_roll_bonus_that_is_counted_once(
+        self,
+    ):
+        rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 7, 1]
+>       game = self.roll_new_game(rolls)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+bowling_test.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bowling_test.py:16: in roll_new_game
+    game.roll(roll)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7f18481c6ea0>, pins = 1
+
+    def roll(self, pins):
+        if pins < 0:
+            raise ValueError("pins cannot be negative")
+    
+        n = len(self.rolls)
+    
+        if n == 18:
+            # Tenth frame, first ball.
+            if pins > 10:
+                raise ValueError("invalid roll for tenth frame first ball")
+        elif n == 19:
+            # Tenth frame, second ball.
+            first = self.rolls[18]
+            if first == 10:
+                # First ball was a strike; second can be anything 0-10.
+                if pins > 10:
+                    raise ValueError("invalid roll for tenth frame second ball")
+            else:
+                # Either completes a spare (pins == 10 - first) or an open frame.
+                if pins > 10 - first:
+                    raise ValueError("invalid roll for tenth frame second ball")
+        elif n == 20:
+            # Tenth frame, third ball.
+            first = self.rolls[18]
+            second = self.rolls[19]
+            if first == 10:
+                if second == 10:
+                    # Two strikes; third can be anything 0-10.
+                    if pins > 10:
+                        raise ValueError("invalid roll for tenth frame third ball")
+                else:
+                    # First strike, second completes a spare; third must complete spare.
+                    if pins != 10 - second:
+>                       raise ValueError("invalid roll for tenth frame third ball")
+E                       ValueError: invalid roll for tenth frame third ball
+
+bowling.py:38: ValueError
+_ BowlingTest.test_a_strike_with_the_one_roll_bonus_after_a_spare_in_the_last_frame_does_not_get_a_bonus _
+
+self = <bowling_test.BowlingTest testMethod=test_a_strike_with_the_one_roll_bonus_after_a_spare_in_the_last_frame_does_not_get_a_bonus>
+
+    def test_a_strike_with_the_one_roll_bonus_after_a_spare_in_the_last_frame_does_not_get_a_bonus(
+        self,
+    ):
+        rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3, 10]
+>       game = self.roll_new_game(rolls)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+bowling_test.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bowling_test.py:16: in roll_new_game
+    game.roll(roll)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7f184802ca70>, pins = 10
+
+    def roll(self, pins):
+        if pins < 0:
+            raise ValueError("pins cannot be negative")
+    
+        n = len(self.rolls)
+    
+        if n == 18:
+            # Tenth frame, first ball.
+            if pins > 10:
+                raise ValueError("invalid roll for tenth frame first ball")
+        elif n == 19:
+            # Tenth frame, second ball.
+            first = self.rolls[18]
+            if first == 10:
+                # First ball was a strike; second can be anything 0-10.
+                if pins > 10:
+                    raise ValueError("invalid roll for tenth frame second ball")
+            else:
+                # Either completes a spare (pins == 10 - first) or an open frame.
+                if pins > 10 - first:
+                    raise ValueError("invalid roll for tenth frame second ball")
+        elif n == 20:
+            # Tenth frame, third ball.
+            first = self.rolls[18]
+            second = self.rolls[19]
+            if first == 10:
+                if second == 10:
+                    # Two strikes; third can be anything 0-10.
+                    if pins > 10:
+                        raise ValueError("invalid roll for tenth frame third ball")
+                else:
+                    # First strike, second completes a spare; third must complete spare.
+                    if pins != 10 - second:
+                        raise ValueError("invalid roll for tenth frame third ball")
+            else:
+                # First two balls were an open frame; no third ball allowed.
+>               raise ValueError("cannot throw bonus with an open tenth frame")
+E               ValueError: cannot throw bonus with an open tenth frame
+
+bowling.py:41: ValueError
+________________ BowlingTest.test_all_strikes_is_a_perfect_game ________________
+
+self = <bowling_test.BowlingTest testMethod=test_all_strikes_is_a_perfect_game>
+
+    def test_all_strikes_is_a_perfect_game(self):
+        rolls = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+        game = self.roll_new_game(rolls)
+>       self.assertEqual(game.score(), 300)
+                         ^^^^^^^^^^^^
+
+bowling_test.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7f1847fa5150>
+
+    def score(self):
+        if len(self.rolls) < 17:
+>           raise ValueError("game not complete")
+E           ValueError: game not complete
+
+bowling.py:47: ValueError
+___________ BowlingTest.test_cannot_roll_after_bonus_roll_for_spare ____________
+
+self = <bowling_test.BowlingTest testMethod=test_cannot_roll_after_bonus_roll_for_spare>
+
+    def test_cannot_roll_after_bonus_roll_for_spare(self):
+        rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3, 2]
+>       game = self.roll_new_game(rolls)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+bowling_test.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bowling_test.py:16: in roll_new_game
+    game.roll(roll)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7f1847f72270>, pins = 2
+
+    def roll(self, pins):
+        if pins < 0:
+            raise ValueError("pins cannot be negative")
+    
+        n = len(self.rolls)
+    
+        if n == 18:
+            # Tenth frame, first ball.
+            if pins > 10:
+                raise ValueError("invalid roll for tenth frame first ball")
+        elif n == 19:
+            # Tenth frame, second ball.
+            first = self.rolls[18]
+            if first == 10:
+                # First ball was a strike; second can be anything 0-10.
+                if pins > 10:
+                    raise ValueError("invalid roll for tenth frame second ball")
+            else:
+                # Either completes a spare (pins == 10 - first) or an open frame.
+                if pins > 10 - first:
+                    raise ValueError("invalid roll for tenth frame second ball")
+        elif n == 20:
+            # Tenth frame, third ball.
+            first = self.rolls[18]
+            second = self.rolls[19]
+            if first == 10:
+                if second == 10:
+                    # Two strikes; third can be anything 0-10.
+                    if pins > 10:
+                        raise ValueError("invalid roll for tenth frame third ball")
+                else:
+                    # First strike, second completes a spare; third must complete spare.
+                    if pins != 10 - second:
+                        raise ValueError("invalid roll for tenth frame third ball")
+            else:
+                # First two balls were an open frame; no third ball allowed.
+>               raise ValueError("cannot throw bonus with an open tenth frame")
+E               ValueError: cannot throw bonus with an open tenth frame
+
+bowling.py:41: ValueError
+__________ BowlingTest.test_cannot_roll_after_bonus_rolls_for_strike ___________
+
+self = <bowling_test.BowlingTest testMethod=test_cannot_roll_after_bonus_rolls_for_strike>
+
+    def test_cannot_roll_after_bonus_rolls_for_strike(self):
+        rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 3, 2]
+>       game = self.roll_new_game(rolls)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+bowling_test.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bowling_test.py:16: in roll_new_game
+    game.roll(roll)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7f18481a3d40>, pins = 2
+
+    def roll(self, pins):
+        if pins < 0:
+            raise ValueError("pins cannot be negative")
+    
+        n = len(self.rolls)
+    
+        if n == 18:
+            # Tenth frame, first ball.
+            if pins > 10:
+                raise ValueError("invalid roll for tenth frame first ball")
+        elif n == 19:
+            # Tenth frame, second ball.
+            first = self.rolls[18]
+            if first == 10:
+                # First ball was a strike; second can be anything 0-10.
+                if pins > 10:
+                    raise ValueError("invalid roll for tenth frame second ball")
+            else:
+                # Either completes a spare (pins == 10 - first) or an open frame.
+                if pins > 10 - first:
+                    raise ValueError("invalid roll for tenth frame second ball")
+        elif n == 20:
+            # Tenth frame, third ball.
+            first = self.rolls[18]
+            second = self.rolls[19]
+            if first == 10:
+                if second == 10:
+                    # Two strikes; third can be anything 0-10.
+                    if pins > 10:
+                        raise ValueError("invalid roll for tenth frame third ball")
+                else:
+                    # First strike, second completes a spare; third must complete spare.
+                    if pins != 10 - second:
+>                       raise ValueError("invalid roll for tenth frame third ball")
+E                       ValueError: invalid roll for tenth frame third ball
+
+bowling.py:38: ValueError
+_______ BowlingTest.test_consecutive_strikes_each_get_the_two_roll_bonus _______
+
+self = <bowling_test.BowlingTest testMethod=test_consecutive_strikes_each_get_the_two_roll_bonus>
+
+    def test_consecutive_strikes_each_get_the_two_roll_bonus(self):
+        rolls = [10, 10, 10, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        game = self.roll_new_game(rolls)
+>       self.assertEqual(game.score(), 81)
+                         ^^^^^^^^^^^^
+
+bowling_test.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7f1847fbd020>
+
+    def score(self):
+        if len(self.rolls) < 17:
+            raise ValueError("game not complete")
+    
+        score = 0
+        idx = 0
+    
+        for frame in range(10):
+            if frame == 9:
+                t1 = self.rolls[18]
+                t2 = self.rolls[19]
+                if t1 == 10:
+                    # Strike: add the next two fill balls.
+                    t3 = self.rolls[20]
+                    score += 10 + t2 + t3
+                elif t1 + t2 == 10:
+                    # Spare: add the next fill ball.
+                    t3 = self.rolls[20]
+                    score += 10 + t3
+                else:
+                    # Open frame.
+                    score += t1 + t2
+            else:
+                if self.rolls[idx] == 10:
+                    # Strike: add this roll and the next two.
+                    score += 10 + self.rolls[idx + 1] + self.rolls[idx + 2]
+                    idx += 2
+                else:
+                    first = self.rolls[idx]
+>                   second = self.rolls[idx + 1]
+                             ^^^^^^^^^^^^^^^^^^^
+E                   IndexError: list index out of range
+
+bowling.py:74: IndexError
+_ BowlingTest.test_last_two_strikes_followed_by_only_last_bonus_with_non_strike_points _
+
+self = <bowling_test.BowlingTest testMethod=test_last_two_strikes_followed_by_only_last_bonus_with_non_strike_points>
+
+    def test_last_two_strikes_followed_by_only_last_bonus_with_non_strike_points(self):
+        rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 0, 1]
+        game = self.roll_new_game(rolls)
+>       self.assertEqual(game.score(), 31)
+E       AssertionError: 21 != 31
+
+bowling_test.py:86: AssertionError
+_ BowlingTest.test_points_scored_in_the_two_rolls_after_a_strike_are_counted_twice_as_a_bonus _
+
+self = <bowling_test.BowlingTest testMethod=test_points_scored_in_the_two_rolls_after_a_strike_are_counted_twice_as_a_bonus>
+
+    def test_points_scored_in_the_two_rolls_after_a_strike_are_counted_twice_as_a_bonus(
+        self,
+    ):
+        rolls = [10, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        game = self.roll_new_game(rolls)
+>       self.assertEqual(game.score(), 26)
+                         ^^^^^^^^^^^^
+
+bowling_test.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7f1847fd2710>
+
+    def score(self):
+        if len(self.rolls) < 17:
+            raise ValueError("game not complete")
+    
+        score = 0
+        idx = 0
+    
+        for frame in range(10):
+            if frame == 9:
+                t1 = self.rolls[18]
+>               t2 = self.rolls[19]
+                     ^^^^^^^^^^^^^^
+E               IndexError: list index out of range
+
+bowling.py:55: IndexError
+____ BowlingTest.test_two_rolls_in_a_frame_cannot_score_more_than_10_points ____
+
+self = <bowling_test.BowlingTest testMethod=test_two_rolls_in_a_frame_cannot_score_more_than_10_points>
+
+    def test_two_rolls_in_a_frame_cannot_score_more_than_10_points(self):
+        rolls = [5]
+        game = self.roll_new_game(rolls)
+>       with self.assertRaisesWithMessage(Exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Exception not raised
+
+bowling_test.py:115: AssertionError
+=========================== short test summary info ============================
+FAILED bowling_test.py::BowlingTest::test_a_roll_cannot_score_more_than_10_points
+FAILED bowling_test.py::BowlingTest::test_a_spare_in_the_last_frame_gets_a_one_roll_bonus_that_is_counted_once
+FAILED bowling_test.py::BowlingTest::test_a_strike_earns_ten_points_in_a_frame_with_a_single_roll
+FAILED bowling_test.py::BowlingTest::test_a_strike_in_the_last_frame_gets_a_two_roll_bonus_that_is_counted_once
+FAILED bowling_test.py::BowlingTest::test_a_strike_with_the_one_roll_bonus_after_a_spare_in_the_last_frame_does_not_get_a_bonus
+FAILED bowling_test.py::BowlingTest::test_all_strikes_is_a_perfect_game - Val...
+FAILED bowling_test.py::BowlingTest::test_cannot_roll_after_bonus_roll_for_spare
+FAILED bowling_test.py::BowlingTest::test_cannot_roll_after_bonus_rolls_for_strike
+FAILED bowling_test.py::BowlingTest::test_consecutive_strikes_each_get_the_two_roll_bonus
+FAILED bowling_test.py::BowlingTest::test_last_two_strikes_followed_by_only_last_bonus_with_non_strike_points
+FAILED bowling_test.py::BowlingTest::test_points_scored_in_the_two_rolls_after_a_strike_are_counted_twice_as_a_bonus
+FAILED bowling_test.py::BowlingTest::test_two_rolls_in_a_frame_cannot_score_more_than_10_points
+12 failed, 19 passed in 0.06s
