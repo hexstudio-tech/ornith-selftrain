@@ -1,0 +1,338 @@
+.FF.............FF..F....F.FF...FF...FF.FF...F...FFF..                   [100%]
+=================================== FAILURES ===================================
+_______ ForthTest.test_addition_errors_if_there_is_nothing_on_the_stack ________
+
+self = <forth_test.ForthTest testMethod=test_addition_errors_if_there_is_nothing_on_the_stack>
+
+    def test_addition_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["+"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:27: AssertionError
+____ ForthTest.test_addition_errors_if_there_is_only_one_value_on_the_stack ____
+
+self = <forth_test.ForthTest testMethod=test_addition_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_addition_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 +"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:35: AssertionError
+_______ ForthTest.test_division_errors_if_there_is_nothing_on_the_stack ________
+
+self = <forth_test.ForthTest testMethod=test_division_errors_if_there_is_nothing_on_the_stack>
+
+    def test_division_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["/"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:103: AssertionError
+____ ForthTest.test_division_errors_if_there_is_only_one_value_on_the_stack ____
+
+self = <forth_test.ForthTest testMethod=test_division_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_division_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 /"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:111: AssertionError
+_________ ForthTest.test_drop_errors_if_there_is_nothing_on_the_stack __________
+
+self = <forth_test.ForthTest testMethod=test_drop_errors_if_there_is_nothing_on_the_stack>
+
+    def test_drop_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["drop"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:154: AssertionError
+__________ ForthTest.test_dup_errors_if_there_is_nothing_on_the_stack __________
+
+self = <forth_test.ForthTest testMethod=test_dup_errors_if_there_is_nothing_on_the_stack>
+
+    def test_dup_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["dup"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:140: AssertionError
+____ ForthTest.test_multiplication_errors_if_there_is_nothing_on_the_stack _____
+
+self = <forth_test.ForthTest testMethod=test_multiplication_errors_if_there_is_nothing_on_the_stack>
+
+    def test_multiplication_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["*"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:71: AssertionError
+_ ForthTest.test_multiplication_errors_if_there_is_only_one_value_on_the_stack _
+
+self = <forth_test.ForthTest testMethod=test_multiplication_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_multiplication_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 *"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:79: AssertionError
+_________ ForthTest.test_over_errors_if_there_is_nothing_on_the_stack __________
+
+self = <forth_test.ForthTest testMethod=test_over_errors_if_there_is_nothing_on_the_stack>
+
+    def test_over_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["over"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:192: AssertionError
+______ ForthTest.test_over_errors_if_there_is_only_one_value_on_the_stack ______
+
+self = <forth_test.ForthTest testMethod=test_over_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_over_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 over"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:200: AssertionError
+______ ForthTest.test_subtraction_errors_if_there_is_nothing_on_the_stack ______
+
+self = <forth_test.ForthTest testMethod=test_subtraction_errors_if_there_is_nothing_on_the_stack>
+
+    def test_subtraction_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["-"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:49: AssertionError
+__ ForthTest.test_subtraction_errors_if_there_is_only_one_value_on_the_stack ___
+
+self = <forth_test.ForthTest testMethod=test_subtraction_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_subtraction_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 -"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:57: AssertionError
+_________ ForthTest.test_swap_errors_if_there_is_nothing_on_the_stack __________
+
+self = <forth_test.ForthTest testMethod=test_swap_errors_if_there_is_nothing_on_the_stack>
+
+    def test_swap_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["swap"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:170: AssertionError
+______ ForthTest.test_swap_errors_if_there_is_only_one_value_on_the_stack ______
+
+self = <forth_test.ForthTest testMethod=test_swap_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_swap_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 swap"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'insufficient number of items in stack' != 'Insufficient number of items in stack'
+E       - insufficient number of items in stack
+E       ? ^
+E       + Insufficient number of items in stack
+E       ? ^
+
+forth_test.py:178: AssertionError
+_ ForthTest.test_user_defined_words_can_define_word_that_uses_word_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_define_word_that_uses_word_with_the_same_name>
+
+    def test_user_defined_words_can_define_word_that_uses_word_with_the_same_name(self):
+>       self.assertEqual(evaluate([": foo 10 ;", ": foo foo 1 + ;", "foo"]), [11])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:155: in evaluate
+    execute(tokens, 0)
+forth.py:146: in execute
+    j = execute(sub_tokens, j)
+        ^^^^^^^^^^^^^^^^^^^^^^
+forth.py:146: in execute
+    j = execute(sub_tokens, j)
+        ^^^^^^^^^^^^^^^^^^^^^^
+forth.py:146: in execute
+    j = execute(sub_tokens, j)
+        ^^^^^^^^^^^^^^^^^^^^^^
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+_ ForthTest.test_user_defined_words_can_use_different_words_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_use_different_words_with_the_same_name>
+
+    def test_user_defined_words_can_use_different_words_with_the_same_name(self):
+>       self.assertEqual(
+            evaluate([": foo 5 ;", ": bar foo ;", ": foo 6 ;", "bar foo"]), [5, 6]
+        )
+E       AssertionError: Lists differ: [6, 6] != [5, 6]
+E       
+E       First differing element 0:
+E       6
+E       5
+E       
+E       - [6, 6]
+E       ?  ^
+E       
+E       + [5, 6]
+E       ?  ^
+
+forth_test.py:222: AssertionError
+______ ForthTest.test_user_defined_words_cannot_redefine_negative_numbers ______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_negative_numbers(self):
+>       with self.assertRaises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+forth_test.py:236: AssertionError
+____ ForthTest.test_user_defined_words_cannot_redefine_non_negative_numbers ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_non_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_non_negative_numbers(self):
+>       with self.assertRaises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+forth_test.py:230: AssertionError
+=========================== short test summary info ============================
+FAILED forth_test.py::ForthTest::test_addition_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_addition_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_division_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_division_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_drop_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_dup_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_multiplication_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_multiplication_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_over_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_over_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_subtraction_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_subtraction_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_swap_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_swap_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_define_word_that_uses_word_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_use_different_words_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_non_negative_numbers
+18 failed, 36 passed in 0.07s

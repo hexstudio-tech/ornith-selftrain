@@ -83,7 +83,8 @@ help; a 6k budget gives almost the same results ~40% faster still. Recommended: 
 **Phase 3, done, negative result** ([docs/PHASE3.md](docs/PHASE3.md)): a "deliver instead of re-checking" direction
 found in the model's activations and added at runtime with `--control-vector`. It is real and specific (a random
 vector does far less) and cuts budget hits from 60–68% to 11%, but the reasoning it removes was useful: benchmark
-pass@2 drops from 12 to 8.5 (scales 0.05 and 0.03, two runs each). The phase-2 configuration stays recommended.
+pass@2 drops from 12 to 8.5 (scales 0.05 and 0.03, two runs each). At 0.015 accuracy holds but the speed-up (~18%)
+is smaller than a 6k budget gives. The phase-2 configuration stays recommended.
 
 Raw replies, reasoning traces, test outputs and final files for every attempt are in [`results/`](results/).
 

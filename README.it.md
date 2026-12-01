@@ -88,8 +88,9 @@ ancora ~40% più veloce. Consigliato: KV f16, temp 0.6, budget 12k (o 6k per la 
 **Fase 3, chiusa con risultato negativo** ([docs/PHASE3.it.md](docs/PHASE3.it.md)): una direzione "consegna invece
 di ricontrollare" trovata nelle attivazioni del modello e aggiunta a runtime con `--control-vector`. È reale e
 specifica (un vettore casuale fa molto meno) e porta gli interventi del budget dal 60–68% all'11%, ma il ragionamento
-che toglie serviva: il pass@2 del benchmark scende da 12 a 8,5 (scale 0,05 e 0,03, due run ciascuna). Resta
-consigliata la configurazione della fase 2.
+che toglie serviva: il pass@2 del benchmark scende da 12 a 8,5 (scale 0,05 e 0,03, due run ciascuna). A 0,015
+l'accuratezza tiene, ma l'accelerazione (~18%) è minore di quella di un budget di 6k. Resta consigliata la
+configurazione della fase 2.
 
 Risposte grezze, ragionamenti, output dei test e file finali di ogni tentativo sono in [`results/`](results/).
 

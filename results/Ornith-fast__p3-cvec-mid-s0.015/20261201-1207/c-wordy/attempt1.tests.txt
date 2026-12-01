@@ -1,0 +1,6 @@
+Compiling tests.out
+./wordy.c: In function ‘tokenize’:
+./wordy.c:44:16: error: assignment of read-only location ‘*p’
+   44 |             *p = '\0';
+      |                ^
+make: *** [makefile:37: tests.out] Error 1

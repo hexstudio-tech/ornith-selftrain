@@ -1,0 +1,48 @@
+error[E0599]: no method named `clone` found for struct `BigUint` in the current scope
+   --> src/lib.rs:156:33
+    |
+ 10 | struct BigUint {
+    | -------------- method `clone` not found for this struct
+...
+156 |         let mut am = a.mantissa.clone();
+    |                                 ^^^^^ method not found in `BigUint`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0599]: no method named `clone` found for struct `BigUint` in the current scope
+   --> src/lib.rs:157:33
+    |
+ 10 | struct BigUint {
+    | -------------- method `clone` not found for this struct
+...
+157 |         let mut bm = b.mantissa.clone();
+    |                                 ^^^^^ method not found in `BigUint`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `clone`, perhaps you need to implement it:
+            candidate #1: `Clone`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:362:34
+    |
+362 |         mantissa.mul_add_u32(10, d);
+    |                  -----------     ^ expected `u32`, found `u8`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:31:8
+    |
+ 31 |     fn mul_add_u32(&mut self, mul: u32, add: u32) {
+    |        ^^^^^^^^^^^                      --------
+help: you can convert a `u8` to a `u32`
+    |
+362 |         mantissa.mul_add_u32(10, d.into());
+    |                                   +++++++
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `decimal` (lib) due to 3 previous errors
+error: could not compile `decimal` (lib test) due to 3 previous errors

@@ -107,7 +107,7 @@ regressioni sui task di ragionamento; inoltre un vettore casuale della stessa no
 
 **Stato: chiusa, risultato negativo** (1 dic 2026). Il gradino 1 è stato fatto con una direzione "consegna" aggiunta
 con scala positiva (stessa idea, segno opposto). Porta gli interventi del budget dal 60–68% all'11% ma il pass@2 scende
-da 12 a 8,5, quindi il criterio non è soddisfatto; i gradini 2–3 non si fanno. Diario: [`PHASE3.it.md`](PHASE3.it.md).
+da 12 a 8,5; a 0,015 l'accuratezza tiene ma un budget di 6k è più veloce. Il criterio non è soddisfatto; i gradini 2–3 non si fanno. Diario: [`PHASE3.it.md`](PHASE3.it.md).
 
 ---
 

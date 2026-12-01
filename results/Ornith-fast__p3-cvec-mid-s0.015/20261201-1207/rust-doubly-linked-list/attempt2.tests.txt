@@ -1,0 +1,140 @@
+error[E0599]: no method named `as_ptr` found for mutable reference `&mut Box<Node<T>>` in the current scope
+  --> src/lib.rs:97:32
+   |
+97 |             Some(node) => node.as_ptr(),
+   |                                ^^^^^^ this is an associated function, not a method
+   |
+   = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+   = note: the candidate is defined in an impl for the type `Box<T, A>`
+help: use associated function syntax instead
+   |
+97 -             Some(node) => node.as_ptr(),
+97 +             Some(node) => Box::<Node<T>>::as_ptr(&node),
+   |
+
+error[E0599]: no method named `as_ptr` found for mutable reference `&mut Box<Node<T>>` in the current scope
+   --> src/lib.rs:106:32
+    |
+106 |             Some(node) => node.as_ptr(),
+    |                                ^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+help: use associated function syntax instead
+    |
+106 -             Some(node) => node.as_ptr(),
+106 +             Some(node) => Box::<Node<T>>::as_ptr(&node),
+    |
+
+error[E0599]: no method named `as_ptr` found for reference `&Box<Node<T>>` in the current scope
+   --> src/lib.rs:115:32
+    |
+115 |             Some(node) => node.as_ptr(),
+    |                                ^^^^^^ this is an associated function, not a method
+    |
+    = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+    = note: the candidate is defined in an impl for the type `Box<T, A>`
+help: use associated function syntax instead
+    |
+115 -             Some(node) => node.as_ptr(),
+115 +             Some(node) => Box::<Node<T>>::as_ptr(&node),
+    |
+
+error[E0382]: use of partially moved value: `node`
+   --> src/lib.rs:193:18
+    |
+192 |             let data = node.data;
+    |                        --------- value partially moved here
+193 |             drop(node);
+    |                  ^^^^ value used here after partial move
+    |
+    = note: partial move occurs because `node.data` has type `T`, which does not implement the `Copy` trait
+
+error[E0594]: cannot assign to `prev_node.next`, which is behind a `*const` pointer
+   --> src/lib.rs:198:17
+    |
+198 |                 (*prev_node).next = next_node;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `prev_node` is a `*const` pointer, so it cannot be written to
+    |
+help: consider specifying this binding's type
+    |
+190 |             let prev_node: *mut Node<T> = node.prev;
+    |                          ++++++++++++++
+
+error[E0594]: cannot assign to `next_node.prev`, which is behind a `*const` pointer
+   --> src/lib.rs:209:17
+    |
+209 |                 (*next_node).prev = prev_node;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `next_node` is a `*const` pointer, so it cannot be written to
+    |
+help: consider specifying this binding's type
+    |
+191 |             let next_node: *mut Node<T> = node.next;
+    |                          ++++++++++++++
+
+error[E0133]: call to unsafe function `Box::<T>::from_raw` is unsafe and requires unsafe function or block
+   --> src/lib.rs:247:35
+    |
+247 |             self.list.head = Some(Box::from_raw(ptr));
+    |                                   ^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `Box::<T>::from_raw` is unsafe and requires unsafe function or block
+   --> src/lib.rs:248:35
+    |
+248 |             self.list.tail = Some(Box::from_raw(ptr));
+    |                                   ^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0594]: cannot assign to `self.curr.next.prev`, which is behind a `*const` pointer
+   --> src/lib.rs:263:17
+    |
+263 |                 (*(*self.curr).next).prev = ptr;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+
+error[E0133]: call to unsafe function `Box::<T>::from_raw` is unsafe and requires unsafe function or block
+   --> src/lib.rs:283:35
+    |
+283 |             self.list.head = Some(Box::from_raw(ptr));
+    |                                   ^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `Box::<T>::from_raw` is unsafe and requires unsafe function or block
+   --> src/lib.rs:284:35
+    |
+284 |             self.list.tail = Some(Box::from_raw(ptr));
+    |                                   ^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0594]: cannot assign to `self.curr.prev.next`, which is behind a `*const` pointer
+   --> src/lib.rs:301:17
+    |
+301 |                 (*(*self.curr).prev).next = ptr;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot assign
+
+error[E0133]: call to unsafe function `Box::<T>::from_raw` is unsafe and requires unsafe function or block
+   --> src/lib.rs:338:22
+    |
+338 |                 Some(Box::from_raw(node.next as *mut Node<T>))
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+warning: variable does not need to be mutable
+   --> src/lib.rs:334:24
+    |
+334 |         while let Some(mut node) = current {
+    |                        ----^^^^
+    |                        |
+    |                        help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+Some errors have detailed explanations: E0133, E0382, E0594, E0599.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `doubly-linked-list` (lib) due to 13 previous errors; 1 warning emitted
+error: could not compile `doubly-linked-list` (lib test) due to 13 previous errors; 1 warning emitted

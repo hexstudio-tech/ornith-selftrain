@@ -3,7 +3,8 @@
 🇬🇧 [English](PHASE3.md) · 🇮🇹 Italiano
 
 Stato: **chiusa, risultato negativo** (1 dic 2026). La direzione esiste e controlla quando il modello si ferma, ma sul
-benchmark il ragionamento che toglie serviva: l'accuratezza cala. Il control vector **non** entra nella configurazione
+benchmark il ragionamento che toglie serviva: l'accuratezza cala; un vettore abbastanza debole conserva l'accuratezza
+ma non fa meglio di un budget di ragionamento più corto. Il control vector **non** entra nella configurazione
 consigliata e lo stadio D non si fa. Vedi §8. Contesto e motivazioni: [weight-space-programming.it.md](weight-space-programming.it.md).
 
 ## In breve
@@ -229,6 +230,25 @@ Cosa dice:
    poche centinaia o poche migliaia di token.
 4. A 0,05 il task ARC è stato perso una volta (ragionamento 2/3), e questo viola un altro vincolo.
 
+**Controlli aggiuntivi** ([`stageC3.sh`](../results/phase3/stageC3.sh), 1 dic 2026): un vettore casuale sul benchmark
+(il solo dev set non bastava a dire se *qualsiasi* spinta peggiora i task più difficili) e un vettore vero più debole,
+0,015.
+
+| Configurazione | Run | pass@1 | pass@2 | Interventi del budget | Ragionamento medio (caratteri) | Min/task |
+|---|---|---|---|---|---|---|
+| **Casuale**, layer 10–25, 0,03 | 1 | 7/17 | 11/17 | 13/27 (48%) | 29.774 | 7,7 |
+| **Layer 10–25, 0,015** | 1 | 8/17 | 13/17 | 8/26 (31%) | 23.051 | 6,4 |
+| **Layer 10–25, 0,015** | 2 | 9/17 | 11/17 | 10/25 (40%) | 28.071 | 7,1 |
+| *Fase 2, budget 6k, nessun vettore* | A · B | 9 · 9 | 11 · 12 | 76% · 76% | 17.301 · 17.369 | 5,1 · 4,7 |
+
+5. **Il vettore casuale costa al massimo 1 task** (pass@2 11) e accorcia appena il ragionamento (−11%): le perdite a
+   0,03 e 0,05 (pass@2 8,5) vengono dalla direzione, non dal fatto di spingere le attivazioni in sé.
+6. **A 0,015 l'accuratezza tiene**: pass@2 13 e 11 (media 12, come la fase 2), pass@1 8 e 9 (media 8,5, mezzo task
+   sotto il vincolo), ragionamento 3/3. Gli interventi del budget scendono dal 64% al 35% e le run sono ~18% più veloci.
+7. **Ma un budget più corto fa lo stesso, più semplicemente.** La fase 2 con budget di 6k dà pass@2 11,5 e pass@1 9 ed
+   è ~40% più veloce del riferimento a 12k, senza vettore. Il vettore debole sta fra i due budget sia per accuratezza
+   sia per velocità: non aggiunge nulla che il flag del budget non dia già.
+
 *Run grezze: `results/Ornith-fast__p3-cvec-mid-s0.05/`, `results/Ornith-fast__p3-cvec-mid-s0.03/`.*
 
 ## 7. Il legame con l'articolo del MIT
@@ -261,8 +281,10 @@ Le differenze:
 - **In Ornith esiste una direzione "consegnare contro ricontrollare"** e si trova con poco: 200 coppie di contrasto,
   10 minuti. È stabile (coseno 0,96–0,98 fra le due metà), specifica (un vettore casuale della stessa norma fa molto
   meno) e controlla quando il modello si ferma: gli interventi del budget scendono dal 60–68% all'11%.
-- **Ma i lunghi controlli di Ornith non sono solo spreco.** Toglierli, anche in parte, fa perdere 3–4 task del
-  benchmark su 12. È il contrario del caso del MIT: lì i loop erano degenerati e nascondevano un'abilità; qui i
+- **Ma i lunghi controlli di Ornith non sono solo spreco.** Toglierne una buona parte (scale 0,03–0,05) fa perdere
+  3–4 task del benchmark su 12. A 0,015 l'accuratezza tiene, ma il guadagno (~18% più veloce) è minore di quello che
+  dà già un budget di 6k. Un vettore casuale della stessa norma costa al massimo un task, quindi le perdite vengono
+  dalla direzione. È il contrario del caso del MIT: lì i loop erano degenerati e nascondevano un'abilità; qui i
   ricontrolli sono in buona parte l'abilità stessa. Con le parole dell'articolo, non c'era un ostacolo da togliere,
   solo un costo.
 - **Resta consigliata** la configurazione della fase 2 (`configs/llama-35b-fast.sh`): il budget taglia solo il

@@ -1,0 +1,164 @@
+error[E0407]: method `cmp` is not a member of trait `PartialOrd`
+   --> src/lib.rs:228:5
+    |
+228 | /     fn cmp(&self, other: &Self) -> Ordering {
+229 | |         if self.negative != other.negative {
+230 | |             return if self.negative { Ordering::Less } else { Ordering::Greater };
+...   |
+246 | |     }
+    | |_____^ not a member of trait `PartialOrd`
+
+error[E0046]: not all trait items implemented, missing: `partial_cmp`
+   --> src/lib.rs:227:1
+    |
+227 | impl PartialOrd for Decimal {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `partial_cmp` in implementation
+    |
+    = help: implement the missing item: `fn partial_cmp(&self, _: &Decimal) -> Option<std::cmp::Ordering> { todo!() }`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:183:18
+    |
+183 |         acc[k] = (cur % 10) as u8;
+    |         ------   ^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> src/lib.rs:187:18
+    |
+187 |         acc.push((carry % 10) as u8);
+    |             ---- ^^^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+    |             |
+    |             arguments to this method are incorrect
+    |
+note: method defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/alloc/src/vec/mod.rs:962:11
+help: you can convert a `u8` to a `u32`
+    |
+187 |         acc.push(((carry % 10) as u8).into());
+    |                  +                  ++++++++
+
+error[E0308]: mismatched types
+   --> src/lib.rs:190:31
+    |
+190 |     let mut result: Vec<u8> = acc;
+    |                     -------   ^^^ expected `Vec<u8>`, found `Vec<u32>`
+    |                     |
+    |                     expected due to this
+    |
+    = note: expected struct `Vec<u8>`
+               found struct `Vec<u32>`
+
+error[E0782]: expected a type, found a trait
+   --> src/lib.rs:251:9
+    |
+251 |         PartialOrd::cmp(self, other)
+    |         ^^^^^^^^^^  --- not an associated item of trait `PartialOrd`, so `PartialOrd` is interpreted as a type
+    |
+help: you can add the `dyn` keyword if you want a trait object
+    |
+251 |         <dyn PartialOrd>::cmp(self, other)
+    |         ++++           +
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:342:9
+    |
+342 |         assert_eq!(d("0.1") + d("0.2"), d("0.3"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 11 + #[derive(Debug)]
+ 12 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:350:9
+    |
+350 |         assert_eq!(d("3.14"), d("3.140"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 11 + #[derive(Debug)]
+ 12 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:356:9
+    |
+356 |         assert_eq!(d("1.5") - d("0.5"), d("1.0"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 11 + #[derive(Debug)]
+ 12 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:357:9
+    |
+357 |         assert_eq!(d("-1.5") - d("0.5"), d("-2.0"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 11 + #[derive(Debug)]
+ 12 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:358:9
+    |
+358 |         assert_eq!(d("6") * d("7"), d("42"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 11 + #[derive(Debug)]
+ 12 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:359:9
+    |
+359 |         assert_eq!(d("1.5") * d("2.0"), d("3.0"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 11 + #[derive(Debug)]
+ 12 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:360:9
+    |
+360 |         assert_eq!(d("0.1") * d("0.2"), d("0.02"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 11 + #[derive(Debug)]
+ 12 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:361:9
+    |
+361 |         assert_eq!(d("-1.5") * d("2"), d("-3.0"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 11 + #[derive(Debug)]
+ 12 | pub struct Decimal {
+    |
+
+Some errors have detailed explanations: E0046, E0308, E0407, E0782.
+For more information about an error, try `rustc --explain E0046`.
+error: could not compile `decimal` (lib) due to 6 previous errors
+Some errors have detailed explanations: E0046, E0277, E0308, E0407, E0782.
+error: could not compile `decimal` (lib test) due to 22 previous errors

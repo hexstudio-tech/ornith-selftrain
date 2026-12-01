@@ -1,0 +1,27 @@
+error[E0432]: unresolved import `std::ops::PartialOrd`
+ --> src/lib.rs:2:26
+  |
+2 | use std::ops::{Add, Mul, PartialOrd, Sub};
+  |                          ^^^^^^^^^^ no `PartialOrd` in `ops`
+  |
+  = help: consider importing this trait instead:
+          std::cmp::PartialOrd
+
+error[E0277]: can't compare `Decimal` with `Decimal`
+   --> src/lib.rs:221:14
+    |
+221 | impl Ord for Decimal {
+    |              ^^^^^^^ no implementation for `Decimal < Decimal` and `Decimal > Decimal`
+    |
+help: the trait `PartialOrd` is not implemented for `Decimal`
+   --> src/lib.rs:135:1
+    |
+135 | pub struct Decimal {
+    | ^^^^^^^^^^^^^^^^^^
+note: required by a bound in `Ord`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/cmp.rs:1045:0
+
+Some errors have detailed explanations: E0277, E0432.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `decimal` (lib) due to 2 previous errors
+error: could not compile `decimal` (lib test) due to 2 previous errors

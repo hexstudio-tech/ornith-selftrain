@@ -1,0 +1,63 @@
+error[E0407]: method `cmp` is not a member of trait `PartialOrd`
+   --> src/lib.rs:224:5
+    |
+224 | /     fn cmp(&self, other: &Self) -> Ordering {
+225 | |         if self.negative != other.negative {
+226 | |             return if self.negative { Ordering::Less } else { Ordering::Greater };
+...   |
+242 | |     }
+    | |_____^ not a member of trait `PartialOrd`
+
+error[E0576]: cannot find method or associated constant `cmp` in trait `PartialOrd`
+   --> src/lib.rs:247:31
+    |
+247 |         <Self as PartialOrd>::cmp(self, other)
+    |                               ^^^ not found in `PartialOrd`
+
+error[E0046]: not all trait items implemented, missing: `partial_cmp`
+   --> src/lib.rs:223:1
+    |
+223 | impl PartialOrd for Decimal {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `partial_cmp` in implementation
+    |
+    = help: implement the missing item: `fn partial_cmp(&self, _: &Decimal) -> Option<std::cmp::Ordering> { todo!() }`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:179:18
+    |
+179 |         acc[k] = (cur % 10) as u8;
+    |         ------   ^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+    |         |
+    |         expected due to the type of this binding
+
+error[E0308]: mismatched types
+   --> src/lib.rs:183:18
+    |
+183 |         acc.push((carry % 10) as u8);
+    |             ---- ^^^^^^^^^^^^^^^^^^ expected `u32`, found `u8`
+    |             |
+    |             arguments to this method are incorrect
+    |
+note: method defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/alloc/src/vec/mod.rs:962:11
+help: you can convert a `u8` to a `u32`
+    |
+183 |         acc.push(((carry % 10) as u8).into());
+    |                  +                  ++++++++
+
+error[E0308]: mismatched types
+   --> src/lib.rs:190:5
+    |
+162 | fn mul_coeff(a: &[u8], b: &[u8]) -> Vec<u8> {
+    |                                     ------- expected `Vec<u8>` because of return type
+...
+190 |     result
+    |     ^^^^^^ expected `Vec<u8>`, found `Vec<u32>`
+    |
+    = note: expected struct `Vec<u8>`
+               found struct `Vec<u32>`
+
+Some errors have detailed explanations: E0046, E0308, E0407, E0576.
+For more information about an error, try `rustc --explain E0046`.
+error: could not compile `decimal` (lib) due to 6 previous errors
+error: could not compile `decimal` (lib test) due to 6 previous errors

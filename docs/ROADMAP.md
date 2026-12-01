@@ -106,8 +106,8 @@ the 12k budget had to close the reasoning) than phase 2, **with no** drop in pas
 reasoning tasks, and a random vector of the same norm must not give the same effect.
 
 **Status: done, negative result** (1 Dec 2026). Step 1 was done as a "deliver" direction added with a positive scale
-(same idea, opposite sign). It cuts budget hits from 60–68% to 11% but pass@2 drops from 12 to 8.5, so the criterion
-is not met; steps 2–3 are not done. Lab notebook: [`PHASE3.md`](PHASE3.md).
+(same idea, opposite sign). It cuts budget hits from 60–68% to 11% but pass@2 drops from 12 to 8.5; at 0.015 accuracy
+holds but a 6k budget is faster. The criterion is not met; steps 2–3 are not done. Lab notebook: [`PHASE3.md`](PHASE3.md).
 
 ---
 

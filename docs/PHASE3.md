@@ -3,7 +3,8 @@
 🇬🇧 English · 🇮🇹 [Italiano](PHASE3.it.md)
 
 Status: **closed, negative result** (1 Dec 2026). The direction exists and controls when the model stops, but on the
-benchmark the reasoning it removes was useful: accuracy drops. The control vector does **not** go into the recommended
+benchmark the reasoning it removes was useful: accuracy drops; a weak enough vector keeps the accuracy but is no
+better than a shorter reasoning budget. The control vector does **not** go into the recommended
 configuration; stage D is not done. See §8.
 Background and reasons: [weight-space-programming.md](weight-space-programming.md).
 
@@ -219,6 +220,24 @@ What it says:
    Several wrong attempts stop after a few hundred or a few thousand tokens.
 4. At 0.05 the ARC task was lost once (reasoning 2/3), which breaks another guardrail.
 
+**Extra checks** ([`stageC3.sh`](../results/phase3/stageC3.sh), 1 Dec 2026): a random vector on the benchmark (the dev
+set alone could not tell whether *any* push hurts the harder tasks) and a weaker real vector, 0.015.
+
+| Configuration | Run | pass@1 | pass@2 | Budget hits | Avg reasoning (chars) | Min/task |
+|---|---|---|---|---|---|---|
+| **Random**, layers 10–25, 0.03 | 1 | 7/17 | 11/17 | 13/27 (48%) | 29,774 | 7.7 |
+| **Layers 10–25, 0.015** | 1 | 8/17 | 13/17 | 8/26 (31%) | 23,051 | 6.4 |
+| **Layers 10–25, 0.015** | 2 | 9/17 | 11/17 | 10/25 (40%) | 28,071 | 7.1 |
+| *Phase 2, budget 6k, no vector* | A · B | 9 · 9 | 11 · 12 | 76% · 76% | 17,301 · 17,369 | 5.1 · 4.7 |
+
+5. **The random vector costs at most 1 task** (pass@2 11) and barely shortens the reasoning (−11%): the losses at 0.03
+   and 0.05 (pass@2 8.5) come from the direction, not from pushing the activations as such.
+6. **At 0.015 the accuracy holds**: pass@2 13 and 11 (mean 12, as in phase 2), pass@1 8 and 9 (mean 8.5, half a task
+   below the guardrail), reasoning 3/3. Budget hits fall from 64% to 35% and runs are ~18% faster.
+7. **But a shorter budget does the same, more simply.** Phase 2 with a 6k budget gives pass@2 11.5, pass@1 9 and is
+   ~40% faster than the 12k reference, with no vector. The weak vector sits between the two budgets on both accuracy
+   and speed: it adds nothing that the budget flag does not already give.
+
 *Raw runs: `results/Ornith-fast__p3-cvec-mid-s0.05/`, `results/Ornith-fast__p3-cvec-mid-s0.03/`.*
 
 ## 7. How this relates to the MIT article
@@ -247,7 +266,9 @@ gain is the same accuracy in less time.
 - **A "deliver vs re-check" direction exists in Ornith** and is found cheaply (200 contrast pairs, 10 minutes). It is
   stable (cosine 0.96–0.98 between halves), specific (a random vector of the same norm does far less) and it controls
   when the model stops: budget hits fall from 60–68% to 11%.
-- **But Ornith's long checking is not pure waste.** Removing it, even partly, loses 3–4 benchmark tasks out of 12.
+- **But Ornith's long checking is not pure waste.** Removing a large part of it (scales 0.03–0.05) loses 3–4
+  benchmark tasks out of 12. At 0.015 the accuracy holds, but the gain (~18% faster) is smaller than what a 6k budget
+  already gives. A random vector of the same norm costs at most one task, so the losses come from the direction.
   This is the opposite of the MIT case: there the loops were degenerate and hid an ability; here the re-checks are in
   good part the ability. In the article's words, there was no obstacle to remove, only a cost.
 - **What stays recommended** is the phase-2 configuration (`configs/llama-35b-fast.sh`): the budget cuts only the

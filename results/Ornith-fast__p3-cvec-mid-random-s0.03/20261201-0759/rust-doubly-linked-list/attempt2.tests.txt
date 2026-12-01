@@ -1,0 +1,14 @@
+error[E0382]: use of partially moved value: `node`
+   --> src/lib.rs:159:18
+    |
+138 |             let data = node.data;
+    |                        --------- value partially moved here
+...
+159 |             drop(node);
+    |                  ^^^^ value used here after partial move
+    |
+    = note: partial move occurs because `node.data` has type `T`, which does not implement the `Copy` trait
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `doubly-linked-list` (lib) due to 1 previous error
+error: could not compile `doubly-linked-list` (lib test) due to 1 previous error

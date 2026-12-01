@@ -1,0 +1,86 @@
+error[E0609]: no field `current` on type `&mut LinkedList<T>`
+   --> src/lib.rs:161:23
+    |
+161 |             self.list.current = next.or(prev);
+    |                       ^^^^^^^ unknown field
+    |
+    = note: available fields are: `head`, `tail`, `len`, `_marker`
+
+error[E0609]: no field `current` on type `&mut LinkedList<T>`
+   --> src/lib.rs:169:29
+    |
+169 |             prev: self.list.current,
+    |                             ^^^^^^^ unknown field
+    |
+    = note: available fields are: `head`, `tail`, `len`, `_marker`
+
+error[E0609]: no field `current` on type `&mut LinkedList<T>`
+   --> src/lib.rs:176:29
+    |
+176 |             match self.list.current {
+    |                             ^^^^^^^ unknown field
+    |
+    = note: available fields are: `head`, `tail`, `len`, `_marker`
+
+error[E0609]: no field `current` on type `&mut LinkedList<T>`
+   --> src/lib.rs:197:19
+    |
+197 |         self.list.current = Some(new_node);
+    |                   ^^^^^^^ unknown field
+    |
+    = note: available fields are: `head`, `tail`, `len`, `_marker`
+
+error[E0609]: no field `current` on type `&mut LinkedList<T>`
+   --> src/lib.rs:204:29
+    |
+204 |             next: self.list.current,
+    |                             ^^^^^^^ unknown field
+    |
+    = note: available fields are: `head`, `tail`, `len`, `_marker`
+
+error[E0609]: no field `current` on type `&mut LinkedList<T>`
+   --> src/lib.rs:210:29
+    |
+210 |             match self.list.current {
+    |                             ^^^^^^^ unknown field
+    |
+    = note: available fields are: `head`, `tail`, `len`, `_marker`
+
+error[E0609]: no field `current` on type `&mut LinkedList<T>`
+   --> src/lib.rs:231:19
+    |
+231 |         self.list.current = Some(new_node);
+    |                   ^^^^^^^ unknown field
+    |
+    = note: available fields are: `head`, `tail`, `len`, `_marker`
+
+error[E0503]: cannot use `self.head` because it was mutably borrowed
+  --> src/lib.rs:66:22
+   |
+63 |       pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+   |                           - let's call the lifetime of this reference `'1`
+64 | /         Cursor {
+65 | |             list: self,
+   | |                   ---- `*self` is borrowed here
+66 | |             current: self.head,
+   | |                      ^^^^^^^^^ use of borrowed `*self`
+67 | |         }
+   | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+error[E0503]: cannot use `self.tail` because it was mutably borrowed
+  --> src/lib.rs:74:22
+   |
+71 |       pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+   |                          - let's call the lifetime of this reference `'1`
+72 | /         Cursor {
+73 | |             list: self,
+   | |                   ---- `*self` is borrowed here
+74 | |             current: self.tail,
+   | |                      ^^^^^^^^^ use of borrowed `*self`
+75 | |         }
+   | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+Some errors have detailed explanations: E0503, E0609.
+For more information about an error, try `rustc --explain E0503`.
+error: could not compile `doubly-linked-list` (lib) due to 9 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 9 previous errors

@@ -1,0 +1,17 @@
+Compiling tests.out
+./react.c: In function ‘set_cell_value’:
+./react.c:122:20: error: ‘true’ undeclared (first use in this function)
+  122 |     input->dirty = true;
+      |                    ^~~~
+./react.c:3:1: note: ‘true’ is defined in header ‘<stdbool.h>’; this is probably fixable by adding ‘#include <stdbool.h>’
+    2 | #include <stdlib.h>
+  +++ |+#include <stdbool.h>
+    3 | 
+./react.c:122:20: note: each undeclared identifier is reported only once for each function it appears in
+  122 |     input->dirty = true;
+      |                    ^~~~
+./react.c:135:20: error: ‘false’ undeclared (first use in this function)
+  135 |         c->dirty = false;
+      |                    ^~~~~
+./react.c:135:20: note: ‘false’ is defined in header ‘<stdbool.h>’; this is probably fixable by adding ‘#include <stdbool.h>’
+make: *** [makefile:37: tests.out] Error 1

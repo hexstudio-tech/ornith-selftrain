@@ -1,0 +1,131 @@
+...................................F.........F...FFF..                   [100%]
+=================================== FAILURES ===================================
+__ ForthTest.test_parsing_and_numbers_pushes_negative_numbers_onto_the_stack ___
+
+self = <forth_test.ForthTest testMethod=test_parsing_and_numbers_pushes_negative_numbers_onto_the_stack>
+
+    def test_parsing_and_numbers_pushes_negative_numbers_onto_the_stack(self):
+>       self.assertEqual(evaluate(["-1 -2 -3 -4 -5"]), [-1, -2, -3, -4, -5])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:136: in evaluate
+    exec_tokens(tokens)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+toks = ['-1', '-2', '-3', '-4', '-5']
+
+    def exec_tokens(toks):
+        i = 0
+        while i < len(toks):
+            tok = toks[i]
+            upper = tok.upper()
+    
+            if upper == ':':
+                i += 1
+                if i >= len(toks):
+                    raise ValueError("no word name after ':'")
+                name = toks[i]
+                i += 1
+                if _is_number(name):
+                    raise ValueError("cannot redefine a number")
+                body = []
+                while i < len(toks) and toks[i] != ';':
+                    body.append(toks[i])
+                    i += 1
+                if i >= len(toks):
+                    raise ValueError("definition not terminated with ';'")
+                i += 1  # skip ';'
+                definitions[name.upper()] = body
+    
+            elif _is_number(tok):
+                stack.append(int(tok))
+                i += 1
+    
+            elif upper in definitions:
+                # Execute the definition's body from its own index 0.
+                exec_tokens(definitions[upper])
+                i += 1
+    
+            elif upper in _BUILTINS:
+                _BUILTINS[upper](stack)
+                i += 1
+    
+            else:
+>               raise ValueError("undefined operation")
+E               ValueError: undefined operation
+
+forth.py:134: ValueError
+_ ForthTest.test_user_defined_words_can_define_word_that_uses_word_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_define_word_that_uses_word_with_the_same_name>
+
+    def test_user_defined_words_can_define_word_that_uses_word_with_the_same_name(self):
+>       self.assertEqual(evaluate([": foo 10 ;", ": foo foo 1 + ;", "foo"]), [11])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:136: in evaluate
+    exec_tokens(tokens)
+forth.py:126: in exec_tokens
+    exec_tokens(definitions[upper])
+forth.py:126: in exec_tokens
+    exec_tokens(definitions[upper])
+forth.py:126: in exec_tokens
+    exec_tokens(definitions[upper])
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+_ ForthTest.test_user_defined_words_can_use_different_words_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_use_different_words_with_the_same_name>
+
+    def test_user_defined_words_can_use_different_words_with_the_same_name(self):
+>       self.assertEqual(
+            evaluate([": foo 5 ;", ": bar foo ;", ": foo 6 ;", "bar foo"]), [5, 6]
+        )
+E       AssertionError: Lists differ: [6, 6] != [5, 6]
+E       
+E       First differing element 0:
+E       6
+E       5
+E       
+E       - [6, 6]
+E       ?  ^
+E       
+E       + [5, 6]
+E       ?  ^
+
+forth_test.py:222: AssertionError
+______ ForthTest.test_user_defined_words_cannot_redefine_negative_numbers ______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_negative_numbers(self):
+>       with self.assertRaises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+forth_test.py:236: AssertionError
+____ ForthTest.test_user_defined_words_cannot_redefine_non_negative_numbers ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_non_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_non_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": 1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot redefine a number' != 'illegal operation'
+E       - cannot redefine a number
+E       + illegal operation
+
+forth_test.py:233: AssertionError
+=========================== short test summary info ============================
+FAILED forth_test.py::ForthTest::test_parsing_and_numbers_pushes_negative_numbers_onto_the_stack
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_define_word_that_uses_word_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_use_different_words_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_non_negative_numbers
+5 failed, 49 passed in 0.04s

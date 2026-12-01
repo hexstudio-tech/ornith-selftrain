@@ -1,0 +1,8 @@
+Compiling tests.out
+./react.c: In function ‘topo_sort’:
+./react.c:117:32: error: invalid operands to binary - (have ‘struct cell *’ and ‘struct cell **’)
+  117 |             int didx = (int)(d - r->cells);
+      |                                ^ ~~~~~~~~
+      |                                   |
+      |                                   struct cell **
+make: *** [makefile:37: tests.out] Error 1

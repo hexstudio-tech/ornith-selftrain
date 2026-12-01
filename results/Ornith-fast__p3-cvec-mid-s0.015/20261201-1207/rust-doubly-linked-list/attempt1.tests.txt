@@ -1,0 +1,157 @@
+error[E0261]: use of undeclared lifetime name `'a`
+   --> src/lib.rs:133:24
+    |
+133 |             let node: &'a mut Node<T> = &mut *self.curr;
+    |                        ^^ undeclared lifetime
+    |
+help: consider introducing lifetime `'a` here
+    |
+128 |     pub fn peek_mut<'a>(&mut self) -> Option<&mut T> {
+    |                    ++++
+help: consider introducing lifetime `'a` here
+    |
+122 | impl<'a, T> Cursor<'_, T> {
+    |      +++
+
+error[E0261]: use of undeclared lifetime name `'a`
+   --> src/lib.rs:152:24
+    |
+152 |             let node: &'a mut Node<T> = &mut *self.curr;
+    |                        ^^ undeclared lifetime
+    |
+help: consider introducing lifetime `'a` here
+    |
+141 |     pub fn next<'a>(&mut self) -> Option<&mut T> {
+    |                ++++
+help: consider introducing lifetime `'a` here
+    |
+122 | impl<'a, T> Cursor<'_, T> {
+    |      +++
+
+error[E0261]: use of undeclared lifetime name `'a`
+   --> src/lib.rs:169:24
+    |
+169 |             let node: &'a mut Node<T> = &mut *self.curr;
+    |                        ^^ undeclared lifetime
+    |
+help: consider introducing lifetime `'a` here
+    |
+159 |     pub fn prev<'a>(&mut self) -> Option<&mut T> {
+    |                ++++
+help: consider introducing lifetime `'a` here
+    |
+122 | impl<'a, T> Cursor<'_, T> {
+    |      +++
+
+error[E0119]: conflicting implementations of trait `Send` for type `LinkedList<_>`
+   --> src/lib.rs:348:1
+    |
+332 | impl<T> Send for LinkedList<T> {}
+    | ------------------------------ first implementation here
+...
+348 | unsafe impl<T: Send> Send for LinkedList<T> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `LinkedList<_>`
+
+error[E0200]: the trait `Send` requires an `unsafe impl` declaration
+   --> src/lib.rs:332:1
+    |
+332 | impl<T> Send for LinkedList<T> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: the trait `Send` enforces invariants that the compiler can't check. Review the trait documentation and make sure this implementation upholds those invariants before adding the `unsafe` keyword
+help: add `unsafe` to this trait implementation
+    |
+332 | unsafe impl<T> Send for LinkedList<T> {}
+    | ++++++
+
+error[E0119]: conflicting implementations of trait `Sync` for type `LinkedList<_>`
+   --> src/lib.rs:351:1
+    |
+335 | impl<T> Sync for LinkedList<T> {}
+    | ------------------------------ first implementation here
+...
+351 | unsafe impl<T: Send> Sync for LinkedList<T> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `LinkedList<_>`
+
+error[E0200]: the trait `Sync` requires an `unsafe impl` declaration
+   --> src/lib.rs:335:1
+    |
+335 | impl<T> Sync for LinkedList<T> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: the trait `Sync` enforces invariants that the compiler can't check. Review the trait documentation and make sure this implementation upholds those invariants before adding the `unsafe` keyword
+help: add `unsafe` to this trait implementation
+    |
+335 | unsafe impl<T> Sync for LinkedList<T> {}
+    | ++++++
+
+error[E0606]: casting `&mut Box<Node<T>>` as `*mut Node<T>` is invalid
+  --> src/lib.rs:94:27
+   |
+94 |             Some(node) => node as *mut Node<T>,
+   |                           ^^^^^^^^^^^^^^^^^^^^
+
+error[E0606]: casting `&mut Box<Node<T>>` as `*mut Node<T>` is invalid
+   --> src/lib.rs:103:27
+    |
+103 |             Some(node) => node as *mut Node<T>,
+    |                           ^^^^^^^^^^^^^^^^^^^^
+
+error[E0606]: casting `&Box<Node<T>>` as `*mut Node<T>` is invalid
+   --> src/lib.rs:112:27
+    |
+112 |             Some(node) => node as *mut Node<T>,
+    |                           ^^^^^^^^^^^^^^^^^^^^
+
+error[E0308]: mismatched types
+   --> src/lib.rs:195:34
+    |
+195 |                 self.list.head = Option::from(next_node);
+    |                 --------------   ^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<Box<Node<T>>>`, found `Option<*mut Node<T>>`
+    |                 |
+    |                 expected due to the type of this binding
+    |
+    = note: expected enum `Option<Box<Node<T>>>`
+               found enum `Option<*mut Node<T>>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:202:34
+    |
+202 |                 self.list.tail = Option::from(prev_node);
+    |                 --------------   ^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<Box<Node<T>>>`, found `Option<*mut Node<T>>`
+    |                 |
+    |                 expected due to the type of this binding
+    |
+    = note: expected enum `Option<Box<Node<T>>>`
+               found enum `Option<*mut Node<T>>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:322:23
+    |
+320 |         let mut current = self.head.take();
+    |                           ---------------- expected due to this value
+321 |         while let Some(mut node) = current {
+322 |             current = Option::from(node.next);
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^ expected `Option<Box<Node<T>>>`, found `Option<*mut Node<T>>`
+    |
+    = note: expected enum `Option<Box<Node<T>>>`
+               found enum `Option<*mut Node<T>>`
+
+warning: unnecessary `unsafe` block
+   --> src/lib.rs:227:23
+    |
+227 |             let ptr = unsafe { Box::into_raw(Box::new(Node::new(element))) };
+    |                       ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary `unsafe` block
+   --> src/lib.rs:265:23
+    |
+265 |             let ptr = unsafe { Box::into_raw(Box::new(Node::new(element))) };
+    |                       ^^^^^^ unnecessary `unsafe` block
+
+Some errors have detailed explanations: E0119, E0200, E0261, E0308, E0606.
+For more information about an error, try `rustc --explain E0119`.
+error: could not compile `doubly-linked-list` (lib test) due to 13 previous errors; 2 warnings emitted
+error: could not compile `doubly-linked-list` (lib) due to 13 previous errors; 2 warnings emitted

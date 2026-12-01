@@ -1,0 +1,1 @@
+The error is simple: I need to include `<stdbool.h>` for `true` and `false`. Let me add that include.

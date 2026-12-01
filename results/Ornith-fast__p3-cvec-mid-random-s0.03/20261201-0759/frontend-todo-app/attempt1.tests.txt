@@ -1,0 +1,109 @@
+
+
+Running 6 tests using 1 worker
+
+[1/6] tests/todo.spec.js:15:1 › add items, trim, ignore empty, clear input
+
+
+
+
+
+
+[2/6] tests/todo.spec.js:29:1 › toggle, count and delete
+
+
+
+
+
+
+[3/6] tests/todo.spec.js:44:1 › filters with aria-pressed
+
+
+
+
+
+
+  1) tests/todo.spec.js:44:1 › filters with aria-pressed ───────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('#todo-list > li:visible .text')
+    Timeout: 5000ms
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+        "A",
+    +   "B",
+        "C",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('#todo-list > li:visible .text') with timeout 5000ms
+      - waiting for locator('#todo-list > li:visible .text')
+        14 × locator resolved to 3 elements
+
+
+      54 |   await expect(btn('active')).toHaveAttribute('aria-pressed', 'true');
+      55 |   await expect(btn('all')).toHaveAttribute('aria-pressed', 'false');
+    > 56 |   await expect(page.locator('#todo-list > li:visible .text')).toHaveText(['A', 'C']);
+         |                                                               ^
+      57 |
+      58 |   await btn('completed').click();
+      59 |   await expect(page.locator('#todo-list > li:visible .text')).toHaveText(['B']);
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-todo-app/tests/todo.spec.js:56:63
+
+    Error Context: ../../test-results/todo-filters-with-aria-pressed/error-context.md
+
+
+[4/6] tests/todo.spec.js:66:1 › clear completed
+
+
+
+
+[5/6] tests/todo.spec.js:77:1 › persists to localStorage and restores on reload
+
+
+
+
+
+[6/6] tests/todo.spec.js:92:1 › no accessibility violations
+
+
+
+
+  1 failed
+    tests/todo.spec.js:44:1 › filters with aria-pressed ────────────────────────────────────────────
+  5 passed (7.2s)
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:02] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:03] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 09:01:09] "GET /index.html HTTP/1.1" 304 -
