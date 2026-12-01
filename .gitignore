@@ -6,3 +6,4 @@ target/
 build/
 results/phase3b/*.bin
 sources/
+scripts/backup_local.sh
