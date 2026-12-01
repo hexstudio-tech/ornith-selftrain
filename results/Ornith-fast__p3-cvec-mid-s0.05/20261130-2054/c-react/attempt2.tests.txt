@@ -1,0 +1,6 @@
+Compiling tests.out
+./react.c:87:13: error: ‘initialize_cells’ defined but not used [-Werror=unused-function]
+   87 | static void initialize_cells(struct reactor *r) {
+      |             ^~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make: *** [makefile:37: tests.out] Error 1

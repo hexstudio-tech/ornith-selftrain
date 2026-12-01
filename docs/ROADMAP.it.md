@@ -105,8 +105,9 @@ In breve, tre gradini dal più reversibile al più invasivo:
 in cui il budget di 12k ha dovuto chiudere il ragionamento) rispetto alla fase 2, **senza** calo di pass@2 e senza
 regressioni sui task di ragionamento; inoltre un vettore casuale della stessa norma non deve dare lo stesso effetto.
 
-**Stato: in corso.** Il gradino 1 è fatto con una direzione "consegna" aggiunta con scala positiva (stessa idea, segno
-opposto). Diario: [`PHASE3.it.md`](PHASE3.it.md).
+**Stato: chiusa, risultato negativo** (1 dic 2026). Il gradino 1 è stato fatto con una direzione "consegna" aggiunta
+con scala positiva (stessa idea, segno opposto). Porta gli interventi del budget dal 60–68% all'11% ma il pass@2 scende
+da 12 a 8,5, quindi il criterio non è soddisfatto; i gradini 2–3 non si fanno. Diario: [`PHASE3.it.md`](PHASE3.it.md).
 
 ---
 

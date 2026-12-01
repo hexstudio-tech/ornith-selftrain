@@ -1,0 +1,24 @@
+PASS ./ocr-numbers.spec.js
+  ocr
+    ✓ recognizes zero (1 ms)
+    ✓ recognizes one (1 ms)
+    ✓ recognizes two
+    ✓ recognizes three
+    ✓ recognizes four
+    ✓ recognizes five
+    ✓ recognizes six
+    ✓ recognizes seven
+    ✓ recognizes eight
+    ✓ recognizes nine
+    ✓ recognizes ten (1 ms)
+    ✓ identifies garble
+    ✓ converts 110101100
+    ✓ identifies garble mixed in (4 ms)
+    ✓ converts 1234567890 (1 ms)
+    ✓ converts 123 456 789
+
+Test Suites: 1 passed, 1 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        0.284 s, estimated 1 s
+Ran all test suites.

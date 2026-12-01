@@ -1,0 +1,108 @@
+warning: method `is_zero` is never used
+   --> src/lib.rs:264:8
+    |
+263 | impl Decimal {
+    | ------------ method in this implementation
+264 |     fn is_zero(&self) -> bool {
+    |        ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:398:9
+    |
+398 |         assert_eq!(d("0.1") + d("0.2"), d("0.3"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 12 + #[derive(Debug)]
+ 13 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:399:9
+    |
+399 |         assert_ne!(d("0.1") + d("0.2"), d("0.30000000000000004"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 12 + #[derive(Debug)]
+ 13 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:403:9
+    |
+403 |         assert_eq!(d("1.5") * d("2.0"), d("3.0"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 12 + #[derive(Debug)]
+ 13 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:404:9
+    |
+404 |         assert_eq!(d("5") - d("2"), d("3"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 12 + #[derive(Debug)]
+ 13 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:409:9
+    |
+409 |         assert_eq!(d(".5"), d("0.5"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 12 + #[derive(Debug)]
+ 13 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:410:9
+    |
+410 |         assert_eq!(d("5."), d("5"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 12 + #[derive(Debug)]
+ 13 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:411:9
+    |
+411 |         assert_eq!(d("1.23e2"), d("123"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 12 + #[derive(Debug)]
+ 13 | pub struct Decimal {
+    |
+
+error[E0277]: `Decimal` doesn't implement `Debug`
+   --> src/lib.rs:412:9
+    |
+412 |         assert_eq!(d("1.23e-1"), d("0.123"));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Decimal`
+    |
+help: consider annotating `Decimal` with `#[derive(Debug)]`
+    |
+ 12 + #[derive(Debug)]
+ 13 | pub struct Decimal {
+    |
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `decimal` (lib test) due to 16 previous errors

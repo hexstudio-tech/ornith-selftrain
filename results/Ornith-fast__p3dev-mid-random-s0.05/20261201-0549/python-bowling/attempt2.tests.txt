@@ -1,0 +1,60 @@
+.....F.........................                                          [100%]
+=================================== FAILURES ===================================
+_ BowlingTest.test_a_strike_with_the_one_roll_bonus_after_a_spare_in_the_last_frame_does_not_get_a_bonus _
+
+self = <bowling_test.BowlingTest testMethod=test_a_strike_with_the_one_roll_bonus_after_a_spare_in_the_last_frame_does_not_get_a_bonus>
+
+    def test_a_strike_with_the_one_roll_bonus_after_a_spare_in_the_last_frame_does_not_get_a_bonus(
+        self,
+    ):
+        rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3, 10]
+>       game = self.roll_new_game(rolls)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+bowling_test.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bowling_test.py:16: in roll_new_game
+    game.roll(roll)
+bowling.py:19: in roll
+    self._validate(pins)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7fa4e38ff530>, pins = 10
+
+    def _validate(self, pins):
+        """Check that `pins` is a legal throw given the rolls so far."""
+        rolls = self.rolls
+        idx = 0
+    
+        # Frames 1-9
+        for _ in range(9):
+            if idx >= len(rolls):
+                return  # first ball of the current frame
+            if rolls[idx] == 10:
+                idx += 1  # strike uses one ball
+                continue
+            if idx + 1 >= len(rolls):
+                # second ball of the frame
+                if pins > 10 - rolls[idx]:
+                    raise ValueError("too many pins for this throw")
+                return
+            idx += 2  # frame already complete
+    
+        # Tenth frame
+        tenth = rolls[idx:]
+        if len(tenth) == 0:
+            return
+        if len(tenth) == 1:
+            if tenth[0] != 10 and pins > 10 - tenth[0]:
+                raise ValueError("too many pins for this throw")
+            return
+        if len(tenth) == 2:
+            if tenth[0] != 10:
+                if tenth[1] != 10 and pins > 10 - tenth[1]:
+>                   raise ValueError("too many pins for this throw")
+E                   ValueError: too many pins for this throw
+
+bowling.py:70: ValueError
+=========================== short test summary info ============================
+FAILED bowling_test.py::BowlingTest::test_a_strike_with_the_one_roll_bonus_after_a_spare_in_the_last_frame_does_not_get_a_bonus
+1 failed, 30 passed in 0.02s

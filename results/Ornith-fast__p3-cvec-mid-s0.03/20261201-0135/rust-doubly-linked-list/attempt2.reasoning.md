@@ -1,0 +1,1 @@
+The error is that `version = 0.0.0` needs to be a string: `version = "0.0.0"`. Let me fix the Cargo.toml.

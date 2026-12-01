@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme — Accessible Header</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="#home">Acme</a>
+
+      <button
+        id="menu-toggle"
+        class="site-header__toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+      >Menu</button>
+
+      <nav aria-label="Main">
+        <ul id="primary-nav" class="primary-nav">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Welcome to Acme</h1>
+    <p>A responsive, accessible site header built with plain HTML, CSS and JavaScript.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+:root {
+  --color-text: #1a1a1a;
+  --color-bg: #f5f5f5;
+  --color-card: #ffffff;
+  --color-border: #4a4a4a;
+  --color-error: #a80000;
+  --color-focus: #0b5cad;
+  --color-success-bg: #e8f5e9;
+  --color-success-border: #2e7d32;
+  --color-success-text: #1b5e20;
+  --color-btn-hover: #094a8c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 480px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: var(--color-card);
+  border-radius: 8px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 1.5rem;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--color-text);
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: #ffffff;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+}
+
+input:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.error {
+  margin: 0.35rem 0 0;
+  min-height: 1.2em;
+  color: var(--color-error);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.error:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--color-focus);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--color-btn-hover);
+}
+
+button:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+#success {
+  padding: 1.25rem;
+  background: var(--color-success-bg);
+  border: 2px solid var(--color-success-border);
+  border-radius: 8px;
+  color: var(--color-success-text);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+#success[hidden] {
+  display: none;
+}

@@ -2,8 +2,9 @@
 
 🇬🇧 [English](PHASE3.md) · 🇮🇹 Italiano
 
-Stato: **in corso** (30 nov 2026). Questa pagina è il diario di laboratorio della fase 3, aggiornato man mano che le
-run finiscono. Contesto e motivazioni: [weight-space-programming.it.md](weight-space-programming.it.md).
+Stato: **chiusa, risultato negativo** (1 dic 2026). La direzione esiste e controlla quando il modello si ferma, ma sul
+benchmark il ragionamento che toglie serviva: l'accuratezza cala. Il control vector **non** entra nella configurazione
+consigliata e lo stadio D non si fa. Vedi §8. Contesto e motivazioni: [weight-space-programming.it.md](weight-space-programming.it.md).
 
 ## In breve
 
@@ -168,9 +169,25 @@ Cosa dice:
 
 **Giro 2** ([`stageB2.sh`](../results/phase3/stageB2.sh)): una seconda run della baseline e del candidato, più il
 vettore casuale alla **stessa** scala del candidato (0,05). Serve a separare l'effetto della direzione da quello di
-una perturbazione qualsiasi della stessa grandezza. Parte dopo lo stadio C, che è stato anticipato.
+una perturbazione qualsiasi della stessa grandezza. Eseguito dopo lo stadio C, che è stato anticipato.
 
-*Risultati: in attesa.*
+| Configurazione | Run | pass@1 | pass@2 | Interventi del budget | Ragionamento medio (caratteri) | Min/task |
+|---|---|---|---|---|---|---|
+| Nessun vettore | 1 | 14/21 | 15/21 | 12/27 (44%) | 19.697 | 4,7 |
+| Nessun vettore | 2 | 14/21 | 16/21 | 10/26 (38%) | 18.386 | 4,1 |
+| Layer 10–25, 0,05 | 1 | 11/21 | 14/21 | 4/28 (14%) | 11.725 | 3,4 |
+| Layer 10–25, 0,05 | 2 | 13/21 | 13/21 | 4/28 (14%) | 10.972 | 3,2 |
+| Casuale, layer 10–25, 0,05 | 1 | 14/21 | 18/21 | 8/27 (30%) | 16.819 | 4,1 |
+| Casuale, layer 10–25, 0,07 | 1 | 15/21 | 18/21 | 8/27 (30%) | 15.611 | 3,9 |
+
+Cosa dicono i due giri insieme:
+
+1. **L'effetto dipende dalla direzione.** A parità di scala il vettore vero dimezza gli interventi del budget rispetto
+   a quello casuale (14% contro 30%, due volte di fila) e accorcia molto di più il ragionamento (−41% contro −11%).
+2. **Nemmeno una perturbazione casuale è rumore innocuo**: abbassa un po' gli interventi del budget (dal 41% al 30%) e,
+   in queste run, non peggiora l'accuratezza (18/21 due volte).
+3. **La direzione vera costa accuratezza**: pass@2 14 e 13 contro 15 e 16 della baseline. Era un segnale d'allarme che
+   il rumore delle run singole rendeva facile ignorare; il benchmark l'ha confermato.
 
 ## 6. Stadio C — il benchmark
 
@@ -186,7 +203,33 @@ Il successo richiede tutte queste condizioni:
 - pass@1 ≥ 9;
 - ragionamento 3/3 in entrambe le run.
 
-*Risultati: in corso.*
+| Configurazione | Run | pass@1 | pass@2 | Interventi del budget | Ragionamento medio (caratteri) | Min/task |
+|---|---|---|---|---|---|---|
+| Fase 2, nessun vettore | A | 9/17 | 12/17 | 17/25 (68%) | 34.175 | 8,5 |
+| Fase 2, nessun vettore | B | 9/17 | 12/17 | 15/25 (60%) | 32.834 | 7,9 |
+| **Layer 10–25, 0,05** | 1 | 6/17 | 7/17 | 3/27 (11%) | 12.839 | 4,6 |
+| **Layer 10–25, 0,05** | 2 | 8/17 | 10/17 | 3/26 (12%) | 15.866 | 4,8 |
+| **Layer 10–25, 0,03** | 1 | 6/17 | 8/17 | 11/28 (39%) | 23.183 | 6,8 |
+| **Layer 10–25, 0,03** | 2 | 8/17 | 9/17 | 6/26 (23%) | 19.988 | 5,5 |
+
+La scala 0,03 è stata aggiunta dopo le run a 0,05, per vedere se una spinta più debole conserva parte della velocità
+senza la perdita. È stata fissata in anticipo dallo stadio A: un solo valore, non regolato su questi risultati.
+
+Cosa dice:
+
+1. **Entrambe le scale non superano il criterio.** Il pass@2 medio è 8,5 per tutte e due, contro 12 (la fase 2 ha dato
+   pass@2 12 e pass@1 9 in ogni ripetizione). La perdita è più grande della differenza fra run identiche.
+2. **Il vettore fa ciò per cui è stato costruito**: gli interventi del budget passano dal 60–68% all'11–12% (0,05) o al
+   23–39% (0,03), e le run sono 1,4–1,8 volte più veloci.
+3. **Più debole non vuol dire proporzionalmente più sicuro.** La scala 0,03 toglie metà del ragionamento rispetto a
+   0,05 ma perde altrettanti problemi. Le perdite sono sparse, su task che la fase 2 risolveva in entrambe le run:
+   `c-wordy` (perso in tutte e due le run a 0,03), `frontend-todo-app` (0,03), `javascript-zipper`,
+   `frontend-data-table`, `frontend-signup-form` e il task ARC (0,05). `python-pov` e `python-sgf-parsing`, risolti una
+   volta ciascuno in fase 2, con il vettore non vengono mai risolti. Diversi tentativi sbagliati si fermano dopo
+   poche centinaia o poche migliaia di token.
+4. A 0,05 il task ARC è stato perso una volta (ragionamento 2/3), e questo viola un altro vincolo.
+
+*Run grezze: `results/Ornith-fast__p3-cvec-mid-s0.05/`, `results/Ornith-fast__p3-cvec-mid-s0.03/`.*
 
 ## 7. Il legame con l'articolo del MIT
 
@@ -212,3 +255,25 @@ Le differenze:
   **aggiunge** un vettore a runtime ed è reversibile; la modifica dei pesi alla maniera del MIT è lo stadio D.
 - **Margine di miglioramento.** Il loro modello era quasi rotto (MATH dall'8% al 48%). Il nostro funziona già, quindi
   il guadagno realistico è la stessa accuratezza in meno tempo.
+
+## 8. Conclusione
+
+- **In Ornith esiste una direzione "consegnare contro ricontrollare"** e si trova con poco: 200 coppie di contrasto,
+  10 minuti. È stabile (coseno 0,96–0,98 fra le due metà), specifica (un vettore casuale della stessa norma fa molto
+  meno) e controlla quando il modello si ferma: gli interventi del budget scendono dal 60–68% all'11%.
+- **Ma i lunghi controlli di Ornith non sono solo spreco.** Toglierli, anche in parte, fa perdere 3–4 task del
+  benchmark su 12. È il contrario del caso del MIT: lì i loop erano degenerati e nascondevano un'abilità; qui i
+  ricontrolli sono in buona parte l'abilità stessa. Con le parole dell'articolo, non c'era un ostacolo da togliere,
+  solo un costo.
+- **Resta consigliata** la configurazione della fase 2 (`configs/llama-35b-fast.sh`): il budget taglia solo il
+  ragionamento oltre i 12k token, lo steering lo taglia ovunque.
+- **Lo stadio D non si fa**: scrivere nei pesi una modifica che fallisce già a runtime servirebbe solo a renderla
+  permanente.
+- **Lezioni di metodo.** Un dev set di 21 problemi con una run per configurazione era troppo rumoroso per vedere una
+  perdita di 2 problemi: è servito il benchmark. Una metrica che premia solo "meno ragionamento" è facile da vincere e
+  non dice nulla sulla qualità.
+
+Cosa si potrebbe ancora provare (non pianificato): applicare il vettore solo dopo che il ragionamento supera una certa
+lunghezza (il budget lo fa già, più semplicemente), oppure una direzione che separi i ricontrolli *inutili* (ripetere
+lo stesso controllo) da quelli utili. La fase 4 (dati auto-generati) affronta lo stesso problema dal lato dei dati, e
+le soluzioni *corrette* più corte che seleziona insegnano proprio la distinzione che il vettore non sapeva fare.

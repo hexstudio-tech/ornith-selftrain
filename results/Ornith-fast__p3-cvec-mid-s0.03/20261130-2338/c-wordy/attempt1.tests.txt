@@ -1,0 +1,29 @@
+Compiling tests.out
+./test_wordy.c:230:test_just_a_number:[42mPASS[00m
+./test_wordy.c:29:test_addition:[41mFAIL[00m: Expected 2 Was 1
+./test_wordy.c:39:test_more_addition:[41mFAIL[00m: Expected 55 Was 53
+./test_wordy.c:49:test_addition_with_negative_numbers:[41mFAIL[00m: Expected -11 Was -1
+./test_wordy.c:59:test_large_addition:[41mFAIL[00m: Expected 45801 Was 123
+./test_wordy.c:69:test_subtraction:[41mFAIL[00m: Expected 16 Was 4
+./test_wordy.c:79:test_multiplication:[41mFAIL[00m: Expected -75 Was -3
+./test_wordy.c:89:test_division:[41mFAIL[00m: Expected -11 Was 33
+./test_wordy.c:99:test_multiple_additions:[41mFAIL[00m: Expected 3 Was 1
+./test_wordy.c:109:test_addition_and_subtraction:[41mFAIL[00m: Expected 8 Was 1
+./test_wordy.c:119:test_multiple_subtraction:[41mFAIL[00m: Expected 3 Was 20
+./test_wordy.c:129:test_subtraction_then_addition:[41mFAIL[00m: Expected 14 Was 17
+./test_wordy.c:139:test_multiple_multiplication:[41mFAIL[00m: Expected -12 Was 2
+./test_wordy.c:149:test_addition_and_multiplication:[41mFAIL[00m: Expected -8 Was -3
+./test_wordy.c:159:test_multiple_division:[41mFAIL[00m: Expected 2 Was -12
+./test_wordy.c:167:test_unknown_operation:[41mFAIL[00m: Expected FALSE Was TRUE
+./test_wordy.c:246:test_non_math_question:[42mPASS[00m
+./test_wordy.c:183:test_reject_problem_missing_an_operand:[41mFAIL[00m: Expected FALSE Was TRUE
+./test_wordy.c:248:test_reject_problem_with_no_operands_or_operators:[42mPASS[00m
+./test_wordy.c:199:test_reject_two_operations_in_a_row:[41mFAIL[00m: Expected FALSE Was TRUE
+./test_wordy.c:207:test_reject_two_numbers_in_a_row:[41mFAIL[00m: Expected FALSE Was TRUE
+./test_wordy.c:215:test_reject_postfix_notation:[41mFAIL[00m: Expected FALSE Was TRUE
+./test_wordy.c:252:test_reject_prefix_notation:[42mPASS[00m
+
+-----------------------
+23 Tests 19 Failures 0 Ignored 
+[41mFAIL[00m
+make: *** [makefile:22: test] Error 19

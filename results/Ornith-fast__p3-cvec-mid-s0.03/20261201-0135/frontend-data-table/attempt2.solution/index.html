@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People Data Table</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>People</h1>
+
+    <div class="controls">
+      <label for="filter">Filter</label>
+      <input id="filter" type="search" placeholder="Filter by name or city" autocomplete="off">
+    </div>
+
+    <table id="people" aria-label="Notable computer scientists with their age and city">
+      <caption>A list of notable computer scientists, their age, and their city.</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-column="name"><button type="button" aria-label="Name">Name</button></th>
+          <th scope="col" data-column="age"><button type="button" aria-label="Age">Age</button></th>
+          <th scope="col" data-column="city"><button type="button" aria-label="City">City</button></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <div class="pagination">
+      <button id="prev" type="button">Previous</button>
+      <span id="page-info" aria-live="polite">Page 1 of 1</span>
+      <button id="next" type="button">Next</button>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

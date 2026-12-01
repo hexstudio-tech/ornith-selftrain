@@ -1,0 +1,1011 @@
+FFFFFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+______________ PovTest.test_can_find_path_from_nodes_other_than_x ______________
+
+self = <pov_test.PovTest testMethod=test_can_find_path_from_nodes_other_than_x>
+
+    def test_can_find_path_from_nodes_other_than_x(self):
+        tree = Tree("parent", [Tree("a"), Tree("x"), Tree("b"), Tree("c")])
+        expected = ["a", "parent", "c"]
+>       self.assertEqual(tree.path_to("a", "c"), expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+
+pov_test.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:75: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb7a01c1e00>, from_node = 'a'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+________________ PovTest.test_can_find_path_not_involving_root _________________
+
+self = <pov_test.PovTest testMethod=test_can_find_path_not_involving_root>
+
+    def test_can_find_path_not_involving_root(self):
+        tree = Tree(
+            "grandparent",
+            [Tree("parent", [Tree("x"), Tree("sibling-0"), Tree("sibling-1")])],
+        )
+        expected = ["x", "parent", "sibling-1"]
+>       self.assertEqual(tree.path_to("x", "sibling-1"), expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+pov_test.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:75: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb7a0177350>, from_node = 'x'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+_____________________ PovTest.test_can_find_path_to_cousin _____________________
+
+self = <pov_test.PovTest testMethod=test_can_find_path_to_cousin>
+
+    def test_can_find_path_to_cousin(self):
+        tree = Tree(
+            "grandparent",
+            [
+                Tree(
+                    "parent",
+                    [
+                        Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                        Tree("sibling-0"),
+                        Tree("sibling-1"),
+                    ],
+                ),
+                Tree("uncle", [Tree("cousin-0"), Tree("cousin-1")]),
+            ],
+        )
+        expected = ["x", "parent", "grandparent", "uncle", "cousin-1"]
+>       self.assertEqual(tree.path_to("x", "cousin-1"), expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+pov_test.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:75: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb7a0187f70>, from_node = 'x'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+_____________________ PovTest.test_can_find_path_to_parent _____________________
+
+self = <pov_test.PovTest testMethod=test_can_find_path_to_parent>
+
+    def test_can_find_path_to_parent(self):
+        tree = Tree("parent", [Tree("x"), Tree("sibling")])
+        expected = ["x", "parent"]
+>       self.assertEqual(tree.path_to("x", "parent"), expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+pov_test.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:75: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb79fff5b50>, from_node = 'x'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+____________________ PovTest.test_can_find_path_to_sibling _____________________
+
+self = <pov_test.PovTest testMethod=test_can_find_path_to_sibling>
+
+    def test_can_find_path_to_sibling(self):
+        tree = Tree("parent", [Tree("a"), Tree("x"), Tree("b"), Tree("c")])
+        expected = ["x", "parent", "b"]
+>       self.assertEqual(tree.path_to("x", "b"), expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+
+pov_test.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:75: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb7a00334d0>, from_node = 'x'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+_____________ PovTest.test_can_reroot_a_complex_tree_with_cousins ______________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_complex_tree_with_cousins>
+
+    def test_can_reroot_a_complex_tree_with_cousins(self):
+        tree = Tree(
+            "grandparent",
+            [
+                Tree(
+                    "parent",
+                    [
+                        Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                        Tree("sibling-0"),
+                        Tree("sibling-1"),
+                    ],
+                ),
+                Tree("uncle", [Tree("cousin-0"), Tree("cousin-1")]),
+            ],
+        )
+        expected = Tree(
+            "x",
+            [
+                Tree("kid-1"),
+                Tree("kid-0"),
+                Tree(
+                    "parent",
+                    [
+                        Tree("sibling-0"),
+                        Tree("sibling-1"),
+                        Tree(
+                            "grandparent",
+                            [Tree("uncle", [Tree("cousin-0"), Tree("cousin-1")])],
+                        ),
+                    ],
+                ),
+            ],
+        )
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb7a0033e30>, from_node = 'x'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+________ PovTest.test_can_reroot_a_tree_with_a_parent_and_many_siblings ________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_a_parent_and_many_siblings>
+
+    def test_can_reroot_a_tree_with_a_parent_and_many_siblings(self):
+        tree = Tree("parent", [Tree("a"), Tree("x"), Tree("b"), Tree("c")])
+        expected = Tree("x", [Tree("parent", [Tree("a"), Tree("b"), Tree("c")])])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb7a005cbf0>, from_node = 'x'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+_________ PovTest.test_can_reroot_a_tree_with_a_parent_and_one_sibling _________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_a_parent_and_one_sibling>
+
+    def test_can_reroot_a_tree_with_a_parent_and_one_sibling(self):
+        tree = Tree("parent", [Tree("x"), Tree("sibling")])
+        expected = Tree("x", [Tree("parent", [Tree("sibling")])])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb7a005d190>, from_node = 'x'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+______ PovTest.test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree ______
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree>
+
+    def test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree(self):
+        tree = Tree(
+            "level-0",
+            [Tree("level-1", [Tree("level-2", [Tree("level-3", [Tree("x")])])])],
+        )
+        expected = Tree(
+            "x",
+            [Tree("level-3", [Tree("level-2", [Tree("level-1", [Tree("level-0")])])])],
+        )
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb7a005dfd0>, from_node = 'x'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+______________ PovTest.test_errors_if_destination_does_not_exist _______________
+
+self = <pov_test.PovTest testMethod=test_errors_if_destination_does_not_exist>
+
+    def test_errors_if_destination_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+>           tree.path_to("x", "nonexistent")
+
+pov_test.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:75: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+_________________ PovTest.test_errors_if_source_does_not_exist _________________
+
+self = <pov_test.PovTest testMethod=test_errors_if_source_does_not_exist>
+
+    def test_errors_if_source_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.path_to("nonexistent", "x")
+        self.assertEqual(type(err.exception), ValueError)
+    
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'no path found to nonexistent' != 'Tree could not be reoriented'
+E       - no path found to nonexistent
+E       + Tree could not be reoriented
+
+pov_test.py:169: AssertionError
+_________ PovTest.test_errors_if_target_does_not_exist_in_a_large_tree _________
+
+self = <pov_test.PovTest testMethod=test_errors_if_target_does_not_exist_in_a_large_tree>
+
+    def test_errors_if_target_does_not_exist_in_a_large_tree(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.from_pov("nonexistent")
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'no path found to nonexistent' != 'Tree could not be reoriented'
+E       - no path found to nonexistent
+E       + Tree could not be reoriented
+
+pov_test.py:98: AssertionError
+_______ PovTest.test_errors_if_target_does_not_exist_in_a_singleton_tree _______
+
+self = <pov_test.PovTest testMethod=test_errors_if_target_does_not_exist_in_a_singleton_tree>
+
+    def test_errors_if_target_does_not_exist_in_a_singleton_tree(self):
+        tree = Tree("x")
+        with self.assertRaises(ValueError) as err:
+            tree.from_pov("nonexistent")
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'no path found to nonexistent' != 'Tree could not be reoriented'
+E       - no path found to nonexistent
+E       + Tree could not be reoriented
+
+pov_test.py:84: AssertionError
+__ PovTest.test_moves_children_of_the_new_root_to_same_level_as_former_parent __
+
+self = <pov_test.PovTest testMethod=test_moves_children_of_the_new_root_to_same_level_as_former_parent>
+
+    def test_moves_children_of_the_new_root_to_same_level_as_former_parent(self):
+        tree = Tree("parent", [Tree("x", [Tree("kid-0"), Tree("kid-1")])])
+        expected = Tree("x", [Tree("kid-0"), Tree("kid-1"), Tree("parent")])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb7a005cb90>, from_node = 'x'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+____ PovTest.test_results_in_the_same_tree_if_the_input_tree_is_a_singleton ____
+
+self = <pov_test.PovTest testMethod=test_results_in_the_same_tree_if_the_input_tree_is_a_singleton>
+
+    def test_results_in_the_same_tree_if_the_input_tree_is_a_singleton(self):
+        tree = Tree("x")
+        expected = Tree("x")
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7fb7a005c4d0>, from_node = 'x'
+
+    def from_pov(self, from_node):
+        adjacency = {}
+        parent_count = {}
+    
+        # Build adjacency list, validating structure (no cycles / multiple parents)
+        def build(node, parent):
+            adjacency.setdefault(node.label, [])
+            if parent is not None:
+                adjacency.setdefault(parent.label, [])
+                adjacency[node.label].append(parent.label)
+                adjacency[parent.label].append(node.label)
+                parent_count[node.label] = parent_count.get(node.label, 0) + 1
+            for child in node.children:
+                build(child, node)
+    
+        build(self, None)
+    
+        for label, count in parent_count.items():
+            if count > 1:
+                raise ValueError("tree must not have cycles")
+    
+        # Find path from root to from_node
+        path = []
+    
+        def find(node, target, current):
+            current.append(node)
+            if node.label == target:
+                return True
+            for child in node.children:
+                if find(child, target, current):
+                    return True
+            current.pop()
+            return False
+    
+        if not find(self, from_node, []):
+            raise ValueError(f"no path found to {from_node}")
+    
+        # Reparent: each node's parent becomes the next node toward from_node
+        new_parent = {}
+        for i in range(len(path) - 1):
+            new_parent[path[i].label] = path[i + 1].label
+    
+        new_children = {label: [] for label in adjacency}
+        for label, nbrs in adjacency.items():
+            for nbr in nbrs:
+                if new_parent.get(label) != nbr:
+                    new_children[label].append(nbr)
+    
+        def build_tree(label):
+            return Tree(label, [build_tree(c) for c in new_children[label]])
+    
+>       return build_tree(path[0].label)
+                          ^^^^^^^
+E       IndexError: list index out of range
+
+pov.py:72: IndexError
+=========================== short test summary info ============================
+FAILED pov_test.py::PovTest::test_can_find_path_from_nodes_other_than_x - Ind...
+FAILED pov_test.py::PovTest::test_can_find_path_not_involving_root - IndexErr...
+FAILED pov_test.py::PovTest::test_can_find_path_to_cousin - IndexError: list ...
+FAILED pov_test.py::PovTest::test_can_find_path_to_parent - IndexError: list ...
+FAILED pov_test.py::PovTest::test_can_find_path_to_sibling - IndexError: list...
+FAILED pov_test.py::PovTest::test_can_reroot_a_complex_tree_with_cousins - In...
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_a_parent_and_many_siblings
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_a_parent_and_one_sibling
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree
+FAILED pov_test.py::PovTest::test_errors_if_destination_does_not_exist - Inde...
+FAILED pov_test.py::PovTest::test_errors_if_source_does_not_exist - Assertion...
+FAILED pov_test.py::PovTest::test_errors_if_target_does_not_exist_in_a_large_tree
+FAILED pov_test.py::PovTest::test_errors_if_target_does_not_exist_in_a_singleton_tree
+FAILED pov_test.py::PovTest::test_moves_children_of_the_new_root_to_same_level_as_former_parent
+FAILED pov_test.py::PovTest::test_results_in_the_same_tree_if_the_input_tree_is_a_singleton
+15 failed in 0.06s

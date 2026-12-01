@@ -1,0 +1,41 @@
+
+
+Running 5 tests using 1 worker
+
+[1/5] tests/navbar.spec.js:10:3 › mobile › menu starts closed and toggles
+
+
+
+[2/5] tests/navbar.spec.js:33:3 › mobile › Escape closes the menu and returns focus
+
+
+
+[3/5] tests/navbar.spec.js:43:3 › mobile › no accessibility violations (closed and open)
+
+
+
+[4/5] tests/navbar.spec.js:54:3 › desktop › links in one row, toggle hidden
+
+
+
+[5/5] tests/navbar.spec.js:71:3 › desktop › no accessibility violations
+
+
+
+  5 passed (1.5s)
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:33] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:33] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:33] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:33] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:33] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:33] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:33] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:33] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:33] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:33] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:34] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:34] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:34] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:34] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:34] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 02:05:34] "GET /app.js HTTP/1.1" 200 -

@@ -1,0 +1,626 @@
+....F........................................FFFFFFF..                   [100%]
+=================================== FAILURES ===================================
+______ ForthTest.test_case_insensitivity_definitions_are_case_insensitive ______
+
+self = <forth_test.ForthTest testMethod=test_case_insensitivity_definitions_are_case_insensitive>
+
+    def test_case_insensitivity_definitions_are_case_insensitive(self):
+>       self.assertEqual(evaluate([": SWAP DUP Dup dup ;", "1 swap"]), [1, 1, 1, 1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input_data = [': SWAP DUP Dup dup ;', '1 swap']
+
+    def evaluate(input_data):
+        definitions = {}
+        stack = []
+    
+        def pop():
+            if not stack:
+                raise StackUnderflowError("Insufficient number of items in stack")
+            return stack.pop()
+    
+        def process(tokens, is_definition=False):
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    if is_definition:
+                        return
+                    continue
+                word = token.upper()
+    
+                if _NUM_RE.fullmatch(token):
+                    stack.append(int(token))
+                elif word in definitions:
+                    process(definitions[word])
+                elif word == '+':
+                    b = pop()
+                    a = pop()
+                    stack.append(a + b)
+                elif word == '-':
+                    b = pop()
+                    a = pop()
+                    stack.append(a - b)
+                elif word == '*':
+                    b = pop()
+                    a = pop()
+                    stack.append(a * b)
+                elif word == '/':
+                    b = pop()
+                    a = pop()
+                    if b == 0:
+                        raise ZeroDivisionError("divide by zero")
+                    q = abs(a) // abs(b)
+                    if (a < 0) != (b < 0):
+                        q = -q
+                    stack.append(q)
+                elif word == 'DUP':
+                    if len(stack) < 1:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-1])
+                elif word == 'DROP':
+                    pop()
+                elif word == 'SWAP':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack[-1], stack[-2] = stack[-2], stack[-1]
+                elif word == 'OVER':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-2])
+                else:
+                    raise ValueError("undefined operation")
+    
+        for line in input_data:
+            tokens = _tokenize(line)
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    continue
+                word = token.upper()
+                if word == ':':
+                    if i >= len(tokens):
+                        raise ValueError("undefined operation")
+                    name = tokens[i].upper()
+                    i += 1
+                    if _NUM_RE.fullmatch(name):
+                        raise ValueError("cannot redefine numbers")
+                    if name in ('+', '-', '*', '/', 'DUP', 'DROP', 'SWAP', 'OVER'):
+>                       raise ValueError("cannot redefine builtins")
+E                       ValueError: cannot redefine builtins
+
+forth.py:121: ValueError
+_ ForthTest.test_user_defined_words_can_define_word_that_uses_word_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_define_word_that_uses_word_with_the_same_name>
+
+    def test_user_defined_words_can_define_word_that_uses_word_with_the_same_name(self):
+>       self.assertEqual(evaluate([": foo 10 ;", ": foo foo 1 + ;", "foo"]), [11])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input_data = [': foo 10 ;', ': foo foo 1 + ;', 'foo']
+
+    def evaluate(input_data):
+        definitions = {}
+        stack = []
+    
+        def pop():
+            if not stack:
+                raise StackUnderflowError("Insufficient number of items in stack")
+            return stack.pop()
+    
+        def process(tokens, is_definition=False):
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    if is_definition:
+                        return
+                    continue
+                word = token.upper()
+    
+                if _NUM_RE.fullmatch(token):
+                    stack.append(int(token))
+                elif word in definitions:
+                    process(definitions[word])
+                elif word == '+':
+                    b = pop()
+                    a = pop()
+                    stack.append(a + b)
+                elif word == '-':
+                    b = pop()
+                    a = pop()
+                    stack.append(a - b)
+                elif word == '*':
+                    b = pop()
+                    a = pop()
+                    stack.append(a * b)
+                elif word == '/':
+                    b = pop()
+                    a = pop()
+                    if b == 0:
+                        raise ZeroDivisionError("divide by zero")
+                    q = abs(a) // abs(b)
+                    if (a < 0) != (b < 0):
+                        q = -q
+                    stack.append(q)
+                elif word == 'DUP':
+                    if len(stack) < 1:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-1])
+                elif word == 'DROP':
+                    pop()
+                elif word == 'SWAP':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack[-1], stack[-2] = stack[-2], stack[-1]
+                elif word == 'OVER':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-2])
+                else:
+                    raise ValueError("undefined operation")
+    
+        for line in input_data:
+            tokens = _tokenize(line)
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    continue
+                word = token.upper()
+                if word == ':':
+                    if i >= len(tokens):
+                        raise ValueError("undefined operation")
+                    name = tokens[i].upper()
+                    i += 1
+                    if _NUM_RE.fullmatch(name):
+                        raise ValueError("cannot redefine numbers")
+                    if name in ('+', '-', '*', '/', 'DUP', 'DROP', 'SWAP', 'OVER'):
+                        raise ValueError("cannot redefine builtins")
+                    if name in definitions:
+>                       raise ValueError("cannot redefine words")
+E                       ValueError: cannot redefine words
+
+forth.py:123: ValueError
+______ ForthTest.test_user_defined_words_can_override_built_in_operators _______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_built_in_operators>
+
+    def test_user_defined_words_can_override_built_in_operators(self):
+>       self.assertEqual(evaluate([": + * ;", "3 4 +"]), [12])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input_data = [': + * ;', '3 4 +']
+
+    def evaluate(input_data):
+        definitions = {}
+        stack = []
+    
+        def pop():
+            if not stack:
+                raise StackUnderflowError("Insufficient number of items in stack")
+            return stack.pop()
+    
+        def process(tokens, is_definition=False):
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    if is_definition:
+                        return
+                    continue
+                word = token.upper()
+    
+                if _NUM_RE.fullmatch(token):
+                    stack.append(int(token))
+                elif word in definitions:
+                    process(definitions[word])
+                elif word == '+':
+                    b = pop()
+                    a = pop()
+                    stack.append(a + b)
+                elif word == '-':
+                    b = pop()
+                    a = pop()
+                    stack.append(a - b)
+                elif word == '*':
+                    b = pop()
+                    a = pop()
+                    stack.append(a * b)
+                elif word == '/':
+                    b = pop()
+                    a = pop()
+                    if b == 0:
+                        raise ZeroDivisionError("divide by zero")
+                    q = abs(a) // abs(b)
+                    if (a < 0) != (b < 0):
+                        q = -q
+                    stack.append(q)
+                elif word == 'DUP':
+                    if len(stack) < 1:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-1])
+                elif word == 'DROP':
+                    pop()
+                elif word == 'SWAP':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack[-1], stack[-2] = stack[-2], stack[-1]
+                elif word == 'OVER':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-2])
+                else:
+                    raise ValueError("undefined operation")
+    
+        for line in input_data:
+            tokens = _tokenize(line)
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    continue
+                word = token.upper()
+                if word == ':':
+                    if i >= len(tokens):
+                        raise ValueError("undefined operation")
+                    name = tokens[i].upper()
+                    i += 1
+                    if _NUM_RE.fullmatch(name):
+                        raise ValueError("cannot redefine numbers")
+                    if name in ('+', '-', '*', '/', 'DUP', 'DROP', 'SWAP', 'OVER'):
+>                       raise ValueError("cannot redefine builtins")
+E                       ValueError: cannot redefine builtins
+
+forth.py:121: ValueError
+________ ForthTest.test_user_defined_words_can_override_built_in_words _________
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_built_in_words>
+
+    def test_user_defined_words_can_override_built_in_words(self):
+>       self.assertEqual(evaluate([": swap dup ;", "1 swap"]), [1, 1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input_data = [': swap dup ;', '1 swap']
+
+    def evaluate(input_data):
+        definitions = {}
+        stack = []
+    
+        def pop():
+            if not stack:
+                raise StackUnderflowError("Insufficient number of items in stack")
+            return stack.pop()
+    
+        def process(tokens, is_definition=False):
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    if is_definition:
+                        return
+                    continue
+                word = token.upper()
+    
+                if _NUM_RE.fullmatch(token):
+                    stack.append(int(token))
+                elif word in definitions:
+                    process(definitions[word])
+                elif word == '+':
+                    b = pop()
+                    a = pop()
+                    stack.append(a + b)
+                elif word == '-':
+                    b = pop()
+                    a = pop()
+                    stack.append(a - b)
+                elif word == '*':
+                    b = pop()
+                    a = pop()
+                    stack.append(a * b)
+                elif word == '/':
+                    b = pop()
+                    a = pop()
+                    if b == 0:
+                        raise ZeroDivisionError("divide by zero")
+                    q = abs(a) // abs(b)
+                    if (a < 0) != (b < 0):
+                        q = -q
+                    stack.append(q)
+                elif word == 'DUP':
+                    if len(stack) < 1:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-1])
+                elif word == 'DROP':
+                    pop()
+                elif word == 'SWAP':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack[-1], stack[-2] = stack[-2], stack[-1]
+                elif word == 'OVER':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-2])
+                else:
+                    raise ValueError("undefined operation")
+    
+        for line in input_data:
+            tokens = _tokenize(line)
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    continue
+                word = token.upper()
+                if word == ':':
+                    if i >= len(tokens):
+                        raise ValueError("undefined operation")
+                    name = tokens[i].upper()
+                    i += 1
+                    if _NUM_RE.fullmatch(name):
+                        raise ValueError("cannot redefine numbers")
+                    if name in ('+', '-', '*', '/', 'DUP', 'DROP', 'SWAP', 'OVER'):
+>                       raise ValueError("cannot redefine builtins")
+E                       ValueError: cannot redefine builtins
+
+forth.py:121: ValueError
+___ ForthTest.test_user_defined_words_can_override_other_user_defined_words ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_other_user_defined_words>
+
+    def test_user_defined_words_can_override_other_user_defined_words(self):
+        self.assertEqual(
+>           evaluate([": foo dup ;", ": foo dup dup ;", "1 foo"]), [1, 1, 1]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+
+forth_test.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input_data = [': foo dup ;', ': foo dup dup ;', '1 foo']
+
+    def evaluate(input_data):
+        definitions = {}
+        stack = []
+    
+        def pop():
+            if not stack:
+                raise StackUnderflowError("Insufficient number of items in stack")
+            return stack.pop()
+    
+        def process(tokens, is_definition=False):
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    if is_definition:
+                        return
+                    continue
+                word = token.upper()
+    
+                if _NUM_RE.fullmatch(token):
+                    stack.append(int(token))
+                elif word in definitions:
+                    process(definitions[word])
+                elif word == '+':
+                    b = pop()
+                    a = pop()
+                    stack.append(a + b)
+                elif word == '-':
+                    b = pop()
+                    a = pop()
+                    stack.append(a - b)
+                elif word == '*':
+                    b = pop()
+                    a = pop()
+                    stack.append(a * b)
+                elif word == '/':
+                    b = pop()
+                    a = pop()
+                    if b == 0:
+                        raise ZeroDivisionError("divide by zero")
+                    q = abs(a) // abs(b)
+                    if (a < 0) != (b < 0):
+                        q = -q
+                    stack.append(q)
+                elif word == 'DUP':
+                    if len(stack) < 1:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-1])
+                elif word == 'DROP':
+                    pop()
+                elif word == 'SWAP':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack[-1], stack[-2] = stack[-2], stack[-1]
+                elif word == 'OVER':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-2])
+                else:
+                    raise ValueError("undefined operation")
+    
+        for line in input_data:
+            tokens = _tokenize(line)
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    continue
+                word = token.upper()
+                if word == ':':
+                    if i >= len(tokens):
+                        raise ValueError("undefined operation")
+                    name = tokens[i].upper()
+                    i += 1
+                    if _NUM_RE.fullmatch(name):
+                        raise ValueError("cannot redefine numbers")
+                    if name in ('+', '-', '*', '/', 'DUP', 'DROP', 'SWAP', 'OVER'):
+                        raise ValueError("cannot redefine builtins")
+                    if name in definitions:
+>                       raise ValueError("cannot redefine words")
+E                       ValueError: cannot redefine words
+
+forth.py:123: ValueError
+_ ForthTest.test_user_defined_words_can_use_different_words_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_use_different_words_with_the_same_name>
+
+    def test_user_defined_words_can_use_different_words_with_the_same_name(self):
+        self.assertEqual(
+>           evaluate([": foo 5 ;", ": bar foo ;", ": foo 6 ;", "bar foo"]), [5, 6]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+
+forth_test.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input_data = [': foo 5 ;', ': bar foo ;', ': foo 6 ;', 'bar foo']
+
+    def evaluate(input_data):
+        definitions = {}
+        stack = []
+    
+        def pop():
+            if not stack:
+                raise StackUnderflowError("Insufficient number of items in stack")
+            return stack.pop()
+    
+        def process(tokens, is_definition=False):
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    if is_definition:
+                        return
+                    continue
+                word = token.upper()
+    
+                if _NUM_RE.fullmatch(token):
+                    stack.append(int(token))
+                elif word in definitions:
+                    process(definitions[word])
+                elif word == '+':
+                    b = pop()
+                    a = pop()
+                    stack.append(a + b)
+                elif word == '-':
+                    b = pop()
+                    a = pop()
+                    stack.append(a - b)
+                elif word == '*':
+                    b = pop()
+                    a = pop()
+                    stack.append(a * b)
+                elif word == '/':
+                    b = pop()
+                    a = pop()
+                    if b == 0:
+                        raise ZeroDivisionError("divide by zero")
+                    q = abs(a) // abs(b)
+                    if (a < 0) != (b < 0):
+                        q = -q
+                    stack.append(q)
+                elif word == 'DUP':
+                    if len(stack) < 1:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-1])
+                elif word == 'DROP':
+                    pop()
+                elif word == 'SWAP':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack[-1], stack[-2] = stack[-2], stack[-1]
+                elif word == 'OVER':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-2])
+                else:
+                    raise ValueError("undefined operation")
+    
+        for line in input_data:
+            tokens = _tokenize(line)
+            i = 0
+            while i < len(tokens):
+                token = tokens[i]
+                i += 1
+                if token == ';':
+                    continue
+                word = token.upper()
+                if word == ':':
+                    if i >= len(tokens):
+                        raise ValueError("undefined operation")
+                    name = tokens[i].upper()
+                    i += 1
+                    if _NUM_RE.fullmatch(name):
+                        raise ValueError("cannot redefine numbers")
+                    if name in ('+', '-', '*', '/', 'DUP', 'DROP', 'SWAP', 'OVER'):
+                        raise ValueError("cannot redefine builtins")
+                    if name in definitions:
+>                       raise ValueError("cannot redefine words")
+E                       ValueError: cannot redefine words
+
+forth.py:123: ValueError
+______ ForthTest.test_user_defined_words_cannot_redefine_negative_numbers ______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": -1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot redefine numbers' != 'illegal operation'
+E       - cannot redefine numbers
+E       + illegal operation
+
+forth_test.py:239: AssertionError
+____ ForthTest.test_user_defined_words_cannot_redefine_non_negative_numbers ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_non_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_non_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": 1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot redefine numbers' != 'illegal operation'
+E       - cannot redefine numbers
+E       + illegal operation
+
+forth_test.py:233: AssertionError
+=========================== short test summary info ============================
+FAILED forth_test.py::ForthTest::test_case_insensitivity_definitions_are_case_insensitive
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_define_word_that_uses_word_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_built_in_operators
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_built_in_words
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_other_user_defined_words
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_use_different_words_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_non_negative_numbers
+8 failed, 46 passed in 0.05s

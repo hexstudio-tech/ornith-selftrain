@@ -80,9 +80,10 @@ cut with no code from 11/29 to 0, pass@1 from 5 to 9 (reproducible over 10 runs)
 noise (two identical runs differ by up to 3 tasks). Temperature 1.0 is clearly worse than 0.6; an 18k budget does not
 help; a 6k budget gives almost the same results ~40% faster still. Recommended: KV f16, temp 0.6, budget 12k (or 6k for speed).
 
-**Phase 3, in progress** ([docs/PHASE3.md](docs/PHASE3.md)): a "deliver instead of re-checking" direction found in
-the model's activations and added at runtime with `--control-vector`. On a 21-problem dev set it cuts the reasoning by
-40% and budget hits from 44% to 14%; the benchmark runs and the repeat with a random control are under way.
+**Phase 3, done, negative result** ([docs/PHASE3.md](docs/PHASE3.md)): a "deliver instead of re-checking" direction
+found in the model's activations and added at runtime with `--control-vector`. It is real and specific (a random
+vector does far less) and cuts budget hits from 60–68% to 11%, but the reasoning it removes was useful: benchmark
+pass@2 drops from 12 to 8.5 (scales 0.05 and 0.03, two runs each). The phase-2 configuration stays recommended.
 
 Raw replies, reasoning traces, test outputs and final files for every attempt are in [`results/`](results/).
 

@@ -1,0 +1,245 @@
+
+
+Running 7 tests using 1 worker
+
+[1/7] tests/table.spec.js:15:1 › structure and first page
+
+
+
+  1) tests/table.spec.js:15:1 › structure and first page ───────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('#people thead th[scope="col"]').locator('button')
+    Timeout: 5000ms
+    - Expected  - 3
+    + Received  + 3
+
+      Array [
+    -   "Name",
+    -   "Age",
+    -   "City",
+    +   "Name▲▼",
+    +   "Age▲▼",
+    +   "City▲▼",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('#people thead th[scope="col"]').locator('button') with timeout 5000ms
+      - waiting for locator('#people thead th[scope="col"]').locator('button')
+        14 × locator resolved to 3 elements
+
+
+      17 |   const ths = page.locator('#people thead th[scope="col"]');
+      18 |   await expect(ths).toHaveCount(3);
+    > 19 |   await expect(ths.locator('button')).toHaveText(['Name', 'Age', 'City']);
+         |                                       ^
+      20 |   await expect(page.getByLabel('Filter', { exact: true })).toHaveAttribute('id', 'filter');
+      21 |   const data = await people(page);
+      22 |   expect(data.length).toBe(25);
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:19:39
+
+    Error Context: ../../test-results/table-structure-and-first-page/error-context.md
+
+
+[2/7] tests/table.spec.js:29:1 › pagination
+
+
+
+  2) tests/table.spec.js:29:1 › pagination ─────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('#people tbody tr')
+    Expected: 10
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('#people tbody tr') with timeout 5000ms
+      - waiting for locator('#people tbody tr')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       5 | const people = (page) => page.evaluate(() => window.PEOPLE.map((p) => ({ ...p })));
+       6 | async function expectRows(page, list) {
+    >  7 |   await expect(rows(page)).toHaveCount(list.length);
+         |                            ^
+       8 |   const got = await rows(page).evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent.trim())));
+       9 |   expect(got).toEqual(list.map((p) => [p.name, String(p.age), p.city]));
+      10 | }
+        at expectRows (/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:7:28)
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:32:9
+
+    Error Context: ../../test-results/table-pagination/error-context.md
+
+
+[3/7] tests/table.spec.js:41:1 › sort by age numeric asc/desc with aria-sort
+
+
+
+
+  3) tests/table.spec.js:41:1 › sort by age numeric asc/desc with aria-sort ────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#people thead th').filter({ has: getByRole('button', { name: 'Age', exact: true }) })
+    Expected: "ascending"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#people thead th').filter({ has: getByRole('button', { name: 'Age', exact: true }) }) with timeout 5000ms
+      - waiting for locator('#people thead th').filter({ has: getByRole('button', { name: 'Age', exact: true }) })
+        14 × locator resolved to <th scope="col">…</th>
+           - unexpected value "null"
+
+
+      46 |   await expectRows(page, asc.slice(0, 10));
+      47 |   await expect(page.locator('#page-info')).toHaveText('Page 1 of 3');
+    > 48 |   await expect(header(page, 'Age')).toHaveAttribute('aria-sort', 'ascending');
+         |                                     ^
+      49 |   for (const n of ['Name', 'City']) expect(['none', null]).toContain(await header(page, n).getAttribute('aria-sort'));
+      50 |   await page.getByRole('button', { name: 'Age', exact: true }).click();
+      51 |   await expectRows(page, [...asc].reverse().slice(0, 10));
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:48:37
+
+    Error Context: ../../test-results/table-sort-by-age-numeric-asc-desc-with-aria-sort/error-context.md
+
+
+[4/7] tests/table.spec.js:55:1 › sort by city is stable, then switch to name
+
+
+
+  4) tests/table.spec.js:55:1 › sort by city is stable, then switch to name ────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#people thead th').filter({ has: getByRole('button', { name: 'Name', exact: true }) })
+    Expected: "ascending"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#people thead th').filter({ has: getByRole('button', { name: 'Name', exact: true }) }) with timeout 5000ms
+      - waiting for locator('#people thead th').filter({ has: getByRole('button', { name: 'Name', exact: true }) })
+        14 × locator resolved to <th scope="col">…</th>
+           - unexpected value "null"
+
+
+      60 |   await page.getByRole('button', { name: 'Name', exact: true }).click();
+      61 |   await expectRows(page, [...data].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 10));
+    > 62 |   await expect(header(page, 'Name')).toHaveAttribute('aria-sort', 'ascending');
+         |                                      ^
+      63 |   expect(['none', null]).toContain(await header(page, 'City').getAttribute('aria-sort'));
+      64 | });
+      65 |
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:62:38
+
+    Error Context: ../../test-results/table-sort-by-city-is-stable-then-switch-to-name/error-context.md
+
+
+[5/7] tests/table.spec.js:66:1 › filter by name or city, keeps sort, resets page
+
+
+
+
+  5) tests/table.spec.js:66:1 › filter by name or city, keeps sort, resets page ────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('#people tbody tr')
+    Expected: 4
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('#people tbody tr') with timeout 5000ms
+      - waiting for locator('#people tbody tr')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       5 | const people = (page) => page.evaluate(() => window.PEOPLE.map((p) => ({ ...p })));
+       6 | async function expectRows(page, list) {
+    >  7 |   await expect(rows(page)).toHaveCount(list.length);
+         |                            ^
+       8 |   const got = await rows(page).evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent.trim())));
+       9 |   expect(got).toEqual(list.map((p) => [p.name, String(p.age), p.city]));
+      10 | }
+        at expectRows (/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:7:28)
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:72:9
+
+    Error Context: ../../test-results/table-filter-by-name-or-city-keeps-sort-resets-page/error-context.md
+
+
+[6/7] tests/table.spec.js:84:1 › no results
+
+
+
+[7/7] tests/table.spec.js:93:1 › no accessibility violations
+
+
+
+
+  6) tests/table.spec.js:93:1 › no accessibility violations ────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "aria-allowed-attr",
+    + ]
+
+      94 |   await page.getByRole('button', { name: 'Name', exact: true }).click();
+      95 |   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    > 96 |   expect(r.violations.map((v) => v.id)).toEqual([]);
+         |                                         ^
+      97 | });
+      98 |
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:96:41
+
+    Error Context: ../../test-results/table-no-accessibility-violations/error-context.md
+
+
+  6 failed
+    tests/table.spec.js:15:1 › structure and first page ────────────────────────────────────────────
+    tests/table.spec.js:29:1 › pagination ──────────────────────────────────────────────────────────
+    tests/table.spec.js:41:1 › sort by age numeric asc/desc with aria-sort ─────────────────────────
+    tests/table.spec.js:55:1 › sort by city is stable, then switch to name ─────────────────────────
+    tests/table.spec.js:66:1 › filter by name or city, keeps sort, resets page ─────────────────────
+    tests/table.spec.js:93:1 › no accessibility violations ─────────────────────────────────────────
+  1 passed (28.3s)
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:34] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:35] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:35] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:35] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:35] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:40] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:40] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:40] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:40] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:46] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:46] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:46] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:46] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:51] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:51] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:51] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:51] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:57] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:57] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:57] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:12:57] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:13:02] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:13:02] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:13:02] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:13:02] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:13:02] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:13:02] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:13:02] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [30/Nov/2026 21:13:02] "GET /style.css HTTP/1.1" 200 -

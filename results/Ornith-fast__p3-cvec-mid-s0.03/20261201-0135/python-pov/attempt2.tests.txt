@@ -1,0 +1,142 @@
+.....FFF.FF..F.                                                          [100%]
+=================================== FAILURES ===================================
+_____________ PovTest.test_can_reroot_a_complex_tree_with_cousins ______________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_complex_tree_with_cousins>
+
+    def test_can_reroot_a_complex_tree_with_cousins(self):
+        tree = Tree(
+            "grandparent",
+            [
+                Tree(
+                    "parent",
+                    [
+                        Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                        Tree("sibling-0"),
+                        Tree("sibling-1"),
+                    ],
+                ),
+                Tree("uncle", [Tree("cousin-0"), Tree("cousin-1")]),
+            ],
+        )
+        expected = Tree(
+            "x",
+            [
+                Tree("kid-1"),
+                Tree("kid-0"),
+                Tree(
+                    "parent",
+                    [
+                        Tree("sibling-0"),
+                        Tree("sibling-1"),
+                        Tree(
+                            "grandparent",
+                            [Tree("uncle", [Tree("cousin-0"), Tree("cousin-1")])],
+                        ),
+                    ],
+                ),
+            ],
+        )
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+
+pov_test.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov_test.py:173: in assertTreeEquals
+    self.assertEqual(result, expected, "{} != {}".format(result, expected))
+E   AssertionError: <pov.Tree object at 0x7f40d8ff3dd0> != <pov.Tree object at 0x7f40d8ff35f0> : {"x": [{"kid-0": []}, {"kid-0": []}, {"kid-1": []}, {"kid-1": []}, {"parent": [{"grandparent": [{"uncle": [{"cousin-0": []}, {"cousin-0": []}, {"cousin-1": []}, {"cousin-1": []}]}, {"uncle": [{"cousin-0": []}, {"cousin-0": []}, {"cousin-1": []}, {"cousin-1": []}]}]}, {"sibling-0": []}, {"sibling-0": []}, {"sibling-1": []}, {"sibling-1": []}]}]} != {"x": [{"kid-0": []}, {"kid-1": []}, {"parent": [{"grandparent": [{"uncle": [{"cousin-0": []}, {"cousin-1": []}]}]}, {"sibling-0": []}, {"sibling-1": []}]}]}
+________ PovTest.test_can_reroot_a_tree_with_a_parent_and_many_siblings ________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_a_parent_and_many_siblings>
+
+    def test_can_reroot_a_tree_with_a_parent_and_many_siblings(self):
+        tree = Tree("parent", [Tree("a"), Tree("x"), Tree("b"), Tree("c")])
+        expected = Tree("x", [Tree("parent", [Tree("a"), Tree("b"), Tree("c")])])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+
+pov_test.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov_test.py:173: in assertTreeEquals
+    self.assertEqual(result, expected, "{} != {}".format(result, expected))
+E   AssertionError: <pov.Tree object at 0x7f40d8d86c90> != <pov.Tree object at 0x7f40d8d86990> : {"x": [{"parent": [{"a": []}, {"a": []}, {"b": []}, {"b": []}, {"c": []}, {"c": []}]}]} != {"x": [{"parent": [{"a": []}, {"b": []}, {"c": []}]}]}
+_________ PovTest.test_can_reroot_a_tree_with_a_parent_and_one_sibling _________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_a_parent_and_one_sibling>
+
+    def test_can_reroot_a_tree_with_a_parent_and_one_sibling(self):
+        tree = Tree("parent", [Tree("x"), Tree("sibling")])
+        expected = Tree("x", [Tree("parent", [Tree("sibling")])])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+
+pov_test.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov_test.py:173: in assertTreeEquals
+    self.assertEqual(result, expected, "{} != {}".format(result, expected))
+E   AssertionError: <pov.Tree object at 0x7f40d8d87170> != <pov.Tree object at 0x7f40d8d86ff0> : {"x": [{"parent": [{"sibling": []}, {"sibling": []}]}]} != {"x": [{"parent": [{"sibling": []}]}]}
+______________ PovTest.test_errors_if_destination_does_not_exist _______________
+
+self = <pov_test.PovTest testMethod=test_errors_if_destination_does_not_exist>
+
+    def test_errors_if_destination_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.path_to("x", "nonexistent")
+        self.assertEqual(type(err.exception), ValueError)
+    
+>       self.assertEqual(err.exception.args[0], "No path found")
+E       AssertionError: 'Path does not exist.' != 'No path found'
+E       - Path does not exist.
+E       + No path found
+
+pov_test.py:154: AssertionError
+_________________ PovTest.test_errors_if_source_does_not_exist _________________
+
+self = <pov_test.PovTest testMethod=test_errors_if_source_does_not_exist>
+
+    def test_errors_if_source_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.path_to("nonexistent", "x")
+        self.assertEqual(type(err.exception), ValueError)
+    
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'Path does not exist.' != 'Tree could not be reoriented'
+E       - Path does not exist.
+E       + Tree could not be reoriented
+
+pov_test.py:169: AssertionError
+__ PovTest.test_moves_children_of_the_new_root_to_same_level_as_former_parent __
+
+self = <pov_test.PovTest testMethod=test_moves_children_of_the_new_root_to_same_level_as_former_parent>
+
+    def test_moves_children_of_the_new_root_to_same_level_as_former_parent(self):
+        tree = Tree("parent", [Tree("x", [Tree("kid-0"), Tree("kid-1")])])
+        expected = Tree("x", [Tree("kid-0"), Tree("kid-1"), Tree("parent")])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+
+pov_test.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov_test.py:173: in assertTreeEquals
+    self.assertEqual(result, expected, "{} != {}".format(result, expected))
+E   AssertionError: <pov.Tree object at 0x7f40d8d86e70> != <pov.Tree object at 0x7f40d8d86bd0> : {"x": [{"kid-0": []}, {"kid-0": []}, {"kid-1": []}, {"kid-1": []}, {"parent": []}]} != {"x": [{"kid-0": []}, {"kid-1": []}, {"parent": []}]}
+=========================== short test summary info ============================
+FAILED pov_test.py::PovTest::test_can_reroot_a_complex_tree_with_cousins - As...
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_a_parent_and_many_siblings
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_a_parent_and_one_sibling
+FAILED pov_test.py::PovTest::test_errors_if_destination_does_not_exist - Asse...
+FAILED pov_test.py::PovTest::test_errors_if_source_does_not_exist - Assertion...
+FAILED pov_test.py::PovTest::test_moves_children_of_the_new_root_to_same_level_as_former_parent
+6 failed, 9 passed in 0.03s

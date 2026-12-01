@@ -1,0 +1,13 @@
+Compiling tests.out
+./react.c:65:24: error: static declaration of ‘create_reactor’ follows non-static declaration
+   65 | static struct reactor *create_reactor(void) {
+      |                        ^~~~~~~~~~~~~~
+In file included from ./react.c:1:
+./react.h:10:17: note: previous declaration of ‘create_reactor’ with type ‘struct reactor *(void)’
+   10 | struct reactor *create_reactor(void);
+      |                 ^~~~~~~~~~~~~~
+./react.c:65:24: error: ‘create_reactor’ defined but not used [-Werror=unused-function]
+   65 | static struct reactor *create_reactor(void) {
+      |                        ^~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make: *** [makefile:37: tests.out] Error 1

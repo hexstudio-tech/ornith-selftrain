@@ -1,0 +1,33 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 44 tests
+.................... 20/44
+eq_vary_sig_digits --- FAILED
+. 22/44
+gt_varying_negative_precisions --- FAILED
+.....................
+failures:
+
+---- eq_vary_sig_digits stdout ----
+
+thread 'eq_vary_sig_digits' (166182) panicked at src/lib.rs:107:53:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- gt_varying_negative_precisions stdout ----
+
+thread 'gt_varying_negative_precisions' (166188) panicked at tests/decimal.rs:178:5:
+assertion failed: decimal("-0.01") > decimal("-0.1")
+
+
+failures:
+    eq_vary_sig_digits
+    gt_varying_negative_precisions
+
+test result: FAILED. 42 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test decimal`

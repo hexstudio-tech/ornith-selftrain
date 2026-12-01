@@ -1,0 +1,609 @@
+{
+  "model": "Ornith-fast__p3dev-mid-random-s0.05",
+  "base_url": "http://127.0.0.1:9102/v1",
+  "started": "2026-12-01 05:49",
+  "server": "fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 12000 --reasoning-budget-message \n\nTime is up. Stop thinking and write the final answer now. --control-vector-scaled results/phase3/vectors/random-0.gguf:0.05 --control-vector-layer-range 10 25",
+  "tasks": [
+    {
+      "id": "javascript-ocr-numbers",
+      "category": "javascript",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 12704,
+            "prompt_tokens": 605,
+            "total_tokens": 13309,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 356.3,
+          "reasoning_chars": 32445,
+          "files_written": [
+            "ocr-numbers.js"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "javascript-poker",
+      "category": "javascript",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 6050,
+            "prompt_tokens": 222,
+            "total_tokens": 6272,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 168.0,
+          "reasoning_chars": 14066,
+          "files_written": [
+            "poker.js"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 3005,
+            "prompt_tokens": 3250,
+            "total_tokens": 6255,
+            "prompt_tokens_details": {
+              "cached_tokens": 218
+            }
+          },
+          "seconds": 94.2,
+          "reasoning_chars": 1163,
+          "files_written": [
+            "poker.js"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "javascript-rectangles",
+      "category": "javascript",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 12591,
+            "prompt_tokens": 354,
+            "total_tokens": 12945,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 351.9,
+          "reasoning_chars": 29164,
+          "files_written": [
+            "rectangles.js"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "javascript-word-search",
+      "category": "javascript",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1472,
+            "prompt_tokens": 345,
+            "total_tokens": 1817,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 41.8,
+          "reasoning_chars": 2667,
+          "files_written": [
+            "word-search.js"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1738,
+            "prompt_tokens": 2532,
+            "total_tokens": 4270,
+            "prompt_tokens_details": {
+              "cached_tokens": 341
+            }
+          },
+          "seconds": 56.2,
+          "reasoning_chars": 3227,
+          "files_written": [
+            "word-search.js"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "python-book-store",
+      "category": "python",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 12841,
+            "prompt_tokens": 743,
+            "total_tokens": 13584,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 360.6,
+          "reasoning_chars": 37850,
+          "files_written": [
+            "book_store.py"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1835,
+            "prompt_tokens": 2765,
+            "total_tokens": 4600,
+            "prompt_tokens_details": {
+              "cached_tokens": 739
+            }
+          },
+          "seconds": 58.8,
+          "reasoning_chars": 3161,
+          "files_written": [
+            "book_store.py"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "python-bowling",
+      "category": "python",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 12905,
+            "prompt_tokens": 996,
+            "total_tokens": 13901,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 363.3,
+          "reasoning_chars": 40168,
+          "files_written": [
+            "bowling.py"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 2294,
+            "prompt_tokens": 3339,
+            "total_tokens": 5633,
+            "prompt_tokens_details": {
+              "cached_tokens": 992
+            }
+          },
+          "seconds": 72.3,
+          "reasoning_chars": 3665,
+          "files_written": [
+            "bowling.py"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "python-react",
+      "category": "python",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 12452,
+            "prompt_tokens": 313,
+            "total_tokens": 12765,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 347.7,
+          "reasoning_chars": 49030,
+          "files_written": [
+            "react.py"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 7288,
+            "prompt_tokens": 1712,
+            "total_tokens": 9000,
+            "prompt_tokens_details": {
+              "cached_tokens": 309
+            }
+          },
+          "seconds": 208.4,
+          "reasoning_chars": 24289,
+          "files_written": [
+            "react.py"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "python-two-bucket",
+      "category": "python",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 13061,
+            "prompt_tokens": 916,
+            "total_tokens": 13977,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 367.4,
+          "reasoning_chars": 39321,
+          "files_written": [
+            "two_bucket.py"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 908,
+            "prompt_tokens": 3153,
+            "total_tokens": 4061,
+            "prompt_tokens_details": {
+              "cached_tokens": 912
+            }
+          },
+          "seconds": 34.2,
+          "reasoning_chars": 467,
+          "files_written": [
+            "two_bucket.py"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "reasoning-aime2022-i-05",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 3166,
+            "prompt_tokens": 179,
+            "total_tokens": 3345,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 88.0,
+          "reasoning_chars": 4669,
+          "answer": "550",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-aime2022-i-08",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 13041,
+            "prompt_tokens": 238,
+            "total_tokens": 13279,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 364.3,
+          "reasoning_chars": 28215,
+          "answer": "378",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-aime2022-ii-06",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10926,
+            "prompt_tokens": 188,
+            "total_tokens": 11114,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 304.4,
+          "reasoning_chars": 24503,
+          "answer": "841",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-aime2023-i-04",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 4414,
+            "prompt_tokens": 124,
+            "total_tokens": 4538,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 122.4,
+          "reasoning_chars": 6127,
+          "answer": "12",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-aime2023-i-07",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 7706,
+            "prompt_tokens": 105,
+            "total_tokens": 7811,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 213.7,
+          "reasoning_chars": 12755,
+          "answer": "49",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-aime2023-ii-06",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11575,
+            "prompt_tokens": 203,
+            "total_tokens": 11778,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 323.0,
+          "reasoning_chars": 24440,
+          "answer": "35",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-aime2024-i-04",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1499,
+            "prompt_tokens": 172,
+            "total_tokens": 1671,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 43.2,
+          "reasoning_chars": 3060,
+          "answer": "116",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-aime2024-i-06",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1631,
+            "prompt_tokens": 102,
+            "total_tokens": 1733,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 45.7,
+          "reasoning_chars": 3270,
+          "answer": "294",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-aime2024-ii-05",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 13422,
+            "prompt_tokens": 110,
+            "total_tokens": 13532,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 374.5,
+          "reasoning_chars": 31716,
+          "answer": "225",
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "reasoning-math-counting-and-probability-015",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 416,
+            "prompt_tokens": 77,
+            "total_tokens": 493,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 12.4,
+          "reasoning_chars": 495,
+          "answer": "8788",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-math-counting-and-probability-019",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 12706,
+            "prompt_tokens": 266,
+            "total_tokens": 12972,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 355.0,
+          "reasoning_chars": 31429,
+          "answer": "54",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-math-number-theory-001",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1307,
+            "prompt_tokens": 92,
+            "total_tokens": 1399,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 37.1,
+          "reasoning_chars": 1504,
+          "answer": "105",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "reasoning-math-number-theory-002",
+      "category": "reasoning",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1038,
+            "prompt_tokens": 70,
+            "total_tokens": 1108,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 29.4,
+          "reasoning_chars": 1267,
+          "answer": "19",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    }
+  ]
+}

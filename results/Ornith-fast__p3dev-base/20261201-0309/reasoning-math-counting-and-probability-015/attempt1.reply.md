@@ -1,0 +1,19 @@
+## Setting Up the Problem
+
+A standard deck has 4 suits (hearts, diamonds, clubs, spades), each with 13 cards. I need to choose 3 cards such that all three are from **different** suits.
+
+**Step 1: Choose which 3 suits to use.**
+
+Since there are 4 suits and I need exactly 3 different ones:
+$$\binom{4}{3} = 4 \text{ ways}$$
+
+**Step 2: Choose one card from each selected suit.**
+
+For each of the 3 chosen suits, I pick 1 card out of 13:
+$$13 \times 13 \times 13 = 13^3 = 2197 \text{ ways}$$
+
+## Combining the Steps
+
+$$\binom{4}{3} \times 13^3 = 4 \times 2197 = 8788$$
+
+ANSWER: 8788

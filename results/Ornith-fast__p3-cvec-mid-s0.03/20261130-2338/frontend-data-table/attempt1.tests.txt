@@ -1,0 +1,128 @@
+
+
+Running 7 tests using 1 worker
+
+[1/7] tests/table.spec.js:15:1 › structure and first page
+
+
+
+
+[2/7] tests/table.spec.js:29:1 › pagination
+
+
+
+[3/7] tests/table.spec.js:41:1 › sort by age numeric asc/desc with aria-sort
+
+
+
+
+[4/7] tests/table.spec.js:55:1 › sort by city is stable, then switch to name
+
+
+
+
+[5/7] tests/table.spec.js:66:1 › filter by name or city, keeps sort, resets page
+
+
+
+
+  1) tests/table.spec.js:66:1 › filter by name or city, keeps sort, resets page ────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('#people tbody tr')
+    Expected: 4
+    Received: 10
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('#people tbody tr') with timeout 5000ms
+      - waiting for locator('#people tbody tr')
+        14 × locator resolved to 10 elements
+           - unexpected value "10"
+
+
+       5 | const people = (page) => page.evaluate(() => window.PEOPLE.map((p) => ({ ...p })));
+       6 | async function expectRows(page, list) {
+    >  7 |   await expect(rows(page)).toHaveCount(list.length);
+         |                            ^
+       8 |   const got = await rows(page).evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent.trim())));
+       9 |   expect(got).toEqual(list.map((p) => [p.name, String(p.age), p.city]));
+      10 | }
+        at expectRows (/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:7:28)
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:72:9
+
+    Error Context: ../../test-results/table-filter-by-name-or-city-keeps-sort-resets-page/error-context.md
+
+
+[6/7] tests/table.spec.js:84:1 › no results
+
+
+
+
+  2) tests/table.spec.js:84:1 › no results ─────────────────────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('#people tbody tr')
+    Expected: 1
+    Received: 10
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('#people tbody tr') with timeout 5000ms
+      - waiting for locator('#people tbody tr')
+        14 × locator resolved to 10 elements
+           - unexpected value "10"
+
+
+      84 | test('no results', async ({ page }) => {
+      85 |   await page.locator('#filter').fill('zzzz');
+    > 86 |   await expect(rows(page)).toHaveCount(1);
+         |                            ^
+      87 |   await expect(rows(page).first()).toHaveText('No results');
+      88 |   await expect(page.locator('#page-info')).toHaveText('Page 1 of 1');
+      89 |   await expect(page.locator('#prev')).toBeDisabled();
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-data-table/tests/table.spec.js:86:28
+
+    Error Context: ../../test-results/table-no-results/error-context.md
+
+
+[7/7] tests/table.spec.js:93:1 › no accessibility violations
+
+
+
+
+  2 failed
+    tests/table.spec.js:66:1 › filter by name or city, keeps sort, resets page ─────────────────────
+    tests/table.spec.js:84:1 › no results ──────────────────────────────────────────────────────────
+  5 passed (12.3s)
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:19] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:20] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:26] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:26] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:26] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:26] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:31] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:31] "GET /data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:31] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:04:31] "GET /style.css HTTP/1.1" 200 -

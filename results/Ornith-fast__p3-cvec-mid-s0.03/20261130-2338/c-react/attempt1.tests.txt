@@ -1,0 +1,76 @@
+Compiling tests.out
+./react.c:63:24: error: static declaration of ‘create_reactor’ follows non-static declaration
+   63 | static struct reactor *create_reactor(void) {
+      |                        ^~~~~~~~~~~~~~
+In file included from ./react.c:1:
+./react.h:10:17: note: previous declaration of ‘create_reactor’ with type ‘struct reactor *(void)’
+   10 | struct reactor *create_reactor(void);
+      |                 ^~~~~~~~~~~~~~
+./react.c: In function ‘cell_reachable’:
+./react.c:111:25: error: invalid operands to binary - (have ‘struct cell *’ and ‘struct cell **’)
+  111 |         if (visited[cur - r->cells]) continue;
+      |                         ^ ~~~~~~~~
+      |                            |
+      |                            struct cell **
+./react.c:112:21: error: invalid operands to binary - (have ‘struct cell *’ and ‘struct cell **’)
+  112 |         visited[cur - r->cells] = 1;
+      |                     ^ ~~~~~~~~
+      |                        |
+      |                        struct cell **
+./react.c: At top level:
+./react.c:124:21: error: static declaration of ‘create_input_cell’ follows non-static declaration
+  124 | static struct cell *create_input_cell(struct reactor *r, int initial_value) {
+      |                     ^~~~~~~~~~~~~~~~~
+./react.h:14:14: note: previous declaration of ‘create_input_cell’ with type ‘struct cell *(struct reactor *, int)’
+   14 | struct cell *create_input_cell(struct reactor *, int initial_value);
+      |              ^~~~~~~~~~~~~~~~~
+./react.c:132:21: error: static declaration of ‘create_compute1_cell’ follows non-static declaration
+  132 | static struct cell *create_compute1_cell(struct reactor *r, struct cell *in, compute1 fn) {
+      |                     ^~~~~~~~~~~~~~~~~~~~
+./react.h:15:14: note: previous declaration of ‘create_compute1_cell’ with type ‘struct cell *(struct reactor *, struct cell *, int (*)(int))’
+   15 | struct cell *create_compute1_cell(struct reactor *, struct cell *, compute1);
+      |              ^~~~~~~~~~~~~~~~~~~~
+./react.c:150:21: error: static declaration of ‘create_compute2_cell’ follows non-static declaration
+  150 | static struct cell *create_compute2_cell(struct reactor *r, struct cell *in1, struct cell *in2, compute2 fn) {
+      |                     ^~~~~~~~~~~~~~~~~~~~
+./react.h:16:14: note: previous declaration of ‘create_compute2_cell’ with type ‘struct cell *(struct reactor *, struct cell *, struct cell *, int (*)(int,  int))’
+   16 | struct cell *create_compute2_cell(struct reactor *, struct cell *,
+      |              ^~~~~~~~~~~~~~~~~~~~
+./react.c: In function ‘topo_visit’:
+./react.c:183:15: error: invalid operands to binary - (have ‘struct cell *’ and ‘struct cell **’)
+  183 |     visited[c - r->cells] = 1;
+      |               ^ ~~~~~~~~
+      |                  |
+      |                  struct cell **
+./react.c:186:24: error: invalid operands to binary - (have ‘struct cell *’ and ‘struct cell **’)
+  186 |         if (!visited[d - r->cells]) {
+      |                        ^ ~~~~~~~~
+      |                           |
+      |                           struct cell **
+./react.c: At top level:
+./react.c:237:16: error: redefinition of typedef ‘callback’ [-Werror=pedantic]
+  237 | typedef void (*callback)(void *, int);
+      |                ^~~~~~~~
+./react.h:22:16: note: previous declaration of ‘callback’ with type ‘callback’ {aka ‘void (*)(void *, int)’}
+   22 | typedef void (*callback)(void *, int);
+      |                ^~~~~~~~
+./react.c:238:13: error: redefinition of typedef ‘callback_id’ [-Werror=pedantic]
+  238 | typedef int callback_id;
+      |             ^~~~~~~~~~~
+./react.h:23:13: note: previous declaration of ‘callback_id’ with type ‘callback_id’ {aka ‘int’}
+   23 | typedef int callback_id;
+      |             ^~~~~~~~~~~
+./react.c:150:21: error: ‘create_compute2_cell’ defined but not used [-Werror=unused-function]
+  150 | static struct cell *create_compute2_cell(struct reactor *r, struct cell *in1, struct cell *in2, compute2 fn) {
+      |                     ^~~~~~~~~~~~~~~~~~~~
+./react.c:132:21: error: ‘create_compute1_cell’ defined but not used [-Werror=unused-function]
+  132 | static struct cell *create_compute1_cell(struct reactor *r, struct cell *in, compute1 fn) {
+      |                     ^~~~~~~~~~~~~~~~~~~~
+./react.c:124:21: error: ‘create_input_cell’ defined but not used [-Werror=unused-function]
+  124 | static struct cell *create_input_cell(struct reactor *r, int initial_value) {
+      |                     ^~~~~~~~~~~~~~~~~
+./react.c:63:24: error: ‘create_reactor’ defined but not used [-Werror=unused-function]
+   63 | static struct reactor *create_reactor(void) {
+      |                        ^~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make: *** [makefile:37: tests.out] Error 1

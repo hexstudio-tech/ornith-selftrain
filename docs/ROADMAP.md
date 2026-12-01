@@ -105,8 +105,9 @@ In short, three steps from most reversible to most invasive:
 the 12k budget had to close the reasoning) than phase 2, **with no** drop in pass@2 and no regressions on the
 reasoning tasks, and a random vector of the same norm must not give the same effect.
 
-**Status: in progress.** Step 1 is done as a "deliver" direction added with a positive scale (same idea, opposite
-sign). Lab notebook: [`PHASE3.md`](PHASE3.md).
+**Status: done, negative result** (1 Dec 2026). Step 1 was done as a "deliver" direction added with a positive scale
+(same idea, opposite sign). It cuts budget hits from 60–68% to 11% but pass@2 drops from 12 to 8.5, so the criterion
+is not met; steps 2–3 are not done. Lab notebook: [`PHASE3.md`](PHASE3.md).
 
 ---
 

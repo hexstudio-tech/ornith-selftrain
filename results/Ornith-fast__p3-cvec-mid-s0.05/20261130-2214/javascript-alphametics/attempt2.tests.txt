@@ -1,0 +1,17 @@
+PASS ./alphametics.spec.js
+  Solve the alphametics puzzle
+    ✓ puzzle with three letters (2 ms)
+    ✓ solution must have unique value for each letter
+    ✓ leading zero solution is invalid (5 ms)
+    ✓ puzzle with four letters (1 ms)
+    ✓ puzzle with six letters (8 ms)
+    ✓ puzzle with seven letters (21 ms)
+    ✓ puzzle with eight letters (152 ms)
+    ✓ puzzle with ten letters (212 ms)
+    ✓ puzzle with ten letters and 199 addends (2185 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        2.827 s, estimated 3 s
+Ran all test suites.

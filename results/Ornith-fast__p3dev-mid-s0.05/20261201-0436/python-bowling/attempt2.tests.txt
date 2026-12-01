@@ -1,0 +1,137 @@
+...F..F...F.F....F..F.........F                                          [100%]
+=================================== FAILURES ===================================
+___ BowlingTest.test_a_strike_earns_ten_points_in_a_frame_with_a_single_roll ___
+
+self = <bowling_test.BowlingTest testMethod=test_a_strike_earns_ten_points_in_a_frame_with_a_single_roll>
+
+    def test_a_strike_earns_ten_points_in_a_frame_with_a_single_roll(self):
+        rolls = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        game = self.roll_new_game(rolls)
+>       self.assertEqual(game.score(), 10)
+                         ^^^^^^^^^^^^
+
+bowling_test.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7fb70fac4640>
+
+    def score(self):
+        if len(self.rolls) < 20:
+>           raise ValueError("game is not complete")
+E           ValueError: game is not complete
+
+bowling.py:79: ValueError
+________________ BowlingTest.test_all_strikes_is_a_perfect_game ________________
+
+self = <bowling_test.BowlingTest testMethod=test_all_strikes_is_a_perfect_game>
+
+    def test_all_strikes_is_a_perfect_game(self):
+        rolls = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+        game = self.roll_new_game(rolls)
+>       self.assertEqual(game.score(), 300)
+                         ^^^^^^^^^^^^
+
+bowling_test.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7fb70f8a46b0>
+
+    def score(self):
+        if len(self.rolls) < 20:
+>           raise ValueError("game is not complete")
+E           ValueError: game is not complete
+
+bowling.py:79: ValueError
+_ BowlingTest.test_bonus_roll_for_a_spare_in_the_last_frame_must_be_rolled_before_score_can_be_calculated _
+
+self = <bowling_test.BowlingTest testMethod=test_bonus_roll_for_a_spare_in_the_last_frame_must_be_rolled_before_score_can_be_calculated>
+
+    def test_bonus_roll_for_a_spare_in_the_last_frame_must_be_rolled_before_score_can_be_calculated(
+        self,
+    ):
+        rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3]
+        game = self.roll_new_game(rolls)
+>       with self.assertRaisesWithMessage(Exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Exception not raised
+
+bowling_test.py:196: AssertionError
+_ BowlingTest.test_both_bonus_rolls_for_a_strike_in_the_last_frame_must_be_rolled_before_score_can_be_calculated _
+
+self = <bowling_test.BowlingTest testMethod=test_both_bonus_rolls_for_a_strike_in_the_last_frame_must_be_rolled_before_score_can_be_calculated>
+
+    def test_both_bonus_rolls_for_a_strike_in_the_last_frame_must_be_rolled_before_score_can_be_calculated(
+        self,
+    ):
+        rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 10]
+        game = self.roll_new_game(rolls)
+>       with self.assertRaisesWithMessage(Exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Exception not raised
+
+bowling_test.py:188: AssertionError
+_______ BowlingTest.test_consecutive_strikes_each_get_the_two_roll_bonus _______
+
+self = <bowling_test.BowlingTest testMethod=test_consecutive_strikes_each_get_the_two_roll_bonus>
+
+    def test_consecutive_strikes_each_get_the_two_roll_bonus(self):
+        rolls = [10, 10, 10, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        game = self.roll_new_game(rolls)
+>       self.assertEqual(game.score(), 81)
+                         ^^^^^^^^^^^^
+
+bowling_test.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7fb70f8bdbd0>
+
+    def score(self):
+        if len(self.rolls) < 20:
+>           raise ValueError("game is not complete")
+E           ValueError: game is not complete
+
+bowling.py:79: ValueError
+_ BowlingTest.test_points_scored_in_the_two_rolls_after_a_strike_are_counted_twice_as_a_bonus _
+
+self = <bowling_test.BowlingTest testMethod=test_points_scored_in_the_two_rolls_after_a_strike_are_counted_twice_as_a_bonus>
+
+    def test_points_scored_in_the_two_rolls_after_a_strike_are_counted_twice_as_a_bonus(
+        self,
+    ):
+        rolls = [10, 5, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        game = self.roll_new_game(rolls)
+>       self.assertEqual(game.score(), 26)
+                         ^^^^^^^^^^^^
+
+bowling_test.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bowling.BowlingGame object at 0x7fb70f8d1b30>
+
+    def score(self):
+        if len(self.rolls) < 20:
+>           raise ValueError("game is not complete")
+E           ValueError: game is not complete
+
+bowling.py:79: ValueError
+____ BowlingTest.test_two_rolls_in_a_frame_cannot_score_more_than_10_points ____
+
+self = <bowling_test.BowlingTest testMethod=test_two_rolls_in_a_frame_cannot_score_more_than_10_points>
+
+    def test_two_rolls_in_a_frame_cannot_score_more_than_10_points(self):
+        rolls = [5]
+        game = self.roll_new_game(rolls)
+>       with self.assertRaisesWithMessage(Exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Exception not raised
+
+bowling_test.py:115: AssertionError
+=========================== short test summary info ============================
+FAILED bowling_test.py::BowlingTest::test_a_strike_earns_ten_points_in_a_frame_with_a_single_roll
+FAILED bowling_test.py::BowlingTest::test_all_strikes_is_a_perfect_game - Val...
+FAILED bowling_test.py::BowlingTest::test_bonus_roll_for_a_spare_in_the_last_frame_must_be_rolled_before_score_can_be_calculated
+FAILED bowling_test.py::BowlingTest::test_both_bonus_rolls_for_a_strike_in_the_last_frame_must_be_rolled_before_score_can_be_calculated
+FAILED bowling_test.py::BowlingTest::test_consecutive_strikes_each_get_the_two_roll_bonus
+FAILED bowling_test.py::BowlingTest::test_points_scored_in_the_two_rolls_after_a_strike_are_counted_twice_as_a_bonus
+FAILED bowling_test.py::BowlingTest::test_two_rolls_in_a_frame_cannot_score_more_than_10_points
+7 failed, 24 passed in 0.04s

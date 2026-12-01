@@ -1,0 +1,64 @@
+error[E0599]: no variant, associated function, or constant named `Reverse` found for enum `std::cmp::Ordering` in the current scope
+   --> src/lib.rs:181:27
+    |
+181 |                 Ordering::Reverse
+    |                           ^^^^^^^ variant, associated function, or constant not found in `std::cmp::Ordering`
+    |
+help: there is a method `reverse` with a similar name
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/cmp.rs:590:4
+
+error[E0599]: no variant, associated function, or constant named `Reverse` found for enum `std::cmp::Ordering` in the current scope
+   --> src/lib.rs:190:27
+    |
+190 |                 Ordering::Reverse
+    |                           ^^^^^^^ variant, associated function, or constant not found in `std::cmp::Ordering`
+    |
+help: there is a method `reverse` with a similar name
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/cmp.rs:590:4
+
+error[E0600]: cannot apply unary operator `-` to type `usize`
+   --> src/lib.rs:365:40
+    |
+365 |                 s.push_str(&"0".repeat(-int_len));
+    |                                        ^^^^^^^^ cannot apply unary operator `-`
+    |
+    = note: unsigned values cannot be negated
+
+warning: variable does not need to be mutable
+   --> src/lib.rs:102:14
+    |
+102 | fn normalize(mut d: Decimal) -> Decimal {
+    |              ----^
+    |              |
+    |              help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src/lib.rs:258:12
+    |
+258 |     fn add(mut self, rhs: Decimal) -> Decimal {
+    |            ----^^^^
+    |            |
+    |            help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src/lib.rs:306:12
+    |
+306 |     fn sub(mut self, rhs: Decimal) -> Decimal {
+    |            ----^^^^
+    |            |
+    |            help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src/lib.rs:317:12
+    |
+317 |     fn mul(mut self, rhs: Decimal) -> Decimal {
+    |            ----^^^^
+    |            |
+    |            help: remove this `mut`
+
+Some errors have detailed explanations: E0599, E0600.
+For more information about an error, try `rustc --explain E0599`.
+error: could not compile `decimal` (lib) due to 3 previous errors; 4 warnings emitted
+error: could not compile `decimal` (lib test) due to 3 previous errors; 4 warnings emitted

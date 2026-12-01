@@ -1,0 +1,1 @@
+The error is simple: `edition = 2021` should be `edition = "2021"` (a string).

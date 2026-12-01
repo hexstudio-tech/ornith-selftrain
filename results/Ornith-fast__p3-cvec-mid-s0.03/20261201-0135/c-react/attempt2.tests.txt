@@ -1,0 +1,10 @@
+Compiling tests.out
+./react.c: In function ‘create_compute1_cell’:
+./react.c:83:18: error: invalid use of void expression
+   83 |     c->compute = (int (*)(int, int))(void)f1;
+      |                  ^
+./react.c: In function ‘create_compute2_cell’:
+./react.c:95:18: error: invalid use of void expression
+   95 |     c->compute = (int (*)(int, int))(void)f2;
+      |                  ^
+make: *** [makefile:37: tests.out] Error 1

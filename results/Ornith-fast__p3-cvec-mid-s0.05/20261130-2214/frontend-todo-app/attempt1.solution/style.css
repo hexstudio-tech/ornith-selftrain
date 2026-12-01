@@ -1,0 +1,185 @@
+:root {
+  --bg: #eef1f5;
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --muted: #3a3a3a;
+  --border: #cfd6de;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+main {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  padding: 28px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  margin: 0 0 20px;
+  letter-spacing: -0.5px;
+}
+
+#todo-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* Visually hidden label (still announced by assistive tech) */
+#todo-form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#new-todo {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+}
+
+#new-todo:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+#todo-form button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#todo-form button:hover { background: var(--accent-hover); }
+
+#todo-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.todo-item:last-child { border-bottom: none; }
+
+.toggle {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.text {
+  flex: 1;
+  font-size: 1.05rem;
+  color: var(--text);
+  word-break: break-word;
+}
+
+li.completed .text {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.delete {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--danger);
+  background: transparent;
+  border: 2px solid var(--danger);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.delete:hover { background: var(--danger); color: #fff; }
+
+#filters {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+#filters button {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#filters button:hover { border-color: var(--accent); color: var(--accent); }
+
+#filters button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+#clear-completed {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+#clear-completed:hover { border-color: var(--danger); color: var(--danger); }
+
+#count {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0;
+}

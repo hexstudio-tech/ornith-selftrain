@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Create your account</h1>
+
+    <form id="signup" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" type="text" autocomplete="name"
+               aria-describedby="name-error" required>
+        <p id="name-error" class="error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email"
+               aria-describedby="email-error" required>
+        <p id="email-error" class="error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="new-password"
+               aria-describedby="password-error" required>
+        <p id="password-error" class="error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" type="password" autocomplete="new-password"
+               aria-describedby="confirm-error" required>
+        <p id="confirm-error" class="error" aria-live="polite"></p>
+      </div>
+
+      <button type="submit">Create account</button>
+    </form>
+
+    <div id="success" role="status" aria-live="polite" hidden>
+      <h2>Account created</h2>
+      <p id="success-message"></p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

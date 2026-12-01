@@ -1,0 +1,19 @@
+Compiling tests.out
+./wordy.c: In function ‘answer’:
+./wordy.c:67:23: error: passing argument 1 of ‘parse_number’ from incompatible pointer type [-Wincompatible-pointer-types]
+   67 |     if (!parse_number(&expr, &result_val)) {
+      |                       ^~~~~
+      |                       |
+      |                       char **
+./wordy.c:6:39: note: expected ‘const char **’ but argument is of type ‘char **’
+    6 | static bool parse_number(const char **s, long *value) {
+      |                          ~~~~~~~~~~~~~^
+./wordy.c:105:27: error: passing argument 1 of ‘parse_number’ from incompatible pointer type [-Wincompatible-pointer-types]
+  105 |         if (!parse_number(&expr, &num)) {
+      |                           ^~~~~
+      |                           |
+      |                           char **
+./wordy.c:6:39: note: expected ‘const char **’ but argument is of type ‘char **’
+    6 | static bool parse_number(const char **s, long *value) {
+      |                          ~~~~~~~~~~~~~^
+make: *** [makefile:37: tests.out] Error 1

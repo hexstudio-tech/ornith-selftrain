@@ -2,7 +2,9 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE3.it.md)
 
-Status: **in progress** (30 Nov 2026). This page is the lab notebook of phase 3, updated as runs finish.
+Status: **closed, negative result** (1 Dec 2026). The direction exists and controls when the model stops, but on the
+benchmark the reasoning it removes was useful: accuracy drops. The control vector does **not** go into the recommended
+configuration; stage D is not done. See §8.
 Background and reasons: [weight-space-programming.md](weight-space-programming.md).
 
 ## In short
@@ -163,9 +165,25 @@ What it says:
 
 **Round 2** ([`stageB2.sh`](../results/phase3/stageB2.sh)): a second run of the baseline and of the candidate, and the
 random vector at the **same** scale as the candidate (0.05), to separate the effect of the direction from that of any
-perturbation of the same size. Started after stage C, which was brought forward.
+perturbation of the same size. Run after stage C, which was brought forward.
 
-*Results: pending.*
+| Configuration | Run | pass@1 | pass@2 | Budget hits | Avg reasoning (chars) | Min/task |
+|---|---|---|---|---|---|---|
+| No vector | 1 | 14/21 | 15/21 | 12/27 (44%) | 19,697 | 4.7 |
+| No vector | 2 | 14/21 | 16/21 | 10/26 (38%) | 18,386 | 4.1 |
+| Layers 10–25, 0.05 | 1 | 11/21 | 14/21 | 4/28 (14%) | 11,725 | 3.4 |
+| Layers 10–25, 0.05 | 2 | 13/21 | 13/21 | 4/28 (14%) | 10,972 | 3.2 |
+| Random, layers 10–25, 0.05 | 1 | 14/21 | 18/21 | 8/27 (30%) | 16,819 | 4.1 |
+| Random, layers 10–25, 0.07 | 1 | 15/21 | 18/21 | 8/27 (30%) | 15,611 | 3.9 |
+
+What the two rounds say together:
+
+1. **The effect belongs to the direction.** At the same scale the real vector halves the budget hits of the random one
+   (14% against 30%, twice in a row) and cuts the reasoning much more (−41% against −11%).
+2. **A random perturbation is not harmless noise either**: it lowers budget hits a little (41% → 30%) and, in these
+   runs, does not hurt accuracy (18/21 twice).
+3. **The real direction costs accuracy**: pass@2 14 and 13 against 15 and 16 for the baseline. It was a warning that
+   the noise of single runs made easy to dismiss; the benchmark confirmed it.
 
 ## 6. Stage C — the benchmark
 
@@ -176,7 +194,32 @@ and 12, budget hits 17/25 and 15/25), same llama.cpp build. Script: [`stageC.sh`
 Success means: budget hits lower by more than the gap between two identical runs, mean pass@2 ≥ 12, pass@1 ≥ 9,
 reasoning 3/3 in both runs.
 
-*Results: running.*
+| Configuration | Run | pass@1 | pass@2 | Budget hits | Avg reasoning (chars) | Min/task |
+|---|---|---|---|---|---|---|
+| Phase 2, no vector | A | 9/17 | 12/17 | 17/25 (68%) | 34,175 | 8.5 |
+| Phase 2, no vector | B | 9/17 | 12/17 | 15/25 (60%) | 32,834 | 7.9 |
+| **Layers 10–25, 0.05** | 1 | 6/17 | 7/17 | 3/27 (11%) | 12,839 | 4.6 |
+| **Layers 10–25, 0.05** | 2 | 8/17 | 10/17 | 3/26 (12%) | 15,866 | 4.8 |
+| **Layers 10–25, 0.03** | 1 | 6/17 | 8/17 | 11/28 (39%) | 23,183 | 6.8 |
+| **Layers 10–25, 0.03** | 2 | 8/17 | 9/17 | 6/26 (23%) | 19,988 | 5.5 |
+
+Scale 0.03 was added after the 0.05 runs, to see whether a weaker push keeps part of the speed without the loss. It was
+fixed in advance from stage A (one value, not tuned on these results).
+
+What it says:
+
+1. **Both scales fail the criterion.** Mean pass@2 is 8.5 for both, against 12 (phase 2 gave pass@2 12 and pass@1 9
+   in every repeat). The loss is larger than the gap between identical runs.
+2. **The vector does what it was built for**: budget hits from 60–68% to 11–12% (0.05) or 23–39% (0.03), runs 1.4–1.8×
+   faster.
+3. **Weaker is not proportionally safer.** 0.03 removes half as much reasoning but loses as many problems as 0.05.
+   The losses are spread out, on tasks phase 2 solved in both runs: `c-wordy` (lost in both 0.03 runs),
+   `frontend-todo-app` (0.03), `javascript-zipper`, `frontend-data-table`, `frontend-signup-form` and the ARC task
+   (0.05). `python-pov` and `python-sgf-parsing`, solved once each in phase 2, are never solved with the vector.
+   Several wrong attempts stop after a few hundred or a few thousand tokens.
+4. At 0.05 the ARC task was lost once (reasoning 2/3), which breaks another guardrail.
+
+*Raw runs: `results/Ornith-fast__p3-cvec-mid-s0.05/`, `results/Ornith-fast__p3-cvec-mid-s0.03/`.*
 
 ## 7. How this relates to the MIT article
 
@@ -198,3 +241,22 @@ standard method (contrast pairs + `llama-cvector-generator`, as Arditi et al. 20
 the direction from the weights for good; here the main deliverable **adds** a vector at runtime and is reversible
 (the MIT-style edit is stage D). Their model was nearly broken (MATH 8% → 48%); ours already works, so the realistic
 gain is the same accuracy in less time.
+
+## 8. Conclusion
+
+- **A "deliver vs re-check" direction exists in Ornith** and is found cheaply (200 contrast pairs, 10 minutes). It is
+  stable (cosine 0.96–0.98 between halves), specific (a random vector of the same norm does far less) and it controls
+  when the model stops: budget hits fall from 60–68% to 11%.
+- **But Ornith's long checking is not pure waste.** Removing it, even partly, loses 3–4 benchmark tasks out of 12.
+  This is the opposite of the MIT case: there the loops were degenerate and hid an ability; here the re-checks are in
+  good part the ability. In the article's words, there was no obstacle to remove, only a cost.
+- **What stays recommended** is the phase-2 configuration (`configs/llama-35b-fast.sh`): the budget cuts only the
+  reasoning that goes beyond 12k tokens, the steering cuts it everywhere.
+- **Stage D is not done**: writing into the weights a change that already fails at runtime would only make it permanent.
+- **Lessons for method.** A dev set of 21 problems with one run per configuration was too noisy to see a loss of 2
+  problems; it took the benchmark. A metric of "less reasoning" alone is easy to win and says nothing about quality.
+
+What could still be tried (not planned): applying the vector only after the reasoning passes a length threshold
+(the budget already does this more simply), or a direction that separates *useless* re-checks (repeating the same
+check) from useful ones. Phase 4 (self-generated data) tackles the same problem from the data side, and the shortest
+*correct* solutions it selects teach exactly the distinction the vector could not make.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Create your account</h1>
+
+    <form id="signup" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" type="text" autocomplete="name" required
+               aria-describedby="name-error">
+        <p id="name-error" class="error" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required
+               aria-describedby="email-error">
+        <p id="email-error" class="error" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="new-password" required
+               aria-describedby="password-error">
+        <p id="password-error" class="error" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" type="password" autocomplete="new-password" required
+               aria-describedby="confirm-error">
+        <p id="confirm-error" class="error" role="alert" aria-live="polite"></p>
+      </div>
+
+      <button type="submit">Create account</button>
+    </form>
+
+    <div id="success" class="success" role="status" aria-live="polite" hidden>
+      Welcome, Ada Lovelace!
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

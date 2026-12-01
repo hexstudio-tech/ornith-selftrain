@@ -1,0 +1,133 @@
+:root {
+  --bg: #ffffff;
+  --text: #141414;
+  --border: #4a4a4a;
+  --invalid-border: #8b0000;
+  --invalid-text: #8b0000;
+  --focus: #1565c0;
+  --focus-dark: #0f4fa0;
+  --max-width: 32rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+label {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+input {
+  font-size: 1rem;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 0.65rem 0.75rem;
+  width: 100%;
+}
+
+input::placeholder {
+  color: #5a5a5a;
+}
+
+input:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+input[aria-invalid="true"],
+input.is-invalid {
+  border-color: var(--invalid-border);
+}
+
+.error {
+  margin: 0;
+  color: var(--invalid-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.error:not(:empty) {
+  margin-top: 0.125rem;
+}
+
+button {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--focus);
+  border: 2px solid var(--focus);
+  border-radius: 6px;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover {
+  background: var(--focus-dark);
+  border-color: var(--focus-dark);
+}
+
+button:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Success state (hidden until valid) */
+#success {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: #eaf5ea;
+  border: 2px solid #2e7d32;
+  border-radius: 8px;
+  color: var(--text);
+}
+
+#success h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+}
+
+#success p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+#success[hidden] {
+  display: none;
+}

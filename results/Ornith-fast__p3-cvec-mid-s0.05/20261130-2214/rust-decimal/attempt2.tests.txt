@@ -1,0 +1,16 @@
+error: this file contains an unclosed delimiter
+   --> src/lib.rs:329:3
+    |
+308 | impl std::fmt::Debug for Decimal {
+    |                                  - unclosed delimiter
+...
+323 |         } else {
+    |                - this delimiter might not be properly closed...
+...
+328 |     }
+    |     - ...as it matches this but it has different indentation
+329 | }
+    |  ^
+
+error: could not compile `decimal` (lib) due to 1 previous error
+error: could not compile `decimal` (lib test) due to 1 previous error

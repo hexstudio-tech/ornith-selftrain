@@ -1,0 +1,726 @@
+.FF.F....F......FF..F....F.FF...FF...FF.FF..FF.FFFFF.F                   [100%]
+=================================== FAILURES ===================================
+_______ ForthTest.test_addition_errors_if_there_is_nothing_on_the_stack ________
+
+self = <forth_test.ForthTest testMethod=test_addition_errors_if_there_is_nothing_on_the_stack>
+
+    def test_addition_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["+"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `+`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `+`
+E       + Insufficient number of items in stack
+
+forth_test.py:27: AssertionError
+____ ForthTest.test_addition_errors_if_there_is_only_one_value_on_the_stack ____
+
+self = <forth_test.ForthTest testMethod=test_addition_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_addition_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 +"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `+`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `+`
+E       + Insufficient number of items in stack
+
+forth_test.py:35: AssertionError
+______ ForthTest.test_case_insensitivity_definitions_are_case_insensitive ______
+
+self = <forth_test.ForthTest testMethod=test_case_insensitivity_definitions_are_case_insensitive>
+
+    def test_case_insensitivity_definitions_are_case_insensitive(self):
+>       self.assertEqual(evaluate([": SWAP DUP Dup dup ;", "1 swap"]), [1, 1, 1, 1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:97: in evaluate
+    execute(token)
+forth.py:74: in execute
+    require(2, "swap")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+n = 2, op = 'swap'
+
+    def require(n, op):
+        if len(stack) < n:
+>           raise StackUnderflowError(f"Stack is empty; cannot `{op}`")
+E           forth.StackUnderflowError: Stack is empty; cannot `swap`
+
+forth.py:31: StackUnderflowError
+__ ForthTest.test_case_insensitivity_user_defined_words_are_case_insensitive ___
+
+self = <forth_test.ForthTest testMethod=test_case_insensitivity_user_defined_words_are_case_insensitive>
+
+    def test_case_insensitivity_user_defined_words_are_case_insensitive(self):
+>       self.assertEqual(evaluate([": foo dup ;", "1 FOO Foo foo"]), [1, 1, 1, 1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:97: in evaluate
+    execute(token)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+token = 'FOO'
+
+    def execute(token):
+        upper = token.upper()
+    
+        if _is_number(token):
+            stack.append(int(token))
+            return
+    
+        if upper in definitions:
+            for t in definitions[upper]:
+                execute(t)
+            return
+    
+        if upper == "+":
+            require(2, "+")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a + b)
+        elif upper == "-":
+            require(2, "-")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a - b)
+        elif upper == "*":
+            require(2, "*")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a * b)
+        elif upper == "/":
+            require(2, "/")
+            b = stack.pop()
+            a = stack.pop()
+            if b == 0:
+                raise ZeroDivisionError("divide by zero")
+            stack.append(a // b)
+        elif upper == "DUP":
+            require(1, "dup")
+            stack.append(stack[-1])
+        elif upper == "DROP":
+            require(1, "drop")
+            stack.pop()
+        elif upper == "SWAP":
+            require(2, "swap")
+            stack[-1], stack[-2] = stack[-2], stack[-1]
+        elif upper == "OVER":
+            require(2, "over")
+            stack.append(stack[-2])
+        else:
+>           raise ValueError("undefined operation")
+E           ValueError: undefined operation
+
+forth.py:80: ValueError
+_______ ForthTest.test_division_errors_if_there_is_nothing_on_the_stack ________
+
+self = <forth_test.ForthTest testMethod=test_division_errors_if_there_is_nothing_on_the_stack>
+
+    def test_division_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["/"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `/`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `/`
+E       + Insufficient number of items in stack
+
+forth_test.py:103: AssertionError
+____ ForthTest.test_division_errors_if_there_is_only_one_value_on_the_stack ____
+
+self = <forth_test.ForthTest testMethod=test_division_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_division_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 /"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `/`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `/`
+E       + Insufficient number of items in stack
+
+forth_test.py:111: AssertionError
+_________ ForthTest.test_drop_errors_if_there_is_nothing_on_the_stack __________
+
+self = <forth_test.ForthTest testMethod=test_drop_errors_if_there_is_nothing_on_the_stack>
+
+    def test_drop_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["drop"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `drop`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `drop`
+E       + Insufficient number of items in stack
+
+forth_test.py:154: AssertionError
+__________ ForthTest.test_dup_errors_if_there_is_nothing_on_the_stack __________
+
+self = <forth_test.ForthTest testMethod=test_dup_errors_if_there_is_nothing_on_the_stack>
+
+    def test_dup_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["dup"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `dup`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `dup`
+E       + Insufficient number of items in stack
+
+forth_test.py:140: AssertionError
+____ ForthTest.test_multiplication_errors_if_there_is_nothing_on_the_stack _____
+
+self = <forth_test.ForthTest testMethod=test_multiplication_errors_if_there_is_nothing_on_the_stack>
+
+    def test_multiplication_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["*"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `*`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `*`
+E       + Insufficient number of items in stack
+
+forth_test.py:71: AssertionError
+_ ForthTest.test_multiplication_errors_if_there_is_only_one_value_on_the_stack _
+
+self = <forth_test.ForthTest testMethod=test_multiplication_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_multiplication_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 *"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `*`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `*`
+E       + Insufficient number of items in stack
+
+forth_test.py:79: AssertionError
+_________ ForthTest.test_over_errors_if_there_is_nothing_on_the_stack __________
+
+self = <forth_test.ForthTest testMethod=test_over_errors_if_there_is_nothing_on_the_stack>
+
+    def test_over_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["over"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `over`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `over`
+E       + Insufficient number of items in stack
+
+forth_test.py:192: AssertionError
+______ ForthTest.test_over_errors_if_there_is_only_one_value_on_the_stack ______
+
+self = <forth_test.ForthTest testMethod=test_over_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_over_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 over"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `over`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `over`
+E       + Insufficient number of items in stack
+
+forth_test.py:200: AssertionError
+______ ForthTest.test_subtraction_errors_if_there_is_nothing_on_the_stack ______
+
+self = <forth_test.ForthTest testMethod=test_subtraction_errors_if_there_is_nothing_on_the_stack>
+
+    def test_subtraction_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["-"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `-`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `-`
+E       + Insufficient number of items in stack
+
+forth_test.py:49: AssertionError
+__ ForthTest.test_subtraction_errors_if_there_is_only_one_value_on_the_stack ___
+
+self = <forth_test.ForthTest testMethod=test_subtraction_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_subtraction_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 -"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `-`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `-`
+E       + Insufficient number of items in stack
+
+forth_test.py:57: AssertionError
+_________ ForthTest.test_swap_errors_if_there_is_nothing_on_the_stack __________
+
+self = <forth_test.ForthTest testMethod=test_swap_errors_if_there_is_nothing_on_the_stack>
+
+    def test_swap_errors_if_there_is_nothing_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["swap"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `swap`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `swap`
+E       + Insufficient number of items in stack
+
+forth_test.py:170: AssertionError
+______ ForthTest.test_swap_errors_if_there_is_only_one_value_on_the_stack ______
+
+self = <forth_test.ForthTest testMethod=test_swap_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_swap_errors_if_there_is_only_one_value_on_the_stack(self):
+        with self.assertRaises(StackUnderflowError) as err:
+            evaluate(["1 swap"])
+        self.assertEqual(type(err.exception), StackUnderflowError)
+>       self.assertEqual(
+            str(err.exception.args[0]), "Insufficient number of items in stack"
+        )
+E       AssertionError: 'Stack is empty; cannot `swap`' != 'Insufficient number of items in stack'
+E       - Stack is empty; cannot `swap`
+E       + Insufficient number of items in stack
+
+forth_test.py:178: AssertionError
+_______ ForthTest.test_user_defined_words_can_consist_of_built_in_words ________
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_consist_of_built_in_words>
+
+    def test_user_defined_words_can_consist_of_built_in_words(self):
+>       self.assertEqual(evaluate([": dup-twice dup dup ;", "1 dup-twice"]), [1, 1, 1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:205: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:97: in evaluate
+    execute(token)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+token = 'dup-twice'
+
+    def execute(token):
+        upper = token.upper()
+    
+        if _is_number(token):
+            stack.append(int(token))
+            return
+    
+        if upper in definitions:
+            for t in definitions[upper]:
+                execute(t)
+            return
+    
+        if upper == "+":
+            require(2, "+")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a + b)
+        elif upper == "-":
+            require(2, "-")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a - b)
+        elif upper == "*":
+            require(2, "*")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a * b)
+        elif upper == "/":
+            require(2, "/")
+            b = stack.pop()
+            a = stack.pop()
+            if b == 0:
+                raise ZeroDivisionError("divide by zero")
+            stack.append(a // b)
+        elif upper == "DUP":
+            require(1, "dup")
+            stack.append(stack[-1])
+        elif upper == "DROP":
+            require(1, "drop")
+            stack.pop()
+        elif upper == "SWAP":
+            require(2, "swap")
+            stack[-1], stack[-2] = stack[-2], stack[-1]
+        elif upper == "OVER":
+            require(2, "over")
+            stack.append(stack[-2])
+        else:
+>           raise ValueError("undefined operation")
+E           ValueError: undefined operation
+
+forth.py:80: ValueError
+_ ForthTest.test_user_defined_words_can_define_word_that_uses_word_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_define_word_that_uses_word_with_the_same_name>
+
+    def test_user_defined_words_can_define_word_that_uses_word_with_the_same_name(self):
+>       self.assertEqual(evaluate([": foo 10 ;", ": foo foo 1 + ;", "foo"]), [11])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:97: in evaluate
+    execute(token)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+token = 'foo'
+
+    def execute(token):
+        upper = token.upper()
+    
+        if _is_number(token):
+            stack.append(int(token))
+            return
+    
+        if upper in definitions:
+            for t in definitions[upper]:
+                execute(t)
+            return
+    
+        if upper == "+":
+            require(2, "+")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a + b)
+        elif upper == "-":
+            require(2, "-")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a - b)
+        elif upper == "*":
+            require(2, "*")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a * b)
+        elif upper == "/":
+            require(2, "/")
+            b = stack.pop()
+            a = stack.pop()
+            if b == 0:
+                raise ZeroDivisionError("divide by zero")
+            stack.append(a // b)
+        elif upper == "DUP":
+            require(1, "dup")
+            stack.append(stack[-1])
+        elif upper == "DROP":
+            require(1, "drop")
+            stack.pop()
+        elif upper == "SWAP":
+            require(2, "swap")
+            stack[-1], stack[-2] = stack[-2], stack[-1]
+        elif upper == "OVER":
+            require(2, "over")
+            stack.append(stack[-2])
+        else:
+>           raise ValueError("undefined operation")
+E           ValueError: undefined operation
+
+forth.py:80: ValueError
+________ ForthTest.test_user_defined_words_can_override_built_in_words _________
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_built_in_words>
+
+    def test_user_defined_words_can_override_built_in_words(self):
+>       self.assertEqual(evaluate([": swap dup ;", "1 swap"]), [1, 1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:97: in evaluate
+    execute(token)
+forth.py:74: in execute
+    require(2, "swap")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+n = 2, op = 'swap'
+
+    def require(n, op):
+        if len(stack) < n:
+>           raise StackUnderflowError(f"Stack is empty; cannot `{op}`")
+E           forth.StackUnderflowError: Stack is empty; cannot `swap`
+
+forth.py:31: StackUnderflowError
+___ ForthTest.test_user_defined_words_can_override_other_user_defined_words ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_other_user_defined_words>
+
+    def test_user_defined_words_can_override_other_user_defined_words(self):
+        self.assertEqual(
+>           evaluate([": foo dup ;", ": foo dup dup ;", "1 foo"]), [1, 1, 1]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+
+forth_test.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:97: in evaluate
+    execute(token)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+token = 'foo'
+
+    def execute(token):
+        upper = token.upper()
+    
+        if _is_number(token):
+            stack.append(int(token))
+            return
+    
+        if upper in definitions:
+            for t in definitions[upper]:
+                execute(t)
+            return
+    
+        if upper == "+":
+            require(2, "+")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a + b)
+        elif upper == "-":
+            require(2, "-")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a - b)
+        elif upper == "*":
+            require(2, "*")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a * b)
+        elif upper == "/":
+            require(2, "/")
+            b = stack.pop()
+            a = stack.pop()
+            if b == 0:
+                raise ZeroDivisionError("divide by zero")
+            stack.append(a // b)
+        elif upper == "DUP":
+            require(1, "dup")
+            stack.append(stack[-1])
+        elif upper == "DROP":
+            require(1, "drop")
+            stack.pop()
+        elif upper == "SWAP":
+            require(2, "swap")
+            stack[-1], stack[-2] = stack[-2], stack[-1]
+        elif upper == "OVER":
+            require(2, "over")
+            stack.append(stack[-2])
+        else:
+>           raise ValueError("undefined operation")
+E           ValueError: undefined operation
+
+forth.py:80: ValueError
+_ ForthTest.test_user_defined_words_can_use_different_words_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_use_different_words_with_the_same_name>
+
+    def test_user_defined_words_can_use_different_words_with_the_same_name(self):
+        self.assertEqual(
+>           evaluate([": foo 5 ;", ": bar foo ;", ": foo 6 ;", "bar foo"]), [5, 6]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+
+forth_test.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:97: in evaluate
+    execute(token)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+token = 'bar'
+
+    def execute(token):
+        upper = token.upper()
+    
+        if _is_number(token):
+            stack.append(int(token))
+            return
+    
+        if upper in definitions:
+            for t in definitions[upper]:
+                execute(t)
+            return
+    
+        if upper == "+":
+            require(2, "+")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a + b)
+        elif upper == "-":
+            require(2, "-")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a - b)
+        elif upper == "*":
+            require(2, "*")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a * b)
+        elif upper == "/":
+            require(2, "/")
+            b = stack.pop()
+            a = stack.pop()
+            if b == 0:
+                raise ZeroDivisionError("divide by zero")
+            stack.append(a // b)
+        elif upper == "DUP":
+            require(1, "dup")
+            stack.append(stack[-1])
+        elif upper == "DROP":
+            require(1, "drop")
+            stack.pop()
+        elif upper == "SWAP":
+            require(2, "swap")
+            stack[-1], stack[-2] = stack[-2], stack[-1]
+        elif upper == "OVER":
+            require(2, "over")
+            stack.append(stack[-2])
+        else:
+>           raise ValueError("undefined operation")
+E           ValueError: undefined operation
+
+forth.py:80: ValueError
+______ ForthTest.test_user_defined_words_cannot_redefine_negative_numbers ______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_negative_numbers(self):
+>       with self.assertRaises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+forth_test.py:236: AssertionError
+____ ForthTest.test_user_defined_words_cannot_redefine_non_negative_numbers ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_non_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_non_negative_numbers(self):
+>       with self.assertRaises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+forth_test.py:230: AssertionError
+_________ ForthTest.test_user_defined_words_execute_in_the_right_order _________
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_execute_in_the_right_order>
+
+    def test_user_defined_words_execute_in_the_right_order(self):
+>       self.assertEqual(evaluate([": countup 1 2 3 ;", "countup"]), [1, 2, 3])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:97: in evaluate
+    execute(token)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+token = 'countup'
+
+    def execute(token):
+        upper = token.upper()
+    
+        if _is_number(token):
+            stack.append(int(token))
+            return
+    
+        if upper in definitions:
+            for t in definitions[upper]:
+                execute(t)
+            return
+    
+        if upper == "+":
+            require(2, "+")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a + b)
+        elif upper == "-":
+            require(2, "-")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a - b)
+        elif upper == "*":
+            require(2, "*")
+            b = stack.pop()
+            a = stack.pop()
+            stack.append(a * b)
+        elif upper == "/":
+            require(2, "/")
+            b = stack.pop()
+            a = stack.pop()
+            if b == 0:
+                raise ZeroDivisionError("divide by zero")
+            stack.append(a // b)
+        elif upper == "DUP":
+            require(1, "dup")
+            stack.append(stack[-1])
+        elif upper == "DROP":
+            require(1, "drop")
+            stack.pop()
+        elif upper == "SWAP":
+            require(2, "swap")
+            stack[-1], stack[-2] = stack[-2], stack[-1]
+        elif upper == "OVER":
+            require(2, "over")
+            stack.append(stack[-2])
+        else:
+>           raise ValueError("undefined operation")
+E           ValueError: undefined operation
+
+forth.py:80: ValueError
+=========================== short test summary info ============================
+FAILED forth_test.py::ForthTest::test_addition_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_addition_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_case_insensitivity_definitions_are_case_insensitive
+FAILED forth_test.py::ForthTest::test_case_insensitivity_user_defined_words_are_case_insensitive
+FAILED forth_test.py::ForthTest::test_division_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_division_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_drop_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_dup_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_multiplication_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_multiplication_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_over_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_over_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_subtraction_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_subtraction_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_swap_errors_if_there_is_nothing_on_the_stack
+FAILED forth_test.py::ForthTest::test_swap_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_consist_of_built_in_words
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_define_word_that_uses_word_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_built_in_words
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_other_user_defined_words
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_use_different_words_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_non_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_execute_in_the_right_order
+24 failed, 30 passed in 0.10s

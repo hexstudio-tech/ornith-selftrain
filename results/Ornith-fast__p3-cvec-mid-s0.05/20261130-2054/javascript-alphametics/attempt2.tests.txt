@@ -1,0 +1,47 @@
+FAIL ./alphametics.spec.js (12.599 s)
+  Solve the alphametics puzzle
+    ✓ puzzle with three letters (2 ms)
+    ✕ solution must have unique value for each letter
+    ✕ leading zero solution is invalid (8 ms)
+    ✓ puzzle with four letters (1 ms)
+    ✓ puzzle with six letters (2 ms)
+    ✓ puzzle with seven letters (1 ms)
+    ✓ puzzle with eight letters (14 ms)
+    ✓ puzzle with ten letters (1303 ms)
+    ✓ puzzle with ten letters and 199 addends (11033 ms)
+
+  ● Solve the alphametics puzzle › solution must have unique value for each letter
+
+    Invalid input
+
+      12 |   const match = input.match(/[A-Z]+/g);
+      13 |   if (!match || match.length < 3) {
+    > 14 |     throw new Error('Invalid input');
+         |           ^
+      15 |   }
+      16 |
+      17 |   const words = match.slice(0, -1);
+
+      at solve (alphametics.js:14:11)
+      at Object.<anonymous> (alphametics.spec.js:16:17)
+
+  ● Solve the alphametics puzzle › leading zero solution is invalid
+
+    No solution found
+
+      80 |
+      81 |   if (!backtrack(0)) {
+    > 82 |     throw new Error('No solution found');
+         |           ^
+      83 |   }
+      84 |
+      85 |   return solution;
+
+      at solve (alphametics.js:82:11)
+      at Object.<anonymous> (alphametics.spec.js:21:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 7 passed, 9 total
+Snapshots:   0 total
+Time:        12.623 s, estimated 16 s
+Ran all test suites.

@@ -1,0 +1,14 @@
+Compiling tests.out
+/usr/bin/ld.bfd: /tmp/ccSglJ1X.o: in function `test_just_a_number':
+/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/c-wordy/./test_wordy.c:17:(.text+0x34): undefined reference to `answer'
+/usr/bin/ld.bfd: /tmp/ccSglJ1X.o: in function `test_addition':
+/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/c-wordy/./test_wordy.c:27:(.text+0x9c): undefined reference to `answer'
+/usr/bin/ld.bfd: /tmp/ccSglJ1X.o: in function `test_more_addition':
+/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/c-wordy/./test_wordy.c:37:(.text+0x104): undefined reference to `answer'
+/usr/bin/ld.bfd: /tmp/ccSglJ1X.o: in function `test_addition_with_negative_numbers':
+/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/c-wordy/./test_wordy.c:47:(.text+0x16c): undefined reference to `answer'
+/usr/bin/ld.bfd: /tmp/ccSglJ1X.o: in function `test_large_addition':
+/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/c-wordy/./test_wordy.c:57:(.text+0x1d4): undefined reference to `answer'
+/usr/bin/ld.bfd: /tmp/ccSglJ1X.o:/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/c-wordy/./test_wordy.c:67: more undefined references to `answer' follow
+collect2: error: ld returned 1 exit status
+make: *** [makefile:37: tests.out] Error 1

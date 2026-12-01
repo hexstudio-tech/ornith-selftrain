@@ -1,0 +1,365 @@
+....F........................................FFF.FFF..                   [100%]
+=================================== FAILURES ===================================
+______ ForthTest.test_case_insensitivity_definitions_are_case_insensitive ______
+
+self = <forth_test.ForthTest testMethod=test_case_insensitivity_definitions_are_case_insensitive>
+
+    def test_case_insensitivity_definitions_are_case_insensitive(self):
+>       self.assertEqual(evaluate([": SWAP DUP Dup dup ;", "1 swap"]), [1, 1, 1, 1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input_data = [': SWAP DUP Dup dup ;', '1 swap']
+
+    def evaluate(input_data):
+        if isinstance(input_data, str):
+            input_data = [input_data]
+    
+        words = {}
+        stack = []
+        buffer = []
+        defining = False
+        def_name = None
+    
+        def pop(n):
+            if len(stack) < n:
+                raise StackUnderflowError("Insufficient number of items in stack")
+            result = stack[-n:]
+            del stack[-n:]
+            return result
+    
+        def execute(tokens):
+            for tok in tokens:
+                upper = tok.upper()
+                if _is_number(tok):
+                    stack.append(int(tok))
+                elif upper == '+':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(a + b)
+                elif upper == '-':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(a - b)
+                elif upper == '*':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(a * b)
+                elif upper == '/':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    if b == 0:
+                        raise ZeroDivisionError("divide by zero")
+                    stack.append(a // b)
+                elif upper == 'DUP':
+                    if not stack:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-1])
+                elif upper == 'DROP':
+                    pop(1)
+                elif upper == 'SWAP':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(b)
+                    stack.append(a)
+                elif upper == 'OVER':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-2])
+                elif upper in words:
+                    execute(words[upper])
+                else:
+                    raise ValueError("undefined operation")
+    
+        for line in input_data:
+            tokens = re.findall(r'-?\d+|[^\s]+', line)
+            for tok in tokens:
+                if not defining:
+                    if tok == ':':
+                        defining = True
+                        buffer = []
+                        def_name = None
+                    elif tok == ';':
+                        raise ValueError("no definition to end")
+                    else:
+                        execute([tok])
+                else:
+                    if def_name is None:
+                        name = tok
+                        if _is_number(name):
+                            raise ValueError("cannot define a number as a word")
+                        if name.upper() in _BUILTINS:
+>                           raise ValueError("cannot redefine builtins")
+E                           ValueError: cannot redefine builtins
+
+forth.py:98: ValueError
+_ ForthTest.test_user_defined_words_can_define_word_that_uses_word_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_define_word_that_uses_word_with_the_same_name>
+
+    def test_user_defined_words_can_define_word_that_uses_word_with_the_same_name(self):
+>       self.assertEqual(evaluate([": foo 10 ;", ": foo foo 1 + ;", "foo"]), [11])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:91: in evaluate
+    execute([tok])
+forth.py:76: in execute
+    execute(words[upper])
+forth.py:76: in execute
+    execute(words[upper])
+forth.py:76: in execute
+    execute(words[upper])
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+______ ForthTest.test_user_defined_words_can_override_built_in_operators _______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_built_in_operators>
+
+    def test_user_defined_words_can_override_built_in_operators(self):
+>       self.assertEqual(evaluate([": + * ;", "3 4 +"]), [12])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input_data = [': + * ;', '3 4 +']
+
+    def evaluate(input_data):
+        if isinstance(input_data, str):
+            input_data = [input_data]
+    
+        words = {}
+        stack = []
+        buffer = []
+        defining = False
+        def_name = None
+    
+        def pop(n):
+            if len(stack) < n:
+                raise StackUnderflowError("Insufficient number of items in stack")
+            result = stack[-n:]
+            del stack[-n:]
+            return result
+    
+        def execute(tokens):
+            for tok in tokens:
+                upper = tok.upper()
+                if _is_number(tok):
+                    stack.append(int(tok))
+                elif upper == '+':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(a + b)
+                elif upper == '-':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(a - b)
+                elif upper == '*':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(a * b)
+                elif upper == '/':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    if b == 0:
+                        raise ZeroDivisionError("divide by zero")
+                    stack.append(a // b)
+                elif upper == 'DUP':
+                    if not stack:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-1])
+                elif upper == 'DROP':
+                    pop(1)
+                elif upper == 'SWAP':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(b)
+                    stack.append(a)
+                elif upper == 'OVER':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-2])
+                elif upper in words:
+                    execute(words[upper])
+                else:
+                    raise ValueError("undefined operation")
+    
+        for line in input_data:
+            tokens = re.findall(r'-?\d+|[^\s]+', line)
+            for tok in tokens:
+                if not defining:
+                    if tok == ':':
+                        defining = True
+                        buffer = []
+                        def_name = None
+                    elif tok == ';':
+                        raise ValueError("no definition to end")
+                    else:
+                        execute([tok])
+                else:
+                    if def_name is None:
+                        name = tok
+                        if _is_number(name):
+                            raise ValueError("cannot define a number as a word")
+                        if name.upper() in _BUILTINS:
+>                           raise ValueError("cannot redefine builtins")
+E                           ValueError: cannot redefine builtins
+
+forth.py:98: ValueError
+________ ForthTest.test_user_defined_words_can_override_built_in_words _________
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_built_in_words>
+
+    def test_user_defined_words_can_override_built_in_words(self):
+>       self.assertEqual(evaluate([": swap dup ;", "1 swap"]), [1, 1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input_data = [': swap dup ;', '1 swap']
+
+    def evaluate(input_data):
+        if isinstance(input_data, str):
+            input_data = [input_data]
+    
+        words = {}
+        stack = []
+        buffer = []
+        defining = False
+        def_name = None
+    
+        def pop(n):
+            if len(stack) < n:
+                raise StackUnderflowError("Insufficient number of items in stack")
+            result = stack[-n:]
+            del stack[-n:]
+            return result
+    
+        def execute(tokens):
+            for tok in tokens:
+                upper = tok.upper()
+                if _is_number(tok):
+                    stack.append(int(tok))
+                elif upper == '+':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(a + b)
+                elif upper == '-':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(a - b)
+                elif upper == '*':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(a * b)
+                elif upper == '/':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    if b == 0:
+                        raise ZeroDivisionError("divide by zero")
+                    stack.append(a // b)
+                elif upper == 'DUP':
+                    if not stack:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-1])
+                elif upper == 'DROP':
+                    pop(1)
+                elif upper == 'SWAP':
+                    b = pop(1)[0]
+                    a = pop(1)[0]
+                    stack.append(b)
+                    stack.append(a)
+                elif upper == 'OVER':
+                    if len(stack) < 2:
+                        raise StackUnderflowError("Insufficient number of items in stack")
+                    stack.append(stack[-2])
+                elif upper in words:
+                    execute(words[upper])
+                else:
+                    raise ValueError("undefined operation")
+    
+        for line in input_data:
+            tokens = re.findall(r'-?\d+|[^\s]+', line)
+            for tok in tokens:
+                if not defining:
+                    if tok == ':':
+                        defining = True
+                        buffer = []
+                        def_name = None
+                    elif tok == ';':
+                        raise ValueError("no definition to end")
+                    else:
+                        execute([tok])
+                else:
+                    if def_name is None:
+                        name = tok
+                        if _is_number(name):
+                            raise ValueError("cannot define a number as a word")
+                        if name.upper() in _BUILTINS:
+>                           raise ValueError("cannot redefine builtins")
+E                           ValueError: cannot redefine builtins
+
+forth.py:98: ValueError
+_ ForthTest.test_user_defined_words_can_use_different_words_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_use_different_words_with_the_same_name>
+
+    def test_user_defined_words_can_use_different_words_with_the_same_name(self):
+>       self.assertEqual(
+            evaluate([": foo 5 ;", ": bar foo ;", ": foo 6 ;", "bar foo"]), [5, 6]
+        )
+E       AssertionError: Lists differ: [6, 6] != [5, 6]
+E       
+E       First differing element 0:
+E       6
+E       5
+E       
+E       - [6, 6]
+E       ?  ^
+E       
+E       + [5, 6]
+E       ?  ^
+
+forth_test.py:222: AssertionError
+______ ForthTest.test_user_defined_words_cannot_redefine_negative_numbers ______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": -1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot define a number as a word' != 'illegal operation'
+E       - cannot define a number as a word
+E       + illegal operation
+
+forth_test.py:239: AssertionError
+____ ForthTest.test_user_defined_words_cannot_redefine_non_negative_numbers ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_non_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_non_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": 1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot define a number as a word' != 'illegal operation'
+E       - cannot define a number as a word
+E       + illegal operation
+
+forth_test.py:233: AssertionError
+=========================== short test summary info ============================
+FAILED forth_test.py::ForthTest::test_case_insensitivity_definitions_are_case_insensitive
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_define_word_that_uses_word_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_built_in_operators
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_built_in_words
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_use_different_words_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_non_negative_numbers
+7 failed, 47 passed in 0.05s

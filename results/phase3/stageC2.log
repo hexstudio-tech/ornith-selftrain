@@ -1,0 +1,170 @@
+[1/17] c-react
+  c-react attempt 1: fail (409.8s)
+  c-react attempt 2: fail (224.8s)
+[2/17] c-wordy
+  c-wordy attempt 1: fail (186.8s)
+  c-wordy attempt 2: fail (325.1s)
+[3/17] frontend-data-table
+  frontend-data-table attempt 1: fail (412.2s)
+  frontend-data-table attempt 2: PASS (124.9s)
+[4/17] frontend-navbar
+  frontend-navbar attempt 1: PASS (152.3s)
+[5/17] frontend-pricing-grid
+  frontend-pricing-grid attempt 1: PASS (239.0s)
+[6/17] frontend-signup-form
+  frontend-signup-form attempt 1: fail (225.6s)
+  frontend-signup-form attempt 2: PASS (67.4s)
+[7/17] frontend-todo-app
+  frontend-todo-app attempt 1: fail (266.3s)
+  frontend-todo-app attempt 2: fail (441.3s)
+[8/17] javascript-alphametics
+  javascript-alphametics attempt 1: fail (80.2s)
+  javascript-alphametics attempt 2: fail (367.8s)
+[9/17] javascript-zipper
+  javascript-zipper attempt 1: PASS (70.9s)
+[10/17] python-forth
+  python-forth attempt 1: fail (358.7s)
+  python-forth attempt 2: fail (367.4s)
+[11/17] python-pov
+  python-pov attempt 1: fail (354.5s)
+  python-pov attempt 2: fail (44.4s)
+[12/17] python-sgf-parsing
+  python-sgf-parsing attempt 1: fail (376.9s)
+  python-sgf-parsing attempt 2: fail (379.6s)
+[13/17] reasoning-aime2025-i-05
+  reasoning-aime2025-i-05 attempt 1: PASS (182.2s)
+[14/17] reasoning-aime2025-i-08
+  reasoning-aime2025-i-08 attempt 1: PASS (49.6s)
+[15/17] reasoning-arc-0c786b71
+  reasoning-arc-0c786b71 attempt 1: PASS (155.1s)
+[16/17] rust-decimal
+  rust-decimal attempt 1: fail (451.5s)
+  rust-decimal attempt 2: fail (121.7s)
+[17/17] rust-doubly-linked-list
+  rust-doubly-linked-list attempt 1: fail (426.2s)
+  rust-doubly-linked-list attempt 2: fail (101.2s)
+# Results: Ornith-fast__p3-cvec-mid-s0.03
+
+- Date: 2026-11-30 23:38
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 12000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --control-vector-scaled results/phase3/vectors/deliver-mean-all.gguf:0.03 --control-vector-layer-range 10 25
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| c | 2 | 0 | 0 |
+| frontend | 5 | 2 | 4 |
+| javascript | 2 | 1 | 1 |
+| python | 3 | 0 | 0 |
+| reasoning | 3 | 3 | 3 |
+| rust | 2 | 0 | 0 |
+| **Total** | **17** | **6 (35%)** | **8 (47%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| c-react | FAIL | 2 | 22172 | 635 |
+| c-wordy | FAIL | 2 | 18125 | 512 |
+| frontend-data-table | pass@2 | 2 | 18413 | 537 |
+| frontend-navbar | pass@1 | 1 | 5427 | 152 |
+| frontend-pricing-grid | pass@1 | 1 | 8525 | 239 |
+| frontend-signup-form | pass@2 | 2 | 9944 | 293 |
+| frontend-todo-app | FAIL | 2 | 24439 | 708 |
+| javascript-alphametics | FAIL | 2 | 15839 | 448 |
+| javascript-zipper | pass@1 | 1 | 2466 | 71 |
+| python-forth | FAIL | 2 | 25538 | 726 |
+| python-pov | FAIL | 2 | 13870 | 399 |
+| python-sgf-parsing | FAIL | 2 | 26401 | 756 |
+| reasoning-aime2025-i-05 | pass@1 | 1 | 6560 | 182 |
+| reasoning-aime2025-i-08 | pass@1 | 1 | 1765 | 50 |
+| reasoning-arc-0c786b71 | pass@1 | 1 | 5506 | 155 |
+| rust-decimal | FAIL | 2 | 19831 | 573 |
+| rust-doubly-linked-list | FAIL | 2 | 17980 | 527 |
+[1/17] c-react
+  c-react attempt 1: fail (386.7s)
+  c-react attempt 2: fail (319.0s)
+[2/17] c-wordy
+  c-wordy attempt 1: fail (368.3s)
+  c-wordy attempt 2: fail (12.4s)
+[3/17] frontend-data-table
+  frontend-data-table attempt 1: fail (314.1s)
+  frontend-data-table attempt 2: PASS (159.8s)
+[4/17] frontend-navbar
+  frontend-navbar attempt 1: PASS (208.0s)
+[5/17] frontend-pricing-grid
+  frontend-pricing-grid attempt 1: PASS (204.4s)
+[6/17] frontend-signup-form
+  frontend-signup-form attempt 1: PASS (240.0s)
+[7/17] frontend-todo-app
+  frontend-todo-app attempt 1: PASS (359.8s)
+[8/17] javascript-alphametics
+  javascript-alphametics attempt 1: fail (46.9s)
+  javascript-alphametics attempt 2: fail (97.9s)
+[9/17] javascript-zipper
+  javascript-zipper attempt 1: PASS (56.7s)
+[10/17] python-forth
+  python-forth attempt 1: fail (363.0s)
+  python-forth attempt 2: fail (369.0s)
+[11/17] python-pov
+  python-pov attempt 1: fail (106.6s)
+  python-pov attempt 2: fail (159.0s)
+[12/17] python-sgf-parsing
+  python-sgf-parsing attempt 1: fail (370.7s)
+  python-sgf-parsing attempt 2: fail (113.1s)
+[13/17] reasoning-aime2025-i-05
+  reasoning-aime2025-i-05 attempt 1: PASS (181.7s)
+[14/17] reasoning-aime2025-i-08
+  reasoning-aime2025-i-08 attempt 1: PASS (56.1s)
+[15/17] reasoning-arc-0c786b71
+  reasoning-arc-0c786b71 attempt 1: PASS (107.0s)
+[16/17] rust-decimal
+  rust-decimal attempt 1: fail (425.9s)
+  rust-decimal attempt 2: fail (93.3s)
+[17/17] rust-doubly-linked-list
+  rust-doubly-linked-list attempt 1: fail (438.9s)
+  rust-doubly-linked-list attempt 2: fail (16.9s)
+# Results: Ornith-fast__p3-cvec-mid-s0.03
+
+- Date: 2026-12-01 01:35
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 12000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --control-vector-scaled results/phase3/vectors/deliver-mean-all.gguf:0.03 --control-vector-layer-range 10 25
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| c | 2 | 0 | 0 |
+| frontend | 5 | 4 | 5 |
+| javascript | 2 | 1 | 1 |
+| python | 3 | 0 | 0 |
+| reasoning | 3 | 3 | 3 |
+| rust | 2 | 0 | 0 |
+| **Total** | **17** | **8 (47%)** | **9 (53%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| c-react | FAIL | 2 | 24807 | 706 |
+| c-wordy | FAIL | 2 | 13364 | 381 |
+| frontend-data-table | pass@2 | 2 | 16185 | 474 |
+| frontend-navbar | pass@1 | 1 | 7471 | 208 |
+| frontend-pricing-grid | pass@1 | 1 | 7299 | 204 |
+| frontend-signup-form | pass@1 | 1 | 8559 | 240 |
+| frontend-todo-app | pass@1 | 1 | 12801 | 360 |
+| javascript-alphametics | FAIL | 2 | 4915 | 145 |
+| javascript-zipper | pass@1 | 1 | 1952 | 57 |
+| python-forth | FAIL | 2 | 25828 | 732 |
+| python-pov | FAIL | 2 | 9206 | 266 |
+| python-sgf-parsing | FAIL | 2 | 16826 | 484 |
+| reasoning-aime2025-i-05 | pass@1 | 1 | 6547 | 182 |
+| reasoning-aime2025-i-08 | pass@1 | 1 | 2003 | 56 |
+| reasoning-arc-0c786b71 | pass@1 | 1 | 3783 | 107 |
+| rust-decimal | FAIL | 2 | 18056 | 519 |
+| rust-doubly-linked-list | FAIL | 2 | 15469 | 456 |
+| Run | Pass@1 | Pass@2 | Budget hits | Cut at 24k | Avg reasoning chars | Avg completion tokens | Min/task | By category (pass@2) |
+|---|---|---|---|---|---|---|---|---|
+| Ornith-fast__budget12k-kvf16/20261128-1845 | 9/17 | 12/17 | 17/25 (68%) | 1 | 34175 | 11976 | 8.5 | c 1/2, frontend 5/5, javascript 1/2, python 2/3, reasoning 3/3, rust 0/2 |
+| Ornith-fast__budget12k-kvf16/20261128-2109 | 9/17 | 12/17 | 15/25 (60%) | 0 | 32834 | 11312 | 7.9 | c 2/2, frontend 5/5, javascript 2/2, python 0/3, reasoning 3/3, rust 0/2 |
+| Ornith-fast__p3-cvec-mid-s0.03/20261130-2338 | 6/17 | 8/17 | 11/28 (39%) | 0 | 23183 | 8671 | 6.8 | c 0/2, frontend 4/5, javascript 1/2, python 0/3, reasoning 3/3, rust 0/2 |
+| Ornith-fast__p3-cvec-mid-s0.03/20261201-0135 | 8/17 | 9/17 | 6/26 (23%) | 0 | 19988 | 7502 | 5.5 | c 0/2, frontend 5/5, javascript 1/2, python 0/3, reasoning 3/3, rust 0/2 |
+| Ornith-fast__p3-cvec-mid-s0.05/20261130-2054 | 6/17 | 7/17 | 3/27 (11%) | 0 | 12839 | 6005 | 4.6 | c 1/2, frontend 4/5, javascript 0/2, python 0/3, reasoning 2/3, rust 0/2 |
+| Ornith-fast__p3-cvec-mid-s0.05/20261130-2214 | 8/17 | 10/17 | 3/26 (12%) | 0 | 15866 | 6644 | 4.8 | c 1/2, frontend 4/5, javascript 2/2, python 0/3, reasoning 3/3, rust 0/2 |

@@ -1,0 +1,62 @@
+
+
+Running 8 tests using 1 worker
+
+[1/8] tests/pricing.spec.js:11:1 › structure and content
+
+
+
+[2/8] tests/pricing.spec.js:28:1 › featured card
+
+
+
+[3/8] tests/pricing.spec.js:43:3 › desktop 1280 › three equal columns on one row
+
+
+
+[4/8] tests/pricing.spec.js:55:3 › desktop 1280 › cta touch target
+
+
+
+[5/8] tests/pricing.spec.js:64:3 › desktop 1280 › no accessibility violations
+
+
+
+[6/8] tests/pricing.spec.js:73:3 › tablet 800 › two columns
+
+
+
+[7/8] tests/pricing.spec.js:84:3 › mobile 375 › one column
+
+
+
+[8/8] tests/pricing.spec.js:96:3 › narrow 320 › no horizontal scroll
+
+
+
+  8 passed (1.2s)
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:12] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 00:13:13] "GET /app.js HTTP/1.1" 200 -

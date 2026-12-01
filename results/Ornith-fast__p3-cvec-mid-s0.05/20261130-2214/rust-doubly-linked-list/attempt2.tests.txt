@@ -1,0 +1,5 @@
+error: invalid type: integer `2021`, expected a string or workspace
+ --> Cargo.toml:4:11
+  |
+4 | edition = 2021
+  |           ^^^^
