@@ -109,6 +109,10 @@ Per più velocità nell'uso interattivo, `--reasoning-budget 6000`: risultati qu
 Il messaggio di chiusura inizia apposta con due a capo, così non si attacca all'ultima parola del ragionamento.
 Misure e motivazioni: [docs/PHASE2.it.md](docs/PHASE2.it.md).
 
+Opzionale, dalla fase 3: `STEER=1 configs/llama-35b-fast.sh` aggiunge un control vector "consegna" debole (scala 0,015,
+layer 10–25). Il modello si ferma da solo più spesso (il budget interviene nel 35% dei casi invece del 64%), le run
+sono ~18% più veloci e il pass@2 resta invariato su 2 run. Dettagli: [docs/PHASE3.it.md](docs/PHASE3.it.md).
+
 ## Come eseguirlo
 
 Requisiti: Python 3.10+, Node 18+, Rust (`cargo`), `gcc` + `make` e un qualsiasi endpoint compatibile con OpenAI

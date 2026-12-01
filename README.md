@@ -103,6 +103,10 @@ For more speed in interactive use, `--reasoning-budget 6000`: about the same res
 The closing message starts with two newlines on purpose, so it is not glued to the last word of the reasoning.
 Measurements and reasons: [docs/PHASE2.md](docs/PHASE2.md).
 
+Optional, from phase 3: `STEER=1 configs/llama-35b-fast.sh` adds a weak "deliver" control vector (scale 0.015, layers
+10–25). The model stops on its own more often (the budget has to step in 35% of the time instead of 64%), runs are
+~18% faster, pass@2 is unchanged over 2 runs. Details: [docs/PHASE3.md](docs/PHASE3.md).
+
 ## Run it
 
 Requirements: Python 3.10+, Node 18+, Rust (`cargo`), `gcc` + `make`, and any OpenAI-compatible endpoint
