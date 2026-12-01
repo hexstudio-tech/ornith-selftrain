@@ -123,6 +123,8 @@ We need **at least 300–500 tasks** with tests that are not in the benchmark, o
 exam. Sources: Exercism exercises not used in the benchmark, generated and verified tasks, real projects in the
 Next.js / Tailwind v4 / R3F stack. At ~28 tokens/s that is about 85 tasks per night with N=4.
 
+Strategy, sources (downloaded and pinned) and how the model also learns beyond its own successes: [`PHASE4.md`](PHASE4.md).
+
 ---
 
 ## Phase 5 — Fine-tuning

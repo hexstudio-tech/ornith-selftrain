@@ -3,3 +3,6 @@ bench/.work/
 test-results/
 __pycache__/
 target/
+build/
+results/phase3b/*.bin
+sources/
