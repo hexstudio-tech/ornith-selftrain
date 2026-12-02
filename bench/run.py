@@ -118,11 +118,20 @@ def first_prompt(task):
     return "\n\n".join(parts)
 
 
+def hint(task):
+    """Phase 4, teaching only: the reference solution. Training data is built WITHOUT it (scripts/build_sft.py)."""
+    ref = task["dir"] / "reference"
+    files = "\n".join(f"{f}\n```\n{(ref / f).read_text()}```\n" for f in task["solution_files"] if (ref / f).exists())
+    return ("\n\n# Worked example\n\nThe files below pass all the tests. Use them to understand what is needed, then solve the "
+            "task yourself: think through the design, the types and the pitfalls step by step, as if you had only the "
+            "task. Never mention this example.\n\n" + files)
+
+
 def run_task(args, task, out_dir, rec_id):
     tdir = out_dir / rec_id
     shutil.rmtree(tdir, ignore_errors=True)
     tdir.mkdir(parents=True)
-    messages = [{"role": "user", "content": first_prompt(task)}]
+    messages = [{"role": "user", "content": first_prompt(task) + (hint(task) if args.hint else "")}]
     edits = {}  # files written so far: a retry builds on the previous attempt, like Aider
     rec = {"id": rec_id, "task": task["id"], "category": task["category"], "attempts": [], "passed": False,
            "passed_at": None}
@@ -214,6 +223,7 @@ def main():
     ap.add_argument("--tasks-dir", default=str(BENCH / "tasks"), help="folder of tasks (e.g. bench/overthink)")
     ap.add_argument("--attempts", type=int, default=2)
     ap.add_argument("--samples", type=int, default=1, help="independent samples per task (ids become <task>__s<k>)")
+    ap.add_argument("--hint", action="store_true", help="phase 4 teaching: show the reference solution (never for measuring)")
     ap.add_argument("--max-tokens", type=int, default=24000)
     ap.add_argument("--request-timeout", type=int, default=2400)
     ap.add_argument("--server-note", default="server defaults (sampling not overridden by the harness)")

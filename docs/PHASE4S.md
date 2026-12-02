@@ -2,7 +2,7 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE4S.it.md)
 
-Status: **running** (2 Dec 2026). Step 1 (base model measurement) launched; nothing has been trained yet.
+Status: **running** (2 Dec 2026). All steps are queued and start one after the other; nothing has been trained yet.
 
 ## In short
 
@@ -47,11 +47,11 @@ reading the results.
 | # | Step | Where | Estimate | Status |
 |---|---|---|---|---|
 | 1 | Base model at a **9k** budget: exam × 2 runs, 20 tasks × 4 samples ([`run.sh`](../results/phase4/small/run.sh)) | local GPU | ~13 h | ▶ running |
-| 2 | Teach the tasks never solved (below) | local GPU | a few hours | to write |
-| 3 | Build the SFT data with the [PHASE4 §7.1](PHASE4.md) rule | CPU | minutes | to write |
-| 4 | Feasibility test of local training (§4) | local GPU | 1 day | to do |
-| 5 | Train the LoRA | local, if step 4 succeeds | to measure | |
-| 6 | Exam × 2 runs with the LoRA, same config as step 1 | local GPU | ~4 h | |
+| 2 | Teach the tasks never solved (below) | local GPU | a few hours | queued ([`teach.sh`](../results/phase4/small/teach.sh)) |
+| 3 | Build the SFT data with the [PHASE4 §7.1](PHASE4.md) rule | CPU | minutes | queued (`scripts/build_sft.py`) |
+| 4 | Feasibility test of local training (§4) | local GPU | first training step | queued ([`train.sh`](../results/phase4/small/train.sh)) |
+| 5 | Train the LoRA | local, if step 4 succeeds | to measure | queued |
+| 6 | Exam × 2 runs with the LoRA, same config as step 1 | local GPU | ~4 h | queued |
 
 The 9k budget sits between 6k and 12k and had never been measured: that is why step 1 also repeats the exam with the
 base model. The only valid comparison is 9k against 9k.
@@ -69,12 +69,16 @@ needed; they are public on Hugging Face.
 
 | Road | Download | Pros | Cons |
 |---|---|---|---|
-| **A. 35B locally, one layer at a time** | 72 GB | it is the model we really use | ~20 GB in 4 bits do not fit the GPU, so the weights stay in RAM and pass through the GPU layer by layer. Code to write, **never tried here** |
+| **A. 35B locally, one layer at a time** | 72 GB | it is the model we really use | the original weights are read from the SSD one layer at a time (~1.7 GB), twice per step: slow. Code written (`scripts/train_lora_stream.py`), **never tried on the real model** |
 | **B. 9B locally (QLoRA)** | 19 GB | standard tools | a different model: it needs its own exam baseline and says nothing certain about the 35B. With long traces 8 GB is borderline |
 | **C. 35B on a rented GPU** | 72 GB (on the server) | the simplest | not local: only if A and B fail, and only after an explicit decision |
 
-Order: A, then B, then C. Step 4 tries A on a single example and measures memory and seconds per step before investing
-in it.
+Order: A, then B, then C. Step 4 is the first step of A: if the initial loss is absurd or memory is not enough, it stops.
+
+`train_lora_stream.py` passes every example of the batch through a layer before reading the next one, keeps in RAM what
+enters each layer, then walks back recomputing it. The LoRA (rank 16) touches the shared expert of every layer and the
+full-attention projections; routed experts and linear attention stay fixed. `--self-check` compares the gradients with
+plain autograd on a tiny model.
 
 ## 5. How to read the result
 

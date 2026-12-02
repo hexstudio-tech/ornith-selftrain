@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Phase 4: pick the training examples from collection runs (docs/PHASE4S.md, step 3).
+  python3 scripts/build_sft.py RUN_DIR... --out sft.jsonl [--per-task 3]   # examples
+  python3 scripts/build_sft.py RUN_DIR... --unsolved                       # tasks without a usable example, comma-separated
+One line per example: task, messages (the conversation so far), reasoning, reply. Rules:
+  - only attempts that pass the tests and the §7.1 rule (`sft_ok` of phase4_export.py); if the budget stepped in, the
+    reasoning is cut at the completion point, so the budget message is never trained on;
+  - the first message is always the plain task: the reference shown by `run.py --hint` is removed, and a hinted trace
+    that talks about it is dropped;
+  - a repair keeps its history (failed reply, test output), so the model learns to fix from real errors;
+  - per task, the shortest ones.
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from phase4_export import attempts  # noqa: E402
+from run import first_prompt, load_tasks  # noqa: E402
+
+LEAK = re.compile(r"worked example|(reference|provided|given|example) (solution|implementation|code)|"
+                  r"(solution|files?) (is|are|was|were) (already )?(given|provided|shown)|as if i (had|only)", re.I)
+
+
+def example(row, task):
+    """The training example of one usable attempt, or None if a hinted trace gives the hint away."""
+    d = ROOT / row["run"] / row["sample"]
+    hinted = "# Worked example" in (d / "attempt1.prompt.md").read_text()
+    reasoning = row["reasoning"]
+    if row["budget_hit"]:
+        reasoning = reasoning[:row["completion_point"]]
+    if hinted and LEAK.search(reasoning + row["reply"]):
+        return None
+    messages = [{"role": "user", "content": first_prompt(task)}]
+    for i in range(1, row["attempt"]):
+        messages += [{"role": "assistant", "content": (d / f"attempt{i}.reply.md").read_text()},
+                     {"role": "user", "content": (d / f"attempt{i + 1}.prompt.md").read_text()}]
+    return {"task": row["task"], "run": row["run"], "sample": row["sample"], "attempt": row["attempt"], "hinted": hinted,
+            "messages": messages, "reasoning": reasoning.strip(), "reply": row["reply"].strip()}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("runs", nargs="+")
+    ap.add_argument("--tasks-dir", default=str(ROOT / "bench/phase4"))
+    ap.add_argument("--out")
+    ap.add_argument("--per-task", type=int, default=3)
+    ap.add_argument("--unsolved", action="store_true")
+    a = ap.parse_args()
+    tasks = {t["id"]: t for t in load_tasks(set(), a.tasks_dir)}
+    assert tasks and not any((ROOT / "bench/tasks" / t).exists() for t in tasks), "exam tasks must never be trained on"
+    by_task = {}
+    for run in a.runs:
+        for row in attempts(Path(run).resolve(), tasks):
+            got = by_task.setdefault(row["task"], [])
+            ex = example(row, tasks[row["task"]]) if row["sft_ok"] else None
+            if ex:
+                got.append(ex)
+    if a.unsolved:
+        print(",".join(sorted(t for t, v in by_task.items() if not v)))
+        return
+    picked = [e for v in by_task.values() for e in sorted(v, key=lambda e: len(e["reasoning"]) + len(e["reply"]))[:a.per_task]]
+    assert not any("Time is up" in e["reasoning"] for e in picked)
+    Path(a.out).write_text("".join(json.dumps(e) + "\n" for e in picked))
+    print(f"{len(picked)} examples from {sum(bool(v) for v in by_task.values())}/{len(by_task)} tasks -> {a.out}")
+    for t, v in sorted(by_task.items()):
+        p = [e for e in picked if e["task"] == t]
+        print(f"  {t:32} usable {len(v):2}  picked {len(p)}  repairs {sum(e['attempt'] > 1 for e in p)}  "
+              f"hinted {sum(e['hinted'] for e in p)}  chars {[len(e['reasoning']) + len(e['reply']) for e in p]}")
+
+
+if __name__ == "__main__":
+    main()

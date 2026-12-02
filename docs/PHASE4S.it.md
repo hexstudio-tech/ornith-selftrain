@@ -2,7 +2,8 @@
 
 🇬🇧 [English](PHASE4S.md) · 🇮🇹 Italiano
 
-Stato: **in corso** (2 dic 2026). Passo 1 (misura del modello base) lanciato; nessun addestramento ancora fatto.
+Stato: **in corso** (2 dic 2026). Tutti i passi sono in coda e partono da soli uno dopo l'altro; nessun addestramento ancora
+fatto.
 
 ## In breve
 
@@ -48,11 +49,11 @@ risultati.
 | # | Passo | Dove | Stima | Stato |
 |---|---|---|---|---|
 | 1 | Modello base a budget **9k**: esame × 2 run, 20 task × 4 campioni ([`run.sh`](../results/phase4/small/run.sh)) | GPU locale | ~13 h | ▶ in corso |
-| 2 | Insegnare i task mai risolti (sotto) | GPU locale | poche ore | da scrivere |
-| 3 | Costruire i dati SFT con la regola di [PHASE4 §7.1](PHASE4.it.md) | CPU | minuti | da scrivere |
-| 4 | Prova di fattibilità dell'addestramento in locale (§4) | GPU locale | 1 giorno | da fare |
-| 5 | Addestrare il LoRA | locale, se il passo 4 riesce | da misurare | |
-| 6 | Esame × 2 run con il LoRA, stessa configurazione del passo 1 | GPU locale | ~4 h | |
+| 2 | Insegnare i task mai risolti (sotto) | GPU locale | poche ore | in coda ([`teach.sh`](../results/phase4/small/teach.sh)) |
+| 3 | Costruire i dati SFT con la regola di [PHASE4 §7.1](PHASE4.it.md) | CPU | minuti | in coda (`scripts/build_sft.py`) |
+| 4 | Prova di fattibilità dell'addestramento in locale (§4) | GPU locale | primo passo dell'addestramento | in coda ([`train.sh`](../results/phase4/small/train.sh)) |
+| 5 | Addestrare il LoRA | locale, se il passo 4 riesce | da misurare | in coda |
+| 6 | Esame × 2 run con il LoRA, stessa configurazione del passo 1 | GPU locale | ~4 h | in coda |
 
 Il budget di 9k è una via di mezzo fra 6k e 12k e non era mai stato misurato: per questo il passo 1 rifà anche l'esame
 con il modello base. Il confronto valido è solo 9k contro 9k.
@@ -70,11 +71,16 @@ Servono i pesi originali, pubblici su Hugging Face.
 
 | Strada | Download | Pro | Contro |
 |---|---|---|---|
-| **A. 35B in locale, un layer alla volta** | 72 GB | è il modello che si usa davvero | in 4 bit sono ~20 GB: non stanno nella GPU, quindi i pesi restano in RAM e passano dalla GPU layer per layer. Codice da scrivere, **mai provato qui** |
+| **A. 35B in locale, un layer alla volta** | 72 GB | è il modello che si usa davvero | i pesi originali si leggono dall'SSD un layer alla volta (~1,7 GB), due volte per passo: lento. Codice scritto (`scripts/train_lora_stream.py`), **mai provato sul modello vero** |
 | **B. 9B in locale (QLoRA)** | 19 GB | strumenti standard | modello diverso: serve il suo riferimento sull'esame e il risultato non dice nulla di certo sul 35B. Con tracce lunghe 8 GB sono al limite |
 | **C. 35B su GPU a noleggio** | 72 GB (sul server) | la più semplice | non è locale: solo se A e B falliscono, e solo dopo una decisione esplicita |
 
-Ordine: A, poi B, poi C. Il passo 4 prova A su un solo esempio e misura memoria e secondi per passo, prima di investirci.
+Ordine: A, poi B, poi C. Il passo 4 è il primo passo di A: se la perdita iniziale è assurda o la memoria non basta, si ferma.
+
+`train_lora_stream.py` fa passare tutti gli esempi del gruppo da un layer prima di leggere il successivo, tiene in RAM ciò
+che entra in ogni layer e poi torna indietro ricalcolando. Il LoRA (rango 16) tocca l'esperto condiviso di ogni layer e
+le proiezioni dell'attenzione piena; gli esperti instradati e l'attenzione lineare restano fermi. `--self-check`
+confronta i gradienti con quelli standard su un modello minuscolo.
 
 ## 5. Come si legge il risultato
 
