@@ -69,7 +69,7 @@ needed; they are public on Hugging Face.
 
 | Road | Download | Pros | Cons |
 |---|---|---|---|
-| **A. 35B locally, one layer at a time** | 72 GB | it is the model we really use | the original weights are read from the SSD one layer at a time (~1.7 GB), twice per step: slow. Code written (`scripts/train_lora_stream.py`), **never tried on the real model** |
+| **A. 35B locally, one layer at a time** | 72 GB | it is the model we really use | the original weights are read from the SSD one layer at a time (~1.7 GB), twice per step: slow. Code written (`scripts/train_lora_stream.py`), tried on the real model only forward and on the CPU: loss 0.136 on 300 tokens of one of its own traces, 34 s. **GPU memory and the backward pass are still untested** |
 | **B. 9B locally (QLoRA)** | 19 GB | standard tools | a different model: it needs its own exam baseline and says nothing certain about the 35B. With long traces 8 GB is borderline |
 | **C. 35B on a rented GPU** | 72 GB (on the server) | the simplest | not local: only if A and B fail, and only after an explicit decision |
 

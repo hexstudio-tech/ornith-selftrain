@@ -71,7 +71,7 @@ Servono i pesi originali, pubblici su Hugging Face.
 
 | Strada | Download | Pro | Contro |
 |---|---|---|---|
-| **A. 35B in locale, un layer alla volta** | 72 GB | è il modello che si usa davvero | i pesi originali si leggono dall'SSD un layer alla volta (~1,7 GB), due volte per passo: lento. Codice scritto (`scripts/train_lora_stream.py`), **mai provato sul modello vero** |
+| **A. 35B in locale, un layer alla volta** | 72 GB | è il modello che si usa davvero | i pesi originali si leggono dall'SSD un layer alla volta (~1,7 GB), due volte per passo: lento. Codice scritto (`scripts/train_lora_stream.py`), provato sul modello vero solo in avanti e su CPU: perdita 0,136 su 300 token di una sua traccia, 34 s. **Memoria della GPU e passaggio all'indietro ancora da provare** |
 | **B. 9B in locale (QLoRA)** | 19 GB | strumenti standard | modello diverso: serve il suo riferimento sull'esame e il risultato non dice nulla di certo sul 35B. Con tracce lunghe 8 GB sono al limite |
 | **C. 35B su GPU a noleggio** | 72 GB (sul server) | la più semplice | non è locale: solo se A e B falliscono, e solo dopo una decisione esplicita |
 
