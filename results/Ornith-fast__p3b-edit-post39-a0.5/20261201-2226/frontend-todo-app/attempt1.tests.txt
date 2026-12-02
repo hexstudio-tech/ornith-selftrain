@@ -1,0 +1,112 @@
+
+
+Running 6 tests using 1 worker
+
+[1/6] tests/todo.spec.js:15:1 › add items, trim, ignore empty, clear input
+
+
+
+
+[2/6] tests/todo.spec.js:29:1 › toggle, count and delete
+
+
+
+
+
+
+[3/6] tests/todo.spec.js:44:1 › filters with aria-pressed
+
+
+
+
+
+
+  1) tests/todo.spec.js:44:1 › filters with aria-pressed ───────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#filters button[data-filter="active"]')
+    Expected: "true"
+    Received: "false"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#filters button[data-filter="active"]') with timeout 5000ms
+      - waiting for locator('#filters button[data-filter="active"]')
+        14 × locator resolved to <button type="button" data-filter="active" aria-pressed="false">Active</button>
+           - unexpected value "false"
+
+
+      52 |
+      53 |   await btn('active').click();
+    > 54 |   await expect(btn('active')).toHaveAttribute('aria-pressed', 'true');
+         |                               ^
+      55 |   await expect(btn('all')).toHaveAttribute('aria-pressed', 'false');
+      56 |   await expect(page.locator('#todo-list > li:visible .text')).toHaveText(['A', 'C']);
+      57 |
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-todo-app/tests/todo.spec.js:54:31
+
+    Error Context: ../../test-results/todo-filters-with-aria-pressed/error-context.md
+
+
+[4/6] tests/todo.spec.js:66:1 › clear completed
+
+
+
+
+
+
+  2) tests/todo.spec.js:66:1 › clear completed ─────────────────────────────────────────────────────
+
+    Test timeout of 20000ms exceeded.
+
+    Error Context: ../../test-results/todo-clear-completed/error-context.md
+
+
+[5/6] tests/todo.spec.js:77:1 › persists to localStorage and restores on reload
+
+
+
+
+
+[6/6] tests/todo.spec.js:92:1 › no accessibility violations
+
+
+
+
+  2 failed
+    tests/todo.spec.js:44:1 › filters with aria-pressed ────────────────────────────────────────────
+    tests/todo.spec.js:66:1 › clear completed ──────────────────────────────────────────────────────
+  4 passed (27.3s)
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:30] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:35] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:35] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:35] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:35] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:35] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:35] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:56] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:56] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:56] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:56] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:56] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:56] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:56] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:56] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:33:56] "GET /index.html HTTP/1.1" 304 -

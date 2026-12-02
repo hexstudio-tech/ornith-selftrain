@@ -1,0 +1,136 @@
+FAIL ./alphametics.spec.js
+  Solve the alphametics puzzle
+    ✕ puzzle with three letters (2 ms)
+    ✓ solution must have unique value for each letter
+    ✓ leading zero solution is invalid (1 ms)
+    ✕ puzzle with four letters
+    ✕ puzzle with six letters (2 ms)
+    ✕ puzzle with seven letters (1 ms)
+    ✕ puzzle with eight letters
+    ✕ puzzle with ten letters (17 ms)
+    ✕ puzzle with ten letters and 199 addends (82 ms)
+
+  ● Solve the alphametics puzzle › puzzle with three letters
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"B": 9, "I": 1, "L": 0}
+    Received: null
+
+       9 |       L: 0,
+      10 |     };
+    > 11 |     expect(solve(puzzle)).toEqual(expected);
+         |                           ^
+      12 |   });
+      13 |
+      14 |   test('solution must have unique value for each letter', () => {
+
+      at Object.toEqual (alphametics.spec.js:11:27)
+
+  ● Solve the alphametics puzzle › puzzle with four letters
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"A": 9, "M": 1, "O": 0, "S": 2}
+    Received: null
+
+      30 |       O: 0,
+      31 |     };
+    > 32 |     expect(solve(puzzle)).toEqual(expected);
+         |                           ^
+      33 |   });
+      34 |
+      35 |   test('puzzle with six letters', () => {
+
+      at Object.toEqual (alphametics.spec.js:32:27)
+
+  ● Solve the alphametics puzzle › puzzle with six letters
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"A": 0, "E": 2, "L": 1, "N": 7, "O": 4, "T": 9}
+    Received: null
+
+      43 |       E: 2,
+      44 |     };
+    > 45 |     expect(solve(puzzle)).toEqual(expected);
+         |                           ^
+      46 |   });
+      47 |
+      48 |   test('puzzle with seven letters', () => {
+
+      at Object.toEqual (alphametics.spec.js:45:27)
+
+  ● Solve the alphametics puzzle › puzzle with seven letters
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"E": 4, "G": 2, "H": 5, "I": 0, "L": 1, "S": 9, "T": 7}
+    Received: null
+
+      57 |       T: 7,
+      58 |     };
+    > 59 |     expect(solve(puzzle)).toEqual(expected);
+         |                           ^
+      60 |   });
+      61 |
+      62 |   test('puzzle with eight letters', () => {
+
+      at Object.toEqual (alphametics.spec.js:59:27)
+
+  ● Solve the alphametics puzzle › puzzle with eight letters
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"D": 7, "E": 5, "M": 1, "N": 6, "O": 0, "R": 8, "S": 9, "Y": 2}
+    Received: null
+
+      72 |       Y: 2,
+      73 |     };
+    > 74 |     expect(solve(puzzle)).toEqual(expected);
+         |                           ^
+      75 |   });
+      76 |
+      77 |   test('puzzle with ten letters', () => {
+
+      at Object.toEqual (alphametics.spec.js:74:27)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"A": 5, "D": 3, "E": 4, "F": 7, "G": 8, "N": 0, "O": 2, "R": 1, "S": 6, "T": 9}
+    Received: null
+
+      89 |       T: 9,
+      90 |     };
+    > 91 |     expect(solve(puzzle)).toEqual(expected);
+         |                           ^
+      92 |   });
+      93 |
+      94 |   test('puzzle with ten letters and 199 addends', () => {
+
+      at Object.toEqual (alphametics.spec.js:91:27)
+
+  ● Solve the alphametics puzzle › puzzle with ten letters and 199 addends
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"A": 1, "E": 0, "F": 5, "H": 8, "I": 7, "L": 2, "O": 6, "R": 3, "S": 4, "T": 9}
+    Received: null
+
+      107 |       T: 9,
+      108 |     };
+    > 109 |     expect(solve(puzzle)).toEqual(expected);
+          |                           ^
+      110 |   });
+      111 | });
+      112 |
+
+      at Object.toEqual (alphametics.spec.js:109:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       7 failed, 2 passed, 9 total
+Snapshots:   0 total
+Time:        0.215 s, estimated 1 s
+Ran all test suites.

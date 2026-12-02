@@ -1,0 +1,17 @@
+Compiling tests.out
+In file included from ./wordy.c:3:
+./wordy.c: In function ‘parse_number’:
+./wordy.c:9:32: error: cast from pointer to integer of different size [-Werror=pointer-to-int-cast]
+    9 |     while (*p < end && isspace((unsigned char)(*p)))
+      |                                ^
+./wordy.c:20:32: error: cast from pointer to integer of different size [-Werror=pointer-to-int-cast]
+   20 |     while (*p < end && isspace((unsigned char)(*p)))
+      |                                ^
+./wordy.c:23:31: error: cast from pointer to integer of different size [-Werror=pointer-to-int-cast]
+   23 |     if (*p >= end || !isdigit((unsigned char)(*p)))
+      |                               ^
+./wordy.c:27:32: error: cast from pointer to integer of different size [-Werror=pointer-to-int-cast]
+   27 |     while (*p < end && isdigit((unsigned char)(*p))) {
+      |                                ^
+cc1: all warnings being treated as errors
+make: *** [makefile:37: tests.out] Error 1

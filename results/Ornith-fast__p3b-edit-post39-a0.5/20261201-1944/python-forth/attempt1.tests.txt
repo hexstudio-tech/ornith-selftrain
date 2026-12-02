@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+________________________ ERROR collecting forth_test.py ________________________
+ImportError while importing test module '/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/python-forth/forth_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib64/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+forth_test.py:7: in <module>
+    from forth import (
+E   ImportError: cannot import name 'evaluate' from 'forth' (/home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/python-forth/forth.py)
+=========================== short test summary info ============================
+ERROR forth_test.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.05s

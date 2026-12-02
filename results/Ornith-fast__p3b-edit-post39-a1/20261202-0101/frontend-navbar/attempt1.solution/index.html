@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Co</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="#home">Acme</a>
+
+    <nav aria-label="Main">
+      <button id="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button>
+
+      <ul id="primary-nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Welcome to Acme Co</h1>
+    <p>Resize the window to see the responsive, accessible header. At 767px or narrower, use the <strong>Menu</strong> button to reveal the links; press <kbd>Escape</kbd> to close them.</p>
+
+    <section id="home" aria-label="Home">
+      <h2>Home</h2>
+      <p>Your starting point. This section demonstrates that the anchor links scroll to the right place.</p>
+    </section>
+
+    <section id="about" aria-label="About">
+      <h2>About</h2>
+      <p>A short description of who we are and what we do.</p>
+    </section>
+
+    <section id="pricing" aria-label="Pricing">
+      <h2>Pricing</h2>
+      <p>Clear, transparent pricing that fits every team size.</p>
+    </section>
+
+    <section id="contact" aria-label="Contact">
+      <h2>Contact</h2>
+      <p>Get in touch — we would love to hear from you.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

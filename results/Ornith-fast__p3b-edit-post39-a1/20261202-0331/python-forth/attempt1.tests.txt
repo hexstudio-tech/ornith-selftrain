@@ -1,0 +1,181 @@
+....F........................................FFF.FFF..                   [100%]
+=================================== FAILURES ===================================
+______ ForthTest.test_case_insensitivity_definitions_are_case_insensitive ______
+
+self = <forth_test.ForthTest testMethod=test_case_insensitivity_definitions_are_case_insensitive>
+
+    def test_case_insensitivity_definitions_are_case_insensitive(self):
+>       self.assertEqual(evaluate([": SWAP DUP Dup dup ;", "1 swap"]), [1, 1, 1, 1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:154: in evaluate
+    process(tokens, 0)
+forth.py:138: in process
+    BUILTINS[upper](stack)
+forth.py:75: in _swap
+    _require(stack, 2)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+stack = [1], n = 2
+
+    def _require(stack, n):
+        if len(stack) < n:
+>           raise StackUnderflowError("Insufficient number of items in stack")
+E           forth.StackUnderflowError: Insufficient number of items in stack
+
+forth.py:27: StackUnderflowError
+_ ForthTest.test_user_defined_words_can_define_word_that_uses_word_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_define_word_that_uses_word_with_the_same_name>
+
+    def test_user_defined_words_can_define_word_that_uses_word_with_the_same_name(self):
+>       self.assertEqual(evaluate([": foo 10 ;", ": foo foo 1 + ;", "foo"]), [11])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:154: in evaluate
+    process(tokens, 0)
+forth.py:145: in process
+    process(definitions[upper], 0)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tokens = ['foo', '1', '+'], index = 0
+
+    def process(tokens, index):
+        while index < len(tokens):
+            token = tokens[index]
+            upper = token.upper()
+    
+            if upper == ':':
+                if index + 1 >= len(tokens):
+                    raise ValueError("invalid definition: missing word name")
+                word = tokens[index + 1]
+                if _is_number(word):
+                    raise ValueError("cannot use a number as a word name")
+                j = index + 2
+                body = []
+                while j < len(tokens) and tokens[j] != ';':
+                    body.append(tokens[j])
+                    j += 1
+                if j >= len(tokens):
+                    raise ValueError("invalid definition: missing ';'")
+                definitions[word.upper()] = body
+                index = j + 1
+    
+            elif _is_number(token):
+                stack.append(int(token))
+                index += 1
+    
+            elif upper in BUILTINS:
+                BUILTINS[upper](stack)
+                index += 1
+    
+            elif upper in definitions:
+                if upper in executing:
+>                   raise ValueError("circular definition")
+E                   ValueError: circular definition
+
+forth.py:143: ValueError
+______ ForthTest.test_user_defined_words_can_override_built_in_operators _______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_built_in_operators>
+
+    def test_user_defined_words_can_override_built_in_operators(self):
+>       self.assertEqual(evaluate([": + * ;", "3 4 +"]), [12])
+E       AssertionError: Lists differ: [7] != [12]
+E       
+E       First differing element 0:
+E       7
+E       12
+E       
+E       - [7]
+E       + [12]
+
+forth_test.py:219: AssertionError
+________ ForthTest.test_user_defined_words_can_override_built_in_words _________
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_built_in_words>
+
+    def test_user_defined_words_can_override_built_in_words(self):
+>       self.assertEqual(evaluate([": swap dup ;", "1 swap"]), [1, 1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:154: in evaluate
+    process(tokens, 0)
+forth.py:138: in process
+    BUILTINS[upper](stack)
+forth.py:75: in _swap
+    _require(stack, 2)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+stack = [1], n = 2
+
+    def _require(stack, n):
+        if len(stack) < n:
+>           raise StackUnderflowError("Insufficient number of items in stack")
+E           forth.StackUnderflowError: Insufficient number of items in stack
+
+forth.py:27: StackUnderflowError
+_ ForthTest.test_user_defined_words_can_use_different_words_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_use_different_words_with_the_same_name>
+
+    def test_user_defined_words_can_use_different_words_with_the_same_name(self):
+>       self.assertEqual(
+            evaluate([": foo 5 ;", ": bar foo ;", ": foo 6 ;", "bar foo"]), [5, 6]
+        )
+E       AssertionError: Lists differ: [6, 6] != [5, 6]
+E       
+E       First differing element 0:
+E       6
+E       5
+E       
+E       - [6, 6]
+E       ?  ^
+E       
+E       + [5, 6]
+E       ?  ^
+
+forth_test.py:222: AssertionError
+______ ForthTest.test_user_defined_words_cannot_redefine_negative_numbers ______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": -1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot use a number as a word name' != 'illegal operation'
+E       - cannot use a number as a word name
+E       + illegal operation
+
+forth_test.py:239: AssertionError
+____ ForthTest.test_user_defined_words_cannot_redefine_non_negative_numbers ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_non_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_non_negative_numbers(self):
+        with self.assertRaises(ValueError) as err:
+            evaluate([": 1 2 ;"])
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(str(err.exception.args[0]), "illegal operation")
+E       AssertionError: 'cannot use a number as a word name' != 'illegal operation'
+E       - cannot use a number as a word name
+E       + illegal operation
+
+forth_test.py:233: AssertionError
+=========================== short test summary info ============================
+FAILED forth_test.py::ForthTest::test_case_insensitivity_definitions_are_case_insensitive
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_define_word_that_uses_word_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_built_in_operators
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_built_in_words
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_use_different_words_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_non_negative_numbers
+7 failed, 47 passed in 0.05s

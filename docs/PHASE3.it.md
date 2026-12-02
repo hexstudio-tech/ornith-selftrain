@@ -299,3 +299,6 @@ Cosa si potrebbe ancora provare (non pianificato): applicare il vettore solo dop
 lunghezza (il budget lo fa già, più semplicemente), oppure una direzione che separi i ricontrolli *inutili* (ripetere
 lo stesso controllo) da quelli utili. La fase 4 (dati auto-generati) affronta lo stesso problema dal lato dei dati, e
 le soluzioni *corrette* più corte che seleziona insegnano proprio la distinzione che il vettore non sapeva fare.
+
+**Aggiornamento (2 dic 2026):** la seconda idea è stata provata nei pesi come fase 3b, con risultato negativo: vedi
+[PHASE3B.it.md](PHASE3B.it.md).

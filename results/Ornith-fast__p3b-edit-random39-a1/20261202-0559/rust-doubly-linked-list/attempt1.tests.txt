@@ -1,0 +1,98 @@
+error[E0425]: cannot find type `NonNull` in this scope
+  --> src/lib.rs:35:18
+   |
+35 |     prev: Option<NonNull<Node<T>>>,
+   |                  ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+27 + use std::ptr::NonNull;
+   |
+
+error[E0425]: cannot find type `NonNull` in this scope
+  --> src/lib.rs:36:18
+   |
+36 |     next: Option<NonNull<Node<T>>>,
+   |                  ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+27 + use std::ptr::NonNull;
+   |
+
+error[E0425]: cannot find type `NonNull` in this scope
+  --> src/lib.rs:50:18
+   |
+50 |     head: Option<NonNull<Node<T>>>,
+   |                  ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+27 + use std::ptr::NonNull;
+   |
+
+error[E0425]: cannot find type `NonNull` in this scope
+  --> src/lib.rs:51:18
+   |
+51 |     tail: Option<NonNull<Node<T>>>,
+   |                  ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+27 + use std::ptr::NonNull;
+   |
+
+error[E0425]: cannot find type `PhantomData` in this scope
+  --> src/lib.rs:57:14
+   |
+57 |     _marker: PhantomData<T>,
+   |              ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+27 + use std::marker::PhantomData;
+   |
+
+error[E0425]: cannot find type `NonNull` in this scope
+  --> src/lib.rs:62:21
+   |
+62 |     current: Option<NonNull<Node<T>>>,
+   |                     ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+27 + use std::ptr::NonNull;
+   |
+
+error[E0425]: cannot find type `NonNull` in this scope
+  --> src/lib.rs:67:18
+   |
+67 |     next: Option<NonNull<Node<T>>>,
+   |                  ^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+27 + use std::ptr::NonNull;
+   |
+
+error[E0425]: cannot find value `PhantomData` in this scope
+  --> src/lib.rs:76:22
+   |
+76 |             _marker: PhantomData,
+   |                      ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this unit struct
+   |
+27 + use std::marker::PhantomData;
+   |
+
+error[E0282]: type annotations needed
+  --> src/pre_implemented.rs:29:9
+   |
+29 |         self.iter().last()
+   |         ^^^^ cannot infer type for type parameter `T`
+
+Some errors have detailed explanations: E0282, E0425.
+For more information about an error, try `rustc --explain E0282`.
+error: could not compile `doubly-linked-list` (lib) due to 9 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 9 previous errors

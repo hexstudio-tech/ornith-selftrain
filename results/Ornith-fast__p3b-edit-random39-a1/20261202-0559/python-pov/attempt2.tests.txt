@@ -1,0 +1,28 @@
+..........F....                                                          [100%]
+=================================== FAILURES ===================================
+_________________ PovTest.test_errors_if_source_does_not_exist _________________
+
+self = <pov_test.PovTest testMethod=test_errors_if_source_does_not_exist>
+
+    def test_errors_if_source_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.path_to("nonexistent", "x")
+        self.assertEqual(type(err.exception), ValueError)
+    
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'No path found' != 'Tree could not be reoriented'
+E       - No path found
+E       + Tree could not be reoriented
+
+pov_test.py:169: AssertionError
+=========================== short test summary info ============================
+FAILED pov_test.py::PovTest::test_errors_if_source_does_not_exist - Assertion...
+1 failed, 14 passed in 0.01s

@@ -1,0 +1,305 @@
+error[E0277]: a value of type `doubly_linked_list::LinkedList<_>` cannot be built from an iterator over elements of type `{integer}`
+  --> tests/step_4_leak_test_1.rs:12:38
+   |
+12 |     let mut list = (0..10).collect::<LinkedList<_>>();
+   |                            -------   ^^^^^^^^^^^^^ value of type `doubly_linked_list::LinkedList<_>` cannot be built from `std::iter::Iterator<Item={integer}>`
+   |                            |
+   |                            required by a bound introduced by this call
+   |
+   = help: the trait `FromIterator<{integer}>` is not implemented for `doubly_linked_list::LinkedList<_>`
+note: required by a bound in `collect`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0277]: a value of type `doubly_linked_list::LinkedList<_>` cannot be built from an iterator over elements of type `{integer}`
+  --> tests/step_4_leak_test_2.rs:13:34
+   |
+13 |     let list = (0..10).collect::<LinkedList<_>>();
+   |                        -------   ^^^^^^^^^^^^^ value of type `doubly_linked_list::LinkedList<_>` cannot be built from `std::iter::Iterator<Item={integer}>`
+   |                        |
+   |                        required by a bound introduced by this call
+   |
+   = help: the trait `FromIterator<{integer}>` is not implemented for `doubly_linked_list::LinkedList<_>`
+note: required by a bound in `collect`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0277]: `T` cannot be shared between threads safely
+   --> tests/doubly-linked-list.rs:303:34
+    |
+303 |     impl<T: Send> AssertSend for LinkedList<T> {}
+    |                                  ^^^^^^^^^^^^^ `T` cannot be shared between threads safely
+    |
+    = note: required for `doubly_linked_list::LinkedList<T>` to implement `Send`
+note: required by a bound in `AssertSend`
+   --> tests/doubly-linked-list.rs:300:23
+    |
+300 |     trait AssertSend: Send {}
+    |                       ^^^^ required by this bound in `AssertSend`
+help: consider further restricting type parameter `T` with trait `Sync`
+    |
+303 |     impl<T: Send + std::marker::Sync> AssertSend for LinkedList<T> {}
+    |                  +++++++++++++++++++
+
+error[E0277]: `T` cannot be sent between threads safely
+   --> tests/doubly-linked-list.rs:304:34
+    |
+304 |     impl<T: Sync> AssertSync for LinkedList<T> {}
+    |                                  ^^^^^^^^^^^^^ `T` cannot be sent between threads safely
+    |
+    = note: required for `doubly_linked_list::LinkedList<T>` to implement `Sync`
+note: required by a bound in `AssertSync`
+   --> tests/doubly-linked-list.rs:301:23
+    |
+301 |     trait AssertSync: Sync {}
+    |                       ^^^^ required by this bound in `AssertSync`
+help: consider further restricting type parameter `T` with trait `Send`
+    |
+304 |     impl<T: Sync + std::marker::Send> AssertSync for LinkedList<T> {}
+    |                  +++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `doubly-linked-list` (test "step_4_leak_test_2") due to 1 previous error
+error[E0599]: no method named `seek_forward` found for struct `doubly_linked_list::Cursor<'a, T>` in the current scope
+  --> tests/step_4_leak_test_1.rs:15:20
+   |
+15 |     assert!(cursor.seek_forward(4));
+   |                    ^^^^^^^^^^^^ method not found in `doubly_linked_list::Cursor<'_, _>`
+
+error[E0599]: no method named `push_back` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+  --> tests/doubly-linked-list.rs:26:10
+   |
+26 |     list.push_back(5);
+   |          ^^^^^^^^^
+   |
+help: there is a method `cursor_back` with a similar name, but with different arguments
+  --> src/lib.rs:94:5
+   |
+94 |     pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `pop_back` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+  --> tests/doubly-linked-list.rs:31:21
+   |
+31 |     assert_eq!(list.pop_back(), Some(5));
+   |                     ^^^^^^^^ method not found in `doubly_linked_list::LinkedList<i32>`
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error[E0599]: no method named `push_back` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+  --> tests/doubly-linked-list.rs:42:14
+   |
+42 |         list.push_back(i);
+   |              ^^^^^^^^^
+   |
+help: there is a method `cursor_back` with a similar name, but with different arguments
+  --> src/lib.rs:94:5
+   |
+94 |     pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `doubly-linked-list` (test "step_4_leak_test_1") due to 2 previous errors
+error[E0599]: no method named `pop_back` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+  --> tests/doubly-linked-list.rs:49:28
+   |
+49 |         assert_eq!(i, list.pop_back().unwrap());
+   |                            ^^^^^^^^ method not found in `doubly_linked_list::LinkedList<i32>`
+
+error[E0599]: no method named `push_front` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+  --> tests/doubly-linked-list.rs:60:10
+   |
+60 |     list.push_front(5);
+   |          ^^^^^^^^^^
+   |
+help: there is a method `cursor_front` with a similar name, but with different arguments
+  --> src/lib.rs:83:5
+   |
+83 |     pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `pop_front` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+  --> tests/doubly-linked-list.rs:65:21
+   |
+65 |     assert_eq!(list.pop_front(), Some(5));
+   |                     ^^^^^^^^^ method not found in `doubly_linked_list::LinkedList<i32>`
+
+error[E0599]: no method named `push_front` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+  --> tests/doubly-linked-list.rs:76:14
+   |
+76 |         list.push_front(i);
+   |              ^^^^^^^^^^
+   |
+help: there is a method `cursor_front` with a similar name, but with different arguments
+  --> src/lib.rs:83:5
+   |
+83 |     pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `pop_front` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+  --> tests/doubly-linked-list.rs:83:28
+   |
+83 |         assert_eq!(i, list.pop_front().unwrap());
+   |                            ^^^^^^^^^ method not found in `doubly_linked_list::LinkedList<i32>`
+
+error[E0599]: no method named `push_front` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+  --> tests/doubly-linked-list.rs:95:14
+   |
+95 |         list.push_front(i);
+   |              ^^^^^^^^^^
+   |
+help: there is a method `cursor_front` with a similar name, but with different arguments
+  --> src/lib.rs:83:5
+   |
+83 |     pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `pop_back` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+   --> tests/doubly-linked-list.rs:102:28
+    |
+102 |         assert_eq!(i, list.pop_back().unwrap());
+    |                            ^^^^^^^^ method not found in `doubly_linked_list::LinkedList<i32>`
+
+error[E0599]: no method named `push_back` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+   --> tests/doubly-linked-list.rs:113:14
+    |
+113 |         list.push_back(i);
+    |              ^^^^^^^^^
+    |
+help: there is a method `cursor_back` with a similar name, but with different arguments
+   --> src/lib.rs:94:5
+    |
+ 94 |     pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `pop_front` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+   --> tests/doubly-linked-list.rs:120:28
+    |
+120 |         assert_eq!(i, list.pop_front().unwrap());
+    |                            ^^^^^^^^^ method not found in `doubly_linked_list::LinkedList<i32>`
+
+error[E0599]: no method named `push_back` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+   --> tests/doubly-linked-list.rs:135:14
+    |
+135 |         list.push_back(num);
+    |              ^^^^^^^^^
+    |
+help: there is a method `cursor_back` with a similar name, but with different arguments
+   --> src/lib.rs:94:5
+    |
+ 94 |     pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `pop_front` found for struct `doubly_linked_list::LinkedList<T>` in the current scope
+   --> tests/doubly-linked-list.rs:153:30
+    |
+153 |     assert_eq!(Some(0), list.pop_front());
+    |                              ^^^^^^^^^ method not found in `doubly_linked_list::LinkedList<{integer}>`
+
+error[E0277]: a value of type `doubly_linked_list::LinkedList<_>` cannot be built from an iterator over elements of type `{integer}`
+   --> tests/doubly-linked-list.rs:159:38
+    |
+159 |     let mut list = (0..10).collect::<LinkedList<_>>();
+    |                            -------   ^^^^^^^^^^^^^ value of type `doubly_linked_list::LinkedList<_>` cannot be built from `std::iter::Iterator<Item={integer}>`
+    |                            |
+    |                            required by a bound introduced by this call
+    |
+    = help: the trait `FromIterator<{integer}>` is not implemented for `doubly_linked_list::LinkedList<_>`
+note: required by a bound in `collect`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0599]: no method named `seek_forward` found for struct `doubly_linked_list::Cursor<'a, T>` in the current scope
+   --> tests/doubly-linked-list.rs:163:41
+    |
+163 |         let didnt_run_into_end = cursor.seek_forward(4);
+    |                                         ^^^^^^^^^^^^ method not found in `doubly_linked_list::Cursor<'_, _>`
+
+error[E0277]: a value of type `doubly_linked_list::LinkedList<_>` cannot be built from an iterator over elements of type `{integer}`
+   --> tests/doubly-linked-list.rs:181:38
+    |
+181 |     let mut list = (0..10).collect::<LinkedList<_>>();
+    |                            -------   ^^^^^^^^^^^^^ value of type `doubly_linked_list::LinkedList<_>` cannot be built from `std::iter::Iterator<Item={integer}>`
+    |                            |
+    |                            required by a bound introduced by this call
+    |
+    = help: the trait `FromIterator<{integer}>` is not implemented for `doubly_linked_list::LinkedList<_>`
+note: required by a bound in `collect`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0599]: no method named `seek_backward` found for struct `doubly_linked_list::Cursor<'a, T>` in the current scope
+   --> tests/doubly-linked-list.rs:185:41
+    |
+185 |         let didnt_run_into_end = cursor.seek_backward(4);
+    |                                         ^^^^^^^^^^^^^ method not found in `doubly_linked_list::Cursor<'_, _>`
+
+error[E0277]: a value of type `doubly_linked_list::LinkedList<_>` cannot be built from an iterator over elements of type `{integer}`
+   --> tests/doubly-linked-list.rs:204:38
+    |
+204 |     let mut list = (0..10).collect::<LinkedList<_>>();
+    |                            -------   ^^^^^^^^^^^^^ value of type `doubly_linked_list::LinkedList<_>` cannot be built from `std::iter::Iterator<Item={integer}>`
+    |                            |
+    |                            required by a bound introduced by this call
+    |
+    = help: the trait `FromIterator<{integer}>` is not implemented for `doubly_linked_list::LinkedList<_>`
+note: required by a bound in `collect`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0277]: a value of type `doubly_linked_list::LinkedList<_>` cannot be built from an iterator over elements of type `{integer}`
+   --> tests/doubly-linked-list.rs:220:38
+    |
+220 |     let mut list = (0..10).collect::<LinkedList<_>>();
+    |                            -------   ^^^^^^^^^^^^^ value of type `doubly_linked_list::LinkedList<_>` cannot be built from `std::iter::Iterator<Item={integer}>`
+    |                            |
+    |                            required by a bound introduced by this call
+    |
+    = help: the trait `FromIterator<{integer}>` is not implemented for `doubly_linked_list::LinkedList<_>`
+note: required by a bound in `collect`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0277]: a value of type `doubly_linked_list::LinkedList<_>` cannot be built from an iterator over elements of type `{integer}`
+   --> tests/doubly-linked-list.rs:236:38
+    |
+236 |     let mut list = (0..10).collect::<LinkedList<_>>();
+    |                            -------   ^^^^^^^^^^^^^ value of type `doubly_linked_list::LinkedList<_>` cannot be built from `std::iter::Iterator<Item={integer}>`
+    |                            |
+    |                            required by a bound introduced by this call
+    |
+    = help: the trait `FromIterator<{integer}>` is not implemented for `doubly_linked_list::LinkedList<_>`
+note: required by a bound in `collect`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0599]: no method named `seek_forward` found for struct `doubly_linked_list::Cursor<'a, T>` in the current scope
+   --> tests/doubly-linked-list.rs:238:12
+    |
+238 |     cursor.seek_forward(5);
+    |            ^^^^^^^^^^^^ method not found in `doubly_linked_list::Cursor<'_, _>`
+
+error[E0277]: a value of type `doubly_linked_list::LinkedList<_>` cannot be built from an iterator over elements of type `DropCounter<'_>`
+   --> tests/doubly-linked-list.rs:274:20
+    |
+274 |         .collect::<LinkedList<_>>();
+    |          -------   ^^^^^^^^^^^^^ value of type `doubly_linked_list::LinkedList<_>` cannot be built from `std::iter::Iterator<Item=DropCounter<'_>>`
+    |          |
+    |          required by a bound introduced by this call
+    |
+    = help: the trait `FromIterator<DropCounter<'_>>` is not implemented for `doubly_linked_list::LinkedList<_>`
+note: the method call chain might not have had the expected associated types
+   --> tests/doubly-linked-list.rs:273:10
+    |
+272 |     let list = std::iter::repeat_with(|| DropCounter(&counter))
+    |                ------------------------------------------------ this expression has type `RepeatWith<{closure@doubly-linked-list.rs:272:39}>`
+273 |         .take(N)
+    |          ^^^^^^^ `Iterator::Item` is `DropCounter<'_>` here
+note: required by a bound in `collect`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0277]: a value of type `doubly_linked_list::LinkedList<i32>` cannot be built from an iterator over elements of type `{integer}`
+   --> tests/doubly-linked-list.rs:284:35
+    |
+284 |     drop((0..2_000_000).collect::<LinkedList<i32>>());
+    |                         -------   ^^^^^^^^^^^^^^^ value of type `doubly_linked_list::LinkedList<i32>` cannot be built from `std::iter::Iterator<Item={integer}>`
+    |                         |
+    |                         required by a bound introduced by this call
+    |
+    = help: the trait `FromIterator<{integer}>` is not implemented for `doubly_linked_list::LinkedList<i32>`
+note: required by a bound in `collect`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:2073:4
+
+error: could not compile `doubly-linked-list` (test "doubly-linked-list") due to 26 previous errors

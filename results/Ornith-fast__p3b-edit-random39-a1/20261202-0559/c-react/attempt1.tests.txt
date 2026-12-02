@@ -1,0 +1,10 @@
+Compiling tests.out
+./react.c: In function ‘cmp_topo’:
+./react.c:156:23: error: initialization discards ‘const’ qualifier from pointer target type [-Werror=discarded-qualifiers]
+  156 |     struct cell *ca = *(const struct cell *const *)a;
+      |                       ^
+./react.c:157:23: error: initialization discards ‘const’ qualifier from pointer target type [-Werror=discarded-qualifiers]
+  157 |     struct cell *cb = *(const struct cell *const *)b;
+      |                       ^
+cc1: all warnings being treated as errors
+make: *** [makefile:37: tests.out] Error 1

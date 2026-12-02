@@ -1,0 +1,67 @@
+Compiling tests.out
+./react.c: In function ‘reactor_add_cell’:
+./react.c:42:10: error: invalid use of undefined type ‘struct reactor’
+   42 |     if (r->num_cells == r->capacity) {
+      |          ^~
+./react.c:42:26: error: invalid use of undefined type ‘struct reactor’
+   42 |     if (r->num_cells == r->capacity) {
+      |                          ^~
+./react.c:43:10: error: invalid use of undefined type ‘struct reactor’
+   43 |         r->capacity = r->capacity ? r->capacity * 2 : 8;
+      |          ^~
+./react.c:43:24: error: invalid use of undefined type ‘struct reactor’
+   43 |         r->capacity = r->capacity ? r->capacity * 2 : 8;
+      |                        ^~
+./react.c:43:38: error: invalid use of undefined type ‘struct reactor’
+   43 |         r->capacity = r->capacity ? r->capacity * 2 : 8;
+      |                                      ^~
+./react.c:44:10: error: invalid use of undefined type ‘struct reactor’
+   44 |         r->cells = realloc(r->cells, (size_t)r->capacity * sizeof(struct cell *));
+      |          ^~
+./react.c:44:29: error: invalid use of undefined type ‘struct reactor’
+   44 |         r->cells = realloc(r->cells, (size_t)r->capacity * sizeof(struct cell *));
+      |                             ^~
+./react.c:44:47: error: invalid use of undefined type ‘struct reactor’
+   44 |         r->cells = realloc(r->cells, (size_t)r->capacity * sizeof(struct cell *));
+      |                                               ^~
+./react.c:46:6: error: invalid use of undefined type ‘struct reactor’
+   46 |     r->cells[r->num_cells++] = c;
+      |      ^~
+./react.c:46:15: error: invalid use of undefined type ‘struct reactor’
+   46 |     r->cells[r->num_cells++] = c;
+      |               ^~
+./react.c: In function ‘compute_order’:
+./react.c:79:34: error: invalid use of undefined type ‘struct reactor’
+   79 |     int *state = calloc((size_t)r->num_cells, sizeof(int));
+      |                                  ^~
+./react.c:81:26: error: invalid use of undefined type ‘struct reactor’
+   81 |     for (int i = 0; i < r->num_cells; i++) {
+      |                          ^~
+./react.c:83:23: error: invalid use of undefined type ‘struct reactor’
+   83 |             dfs_topo(r->cells[i], state, order, &count);
+      |                       ^~
+./react.c: In function ‘propagate’:
+./react.c:117:60: error: invalid use of undefined type ‘struct reactor’
+  117 |     struct cell **order = malloc(sizeof(struct cell *) * (r->num_cells ? r->num_cells : 1));
+      |                                                            ^~
+./react.c:117:75: error: invalid use of undefined type ‘struct reactor’
+  117 |     struct cell **order = malloc(sizeof(struct cell *) * (r->num_cells ? r->num_cells : 1));
+      |                                                                           ^~
+./react.c:119:26: error: invalid use of undefined type ‘struct reactor’
+  119 |     for (int i = 0; i < r->num_cells; i++) {
+      |                          ^~
+./react.c: In function ‘create_reactor’:
+./react.c:131:29: error: invalid application of ‘sizeof’ to incomplete type ‘struct reactor’
+  131 |     return calloc(1, sizeof(struct reactor));
+      |                             ^~~~~~
+./react.c: In function ‘destroy_reactor’:
+./react.c:138:26: error: invalid use of undefined type ‘struct reactor’
+  138 |     for (int i = 0; i < r->num_cells; i++) {
+      |                          ^~
+./react.c:139:27: error: invalid use of undefined type ‘struct reactor’
+  139 |         struct cell *c = r->cells[i];
+      |                           ^~
+./react.c:145:11: error: invalid use of undefined type ‘struct reactor’
+  145 |     free(r->cells);
+      |           ^~
+make: *** [makefile:37: tests.out] Error 1

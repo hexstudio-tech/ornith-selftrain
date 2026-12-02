@@ -1,0 +1,13 @@
+Compiling tests.out
+In file included from ./wordy.c:3:
+./wordy.c: In function ‘answer’:
+./wordy.c:60:50: error: invalid type argument of unary ‘*’ (have ‘int’)
+   60 |         while (p < end && isspace((unsigned char)**p))
+      |                                                  ^~~
+./wordy.c:80:54: error: invalid type argument of unary ‘*’ (have ‘int’)
+   80 |             while (p < end && isspace((unsigned char)**p))
+      |                                                      ^~~
+./wordy.c:91:54: error: invalid type argument of unary ‘*’ (have ‘int’)
+   91 |             while (p < end && isspace((unsigned char)**p))
+      |                                                      ^~~
+make: *** [makefile:37: tests.out] Error 1

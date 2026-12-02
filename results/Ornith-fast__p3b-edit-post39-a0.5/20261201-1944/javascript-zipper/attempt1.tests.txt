@@ -1,0 +1,24 @@
+FAIL ./zipper.spec.js
+  ● Test suite failed to run
+
+    Cannot find module './tree' from 'zipper.js'
+
+    Require stack:
+      zipper.js
+      zipper.spec.js
+
+    > 1 | import { Tree } from './tree';
+        | ^
+      2 |
+      3 | //
+      4 | // This is only a SKELETON file for the 'Zipper' exercise. It's been provided as a
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (zipper.js:1:1)
+      at Object.require (zipper.spec.js:1:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.273 s
+Ran all test suites.

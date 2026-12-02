@@ -1,0 +1,425 @@
+FFFFFFFFFFF..FF                                                          [100%]
+=================================== FAILURES ===================================
+______________ PovTest.test_can_find_path_from_nodes_other_than_x ______________
+
+self = <pov_test.PovTest testMethod=test_can_find_path_from_nodes_other_than_x>
+
+    def test_can_find_path_from_nodes_other_than_x(self):
+        tree = Tree("parent", [Tree("a"), Tree("x"), Tree("b"), Tree("c")])
+        expected = ["a", "parent", "c"]
+>       self.assertEqual(tree.path_to("a", "c"), expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+
+pov_test.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:62: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc55c5f30>, node = 'a', came_from = None
+parent_map = {139898985930544: None, 139898986051776: <pov.Tree object at 0x7f3cc55c5f30>, 139898983254608: <pov.Tree object at 0x7f3cc55c5f30>, 139898983254928: <pov.Tree object at 0x7f3cc55c5f30>, ...}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+________________ PovTest.test_can_find_path_not_involving_root _________________
+
+self = <pov_test.PovTest testMethod=test_can_find_path_not_involving_root>
+
+    def test_can_find_path_not_involving_root(self):
+        tree = Tree(
+            "grandparent",
+            [Tree("parent", [Tree("x"), Tree("sibling-0"), Tree("sibling-1")])],
+        )
+        expected = ["x", "parent", "sibling-1"]
+>       self.assertEqual(tree.path_to("x", "sibling-1"), expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+pov_test.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:62: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc557f350>, node = 'x', came_from = None
+parent_map = {139898985640784: None, 139898985640528: <pov.Tree object at 0x7f3cc557f350>, 139898986163248: <pov.Tree object at 0x7f3cc557f250>, 139898983368640: <pov.Tree object at 0x7f3cc557f250>, ...}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+_____________________ PovTest.test_can_find_path_to_cousin _____________________
+
+self = <pov_test.PovTest testMethod=test_can_find_path_to_cousin>
+
+    def test_can_find_path_to_cousin(self):
+        tree = Tree(
+            "grandparent",
+            [
+                Tree(
+                    "parent",
+                    [
+                        Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                        Tree("sibling-0"),
+                        Tree("sibling-1"),
+                    ],
+                ),
+                Tree("uncle", [Tree("cousin-0"), Tree("cousin-1")]),
+            ],
+        )
+        expected = ["x", "parent", "grandparent", "uncle", "cousin-1"]
+>       self.assertEqual(tree.path_to("x", "cousin-1"), expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+pov_test.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:62: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc53c02d0>, node = 'x', came_from = None
+parent_map = {139898983809744: None, 139898985534608: <pov.Tree object at 0x7f3cc53c02d0>, 139898983312848: <pov.Tree object at 0x7f3cc5565490>, 139898983275872: <pov.Tree object at 0x7f3cc5346dd0>, ...}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+_____________________ PovTest.test_can_find_path_to_parent _____________________
+
+self = <pov_test.PovTest testMethod=test_can_find_path_to_parent>
+
+    def test_can_find_path_to_parent(self):
+        tree = Tree("parent", [Tree("x"), Tree("sibling")])
+        expected = ["x", "parent"]
+>       self.assertEqual(tree.path_to("x", "parent"), expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+pov_test.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:62: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc536be50>, node = 'x', came_from = None
+parent_map = {139898983464528: None, 139898983810064: <pov.Tree object at 0x7f3cc536be50>, 139898985509904: <pov.Tree object at 0x7f3cc536be50>}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+____________________ PovTest.test_can_find_path_to_sibling _____________________
+
+self = <pov_test.PovTest testMethod=test_can_find_path_to_sibling>
+
+    def test_can_find_path_to_sibling(self):
+        tree = Tree("parent", [Tree("a"), Tree("x"), Tree("b"), Tree("c")])
+        expected = ["x", "parent", "b"]
+>       self.assertEqual(tree.path_to("x", "b"), expected)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+
+pov_test.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:62: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc537e810>, node = 'x', came_from = None
+parent_map = {139898983540752: None, 139898983462736: <pov.Tree object at 0x7f3cc537e810>, 139898983410144: <pov.Tree object at 0x7f3cc537e810>, 139898983409808: <pov.Tree object at 0x7f3cc537e810>, ...}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+_____________ PovTest.test_can_reroot_a_complex_tree_with_cousins ______________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_complex_tree_with_cousins>
+
+    def test_can_reroot_a_complex_tree_with_cousins(self):
+        tree = Tree(
+            "grandparent",
+            [
+                Tree(
+                    "parent",
+                    [
+                        Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                        Tree("sibling-0"),
+                        Tree("sibling-1"),
+                    ],
+                ),
+                Tree("uncle", [Tree("cousin-0"), Tree("cousin-1")]),
+            ],
+        )
+        expected = Tree(
+            "x",
+            [
+                Tree("kid-1"),
+                Tree("kid-0"),
+                Tree(
+                    "parent",
+                    [
+                        Tree("sibling-0"),
+                        Tree("sibling-1"),
+                        Tree(
+                            "grandparent",
+                            [Tree("uncle", [Tree("cousin-0"), Tree("cousin-1")])],
+                        ),
+                    ],
+                ),
+            ],
+        )
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc537deb0>, node = 'x', came_from = None
+parent_map = {139898983538352: None, 139898983542864: <pov.Tree object at 0x7f3cc537deb0>, 139898983542096: <pov.Tree object at 0x7f3cc537f050>, 139898983537776: <pov.Tree object at 0x7f3cc537ed50>, ...}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+________ PovTest.test_can_reroot_a_tree_with_a_parent_and_many_siblings ________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_a_parent_and_many_siblings>
+
+    def test_can_reroot_a_tree_with_a_parent_and_many_siblings(self):
+        tree = Tree("parent", [Tree("a"), Tree("x"), Tree("b"), Tree("c")])
+        expected = Tree("x", [Tree("parent", [Tree("a"), Tree("b"), Tree("c")])])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc537f7d0>, node = 'x', came_from = None
+parent_map = {139898983544784: None, 139898983544304: <pov.Tree object at 0x7f3cc537f7d0>, 139898983546512: <pov.Tree object at 0x7f3cc537f7d0>, 139898983546224: <pov.Tree object at 0x7f3cc537f7d0>, ...}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+_________ PovTest.test_can_reroot_a_tree_with_a_parent_and_one_sibling _________
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_a_parent_and_one_sibling>
+
+    def test_can_reroot_a_tree_with_a_parent_and_one_sibling(self):
+        tree = Tree("parent", [Tree("x"), Tree("sibling")])
+        expected = Tree("x", [Tree("parent", [Tree("sibling")])])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc53a80b0>, node = 'x', came_from = None
+parent_map = {139898983710896: None, 139898983546320: <pov.Tree object at 0x7f3cc53a80b0>, 139898983710800: <pov.Tree object at 0x7f3cc53a80b0>}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+______ PovTest.test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree ______
+
+self = <pov_test.PovTest testMethod=test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree>
+
+    def test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree(self):
+        tree = Tree(
+            "level-0",
+            [Tree("level-1", [Tree("level-2", [Tree("level-3", [Tree("x")])])])],
+        )
+        expected = Tree(
+            "x",
+            [Tree("level-3", [Tree("level-2", [Tree("level-1", [Tree("level-0")])])])],
+        )
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc53a8770>, node = 'x', came_from = None
+parent_map = {139898983712624: None, 139898983712528: <pov.Tree object at 0x7f3cc53a8770>, 139898983713968: <pov.Tree object at 0x7f3cc53a8710>, 139898983714352: <pov.Tree object at 0x7f3cc53a8cb0>, ...}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+______________ PovTest.test_errors_if_destination_does_not_exist _______________
+
+self = <pov_test.PovTest testMethod=test_errors_if_destination_does_not_exist>
+
+    def test_errors_if_destination_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+>           tree.path_to("x", "nonexistent")
+
+pov_test.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:62: in path_to
+    new_tree = self.from_pov(from_node)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+_________________ PovTest.test_errors_if_source_does_not_exist _________________
+
+self = <pov_test.PovTest testMethod=test_errors_if_source_does_not_exist>
+
+    def test_errors_if_source_does_not_exist(self):
+        tree = Tree(
+            "parent",
+            [
+                Tree("x", [Tree("kid-0"), Tree("kid-1")]),
+                Tree("sibling-0"),
+                Tree("sibling-1"),
+            ],
+        )
+        with self.assertRaises(ValueError) as err:
+            tree.path_to("nonexistent", "x")
+        self.assertEqual(type(err.exception), ValueError)
+    
+>       self.assertEqual(err.exception.args[0], "Tree could not be reoriented")
+E       AssertionError: 'Path could not be found' != 'Tree could not be reoriented'
+E       - Path could not be found
+E       + Tree could not be reoriented
+
+pov_test.py:169: AssertionError
+__ PovTest.test_moves_children_of_the_new_root_to_same_level_as_former_parent __
+
+self = <pov_test.PovTest testMethod=test_moves_children_of_the_new_root_to_same_level_as_former_parent>
+
+    def test_moves_children_of_the_new_root_to_same_level_as_former_parent(self):
+        tree = Tree("parent", [Tree("x", [Tree("kid-0"), Tree("kid-1")])])
+        expected = Tree("x", [Tree("kid-0"), Tree("kid-1"), Tree("parent")])
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc537dc70>, node = 'x', came_from = None
+parent_map = {139898983537776: None, 139898983542096: <pov.Tree object at 0x7f3cc537dc70>, 139898983540848: <pov.Tree object at 0x7f3cc537ed50>, 139898983538352: <pov.Tree object at 0x7f3cc537ed50>}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+____ PovTest.test_results_in_the_same_tree_if_the_input_tree_is_a_singleton ____
+
+self = <pov_test.PovTest testMethod=test_results_in_the_same_tree_if_the_input_tree_is_a_singleton>
+
+    def test_results_in_the_same_tree_if_the_input_tree_is_a_singleton(self):
+        tree = Tree("x")
+        expected = Tree("x")
+>       self.assertTreeEquals(tree.from_pov("x"), expected)
+                              ^^^^^^^^^^^^^^^^^^
+
+pov_test.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pov.py:38: in from_pov
+    return self._rebuild(from_node, None, parent_map)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pov.Tree object at 0x7f3cc537e4b0>, node = 'x', came_from = None
+parent_map = {139898983539888: None}
+
+    def _rebuild(self, node, came_from, parent_map):
+>       neighbors = list(node.children)
+                         ^^^^^^^^^^^^^
+E       AttributeError: 'str' object has no attribute 'children'
+
+pov.py:41: AttributeError
+=========================== short test summary info ============================
+FAILED pov_test.py::PovTest::test_can_find_path_from_nodes_other_than_x - Att...
+FAILED pov_test.py::PovTest::test_can_find_path_not_involving_root - Attribut...
+FAILED pov_test.py::PovTest::test_can_find_path_to_cousin - AttributeError: '...
+FAILED pov_test.py::PovTest::test_can_find_path_to_parent - AttributeError: '...
+FAILED pov_test.py::PovTest::test_can_find_path_to_sibling - AttributeError: ...
+FAILED pov_test.py::PovTest::test_can_reroot_a_complex_tree_with_cousins - At...
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_a_parent_and_many_siblings
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_a_parent_and_one_sibling
+FAILED pov_test.py::PovTest::test_can_reroot_a_tree_with_new_root_deeply_nested_in_tree
+FAILED pov_test.py::PovTest::test_errors_if_destination_does_not_exist - Attr...
+FAILED pov_test.py::PovTest::test_errors_if_source_does_not_exist - Assertion...
+FAILED pov_test.py::PovTest::test_moves_children_of_the_new_root_to_same_level_as_former_parent
+FAILED pov_test.py::PovTest::test_results_in_the_same_tree_if_the_input_tree_is_a_singleton
+13 failed, 2 passed in 0.05s

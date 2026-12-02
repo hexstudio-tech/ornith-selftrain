@@ -1,0 +1,23 @@
+{'label': '3b-base', 'n': 240, 'p_hes': 0.3276, 'p_del': 0.1718, 'p_hes_at_recheck': 0.0, 'p_del_at_deliver': 0.0, 'p_hes_by_label': {'post_deliver': 0.1274937193958474, 'post_recheck': 0.5004347723633321, 'pre_deliver': 0.13701461513358307, 'pre_recheck': 0.5453628401717384}}
+1.00.974.934 I Final estimate: PPL = 1.9507 +/- 0.03380
+{'label': '3b-sel39-a1', 'n': 240, 'p_hes': 0.2563, 'p_del': 0.2196, 'p_hes_at_recheck': 0.0, 'p_del_at_deliver': 0.0, 'p_hes_by_label': {'post_deliver': 0.13990316648266543, 'post_recheck': 0.35901387323466244, 'pre_deliver': 0.11971503663758282, 'pre_recheck': 0.4065831143758883}}
+1.01.927.107 I Final estimate: PPL = 1.9780 +/- 0.03495
+{'label': '3b-sel39-a2', 'n': 240, 'p_hes': 0.1861, 'p_del': 0.2847, 'p_hes_at_recheck': 0.0, 'p_del_at_deliver': 0.0, 'p_hes_by_label': {'post_deliver': 0.1914712199199996, 'post_recheck': 0.20327504919619369, 'pre_deliver': 0.10934106894626344, 'pre_recheck': 0.24026355479570274}}
+1.02.520.397 I Final estimate: PPL = 2.0643 +/- 0.03768
+{'label': '3b-post39-a1', 'n': 240, 'p_hes': 0.1343, 'p_del': 0.3034, 'p_hes_at_recheck': 0.0, 'p_del_at_deliver': 0.0, 'p_hes_by_label': {'post_deliver': 0.06971756079361915, 'post_recheck': 0.17597916521978502, 'pre_deliver': 0.06107319281075151, 'pre_recheck': 0.23033859364546494}}
+1.01.890.909 I Final estimate: PPL = 1.9731 +/- 0.03463
+{'label': '3b-sel27-a1', 'n': 240, 'p_hes': 0.3805, 'p_del': 0.1371, 'p_hes_at_recheck': 0.0, 'p_del_at_deliver': 0.0, 'p_hes_by_label': {'post_deliver': 0.17365083630441475, 'post_recheck': 0.5570993506461922, 'pre_deliver': 0.18490908185179802, 'pre_recheck': 0.6062433902138086}}
+1.02.636.006 I Final estimate: PPL = 1.9545 +/- 0.03414
+{'label': '3b-random39-a1', 'n': 240, 'p_hes': 0.3282, 'p_del': 0.1729, 'p_hes_at_recheck': 0.0, 'p_del_at_deliver': 0.0, 'p_hes_by_label': {'post_deliver': 0.12661828652939533, 'post_recheck': 0.49346080846194174, 'pre_deliver': 0.13596741423170622, 'pre_recheck': 0.5568158181866227}}
+1.04.047.288 I Final estimate: PPL = 1.9544 +/- 0.03410
+{'label': '3b-randdir39-a1', 'n': 240, 'p_hes': 0.334, 'p_del': 0.1646, 'p_hes_at_recheck': 0.0, 'p_del_at_deliver': 0.0, 'p_hes_by_label': {'post_deliver': 0.1298756033142127, 'post_recheck': 0.5094598032225207, 'pre_deliver': 0.14458142493123546, 'pre_recheck': 0.5521542038886271}}
+1.01.731.559 I Final estimate: PPL = 1.9529 +/- 0.03394
+| Config | P(hes) post-solution | P(hes) pre-solution | post / pre | Perplexity |
+|---|---|---|---|---|
+| 3b-base | 0.314 | 0.341 | 0.92 | 1.9507 |
+| 3b-post39-a1 | 0.123 | 0.146 | 0.84 | 1.9731 |
+| 3b-randdir39-a1 | 0.320 | 0.348 | 0.92 | 1.9529 |
+| 3b-random39-a1 | 0.310 | 0.346 | 0.90 | 1.9544 |
+| 3b-sel27-a1 | 0.365 | 0.396 | 0.92 | 1.9545 |
+| 3b-sel39-a1 | 0.249 | 0.263 | 0.95 | 1.9780 |
+| 3b-sel39-a2 | 0.197 | 0.175 | 1.13 | 2.0643 |

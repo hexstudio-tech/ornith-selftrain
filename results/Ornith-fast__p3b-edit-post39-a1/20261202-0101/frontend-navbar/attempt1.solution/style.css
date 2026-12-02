@@ -1,0 +1,164 @@
+:root {
+  --header-bg: #16202e;
+  --header-fg: #ffffff;
+  --toggle-bg: #243447;
+  --link-hover: #ffd166;
+  --focus-ring: #ffd166;
+  --page-bg: #ffffff;
+  --page-fg: #1a1a1a;
+  --divider: rgba(255, 255, 255, 0.15);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--page-fg);
+  background: var(--page-bg);
+}
+
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--header-bg);
+  color: var(--header-fg);
+}
+
+.site-name {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--header-fg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 1rem;
+}
+
+#menu-toggle {
+  margin-left: auto;
+  padding: 0.5rem 0.85rem;
+  font-size: 1rem;
+  font-family: inherit;
+  line-height: 1;
+  color: var(--header-fg);
+  background: var(--toggle-bg);
+  border: 1px solid var(--header-fg);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#menu-toggle:hover {
+  background: #2f435a;
+}
+
+#primary-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+}
+
+#primary-nav a {
+  color: var(--header-fg);
+  text-decoration: none;
+  padding: 0.5rem 0.25rem;
+  display: block;
+  border-radius: 4px;
+}
+
+#primary-nav a:hover {
+  color: var(--link-hover);
+}
+
+/* Visible keyboard focus ring for every interactive control */
+a:focus-visible,
+#menu-toggle:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---- Mobile (up to 767px): toggle visible, list hidden ---- */
+@media (max-width: 767px) {
+  #menu-toggle {
+    display: block;
+  }
+
+  #primary-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: var(--header-bg);
+    border-top: 1px solid var(--divider);
+  }
+
+  #primary-nav.is-open {
+    display: flex;
+  }
+
+  #primary-nav li {
+    width: 100%;
+  }
+
+  #primary-nav a {
+    padding: 0.75rem 1rem;
+  }
+
+  #primary-nav a:hover {
+    background: var(--toggle-bg);
+  }
+}
+
+/* ---- Desktop (768px and wider): toggle hidden, links in a row ---- */
+@media (min-width: 768px) {
+  #menu-toggle {
+    display: none;
+  }
+
+  #primary-nav {
+    position: static;
+    display: flex !important;
+  }
+}
+
+main {
+  padding: 2rem 1rem;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+section {
+  margin-top: 2rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+}
+
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0 0.25rem;
+}

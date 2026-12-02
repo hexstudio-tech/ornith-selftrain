@@ -281,3 +281,6 @@ What could still be tried (not planned): applying the vector only after the reas
 (the budget already does this more simply), or a direction that separates *useless* re-checks (repeating the same
 check) from useful ones. Phase 4 (self-generated data) tackles the same problem from the data side, and the shortest
 *correct* solutions it selects teach exactly the distinction the vector could not make.
+
+**Update (2 Dec 2026):** the second idea was tried in the weights as phase 3b, with a negative result: see
+[PHASE3B.md](PHASE3B.md).

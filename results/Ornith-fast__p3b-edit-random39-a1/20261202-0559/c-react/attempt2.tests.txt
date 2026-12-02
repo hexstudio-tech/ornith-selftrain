@@ -1,0 +1,6 @@
+Compiling tests.out
+./react.c:155:12: error: ‘cmp_topo’ defined but not used [-Werror=unused-function]
+  155 | static int cmp_topo(const void *a, const void *b) {
+      |            ^~~~~~~~
+cc1: all warnings being treated as errors
+make: *** [makefile:37: tests.out] Error 1

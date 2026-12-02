@@ -1,0 +1,60 @@
+..................F.F..                                                  [100%]
+=================================== FAILURES ===================================
+_____________________ SgfParsingTest.test_two_child_trees ______________________
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_two_child_trees>
+
+    def test_two_child_trees(self):
+        input_string = "(;A[B](;B[C])(;C[D]))"
+        expected = SgfTree(
+            properties={"A": ["B"]},
+            children=[SgfTree({"B": ["C"]}), SgfTree({"C": ["D"]})],
+        )
+>       self.assertEqual(parse(input_string), expected)
+                         ^^^^^^^^^^^^^^^^^^^
+
+sgf_parsing_test.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sgf_parsing.py:33: in parse
+    node = parser.parse_tree()
+           ^^^^^^^^^^^^^^^^^^^
+sgf_parsing.py:56: in parse_tree
+    node = self.parse_node()
+           ^^^^^^^^^^^^^^^^^
+sgf_parsing.py:85: in parse_node
+    key = self.parse_key()
+          ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sgf_parsing._Parser object at 0x7fc35d79c7e0>
+
+    def parse_key(self):
+        start = self.pos
+        while self.pos < len(self.s) and self.s[self.pos].isupper():
+            self.pos += 1
+    
+        if self.pos == start:
+            # No uppercase letters were read, meaning the key itself is invalid.
+>           raise ValueError("property must be in uppercase")
+E           ValueError: property must be in uppercase
+
+sgf_parsing.py:105: ValueError
+_______________ SgfParsingTest.test_upper_and_lowercase_property _______________
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_upper_and_lowercase_property>
+
+    def test_upper_and_lowercase_property(self):
+        input_string = "(;Aa[b])"
+        with self.assertRaises(ValueError) as err:
+            parse(input_string)
+        self.assertEqual(type(err.exception), ValueError)
+>       self.assertEqual(err.exception.args[0], "property must be in uppercase")
+E       AssertionError: 'properties without delimiter' != 'property must be in uppercase'
+E       - properties without delimiter
+E       + property must be in uppercase
+
+sgf_parsing_test.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED sgf_parsing_test.py::SgfParsingTest::test_two_child_trees - ValueError...
+FAILED sgf_parsing_test.py::SgfParsingTest::test_upper_and_lowercase_property
+2 failed, 21 passed in 0.02s

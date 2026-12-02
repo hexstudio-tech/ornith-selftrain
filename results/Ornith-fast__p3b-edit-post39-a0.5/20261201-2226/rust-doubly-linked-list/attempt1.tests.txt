@@ -1,0 +1,217 @@
+error[E0425]: cannot find value `ptr` in this scope
+   --> src/lib.rs:251:15
+    |
+251 |             (*ptr.as_ptr()).next
+    |               ^^^ not found in this scope
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<T>>` is not satisfied
+   --> src/lib.rs:192:60
+    |
+192 |                 Some(next) => (*next.as_ptr()).prev = Some(NonNull::from(new_node)),
+    |                                                            ^^^^^^^ the trait `From<*mut Node<T>>` is not implemented for `NonNull<_>`
+    |
+help: `NonNull<T>` implements trait `From<T>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+    |
+    = note: `From<std::ptr::Unique<T>>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+    |
+    = note: `From<&mut T>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+    |
+    = note: `From<&T>`
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<T>>` is not satisfied
+   --> src/lib.rs:194:47
+    |
+194 |                 None => self.list.tail = Some(NonNull::from(new_node)),
+    |                                               ^^^^^^^ the trait `From<*mut Node<T>>` is not implemented for `NonNull<_>`
+    |
+help: `NonNull<T>` implements trait `From<T>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+    |
+    = note: `From<std::ptr::Unique<T>>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+    |
+    = note: `From<&mut T>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+    |
+    = note: `From<&T>`
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<T>>` is not satisfied
+   --> src/lib.rs:199:60
+    |
+199 |                 Some(curr) => (*curr.as_ptr()).next = Some(NonNull::from(new_node)),
+    |                                                            ^^^^^^^ the trait `From<*mut Node<T>>` is not implemented for `NonNull<_>`
+    |
+help: `NonNull<T>` implements trait `From<T>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+    |
+    = note: `From<std::ptr::Unique<T>>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+    |
+    = note: `From<&mut T>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+    |
+    = note: `From<&T>`
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<T>>` is not satisfied
+   --> src/lib.rs:201:47
+    |
+201 |                 None => self.list.head = Some(NonNull::from(new_node)),
+    |                                               ^^^^^^^ the trait `From<*mut Node<T>>` is not implemented for `NonNull<_>`
+    |
+help: `NonNull<T>` implements trait `From<T>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+    |
+    = note: `From<std::ptr::Unique<T>>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+    |
+    = note: `From<&mut T>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+    |
+    = note: `From<&T>`
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<T>>` is not satisfied
+   --> src/lib.rs:204:30
+    |
+204 |             self.curr = Some(NonNull::from(new_node));
+    |                              ^^^^^^^ the trait `From<*mut Node<T>>` is not implemented for `NonNull<_>`
+    |
+help: `NonNull<T>` implements trait `From<T>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+    |
+    = note: `From<std::ptr::Unique<T>>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+    |
+    = note: `From<&mut T>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+    |
+    = note: `From<&T>`
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<T>>` is not satisfied
+   --> src/lib.rs:224:60
+    |
+224 |                 Some(prev) => (*prev.as_ptr()).next = Some(NonNull::from(new_node)),
+    |                                                            ^^^^^^^ the trait `From<*mut Node<T>>` is not implemented for `NonNull<_>`
+    |
+help: `NonNull<T>` implements trait `From<T>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+    |
+    = note: `From<std::ptr::Unique<T>>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+    |
+    = note: `From<&mut T>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+    |
+    = note: `From<&T>`
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<T>>` is not satisfied
+   --> src/lib.rs:226:47
+    |
+226 |                 None => self.list.head = Some(NonNull::from(new_node)),
+    |                                               ^^^^^^^ the trait `From<*mut Node<T>>` is not implemented for `NonNull<_>`
+    |
+help: `NonNull<T>` implements trait `From<T>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+    |
+    = note: `From<std::ptr::Unique<T>>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+    |
+    = note: `From<&mut T>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+    |
+    = note: `From<&T>`
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<T>>` is not satisfied
+   --> src/lib.rs:231:60
+    |
+231 |                 Some(curr) => (*curr.as_ptr()).prev = Some(NonNull::from(new_node)),
+    |                                                            ^^^^^^^ the trait `From<*mut Node<T>>` is not implemented for `NonNull<_>`
+    |
+help: `NonNull<T>` implements trait `From<T>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+    |
+    = note: `From<std::ptr::Unique<T>>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+    |
+    = note: `From<&mut T>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+    |
+    = note: `From<&T>`
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<T>>` is not satisfied
+   --> src/lib.rs:233:47
+    |
+233 |                 None => self.list.tail = Some(NonNull::from(new_node)),
+    |                                               ^^^^^^^ the trait `From<*mut Node<T>>` is not implemented for `NonNull<_>`
+    |
+help: `NonNull<T>` implements trait `From<T>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+    |
+    = note: `From<std::ptr::Unique<T>>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+    |
+    = note: `From<&mut T>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+    |
+    = note: `From<&T>`
+
+error[E0277]: the trait bound `NonNull<_>: From<*mut Node<T>>` is not satisfied
+   --> src/lib.rs:236:30
+    |
+236 |             self.curr = Some(NonNull::from(new_node));
+    |                              ^^^^^^^ the trait `From<*mut Node<T>>` is not implemented for `NonNull<_>`
+    |
+help: `NonNull<T>` implements trait `From<T>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1695:0
+    |
+    = note: `From<std::ptr::Unique<T>>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1704:0
+    |
+    = note: `From<&mut T>`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:1716:0
+    |
+    = note: `From<&T>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:270:27
+    |
+270 |                 while let Some(node) = current {
+    |                           ^^^^^^^^^^   ------- this expression has type `NonNull<Node<T>>`
+    |                           |
+    |                           expected `NonNull<Node<T>>`, found `Option<_>`
+    |
+    = note: expected struct `NonNull<Node<T>>`
+                 found enum `Option<_>`
+
+error[E0503]: cannot use `self.head` because it was mutably borrowed
+  --> src/lib.rs:86:19
+   |
+83 |       pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+   |                           - let's call the lifetime of this reference `'1`
+84 | /         Cursor {
+85 | |             list: self,
+   | |                   ---- `*self` is borrowed here
+86 | |             curr: self.head,
+   | |                   ^^^^^^^^^ use of borrowed `*self`
+87 | |         }
+   | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+error[E0503]: cannot use `self.tail` because it was mutably borrowed
+  --> src/lib.rs:94:19
+   |
+91 |       pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+   |                          - let's call the lifetime of this reference `'1`
+92 | /         Cursor {
+93 | |             list: self,
+   | |                   ---- `*self` is borrowed here
+94 | |             curr: self.tail,
+   | |                   ^^^^^^^^^ use of borrowed `*self`
+95 | |         }
+   | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+Some errors have detailed explanations: E0277, E0308, E0425, E0503.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `doubly-linked-list` (lib) due to 14 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 14 previous errors

@@ -1,0 +1,14 @@
+error[E0384]: cannot assign to immutable argument `negative`
+   --> src/lib.rs:181:13
+    |
+181 |             negative = false;
+    |             ^^^^^^^^^^^^^^^^ cannot assign to immutable argument
+    |
+help: consider making this binding mutable
+    |
+166 |     fn new_internal(mut negative: bool, mut digits: Vec<u8>, mut scale: usize) -> Decimal {
+    |                     +++
+
+For more information about this error, try `rustc --explain E0384`.
+error: could not compile `decimal` (lib) due to 1 previous error
+error: could not compile `decimal` (lib test) due to 1 previous error

@@ -1,0 +1,84 @@
+warning: unused import: `self`
+ --> src/lib.rs:7:16
+  |
+7 | use std::ptr::{self, NonNull};
+  |                ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0599]: no method named `next_node` found for mutable reference `&mut Cursor<'_, T>` in the current scope
+   --> src/lib.rs:170:29
+    |
+170 |         self.current = self.next_node(self.current);
+    |                             ^^^^^^^^^ method not found in `&mut Cursor<'_, T>`
+
+error[E0599]: no method named `prev` found for enum `Option<T>` in the current scope
+   --> src/lib.rs:174:45
+    |
+174 |         insert_node(self.list, self.current.prev(), element);
+    |                                             ^^^^ method not found in `Option<NonNull<Node<T>>>`
+
+error[E0599]: no method named `next_node` found for mutable reference `&mut Cursor<'_, T>` in the current scope
+   --> src/lib.rs:175:29
+    |
+175 |         self.current = self.next_node(self.current);
+    |                             ^^^^^^^^^ method not found in `&mut Cursor<'_, T>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:229:37
+    |
+229 |             new_ptr.as_mut().next = next;
+    |             ---------------------   ^^^^ expected `Option<NonNull<Node<T>>>`, found `Option<Option<NonNull<Node<T>>>>`
+    |             |
+    |             expected due to the type of this binding
+    |
+    = note: expected enum `Option<NonNull<_>>`
+               found enum `Option<Option<NonNull<_>>>`
+help: consider using `Option::expect` to unwrap the `Option<Option<NonNull<Node<T>>>>` value, panicking if the value is an `Option::None`
+    |
+229 |             new_ptr.as_mut().next = next.expect("REASON");
+    |                                         +++++++++++++++++
+
+error[E0599]: no method named `as_ptr` found for enum `Option<T>` in the current scope
+   --> src/lib.rs:233:21
+    |
+233 |                 (*n.as_ptr()).prev = Some(new_ptr);
+    |                     ^^^^^^ method not found in `Option<NonNull<Node<T>>>`
+    |
+note: the method `as_ptr` exists on the type `NonNull<Node<T>>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ptr/non_null.rs:411:4
+help: consider using `Option::expect` to unwrap the `NonNull<Node<T>>` value, panicking if the value is an `Option::None`
+    |
+233 |                 (*n.expect("REASON").as_ptr()).prev = Some(new_ptr);
+    |                    +++++++++++++++++
+
+error[E0503]: cannot use `self.head` because it was mutably borrowed
+  --> src/lib.rs:72:22
+   |
+69 |       pub fn cursor_front(&mut self) -> Cursor<'_, T> {
+   |                           - let's call the lifetime of this reference `'1`
+70 | /         Cursor {
+71 | |             list: self,
+   | |                   ---- `*self` is borrowed here
+72 | |             current: self.head,
+   | |                      ^^^^^^^^^ use of borrowed `*self`
+73 | |         }
+   | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+error[E0503]: cannot use `self.tail` because it was mutably borrowed
+  --> src/lib.rs:80:22
+   |
+77 |       pub fn cursor_back(&mut self) -> Cursor<'_, T> {
+   |                          - let's call the lifetime of this reference `'1`
+78 | /         Cursor {
+79 | |             list: self,
+   | |                   ---- `*self` is borrowed here
+80 | |             current: self.tail,
+   | |                      ^^^^^^^^^ use of borrowed `*self`
+81 | |         }
+   | |_________- returning this value requires that `*self` is borrowed for `'1`
+
+Some errors have detailed explanations: E0308, E0503, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `doubly-linked-list` (lib) due to 7 previous errors; 1 warning emitted
+error: could not compile `doubly-linked-list` (lib test) due to 7 previous errors; 1 warning emitted

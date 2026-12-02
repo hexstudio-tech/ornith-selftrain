@@ -1,0 +1,49 @@
+FAIL ./alphametics.spec.js
+  Solve the alphametics puzzle
+    ✓ puzzle with three letters (1 ms)
+    ✕ solution must have unique value for each letter
+    ✕ leading zero solution is invalid
+    ✓ puzzle with four letters
+    ✓ puzzle with six letters
+    ✓ puzzle with seven letters
+    ✓ puzzle with eight letters
+    ✓ puzzle with ten letters (2 ms)
+    ✓ puzzle with ten letters and 199 addends (243 ms)
+
+  ● Solve the alphametics puzzle › solution must have unique value for each letter
+
+    expect(received).toBeNull()
+
+    Received: undefined
+
+      14 |   test('solution must have unique value for each letter', () => {
+      15 |     const puzzle = 'A == B';
+    > 16 |     expect(solve(puzzle)).toBeNull();
+         |                           ^
+      17 |   });
+      18 |
+      19 |   test('leading zero solution is invalid', () => {
+
+      at Object.toBeNull (alphametics.spec.js:16:27)
+
+  ● Solve the alphametics puzzle › leading zero solution is invalid
+
+    expect(received).toBeNull()
+
+    Received: undefined
+
+      19 |   test('leading zero solution is invalid', () => {
+      20 |     const puzzle = 'ACA + DD == BD';
+    > 21 |     expect(solve(puzzle)).toBeNull();
+         |                           ^
+      22 |   });
+      23 |
+      24 |   test('puzzle with four letters', () => {
+
+      at Object.toBeNull (alphametics.spec.js:21:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 7 passed, 9 total
+Snapshots:   0 total
+Time:        0.564 s, estimated 1 s
+Ran all test suites.

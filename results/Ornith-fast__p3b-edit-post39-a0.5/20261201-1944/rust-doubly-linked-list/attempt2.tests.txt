@@ -1,0 +1,61 @@
+error[E0308]: mismatched types
+   --> src/lib.rs:198:31
+    |
+198 |         self.next = next_node(node);
+    |                     --------- ^^^^ expected `Option<NonNull<Node<T>>>`, found `NonNull<Node<T>>`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected enum `Option<NonNull<_>>`
+             found struct `NonNull<_>`
+note: function defined here
+   --> src/lib.rs:206:4
+    |
+206 | fn next_node<T>(node: Option<NonNull<Node<T>>>) -> Option<NonNull<Node<T>>> {
+    |    ^^^^^^^^^    ------------------------------
+help: try wrapping the expression in `Some`
+    |
+198 |         self.next = next_node(Some(node));
+    |                               +++++    +
+
+error[E0133]: call to unsafe function `NonNull::<T>::as_mut` is unsafe and requires unsafe function or block
+   --> src/lib.rs:232:13
+    |
+232 |             new_ptr.as_mut().prev = None;
+    |             ^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0133]: call to unsafe function `NonNull::<T>::as_mut` is unsafe and requires unsafe function or block
+   --> src/lib.rs:233:13
+    |
+233 |             new_ptr.as_mut().next = list.head;
+    |             ^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0596]: cannot borrow `new_ptr` as mutable, as it is not declared as mutable
+   --> src/lib.rs:220:9
+    |
+220 |     let new_ptr = NonNull::new(Box::into_raw(node)).expect("allocated box is non-null");
+    |         ^^^^^^^ not mutable
+...
+232 |             new_ptr.as_mut().prev = None;
+    |             ------- cannot borrow as mutable
+233 |             new_ptr.as_mut().next = list.head;
+    |             ------- cannot borrow as mutable
+...
+245 |             new_ptr.as_mut().prev = Some(after);
+    |             ------- cannot borrow as mutable
+246 |             new_ptr.as_mut().next = next;
+    |             ------- cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+220 |     let mut new_ptr = NonNull::new(Box::into_raw(node)).expect("allocated box is non-null");
+    |         +++
+
+Some errors have detailed explanations: E0133, E0308, E0596.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `doubly-linked-list` (lib) due to 4 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 4 previous errors

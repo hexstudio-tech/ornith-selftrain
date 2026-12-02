@@ -1,0 +1,83 @@
+
+
+Running 8 tests using 1 worker
+
+[1/8] tests/pricing.spec.js:11:1 › structure and content
+
+
+
+[2/8] tests/pricing.spec.js:28:1 › featured card
+
+
+
+[3/8] tests/pricing.spec.js:43:3 › desktop 1280 › three equal columns on one row
+
+
+
+  1) tests/pricing.spec.js:43:3 › desktop 1280 › three equal columns on one row ────────────────────
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 2
+    Received:   421.5
+
+      45 |     const b = await boxes(page);
+      46 |     expect(Math.abs(b[0].y - b[1].y)).toBeLessThan(2);
+    > 47 |     expect(Math.abs(b[1].y - b[2].y)).toBeLessThan(2);
+         |                                       ^
+      48 |     expect(b[0].x).toBeLessThan(b[1].x);
+      49 |     expect(b[1].x).toBeLessThan(b[2].x);
+      50 |     expect(Math.abs(b[0].width - b[1].width)).toBeLessThanOrEqual(2);
+        at /home/david/ai_workspace/ai-training/ornith-selftrain/bench/.work/frontend-pricing-grid/tests/pricing.spec.js:47:39
+
+    Error Context: ../../test-results/pricing-desktop-1280-three-equal-columns-on-one-row/error-context.md
+
+
+[4/8] tests/pricing.spec.js:55:3 › desktop 1280 › cta touch target
+
+
+
+[5/8] tests/pricing.spec.js:64:3 › desktop 1280 › no accessibility violations
+
+
+
+[6/8] tests/pricing.spec.js:73:3 › tablet 800 › two columns
+
+
+
+[7/8] tests/pricing.spec.js:84:3 › mobile 375 › one column
+
+
+
+[8/8] tests/pricing.spec.js:96:3 › narrow 320 › no horizontal scroll
+
+
+
+  1 failed
+    tests/pricing.spec.js:43:3 › desktop 1280 › three equal columns on one row ─────────────────────
+  7 passed (1.7s)
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:05] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:05] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:05] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:05] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:06] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:07] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:07] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:12:07] "GET /app.js HTTP/1.1" 200 -

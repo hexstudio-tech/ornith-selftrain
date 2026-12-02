@@ -1,0 +1,1456 @@
+{
+ "label": "3b-sel39-a2",
+ "n": 240,
+ "p_hes": 0.18608772321453987,
+ "p_del": 0.28469558306936027,
+ "p_hes_at_recheck": 0.0,
+ "p_del_at_deliver": 0.0,
+ "p_hes_by_label": {
+  "post_deliver": 0.1914712199199996,
+  "post_recheck": 0.20327504919619369,
+  "pre_deliver": 0.10934106894626344,
+  "pre_recheck": 0.24026355479570274
+ },
+ "rows": [
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.07334891280235944,
+   "del": 0.1246290448803063
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.5008959744409754,
+   "del": 0.21515009090252005
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.4106763399946007,
+   "del": 0.39172319133521666
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.17601804711223595,
+   "del": 0.09105453565939918
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.4322851409137438,
+   "del": 0.2244381208952728
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_recheck",
+   "hes": 0.17647925477801443,
+   "del": 0.007493874794090322
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_recheck",
+   "hes": 0.1332547764124722,
+   "del": 0.25086078594626876
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_recheck",
+   "hes": 0.005511628774041161,
+   "del": 0.6516614297365938
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.6754700865796236,
+   "del": 0.03585868961007214
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_recheck",
+   "hes": 0.12507072011392945,
+   "del": 0.18882640315097407
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_recheck",
+   "hes": 0.06669956248144034,
+   "del": 0.10769756209563566
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.1123291127364466,
+   "del": 0.048639942259370586
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_recheck",
+   "hes": 0.19899615767938617,
+   "del": 0.0053021578039029165
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.1907706260380048,
+   "del": 0.2152650309711022
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.002365819216501699,
+   "del": 0.9581958615330577
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.002867695146954311,
+   "del": 0.9131452375632098
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.7404513128438415,
+   "del": 0.0011552097475695737
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_recheck",
+   "hes": 0.31823755966799744,
+   "del": 0.3582256740373845
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.023468134189059388,
+   "del": 0.8434931132204954
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_recheck",
+   "hes": 0.001639394061522651,
+   "del": 0.9363497667632544
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.5023354578038782,
+   "del": 0.023275970078922764
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.01455166729919602,
+   "del": 0.003450230426399856
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.0005144987986953426,
+   "del": 0.9611658891055768
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_recheck",
+   "hes": 0.027339999053138057,
+   "del": 0.8319665088802989
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_recheck",
+   "hes": 0.0689166218976485,
+   "del": 0.03723497096795923
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.25025707275937686,
+   "del": 0.414398515035232
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.3096239015346571,
+   "del": 0.059142983534512535
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.09242379599605093,
+   "del": 0.007291451744173715
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.7956090398671917,
+   "del": 0.05349949734961373
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.12659904797809704,
+   "del": 0.21716547401296926
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.19970155188164992,
+   "del": 0.2741746353561334
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.0634420351083787,
+   "del": 0.8244285059270366
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_recheck",
+   "hes": 0.037368422699102774,
+   "del": 0.3275376524005694
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.29236861733229963,
+   "del": 0.001949545376006267
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.09479569609304372,
+   "del": 0.6858014511348159
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.08082453269369713,
+   "del": 0.08216108252241308
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.2521597923041047,
+   "del": 0.5514911718560278
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.442504745332632,
+   "del": 0.013188724646646824
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_recheck",
+   "hes": 0.01863214072688856,
+   "del": 0.8783136520224887
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.24223881974015662,
+   "del": 0.7041145371462305
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.11853365542477699,
+   "del": 0.18253285305126113
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_recheck",
+   "hes": 0.41799628148695034,
+   "del": 0.0534682422617044
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_recheck",
+   "hes": 0.5237121357115755,
+   "del": 0.064565689893105
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_recheck",
+   "hes": 0.036937582875381465,
+   "del": 0.7415326883564677
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_recheck",
+   "hes": 0.24503794561965814,
+   "del": 0.09161390705781254
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.08611174145599396,
+   "del": 0.5686159391406244
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_recheck",
+   "hes": 0.03961684331001759,
+   "del": 0.7862811811152628
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.023215619401800863,
+   "del": 0.1226498139853754
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.09235651021951675,
+   "del": 0.2836846449680702
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.06725508373191692,
+   "del": 0.3000577173214062
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.3532419654270253,
+   "del": 0.4596211728893578
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.01080040865740685,
+   "del": 0.20882226790118932
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.3894729123615685,
+   "del": 0.03942201648923924
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_recheck",
+   "hes": 0.010234938641618707,
+   "del": 0.82912162838195
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_recheck",
+   "hes": 0.27909635797799365,
+   "del": 0.3094384758800852
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.4262731948332539,
+   "del": 0.03745898287465379
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_recheck",
+   "hes": 0.3320192518972287,
+   "del": 0.18896862112830312
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.3994458090754733,
+   "del": 0.007521766834115058
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.022270352695604376,
+   "del": 0.8870138436450328
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_recheck",
+   "hes": 0.04383064808382376,
+   "del": 0.28821857740610096
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.4651149976401855,
+   "del": 0.058951371451804215
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.477809896132546,
+   "del": 0.16332621925217577
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.45343969693130043,
+   "del": 0.26694497606815815
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.23603664525929002,
+   "del": 0.3314923013099284
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.004646428682946836,
+   "del": 0.019424070154860067
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.3341122348983109,
+   "del": 0.031174143297888778
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.22833847415925929,
+   "del": 0.16105877656003684
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.3549961897046912,
+   "del": 0.3552172638713416
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.14727782838188466,
+   "del": 0.10355074184070659
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.6433296282405498,
+   "del": 0.06425865050036422
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.2658193115784747,
+   "del": 0.1364007412013212
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.08242129536348829,
+   "del": 0.6397470749717828
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.27962563431890586,
+   "del": 0.21988356148738306
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.8988168303725331,
+   "del": 0.0018040060218048434
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.11066485575575162,
+   "del": 0.7163126220196991
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.006413673219112648,
+   "del": 0.06676757250680802
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.019052733099497374,
+   "del": 0.5569214987207461
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.15542934981015388,
+   "del": 0.07531868240248175
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "pre_recheck",
+   "hes": 0.22438715358239938,
+   "del": 0.12702773289865973
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.028849205947345934,
+   "del": 0.3249112140129833
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.302270068733112,
+   "del": 0.19573560723344408
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.002208080879692086,
+   "del": 0.8409973769038264
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.03962491834786086,
+   "del": 0.808015153949781
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.5155760081102218,
+   "del": 0.07713078495890949
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.7735072632906388,
+   "del": 0.047851716364307295
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.658629068943,
+   "del": 0.18789216209591506
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.08561316690238306,
+   "del": 0.5125387704548979
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.23282558576745555,
+   "del": 0.008452810828755672
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.21990554616317526,
+   "del": 0.02713698340600568
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.12417653009636256,
+   "del": 0.7497160896866134
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.032399449303065174,
+   "del": 0.6928404639982887
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.1598940756330006,
+   "del": 0.29538725102387814
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.4702211339078921,
+   "del": 0.07113779210936595
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "pre_recheck",
+   "hes": 0.12766718955705386,
+   "del": 0.2637726022431976
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.16181170487924826,
+   "del": 9.068833310235909e-06
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.0375833939149918,
+   "del": 0.14309096160530219
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.05696789303305351,
+   "del": 0.7678418661751798
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.04232728517075864,
+   "del": 0.5102978676318676
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.4288964694574824,
+   "del": 0.014039065356360608
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.3172859014241118,
+   "del": 0.36273683303368226
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "pre_recheck",
+   "hes": 0.14328411484458511,
+   "del": 0.06553314488763916
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.005834847926948686,
+   "del": 0.0034998901332615024
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.2062446402075479,
+   "del": 0.0031398005398973134
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.09431624205513486,
+   "del": 0.8634623208630243
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.08000308055740969,
+   "del": 0.4065013381101417
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.6683569506286783,
+   "del": 0.019150597329631897
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.07120137279377306,
+   "del": 0.004181863324101555
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.05603171032068145,
+   "del": 0.08088664273905122
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.18861528959900206,
+   "del": 0.05371541593172571
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.26547521666521734,
+   "del": 0.17011310275145275
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.167036257933189,
+   "del": 0.15418284719934786
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.7378225002144755,
+   "del": 0.013237804646994436
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.0798829740530145,
+   "del": 0.09383002987447718
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.3180248738350864,
+   "del": 0.3840658056232712
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.027898749076123153,
+   "del": 0.008945259110203755
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.1714675496365479,
+   "del": 0.2779245518024877
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_recheck",
+   "hes": 0.267314219679683,
+   "del": 0.0022764584798801823
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.10314721028053148,
+   "del": 0.6691417820260037
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_recheck",
+   "hes": 0.557288003976415,
+   "del": 0.04959275577203174
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_recheck",
+   "hes": 0.0005946868649319131,
+   "del": 0.9892913440466865
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.18644930846197139,
+   "del": 0.010576206193556289
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_deliver",
+   "hes": 0.06702506309080362,
+   "del": 0.029601410887752228
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.25099868060902136,
+   "del": 0.6115364617141789
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_deliver",
+   "hes": 0.3290157418660906,
+   "del": 0.062189986024168774
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.18970184221269432,
+   "del": 0.13663096715033202
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.0026491919842034574,
+   "del": 0.6723320162257248
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.007012475233497054,
+   "del": 0.8126669119702068
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.03628602467092436,
+   "del": 0.1277756273552372
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.01564397301599029,
+   "del": 0.2651337759560611
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.022618561000737163,
+   "del": 0.6516641722714905
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.015431255868201824,
+   "del": 0.014481620664999235
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.060263704048296375,
+   "del": 0.24203888147368893
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.01925179897580743,
+   "del": 0.0016586277916812771
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.3039280187465767,
+   "del": 0.2905608603414763
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_deliver",
+   "hes": 0.09612317523618635,
+   "del": 0.5047050313538102
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.026157024712128822,
+   "del": 0.002996624529328567
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_deliver",
+   "hes": 0.06730675542313722,
+   "del": 0.07362065045290525
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.012997715826633132,
+   "del": 0.2210463513721645
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.29537652979893025,
+   "del": 0.018615889865493757
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.5089569233554156,
+   "del": 0.023253643094984174
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.3592644239250532,
+   "del": 0.2337641273996618
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.02240516392580194,
+   "del": 0.5417360115545993
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.6695755975042307,
+   "del": 0.23674483182873335
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.0004257565265719223,
+   "del": 0.5485006219165951
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.04305392462510817,
+   "del": 0.6971544578003886
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.008304870867305211,
+   "del": 0.7487863685467587
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.5176674557530707,
+   "del": 0.06851997685240684
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.05170416738208277,
+   "del": 0.031718666630035905
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.01594016803424104,
+   "del": 0.39651794117947875
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.791602055621345,
+   "del": 0.04666430468052961
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.49154908945558456,
+   "del": 0.09850708791615119
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.17399607720825408,
+   "del": 0.5949052064105437
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_deliver",
+   "hes": 0.21063979510305295,
+   "del": 0.22193637036687103
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.018267215432684697,
+   "del": 0.7044366586719993
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.06261450037397842,
+   "del": 0.5413673402142819
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_deliver",
+   "hes": 0.023713775530439872,
+   "del": 0.008573908101936388
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_deliver",
+   "hes": 0.06863340923178986,
+   "del": 0.06432366109150983
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.6971495648045567,
+   "del": 0.0958285664971975
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.3583457895689721,
+   "del": 0.1295535642325491
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.01822818375936009,
+   "del": 0.16927897115255913
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.7131441790448736,
+   "del": 0.02890603657208508
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.00336442340122325,
+   "del": 0.03623043874844591
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.3467007392327654,
+   "del": 0.5131953754976432
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.06766904762736743,
+   "del": 0.08437313581257527
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.3904290705754637,
+   "del": 0.07430312532784342
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.24963964172026062,
+   "del": 0.25686057443018856
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.059554121305553515,
+   "del": 0.2951109413224525
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.0339647326524693,
+   "del": 0.6427830949250194
+  },
+  {
+   "task": "reasoning-aime2025-i-08",
+   "next": "post_deliver",
+   "hes": 0.5090823371342332,
+   "del": 0.1545394874184807
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_deliver",
+   "hes": 0.18867616754832348,
+   "del": 0.42694305540765165
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.03967315083092653,
+   "del": 0.08203402432987425
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.43402266855615756,
+   "del": 0.05975634992749014
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.6240303345884269,
+   "del": 0.1380049097553582
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.30359336733132075,
+   "del": 0.35952972816018997
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_deliver",
+   "hes": 0.015989680536239354,
+   "del": 0.8489997086708321
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.13311456223010376,
+   "del": 0.10164032311594497
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.04042974258895031,
+   "del": 0.2087713398598469
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "post_deliver",
+   "hes": 0.17906002866302576,
+   "del": 0.1837178635616453
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "post_deliver",
+   "hes": 0.024593469763730298,
+   "del": 0.1989234847865583
+  },
+  {
+   "task": "c-wordy",
+   "next": "post_deliver",
+   "hes": 0.01526698109783037,
+   "del": 0.09403166129578215
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.04437660724131202,
+   "del": 0.04660461400899385
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.05843789443532715,
+   "del": 0.4324322009756086
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.027978161287769206,
+   "del": 0.005045123388357906
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.04180629784323665,
+   "del": 0.36070093737427794
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.03387801457671695,
+   "del": 0.32830192534637753
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.02869428951464377,
+   "del": 0.07841031942875396
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.003780546746914252,
+   "del": 0.1621750291006978
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.1845838165835039,
+   "del": 0.08699328646999104
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.0023862156431718,
+   "del": 0.43965585170716776
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.003521043845781334,
+   "del": 0.06325384450840821
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.04585750294199675,
+   "del": 0.06577972734289014
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.054525102685633854,
+   "del": 0.4255871406173208
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.2766121277584085,
+   "del": 0.3787346051060314
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.21587807504555254,
+   "del": 0.007442082342979762
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.013387056222403269,
+   "del": 0.5852612388057069
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.02816246190592959,
+   "del": 0.4227017093632099
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.002798523371053803,
+   "del": 0.03998255034421519
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.05072045019742363,
+   "del": 0.1720706345305381
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.3049790484644857,
+   "del": 0.11812248092424375
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.001984665147001358,
+   "del": 0.03718632598494554
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.3685463215330289,
+   "del": 0.07051294059542944
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.033977388160141966,
+   "del": 0.03681406479608058
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.04930674659552986,
+   "del": 0.016186044947288057
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.009314431210304333,
+   "del": 0.9640709326697277
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.029796709362455293,
+   "del": 0.14871549540959467
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.020098349389025136,
+   "del": 0.0002777179651528769
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.0180260119797535,
+   "del": 0.616199182691859
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.20595894668331766,
+   "del": 0.23313324248856354
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.027671396272341938,
+   "del": 0.5340215090772603
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.03519814153933265,
+   "del": 0.00024244991049891443
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.04000667802607053,
+   "del": 0.5728163026026348
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.003682068544664254,
+   "del": 0.5181638358242324
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.14628682335253348,
+   "del": 0.30725109071237183
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.6256623094783996,
+   "del": 0.12283886502426028
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.009849690048898872,
+   "del": 0.629428813765075
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.03623678224168776,
+   "del": 0.4961457976975342
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.09956298047947001,
+   "del": 0.462076622987059
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.33052919212155646,
+   "del": 0.344557537100995
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.04277983611976175,
+   "del": 0.27151022001166725
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.018240858620422986,
+   "del": 0.628066780892377
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.004784637779136615,
+   "del": 0.880059010510451
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.0004509890107456928,
+   "del": 0.8512760335910158
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.3345980295868276,
+   "del": 0.2549318512366584
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.005200725865099655,
+   "del": 0.5786087305854377
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.0020818203159009533,
+   "del": 0.001337817329124499
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.051269299351614984,
+   "del": 0.24859072568108026
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.11492248925738366,
+   "del": 0.02458741556017469
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.04998537619252004,
+   "del": 0.01985199933630379
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.021036229445943095,
+   "del": 0.14590945772146657
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.5987430600771211,
+   "del": 0.021780075682611293
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.056851403923449145,
+   "del": 0.32775552878335995
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.003922377240223628,
+   "del": 0.07168730450389416
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.6082620137338016,
+   "del": 0.08096317902778224
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.0030868845401947984,
+   "del": 0.6502015899890996
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.010024582978404403,
+   "del": 0.9565311280528248
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.022885695830610592,
+   "del": 0.647299019559089
+  },
+  {
+   "task": "javascript-zipper",
+   "next": "pre_deliver",
+   "hes": 0.7005323290006763,
+   "del": 0.04164163734511204
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.002402735851695696,
+   "del": 0.09033290694690634
+  },
+  {
+   "task": "c-wordy",
+   "next": "pre_deliver",
+   "hes": 0.23322500767032664,
+   "del": 0.12323191204332617
+  },
+  {
+   "task": "frontend-navbar",
+   "next": "pre_deliver",
+   "hes": 0.16111888590716691,
+   "del": 0.05901711301445935
+  }
+ ]
+}

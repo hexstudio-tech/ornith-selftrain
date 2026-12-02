@@ -1,0 +1,29 @@
+error[E0308]: mismatched types
+   --> src/lib.rs:178:36
+    |
+178 |             result[i + b.len()] += carry;
+    |                                    ^^^^^ expected `u8`, found `u32`
+
+error[E0277]: cannot add-assign `u32` to `u8`
+   --> src/lib.rs:178:33
+    |
+178 |             result[i + b.len()] += carry;
+    |                                 ^^ no implementation for `u8 += u32`
+    |
+    = help: the trait `AddAssign<u32>` is not implemented for `u8`
+help: `u8` implements trait `AddAssign<Rhs>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/internal_macros.rs:61:8
+    |
+    = note: `AddAssign<&u8>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/arith.rs:786:8
+    |
+    = note: `AddAssign`
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/arith.rs:799:0
+    |
+    = note: in this macro invocation
+    = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `add_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `decimal` (lib test) due to 2 previous errors
+error: could not compile `decimal` (lib) due to 2 previous errors

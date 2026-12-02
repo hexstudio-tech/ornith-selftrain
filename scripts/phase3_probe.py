@@ -35,20 +35,35 @@ def next_token_probs(base, prompt):
     return probs
 
 
-def probe(base, label):
-    points = [json.loads(x) for x in (ROOT / "results/phase3/pairs/probe.jsonl").read_text().splitlines()]
+def probe(base, label, points_file):
+    points = [json.loads(x) for x in Path(points_file).read_text().splitlines()]
     rows = []
     for p in points:
         probs = next_token_probs(base, p["prompt"])
-        rows.append({"task": p["task"], "next": p["next"], "hes": sum(probs.get(w, 0) for w in HES),
+        rows.append({"task": p["task"], "next": p.get("label", p["next"]), "hes": sum(probs.get(w, 0) for w in HES),
                      "del": sum(probs.get(w, 0) for w in DEL)})
     mean = lambda k, sel: sum(r[k] for r in sel) / max(len(sel), 1)
     res = {"label": label, "n": len(rows), "p_hes": mean("hes", rows), "p_del": mean("del", rows),
            "p_hes_at_recheck": mean("hes", [r for r in rows if r["next"] == "recheck"]),
-           "p_del_at_deliver": mean("del", [r for r in rows if r["next"] == "deliver"]), "rows": rows}
+           "p_del_at_deliver": mean("del", [r for r in rows if r["next"] == "deliver"]),
+           "p_hes_by_label": {k: mean("hes", [r for r in rows if r["next"] == k]) for k in sorted({r["next"] for r in rows})},
+           "rows": rows}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{label}.json").write_text(json.dumps(res, indent=1))
     print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in res.items() if k != "rows"})
+
+
+def summary_3b():
+    """Phase 3b: P(hesitation) after the solution was complete (should fall) vs before (should stay)."""
+    print("| Config | P(hes) post-solution | P(hes) pre-solution | post / pre | Perplexity |")
+    print("|---|---|---|---|---|")
+    for f in sorted(OUT.glob("3b-*.json")):
+        r = json.loads(f.read_text())
+        h = r["p_hes_by_label"]
+        post, pre = (h["post_recheck"] + h["post_deliver"]) / 2, (h["pre_recheck"] + h["pre_deliver"]) / 2
+        log = f.with_suffix(".ppl.log")
+        m = re.search(r"Final estimate: PPL = ([\d.]+)", log.read_text()) if log.exists() else None
+        print(f"| {r['label']} | {post:.3f} | {pre:.3f} | {post / pre:.2f} | {m.group(1) if m else '?'} |")
 
 
 def summary():
@@ -66,6 +81,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://127.0.0.1:9102")
     ap.add_argument("--label", default="")
+    ap.add_argument("--points", default=str(ROOT / "results/phase3/pairs/probe.jsonl"))
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--summary-3b", action="store_true")
     a = ap.parse_args()
-    summary() if a.summary else probe(a.base_url, a.label)
+    summary_3b() if a.summary_3b else summary() if a.summary else probe(a.base_url, a.label, a.points)

@@ -1,0 +1,184 @@
+error[E0255]: the name `pre_implemented` is defined multiple times
+ --> src/lib.rs:9:9
+  |
+4 | mod pre_implemented;
+  | -------------------- previous definition of the module `pre_implemented` here
+...
+9 | pub use pre_implemented;
+  |         ^^^^^^^^^^^^^^^ `pre_implemented` reimported here
+  |
+  = note: `pre_implemented` must be defined only once in the type namespace of this module
+help: you can use `as` to change the binding name of the import
+  |
+9 | pub use pre_implemented as other_pre_implemented;
+  |                         ++++++++++++++++++++++++
+
+error[E0365]: `pre_implemented` is only public within the crate, and cannot be re-exported outside
+ --> src/lib.rs:9:9
+  |
+9 | pub use pre_implemented;
+  |         ^^^^^^^^^^^^^^^ re-export of crate public `pre_implemented`
+  |
+  = note: consider declaring type or module `pre_implemented` with `pub`
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/lib.rs:35:19
+   |
+35 |             next: ptr::null_mut(),
+   |                   ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+35 -             next: ptr::null_mut(),
+35 +             next: str::null_mut(),
+   |
+help: consider importing this module
+   |
+ 9 + use std::ptr;
+   |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/lib.rs:36:19
+   |
+36 |             prev: ptr::null_mut(),
+   |                   ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+36 -             prev: ptr::null_mut(),
+36 +             prev: str::null_mut(),
+   |
+help: consider importing this module
+   |
+ 9 + use std::ptr;
+   |
+
+error[E0425]: cannot find type `PhantomData` in this scope
+  --> src/lib.rs:58:14
+   |
+58 |     _marker: PhantomData<&'a mut T>,
+   |              ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 9 + use std::marker::PhantomData;
+   |
+
+error[E0425]: cannot find type `PhantomData` in this scope
+  --> src/lib.rs:64:14
+   |
+64 |     _marker: PhantomData<&'a T>,
+   |              ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+ 9 + use std::marker::PhantomData;
+   |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/lib.rs:70:19
+   |
+70 |             head: ptr::null_mut(),
+   |                   ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+70 -             head: ptr::null_mut(),
+70 +             head: str::null_mut(),
+   |
+help: consider importing this module
+   |
+ 9 + use std::ptr;
+   |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+  --> src/lib.rs:71:19
+   |
+71 |             tail: ptr::null_mut(),
+   |                   ^^^ use of unresolved module or unlinked crate `ptr`
+   |
+   = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+   |
+71 -             tail: ptr::null_mut(),
+71 +             tail: str::null_mut(),
+   |
+help: consider importing this module
+   |
+ 9 + use std::ptr;
+   |
+
+error[E0425]: cannot find value `PhantomData` in this scope
+  --> src/lib.rs:89:22
+   |
+89 |             _marker: PhantomData,
+   |                      ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this unit struct
+   |
+ 9 + use std::marker::PhantomData;
+   |
+
+error[E0425]: cannot find value `PhantomData` in this scope
+  --> src/lib.rs:98:22
+   |
+98 |             _marker: PhantomData,
+   |                      ^^^^^^^^^^^ not found in this scope
+   |
+help: consider importing this unit struct
+   |
+ 9 + use std::marker::PhantomData;
+   |
+
+error[E0425]: cannot find value `PhantomData` in this scope
+   --> src/lib.rs:106:22
+    |
+106 |             _marker: PhantomData,
+    |                      ^^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this unit struct
+    |
+  9 + use std::marker::PhantomData;
+    |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+   --> src/lib.rs:140:28
+    |
+140 |             self.current = ptr::null_mut();
+    |                            ^^^ use of unresolved module or unlinked crate `ptr`
+    |
+    = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+140 -             self.current = ptr::null_mut();
+140 +             self.current = str::null_mut();
+    |
+help: consider importing this module
+    |
+  9 + use std::ptr;
+    |
+
+error[E0433]: cannot find module or crate `ptr` in this scope
+   --> src/lib.rs:158:28
+    |
+158 |             self.current = ptr::null_mut();
+    |                            ^^^ use of unresolved module or unlinked crate `ptr`
+    |
+    = help: if you wanted to use a crate named `ptr`, use `cargo add ptr` to add it to your `Cargo.toml`
+help: a builtin type with a similar name exists
+    |
+158 -             self.current = ptr::null_mut();
+158 +             self.current = str::null_mut();
+    |
+help: consider importing this module
+    |
+  9 + use std::ptr;
+    |
+
+Some errors have detailed explanations: E0255, E0365, E0425, E0433.
+For more information about an error, try `rustc --explain E0255`.
+error: could not compile `doubly-linked-list` (lib) due to 13 previous errors
+error: could not compile `doubly-linked-list` (lib test) due to 13 previous errors

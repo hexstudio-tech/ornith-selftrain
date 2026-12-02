@@ -1,0 +1,34 @@
+AUC on held-out tasks, per layer (0.5 = chance):
+layer     0     3     6     9    12    15    18    21    24    27    30    33    36    39
+recheck_vs_deliver
+       0.62  0.73  0.74  0.76  0.77  0.78  0.80  0.81  0.82  0.84  0.86  0.87  0.87  0.85   best L36 0.87
+post_vs_pre (knows it is done?)
+       0.71  0.71  0.70  0.75  0.73  0.77  0.77  0.77  0.76  0.76  0.74  0.74  0.74  0.76   best L20 0.78
+post: recheck_vs_deliver (the target)
+       0.69  0.76  0.77  0.77  0.76  0.76  0.76  0.80  0.79  0.81  0.84  0.85  0.85  0.82   best L37 0.86
+recheck: post_vs_pre (useless vs other re-checks)
+       0.73  0.74  0.73  0.77  0.74  0.76  0.75  0.78  0.74  0.76  0.75  0.74  0.75  0.76   best L21 0.78
+
+cos(useless-recheck dir, any-recheck dir) by layer: [0.84 0.86 0.91 0.91 0.91 0.87 0.88 0.92 0.91 0.91 0.93 0.93 0.92 0.88]
+cos(useless-recheck dir, -phase3 vector) by layer:    [  nan -0.09 -0.08 -0.   -0.    0.08  0.02  0.06  0.05  0.19  0.27  0.3
+  0.25  0.19]
+|u| / |l_out| by layer: [0.04  0.081 0.121 0.151 0.176 0.226 0.225 0.254 0.261 0.276 0.287 0.332
+ 0.357 0.23 ]
+
+readout layer 19: total gap along u = 0.469 (attn 0.171, shared expert -0.025, routed experts 0.323); 990 components
+  share of the positive push held by the top 10 / 50 / 200 components: 40% / 80% / 99%
+  top 15: attn@L19 +0.081, attn@L15 +0.027, exp179@L18 +0.021, attn@L13 +0.016, attn@L14 +0.016, attn@L18 +0.015, exp58@L15 +0.012, exp200@L15 +0.012, exp76@L17 +0.011, exp147@L13 +0.010, exp133@L16 +0.010, exp109@L19 +0.010, exp164@L9 +0.009, attn@L8 +0.009, attn@L11 +0.009
+
+readout layer 27: total gap along u = 0.763 (attn 0.288, shared expert -0.110, routed experts 0.585); 1507 components
+  share of the positive push held by the top 10 / 50 / 200 components: 36% / 72% / 97%
+  top 15: attn@L27 +0.069, attn@L19 +0.053, attn@L23 +0.040, attn@L25 +0.033, exp81@L27 +0.028, exp32@L26 +0.026, attn@L26 +0.026, exp200@L27 +0.024, exp148@L26 +0.020, attn@L15 +0.019, exp189@L23 +0.018, exp164@L21 +0.017, exp58@L27 +0.017, exp51@L26 +0.016, exp234@L20 +0.015
+
+readout layer 39: total gap along u = 2.881 (attn 0.690, shared expert 0.588, routed experts 1.603); 2096 components
+  share of the positive push held by the top 10 / 50 / 200 components: 42% / 79% / 98%
+  top 15: attn@L38 +0.334, shexp@L39 +0.241, attn@L35 +0.157, attn@L37 +0.133, attn@L39 +0.119, exp120@L36 +0.118, attn@L36 +0.091, exp183@L33 +0.076, shexp@L28 +0.070, exp27@L38 +0.067, shexp@L37 +0.064, exp134@L32 +0.062, exp160@L35 +0.057, exp70@L36 +0.057, exp14@L36 +0.054
+readout L39: total gap post 2.881, pre 2.109 (ratio 1.37)
+  top-post: 50 components hold 93% of the post gap and 87% of the pre gap; 30 routed experts, 9 attention, 11 shared
+  top-selective: 50 components hold 64% of the post gap and 31% of the pre gap; 28 routed experts, 10 attention, 12 shared
+readout L27: total gap post 0.763, pre 0.569 (ratio 1.34)
+  top-post: 50 components hold 90% of the post gap and 100% of the pre gap; 36 routed experts, 14 attention, 0 shared
+  top-selective: 50 components hold 50% of the post gap and 23% of the pre gap; 33 routed experts, 12 attention, 5 shared

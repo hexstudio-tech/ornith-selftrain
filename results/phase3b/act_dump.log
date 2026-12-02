@@ -1,0 +1,51 @@
+0.00.680.369 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.00.729.498 W model has unused tensor blk.40.attn_norm.weight (size = 8192 bytes) -- ignoring
+0.00.729.503 W model has unused tensor blk.40.post_attention_norm.weight (size = 8192 bytes) -- ignoring
+0.00.729.507 W model has unused tensor blk.40.attn_q.weight (size = 9437184 bytes) -- ignoring
+0.00.729.510 W model has unused tensor blk.40.attn_k.weight (size = 589824 bytes) -- ignoring
+0.00.729.512 W model has unused tensor blk.40.attn_v.weight (size = 589824 bytes) -- ignoring
+0.00.729.518 W model has unused tensor blk.40.attn_output.weight (size = 4718592 bytes) -- ignoring
+0.00.729.520 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.729.522 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.729.524 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.729.526 W model has unused tensor blk.40.ffn_down_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.729.529 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.729.531 W model has unused tensor blk.40.ffn_up_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.729.532 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.729.534 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.729.536 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.729.537 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.729.542 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 4718592 bytes) -- ignoring
+0.00.729.544 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.729.546 W model has unused tensor blk.40.nextn.hnorm.weight (size = 8192 bytes) -- ignoring
+0.00.729.551 W model has unused tensor blk.40.nextn.shared_head_norm.weight (size = 8192 bytes) -- ignoring
+0.01.787.261 I cmn          init: llama threadpool init, n_threads = 6
+layers 40 (model says 40), n_embd 2048, n_used 8
+20 prompts
+40 prompts
+60 prompts
+80 prompts
+100 prompts
+120 prompts
+140 prompts
+160 prompts
+180 prompts
+200 prompts
+220 prompts
+240 prompts
+260 prompts
+280 prompts
+300 prompts
+320 prompts
+340 prompts
+360 prompts
+380 prompts
+400 prompts
+420 prompts
+440 prompts
+460 prompts
+480 prompts
+500 prompts
+520 prompts
+540 prompts
+560 prompts
