@@ -1,0 +1,11 @@
+{
+  "id": "math-precalculus-l3-12207",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, precalculus, Level 3, row 12207",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 3,
+  "reference_solution": "Let $z_2 = \\omega z_1,$ where $\\omega = e^{\\pi i/3}.$  Then by Vieta's formulas,\n\\begin{align*}\n-a &= z_1 + z_2 = (1 + \\omega) z_1, \\\\\nb &= z_1 z_2 = \\omega z_1^2.\n\\end{align*}Hence,\n\\begin{align*}\n\\frac{a^2}{b} &= \\frac{(1 + \\omega)^2 z_1^2}{\\omega z_1^2} \\\\\n&= \\frac{\\omega^2 + 2 \\omega + 1}{\\omega} \\\\\n&= \\omega + 2 + \\frac{1}{\\omega} \\\\\n&= e^{\\pi i/3} + 2 + e^{-\\pi i/3} \\\\\n&= \\frac{1}{2} + i \\frac{\\sqrt{3}}{2} + 2 + \\frac{1}{2} - i \\frac{\\sqrt{3}}{2} \\\\\n&= \\boxed{3}.\n\\end{align*}"
+}

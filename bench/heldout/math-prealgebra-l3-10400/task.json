@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l3-10400",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 3, row 10400",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 0,
+  "reference_solution": "We simplify the given inequality by adding $x+3$ to both sides, which leaves us with $5x < 5 \\Rightarrow x<1$. Since 1 is not less than itself, this leaves us with $x=\\boxed{0}$."
+}

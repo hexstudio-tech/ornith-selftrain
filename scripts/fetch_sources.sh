@@ -13,6 +13,7 @@ repo exercism-python     https://github.com/exercism/python.git            479f1
 repo exercism-javascript https://github.com/exercism/javascript.git        e9f371a689e9393d0903b944da8a2d3deb4a7841
 repo exercism-rust       https://github.com/exercism/rust.git              3ecbfa8c936c1dc4e2621acf5582617244482b8b
 repo exercism-c          https://github.com/exercism/c.git                 fd2897b353504d778f308a88ab0244f8ede8e582
+repo exercism-bash       https://github.com/exercism/bash.git               c8fd547f086abe427be79a9afbb2f059518775c2
 SHA=21a5633873b6a120296cce3e2df9d5550074f4a3  # EleutherAI/hendrycks_math (MATH, MIT)
 for s in algebra counting_and_probability geometry intermediate_algebra number_theory prealgebra precalculus; do
   for sp in train test; do

@@ -1,0 +1,16 @@
+{
+  "id": "javascript-tournament",
+  "category": "javascript",
+  "language": "javascript",
+  "split": "heldout",
+  "difficulty": 3,
+  "source": "Exercism javascript track",
+  "source_url": "https://github.com/exercism/javascript/tree/main/exercises/practice/tournament",
+  "license": "MIT",
+  "solution_files": [
+    "tournament.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

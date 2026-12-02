@@ -1,0 +1,16 @@
+{
+  "id": "javascript-word-count",
+  "category": "javascript",
+  "language": "javascript",
+  "split": "phase4",
+  "difficulty": 4,
+  "source": "Exercism javascript track",
+  "source_url": "https://github.com/exercism/javascript/tree/main/exercises/practice/word-count",
+  "license": "MIT",
+  "solution_files": [
+    "word-count.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

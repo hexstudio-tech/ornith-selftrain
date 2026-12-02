@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l3-4027",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 3, row 4027",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 900,
+  "reference_solution": "A five-digit palindrome has digits in the form $abcba$.  Since the first digit cannot be 0, there are 9 choices for $a$.  There are 10 choices for each of $b$ and $c$.  Each different choice of $a$, $b$, and $c$ creates a distinct five-digit palindrome, so there are a total of $9 \\cdot 10 \\cdot 10 = \\boxed{900}$ of them."
+}

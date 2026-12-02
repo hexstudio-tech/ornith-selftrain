@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l4-11190",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 4, row 11190",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 57,
+  "reference_solution": "For each of the $3$ goalies who stand in the net, there are $19$ other players who will kick to the goalie. That makes $3 \\cdot 19 = \\boxed{57}$ penalty kicks that must be taken."
+}

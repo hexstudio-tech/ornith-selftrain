@@ -1,0 +1,17 @@
+{
+  "id": "c-list-ops",
+  "category": "c",
+  "language": "c",
+  "split": "phase4",
+  "difficulty": 5,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/list-ops",
+  "license": "MIT",
+  "solution_files": [
+    "list_ops.c",
+    "list_ops.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l4-10093",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 4, row 10093",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 5500,
+  "reference_solution": "Two hundred fifty grams is $\\frac{1}{4}$ of a kilogram.  Therefore, the cost of transporting a 250 g control module is $\\$22,\\!000/4=\\boxed{5500}$ dollars."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "math-number-theory-l4-8447",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, number_theory, Level 4, row 8447",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 3,
+  "reference_solution": "Each member in the set is of the form $(x-1)+x+(x+1)=3x$. Since $x$ can be any positive integer, the greatest common divisor of all these members is $\\boxed{3}$."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l3-2632",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 3, row 2632",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 18,
+  "reference_solution": "Squaring both sides, we have $\\frac{30^2}{50^2}=\\frac{y}{50}$. Solving for $y$ yields $y=900/50=\\boxed{18}$."
+}

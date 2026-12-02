@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l4-1813",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 4, row 1813",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 20,
+  "reference_solution": "Dropping $n$ Froods earns $1 + 2 +\\ldots + n = \\frac{n(n+1)}{2}$ points.  Eating $n$ Froods earns $10n$ points.  So we seek the least $n$ such that $\\frac{n(n+1)}{2} > 10n$.  Solving, we see that $n > 19$.  Thus, $n = \\boxed{20}$ is our desired answer."
+}

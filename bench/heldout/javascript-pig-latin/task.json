@@ -1,0 +1,16 @@
+{
+  "id": "javascript-pig-latin",
+  "category": "javascript",
+  "language": "javascript",
+  "split": "heldout",
+  "difficulty": 4,
+  "source": "Exercism javascript track",
+  "source_url": "https://github.com/exercism/javascript/tree/main/exercises/practice/pig-latin",
+  "license": "MIT",
+  "solution_files": [
+    "pig-latin.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

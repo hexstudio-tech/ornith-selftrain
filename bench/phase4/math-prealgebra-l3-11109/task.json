@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l3-11109",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 3, row 11109",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 121,
+  "reference_solution": "\\begin{align*}\n10^2\\times N^2&=22^2\\times55^2\\\\\n&=\\left(2^2\\cdot11^2\\right)\\times\\left(5^2\\cdot11^2\\right)\\\\\n&=\\left(2^2\\cdot5^2\\right)\\times\\left(11^2\\cdot11^2\\right)\\\\\n&=10^2\\times \\left(11^2\\right)^2\\\\\n&=10^2\\times 121^2\n\\end{align*} So $N=\\boxed{121}$."
+}

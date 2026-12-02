@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l3-4145",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 3, row 4145",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 81,
+  "reference_solution": "Since we need to make a palindrome, it only matters what we pick for the first 4 digits, since the other three are reflections of the first three.  Therefore, since each of them has 3 possibilities, our total is $3^4 = \\boxed{81}$."
+}

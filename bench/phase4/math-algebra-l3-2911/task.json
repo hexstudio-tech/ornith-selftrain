@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l3-2911",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 3, row 2911",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 12,
+  "reference_solution": "We have that $c=4d$, $b=2c$, and $a=3b$ and thus we can use the equations $c=4d$, $b=8d$, and $a=24d$ to find the value of the expression.  Plugging in these values we get $\\frac{24d \\cdot 4d}{8d \\cdot d}=\\boxed{12}$."
+}

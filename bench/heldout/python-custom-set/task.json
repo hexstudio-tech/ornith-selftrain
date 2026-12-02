@@ -1,0 +1,16 @@
+{
+  "id": "python-custom-set",
+  "category": "python",
+  "language": "python",
+  "split": "heldout",
+  "difficulty": 5,
+  "source": "Exercism python track",
+  "source_url": "https://github.com/exercism/python/tree/main/exercises/practice/custom-set",
+  "license": "MIT",
+  "solution_files": [
+    "custom_set.py"
+  ],
+  "context_files": [],
+  "test_cmd": "python3 -m pytest -q",
+  "timeout": 300
+}

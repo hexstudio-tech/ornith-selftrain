@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l4-3683",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 4, row 3683",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 819,
+  "reference_solution": "The only three digit numbers which are ruled out are numbers of the form $ABA$, where A and B are different digits. There are 9 ways to choose A, since it can't be 0, and once A has been chosen there are 9 ways to choose B. Since there are $9\\cdot10\\cdot10=900$ total three digit numbers, and $9\\cdot9=81$ numbers which aren't valid, there are $900-81=\\boxed{819}$ valid numbers."
+}

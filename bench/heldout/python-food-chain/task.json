@@ -1,0 +1,16 @@
+{
+  "id": "python-food-chain",
+  "category": "python",
+  "language": "python",
+  "split": "heldout",
+  "difficulty": 4,
+  "source": "Exercism python track",
+  "source_url": "https://github.com/exercism/python/tree/main/exercises/practice/food-chain",
+  "license": "MIT",
+  "solution_files": [
+    "food_chain.py"
+  ],
+  "context_files": [],
+  "test_cmd": "python3 -m pytest -q",
+  "timeout": 300
+}

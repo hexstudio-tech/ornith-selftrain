@@ -3,6 +3,7 @@
 
   python3 bench/run.py --check-tasks          # validate tasks: reference passes, stub fails
   python3 bench/run.py [--tasks a,b] [--model M --base-url URL]
+  python3 bench/run.py --tasks-dir bench/phase4 --samples 4   # phase 4 collection: 4 independent samples per task
 
 Coding tasks: the model sees instructions + editable files (tests hidden), returns whole
 files; tests run; on failure it sees the test output and gets one more attempt.
@@ -117,19 +118,21 @@ def first_prompt(task):
     return "\n\n".join(parts)
 
 
-def run_task(args, task, out_dir):
-    tdir = out_dir / task["id"]
+def run_task(args, task, out_dir, rec_id):
+    tdir = out_dir / rec_id
     shutil.rmtree(tdir, ignore_errors=True)
     tdir.mkdir(parents=True)
     messages = [{"role": "user", "content": first_prompt(task)}]
     edits = {}  # files written so far: a retry builds on the previous attempt, like Aider
-    rec = {"id": task["id"], "category": task["category"], "attempts": [], "passed": False, "passed_at": None}
+    rec = {"id": rec_id, "task": task["id"], "category": task["category"], "attempts": [], "passed": False,
+           "passed_at": None}
     for attempt in range(1, (1 if task["category"] == "reasoning" else args.attempts) + 1):
         try:
             r = chat(args, messages)
         except Exception as e:  # keep going: one failed request must not kill the run
             rec["attempts"].append({"error": repr(e)})
             break
+        (tdir / f"attempt{attempt}.prompt.md").write_text(messages[-1]["content"])  # exact input, for training data
         (tdir / f"attempt{attempt}.reply.md").write_text(r["content"])
         (tdir / f"attempt{attempt}.reasoning.md").write_text(r["reasoning"])
         a = {k: r[k] for k in ("finish_reason", "usage", "seconds")} | {"reasoning_chars": len(r["reasoning"])}
@@ -210,6 +213,7 @@ def main():
     ap.add_argument("--tasks", default="", help="comma-separated task ids")
     ap.add_argument("--tasks-dir", default=str(BENCH / "tasks"), help="folder of tasks (e.g. bench/overthink)")
     ap.add_argument("--attempts", type=int, default=2)
+    ap.add_argument("--samples", type=int, default=1, help="independent samples per task (ids become <task>__s<k>)")
     ap.add_argument("--max-tokens", type=int, default=24000)
     ap.add_argument("--request-timeout", type=int, default=2400)
     ap.add_argument("--server-note", default="server defaults (sampling not overridden by the harness)")
@@ -221,6 +225,7 @@ def main():
     if args.check_tasks:
         raise SystemExit(0 if check_tasks(tasks) else 1)
     urllib.request.urlopen(f"{args.base_url}/models", timeout=10)  # fail fast if the endpoint is down
+    jobs = [(t, t["id"] if args.samples == 1 else f"{t['id']}__s{k}") for t in tasks for k in range(1, args.samples + 1)]
     if args.resume:  # keep finished tasks, run the missing ones and the ones named in --redo
         out_dir = Path(args.resume)
         prev = json.loads((out_dir / "results.json").read_text())
@@ -228,15 +233,15 @@ def main():
         redo = set(filter(None, args.redo.split(",")))
         records = [r for r in prev["tasks"] if r["id"] not in redo]
         done = {r["id"] for r in records}
-        tasks = [t for t in tasks if t["id"] not in done]
+        jobs = [j for j in jobs if j[1] not in done]
     else:
         started = datetime.now().strftime("%Y-%m-%d %H:%M")
         out_dir = ROOT / "results" / args.model / datetime.now().strftime("%Y%m%d-%H%M")
         out_dir.mkdir(parents=True)
         records = []
-    for i, t in enumerate(tasks, 1):
-        print(f"[{i}/{len(tasks)}] {t['id']}", flush=True)
-        records.append(run_task(args, t, out_dir))
+    for i, (t, rec_id) in enumerate(jobs, 1):
+        print(f"[{i}/{len(jobs)}] {rec_id}", flush=True)
+        records.append(run_task(args, t, out_dir, rec_id))
         records.sort(key=lambda r: r["id"])
         (out_dir / "results.json").write_text(json.dumps(
             {"model": args.model, "base_url": args.base_url, "started": started, "server": args.server_note,

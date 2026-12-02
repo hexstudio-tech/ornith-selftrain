@@ -1,0 +1,11 @@
+{
+  "id": "math-number-theory-l3-8704",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, number_theory, Level 3, row 8704",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 255,
+  "reference_solution": "The largest base-4 number that has four digits is $3333_4$, which is equal to $3 \\cdot 4^3 + 3 \\cdot 4^2 + 3 \\cdot 4 + 3 = \\boxed{255}$."
+}

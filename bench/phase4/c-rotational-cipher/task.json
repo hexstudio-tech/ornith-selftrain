@@ -1,0 +1,17 @@
+{
+  "id": "c-rotational-cipher",
+  "category": "c",
+  "language": "c",
+  "split": "phase4",
+  "difficulty": 4,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/rotational-cipher",
+  "license": "MIT",
+  "solution_files": [
+    "rotational_cipher.c",
+    "rotational_cipher.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

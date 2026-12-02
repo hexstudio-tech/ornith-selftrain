@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l5-10408",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 5, row 10408",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 170,
+  "reference_solution": "For each of the 20 vertices of the polygon, there are 17 other nonadjacent vertices that we can connect the original vertex with to form a diagonal.  However, multiplying 20 by 17 would count each diagonal twice---once for each of the diagonal's endpoints. We must divide the result by 2 to correct for this, so the answer is $(20\\cdot 17)/2=\\boxed{170}$."
+}

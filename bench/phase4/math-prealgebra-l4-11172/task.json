@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l4-11172",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 4, row 11172",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 105,
+  "reference_solution": "She moved 60 feet in 30 minutes, meaning her rate is $\\frac{60}{30} = 2$ feet per minute.  She has $70\\cdot 3 = 210$ feet remaining, meaning she will need $\\frac{210}{2} = \\boxed{105}$ more minutes."
+}

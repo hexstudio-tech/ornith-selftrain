@@ -1,0 +1,11 @@
+{
+  "id": "math-number-theory-l4-8484",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, number_theory, Level 4, row 8484",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 12,
+  "reference_solution": "We have $$2^{2005}\\times5^{2007}\\times3=(2\\times5)^{2005}\\times5^2\\times3=75\\times10^{2005},$$ so the sum of the digits is $7+5=\\boxed{12}$."
+}

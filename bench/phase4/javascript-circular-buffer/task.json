@@ -1,0 +1,16 @@
+{
+  "id": "javascript-circular-buffer",
+  "category": "javascript",
+  "language": "javascript",
+  "split": "phase4",
+  "difficulty": 8,
+  "source": "Exercism javascript track",
+  "source_url": "https://github.com/exercism/javascript/tree/main/exercises/practice/circular-buffer",
+  "license": "MIT",
+  "solution_files": [
+    "circular-buffer.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

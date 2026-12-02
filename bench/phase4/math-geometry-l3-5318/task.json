@@ -1,0 +1,11 @@
+{
+  "id": "math-geometry-l3-5318",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, geometry, Level 3, row 5318",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 4,
+  "reference_solution": "Let $x,$ $y,$ and $z$ be the areas of $\\triangle ADE,$ $\\triangle BDC,$ and $\\triangle ABD,$ respectively. The area of $\\triangle ABE$ is \\[\\frac 1 2\\cdot 4\\cdot 8= 16= x+z,\\]and the area of $\\triangle BAC$ is \\[\\frac 1 2\\cdot 4\\cdot 6 = 12= y+z.\\]Subtracting these equations gives $$(x+z) - (y+z) = 16-12\\implies x - y = \\boxed{4}.$$"
+}

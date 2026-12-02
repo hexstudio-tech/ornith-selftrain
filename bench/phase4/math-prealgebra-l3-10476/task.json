@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l3-10476",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 3, row 10476",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 25,
+  "reference_solution": "Set $4x-15$ equal to $20-3x$ to find \\begin{align*}\n4x-15&=20-3x \\\\\n7x&=35 \\\\\nx&=5.\n\\end{align*} Substituting $x=5$ into either $4x-15$ or $20-3x$, we find that the side length of the square is 5 meters and its area is $(5\\text{ m})^2=\\boxed{25}$ square meters."
+}

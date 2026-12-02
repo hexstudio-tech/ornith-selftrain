@@ -1,0 +1,2 @@
+Let $0 \le a,$ $b,$ $c \le 1.$  Find the maximum value of
+\[\sqrt{abc} + \sqrt{(1 - a)(1 - b)(1 - c)}.\]

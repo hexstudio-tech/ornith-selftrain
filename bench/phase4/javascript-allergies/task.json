@@ -1,0 +1,16 @@
+{
+  "id": "javascript-allergies",
+  "category": "javascript",
+  "language": "javascript",
+  "split": "phase4",
+  "difficulty": 6,
+  "source": "Exercism javascript track",
+  "source_url": "https://github.com/exercism/javascript/tree/main/exercises/practice/allergies",
+  "license": "MIT",
+  "solution_files": [
+    "allergies.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

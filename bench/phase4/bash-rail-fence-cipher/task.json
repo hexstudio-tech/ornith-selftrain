@@ -1,0 +1,16 @@
+{
+  "id": "bash-rail-fence-cipher",
+  "category": "bash",
+  "language": "bash",
+  "split": "phase4",
+  "difficulty": 8,
+  "source": "Exercism bash track",
+  "source_url": "https://github.com/exercism/bash/tree/main/exercises/practice/rail-fence-cipher",
+  "license": "MIT",
+  "solution_files": [
+    "rail_fence_cipher.sh"
+  ],
+  "context_files": [],
+  "test_cmd": "LC_ALL=C.UTF-8 BATS_RUN_SKIPPED=true npx bats .",
+  "timeout": 300
+}

@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l3-3910",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 3, row 3910",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 750,
+  "reference_solution": "Pick one of the schools as the host. There are $\\dbinom{5}{2}=10$ ways to select the two representatives from that school and $\\dbinom{5}{1}$ ways to pick a representative from each of the other schools. So once we have selected a host school, there are $10\\times5\\times5=250$ ways to pick the representatives. However, any of the three schools can be the host, so we need to multiply $250$ by $3$ to get $\\boxed{750}$ ways."
+}

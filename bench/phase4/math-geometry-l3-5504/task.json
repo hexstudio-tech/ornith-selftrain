@@ -1,0 +1,11 @@
+{
+  "id": "math-geometry-l3-5504",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, geometry, Level 3, row 5504",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 96,
+  "reference_solution": "Since $\\angle A$ is inscribed in arc $KT$, the measure of arc $KT$ is $2\\angle A = 84^\\circ$.  Since arc $AKT$ is a semicircle, arc $KA$ has measure $180 - 84 = \\boxed{96}$ degrees."
+}

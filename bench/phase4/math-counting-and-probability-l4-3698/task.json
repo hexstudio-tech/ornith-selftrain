@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l4-3698",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 4, row 3698",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 990,
+  "reference_solution": "If exactly two of the triplets are in the lineup, we have 3 choices for which triplets to put in the starting lineup (we can see this by noting that we have 3 choices for which triplet to leave out), and then 11 people to choose from for the remaining 4 spots.  So the answer is $3 \\times \\binom{11}{4} = 3 \\times 330= \\boxed{990}$."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l3-10344",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 3, row 10344",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 60,
+  "reference_solution": "The ratio of the height of an object to the length of its shadow is $(40\\text{ feet})/(10\\text{ feet})=4$, so Andrea is $4\\times 15\\text{ inches}=\\boxed{60}$ inches tall."
+}

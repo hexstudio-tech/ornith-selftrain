@@ -1,0 +1,478 @@
+OK  c-acronym: reference pass, stub fails
+OK  c-all-your-base: reference pass, stub fails
+OK  c-allergies: reference pass, stub fails
+OK  c-anagram: reference pass, stub fails
+OK  c-armstrong-numbers: reference pass, stub fails
+OK  c-atbash-cipher: reference pass, stub fails
+OK  c-beer-song: reference pass, stub fails
+OK  c-binary-search: reference pass, stub fails
+OK  c-binary-search-tree: reference pass, stub fails
+OK  c-bob: reference pass, stub fails
+OK  c-circular-buffer: reference pass, stub fails
+OK  c-clock: reference pass, stub fails
+OK  c-complex-numbers: reference pass, stub fails
+OK  c-crypto-square: reference pass, stub fails
+OK  c-etl: reference pass, stub fails
+OK  c-gigasecond: reference pass, stub fails
+OK  c-grade-school: reference pass, stub fails
+OK  c-high-scores: reference pass, stub fails
+OK  c-intergalactic-transmission: reference pass, stub fails
+OK  c-isogram: reference pass, stub fails
+OK  c-kindergarten-garden: reference pass, stub fails
+OK  c-knapsack: reference pass, stub fails
+OK  c-largest-series-product: reference pass, stub fails
+OK  c-linked-list: reference pass, stub fails
+OK  c-list-ops: reference pass, stub fails
+OK  c-matching-brackets: reference pass, stub fails
+OK  c-meetup: reference pass, stub fails
+OK  c-nth-prime: reference pass, stub fails
+OK  c-nucleotide-count: reference pass, stub fails
+OK  c-palindrome-products: reference pass, stub fails
+OK  c-pangram: reference pass, stub fails
+OK  c-pascals-triangle: reference pass, stub fails
+OK  c-perfect-numbers: reference pass, stub fails
+OK  c-phone-number: reference pass, stub fails
+OK  c-prime-factors: reference pass, stub fails
+OK  c-protein-translation: reference pass, stub fails
+OK  c-pythagorean-triplet: reference pass, stub fails
+OK  c-rail-fence-cipher: reference pass, stub fails
+OK  c-reverse-string: reference pass, stub fails
+OK  c-robot-simulator: reference pass, stub fails
+OK  c-roman-numerals: reference pass, stub fails
+OK  c-rotational-cipher: reference pass, stub fails
+OK  c-run-length-encoding: reference pass, stub fails
+OK  c-saddle-points: reference pass, stub fails
+OK  c-scrabble-score: reference pass, stub fails
+OK  c-secret-handshake: reference pass, stub fails
+OK  c-sieve: reference pass, stub fails
+OK  c-spiral-matrix: reference pass, stub fails
+OK  c-sublist: reference pass, stub fails
+OK  c-sum-of-multiples: reference pass, stub fails
+OK  c-triangle: reference pass, stub fails
+OK  c-variable-length-quantity: reference pass, stub fails
+OK  c-word-count: reference pass, stub fails
+OK  c-zebra-puzzle: reference pass, stub fails
+OK  javascript-affine-cipher: reference pass, stub fails
+OK  javascript-all-your-base: reference pass, stub fails
+OK  javascript-allergies: reference pass, stub fails
+OK  javascript-atbash-cipher: reference pass, stub fails
+OK  javascript-bank-account: reference pass, stub fails
+OK  javascript-binary-search: reference pass, stub fails
+OK  javascript-binary-search-tree: reference pass, stub fails
+OK  javascript-bob: reference pass, stub fails
+OK  javascript-bottle-song: reference pass, stub fails
+OK  javascript-camicia: reference pass, stub fails
+OK  javascript-change: reference pass, stub fails
+OK  javascript-circular-buffer: reference pass, stub fails
+OK  javascript-clock: reference pass, stub fails
+OK  javascript-complex-numbers: reference pass, stub fails
+OK  javascript-connect: reference pass, stub fails
+BAD javascript-crypto-square: reference FAIL, stub fails
+FAIL ./crypto-square.spec.js
+  Crypto
+    ✓ empty plaintext results in an empty ciphertext (1 ms)
+    ✓ normalization results in empty plaintext
+    ✓ Lowercase
+    ✓ Remove spaces
+    ✓ Remove punctuation
+    ✓ 9 character plaintext results in 3 chunks of 3 characters (1 ms)
+    ✓ 8 character plaintext results in 3 chunks, the last one with a trailing space
+    ✕ 54 character plaintext results in 8 chunks, the last two with trailing spaces (1 ms)
+
+  ● Crypto › 54 character plaintext results in 8 chunks, the last two with trailing spaces
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: "imtgdvs fearwer mayoogo anouuio ntnnlvt wttddes aohghn  sseoau "
+    Received: "imtgdvsf earwerma yoogoano uuiontnn lvtwttdd esaohghn sseoau  "
+
+      46 |         'If man was meant to stay on the ground, god would have given us roots.',
+      47 |       );
+    > 48 |       expect(crypto.ciphertext).toEqual(
+         |                                 ^
+      49 |         'imtgdvs fearwer mayoogo anouuio ntnnlvt wttddes aohghn  sseoau ',
+      50 |       );
+      51 |     },
+
+      at Object.toEqual (crypto-square.spec.js:48:33)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 7 passed, 8 total
+Snapshots:   0 total
+Time:        0.263 s
+Ran all test suites.
+
+OK  javascript-darts: reference pass, stub fails
+OK  javascript-difference-of-squares: reference pass, stub fails
+OK  javascript-diffie-hellman: reference pass, stub fails
+OK  javascript-error-handling: reference pass, stub fails
+OK  javascript-grade-school: reference pass, stub fails
+OK  javascript-grains: reference pass, stub fails
+OK  javascript-grep: reference pass, stub fails
+OK  javascript-house: reference pass, stub fails
+OK  javascript-killer-sudoku-helper: reference pass, stub fails
+OK  javascript-kindergarten-garden: reference pass, stub fails
+OK  javascript-knapsack: reference pass, stub fails
+OK  javascript-largest-series-product: reference pass, stub fails
+BAD javascript-ledger: reference pass, stub PASS (bad)
+BAD javascript-lens-person: reference FAIL, stub fails
+FAIL ./lens-person.spec.js
+  ● Test suite failed to run
+
+    Cannot find module '../address.js' from 'lens-person.js'
+
+    Require stack:
+      lens-person.js
+      lens-person.spec.js
+
+      1 | /* eslint-disable no-unused-vars */
+    > 2 | import { Address } from '../address.js';
+        | ^
+      3 | import { Born } from '../born.js';
+      4 | import { Lens } from '../lens.js';
+      5 | import { Name } from '../name.js';
+
+      at Resolver._throwModNotFoundError (../../node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (lens-person.js:2:1)
+      at Object.require (lens-person.spec.js:7:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.268 s
+Ran all test suites.
+
+OK  javascript-linked-list: reference pass, stub fails
+OK  javascript-list-ops: reference pass, stub fails
+OK  javascript-matching-brackets: reference pass, stub fails
+OK  javascript-matrix: reference pass, stub fails
+OK  javascript-meetup: reference pass, stub fails
+OK  javascript-nth-prime: reference pass, stub fails
+OK  javascript-nucleotide-count: reference pass, stub fails
+OK  javascript-palindrome-products: reference pass, stub fails
+OK  javascript-parallel-letter-frequency: reference pass, stub fails
+OK  javascript-pascals-triangle: reference pass, stub fails
+OK  javascript-perfect-numbers: reference pass, stub fails
+OK  javascript-phone-number: reference pass, stub fails
+OK  javascript-prime-factors: reference pass, stub fails
+OK  javascript-prism: reference pass, stub fails
+OK  javascript-promises: reference pass, stub fails
+OK  javascript-proverb: reference pass, stub fails
+OK  javascript-pythagorean-triplet: reference pass, stub fails
+OK  javascript-queen-attack: reference pass, stub fails
+OK  javascript-rail-fence-cipher: reference pass, stub fails
+OK  javascript-relative-distance: reference pass, stub fails
+OK  javascript-rest-api: reference pass, stub fails
+OK  javascript-robot-name: reference pass, stub fails
+OK  javascript-robot-simulator: reference pass, stub fails
+OK  javascript-roman-numerals: reference pass, stub fails
+OK  javascript-saddle-points: reference pass, stub fails
+OK  javascript-satellite: reference pass, stub fails
+OK  javascript-scrabble-score: reference pass, stub fails
+OK  javascript-secret-handshake: reference pass, stub fails
+OK  javascript-sieve: reference pass, stub fails
+OK  javascript-simple-cipher: reference pass, stub fails
+OK  javascript-simple-linked-list: reference pass, stub fails
+OK  javascript-spiral-matrix: reference pass, stub fails
+OK  javascript-split-second-stopwatch: reference pass, stub fails
+OK  javascript-state-of-tic-tac-toe: reference pass, stub fails
+OK  javascript-strain: reference pass, stub fails
+OK  javascript-sublist: reference pass, stub fails
+OK  javascript-sum-of-multiples: reference pass, stub fails
+OK  javascript-transpose: reference pass, stub fails
+OK  javascript-triangle: reference pass, stub fails
+OK  javascript-variable-length-quantity: reference pass, stub fails
+OK  javascript-word-count: reference pass, stub fails
+OK  javascript-zebra-puzzle: reference pass, stub fails
+OK  math-algebra-l3-1293: reference pass, stub fails
+OK  math-algebra-l3-1657: reference pass, stub fails
+OK  math-algebra-l3-1797: reference pass, stub fails
+OK  math-algebra-l3-1889: reference pass, stub fails
+OK  math-algebra-l3-2391: reference pass, stub fails
+OK  math-algebra-l3-2538: reference pass, stub fails
+OK  math-algebra-l3-2562: reference pass, stub fails
+OK  math-algebra-l3-2902: reference pass, stub fails
+OK  math-algebra-l3-2911: reference pass, stub fails
+OK  math-algebra-l4-1317: reference pass, stub fails
+OK  math-algebra-l4-1813: reference pass, stub fails
+OK  math-algebra-l4-1859: reference pass, stub fails
+OK  math-algebra-l4-1914: reference pass, stub fails
+OK  math-algebra-l4-2264: reference pass, stub fails
+OK  math-algebra-l4-2320: reference pass, stub fails
+OK  math-algebra-l4-2326: reference pass, stub fails
+OK  math-algebra-l4-2482: reference pass, stub fails
+OK  math-algebra-l4-2719: reference pass, stub fails
+OK  math-algebra-l5-1275: reference pass, stub fails
+OK  math-algebra-l5-1378: reference pass, stub fails
+OK  math-algebra-l5-1681: reference pass, stub fails
+OK  math-algebra-l5-1726: reference pass, stub fails
+OK  math-algebra-l5-1798: reference pass, stub fails
+OK  math-algebra-l5-2114: reference pass, stub fails
+OK  math-algebra-l5-2349: reference pass, stub fails
+OK  math-algebra-l5-2652: reference pass, stub fails
+OK  math-algebra-l5-2930: reference pass, stub fails
+OK  math-counting-and-probability-l3-3491: reference pass, stub fails
+OK  math-counting-and-probability-l3-3556: reference pass, stub fails
+OK  math-counting-and-probability-l3-3627: reference pass, stub fails
+OK  math-counting-and-probability-l3-3707: reference pass, stub fails
+OK  math-counting-and-probability-l3-3926: reference pass, stub fails
+OK  math-counting-and-probability-l3-4027: reference pass, stub fails
+OK  math-counting-and-probability-l3-4061: reference pass, stub fails
+OK  math-counting-and-probability-l3-4100: reference pass, stub fails
+OK  math-counting-and-probability-l3-4145: reference pass, stub fails
+OK  math-counting-and-probability-l4-3490: reference pass, stub fails
+OK  math-counting-and-probability-l4-3511: reference pass, stub fails
+OK  math-counting-and-probability-l4-3545: reference pass, stub fails
+OK  math-counting-and-probability-l4-3589: reference pass, stub fails
+OK  math-counting-and-probability-l4-3635: reference pass, stub fails
+OK  math-counting-and-probability-l4-3683: reference pass, stub fails
+OK  math-counting-and-probability-l4-3691: reference pass, stub fails
+OK  math-counting-and-probability-l4-3698: reference pass, stub fails
+OK  math-counting-and-probability-l4-4170: reference pass, stub fails
+OK  math-counting-and-probability-l5-3440: reference pass, stub fails
+OK  math-counting-and-probability-l5-3444: reference pass, stub fails
+OK  math-counting-and-probability-l5-3688: reference pass, stub fails
+OK  math-counting-and-probability-l5-3795: reference pass, stub fails
+OK  math-counting-and-probability-l5-3804: reference pass, stub fails
+OK  math-counting-and-probability-l5-3815: reference pass, stub fails
+OK  math-counting-and-probability-l5-3825: reference pass, stub fails
+OK  math-counting-and-probability-l5-3837: reference pass, stub fails
+OK  math-counting-and-probability-l5-3855: reference pass, stub fails
+OK  math-geometry-l3-4720: reference pass, stub fails
+OK  math-geometry-l3-4791: reference pass, stub fails
+OK  math-geometry-l3-4889: reference pass, stub fails
+OK  math-geometry-l3-5000: reference pass, stub fails
+OK  math-geometry-l3-5021: reference pass, stub fails
+OK  math-geometry-l3-5026: reference pass, stub fails
+OK  math-geometry-l3-5318: reference pass, stub fails
+OK  math-geometry-l3-5411: reference pass, stub fails
+OK  math-geometry-l3-5504: reference pass, stub fails
+OK  math-geometry-l4-4726: reference pass, stub fails
+OK  math-geometry-l4-4747: reference pass, stub fails
+OK  math-geometry-l4-4927: reference pass, stub fails
+OK  math-geometry-l4-4976: reference pass, stub fails
+OK  math-geometry-l4-4995: reference pass, stub fails
+OK  math-geometry-l4-5323: reference pass, stub fails
+OK  math-geometry-l4-5376: reference pass, stub fails
+OK  math-geometry-l4-5456: reference pass, stub fails
+OK  math-geometry-l4-5498: reference pass, stub fails
+OK  math-geometry-l5-4706: reference pass, stub fails
+OK  math-geometry-l5-5074: reference pass, stub fails
+OK  math-geometry-l5-5145: reference pass, stub fails
+OK  math-geometry-l5-5150: reference pass, stub fails
+OK  math-geometry-l5-5180: reference pass, stub fails
+OK  math-geometry-l5-5187: reference pass, stub fails
+OK  math-geometry-l5-5193: reference pass, stub fails
+OK  math-geometry-l5-5254: reference pass, stub fails
+OK  math-geometry-l5-5400: reference pass, stub fails
+OK  math-intermediate-algebra-l3-6443: reference pass, stub fails
+OK  math-intermediate-algebra-l3-6650: reference pass, stub fails
+OK  math-intermediate-algebra-l3-6686: reference pass, stub fails
+OK  math-intermediate-algebra-l3-6699: reference pass, stub fails
+OK  math-intermediate-algebra-l3-6977: reference pass, stub fails
+OK  math-intermediate-algebra-l3-7122: reference pass, stub fails
+OK  math-intermediate-algebra-l3-7422: reference pass, stub fails
+OK  math-intermediate-algebra-l3-7629: reference pass, stub fails
+OK  math-intermediate-algebra-l3-7702: reference pass, stub fails
+OK  math-intermediate-algebra-l4-6453: reference pass, stub fails
+OK  math-intermediate-algebra-l4-6617: reference pass, stub fails
+OK  math-intermediate-algebra-l4-6758: reference pass, stub fails
+OK  math-intermediate-algebra-l4-7026: reference pass, stub fails
+OK  math-intermediate-algebra-l4-7074: reference pass, stub fails
+OK  math-intermediate-algebra-l4-7100: reference pass, stub fails
+OK  math-intermediate-algebra-l4-7270: reference pass, stub fails
+OK  math-intermediate-algebra-l4-7343: reference pass, stub fails
+OK  math-intermediate-algebra-l4-7573: reference pass, stub fails
+OK  math-intermediate-algebra-l5-6563: reference pass, stub fails
+OK  math-intermediate-algebra-l5-6582: reference pass, stub fails
+OK  math-intermediate-algebra-l5-6762: reference pass, stub fails
+OK  math-intermediate-algebra-l5-7014: reference pass, stub fails
+OK  math-intermediate-algebra-l5-7040: reference pass, stub fails
+OK  math-intermediate-algebra-l5-7183: reference pass, stub fails
+OK  math-intermediate-algebra-l5-7229: reference pass, stub fails
+OK  math-intermediate-algebra-l5-7635: reference pass, stub fails
+OK  math-intermediate-algebra-l5-7652: reference pass, stub fails
+OK  math-number-theory-l3-8268: reference pass, stub fails
+OK  math-number-theory-l3-8275: reference pass, stub fails
+OK  math-number-theory-l3-8290: reference pass, stub fails
+OK  math-number-theory-l3-8572: reference pass, stub fails
+OK  math-number-theory-l3-8580: reference pass, stub fails
+OK  math-number-theory-l3-8704: reference pass, stub fails
+OK  math-number-theory-l3-9071: reference pass, stub fails
+OK  math-number-theory-l3-9079: reference pass, stub fails
+OK  math-number-theory-l3-9088: reference pass, stub fails
+OK  math-number-theory-l4-8263: reference pass, stub fails
+OK  math-number-theory-l4-8447: reference pass, stub fails
+OK  math-number-theory-l4-8470: reference pass, stub fails
+OK  math-number-theory-l4-8484: reference pass, stub fails
+OK  math-number-theory-l4-8570: reference pass, stub fails
+OK  math-number-theory-l4-8591: reference pass, stub fails
+OK  math-number-theory-l4-8666: reference pass, stub fails
+OK  math-number-theory-l4-9014: reference pass, stub fails
+OK  math-number-theory-l4-9023: reference pass, stub fails
+OK  math-number-theory-l5-8276: reference pass, stub fails
+OK  math-number-theory-l5-8458: reference pass, stub fails
+OK  math-number-theory-l5-8631: reference pass, stub fails
+OK  math-number-theory-l5-8840: reference pass, stub fails
+OK  math-number-theory-l5-8882: reference pass, stub fails
+OK  math-number-theory-l5-8888: reference pass, stub fails
+OK  math-number-theory-l5-8891: reference pass, stub fails
+OK  math-number-theory-l5-8933: reference pass, stub fails
+OK  math-number-theory-l5-9080: reference pass, stub fails
+OK  math-prealgebra-l3-10042: reference pass, stub fails
+OK  math-prealgebra-l3-10118: reference pass, stub fails
+OK  math-prealgebra-l3-10129: reference pass, stub fails
+OK  math-prealgebra-l3-10344: reference pass, stub fails
+OK  math-prealgebra-l3-10476: reference pass, stub fails
+OK  math-prealgebra-l3-10689: reference pass, stub fails
+OK  math-prealgebra-l3-11109: reference pass, stub fails
+OK  math-prealgebra-l3-11136: reference pass, stub fails
+OK  math-prealgebra-l3-11160: reference pass, stub fails
+OK  math-prealgebra-l4-10093: reference pass, stub fails
+OK  math-prealgebra-l4-10123: reference pass, stub fails
+OK  math-prealgebra-l4-10292: reference pass, stub fails
+OK  math-prealgebra-l4-10526: reference pass, stub fails
+OK  math-prealgebra-l4-10618: reference pass, stub fails
+OK  math-prealgebra-l4-10851: reference pass, stub fails
+OK  math-prealgebra-l4-10887: reference pass, stub fails
+OK  math-prealgebra-l4-11172: reference pass, stub fails
+OK  math-prealgebra-l4-11190: reference pass, stub fails
+OK  math-prealgebra-l5-10021: reference pass, stub fails
+OK  math-prealgebra-l5-10078: reference pass, stub fails
+OK  math-prealgebra-l5-10140: reference pass, stub fails
+OK  math-prealgebra-l5-10371: reference pass, stub fails
+OK  math-prealgebra-l5-10408: reference pass, stub fails
+OK  math-prealgebra-l5-10667: reference pass, stub fails
+OK  math-prealgebra-l5-10860: reference pass, stub fails
+OK  math-prealgebra-l5-10969: reference pass, stub fails
+OK  math-prealgebra-l5-10993: reference pass, stub fails
+OK  math-precalculus-l3-11806: reference pass, stub fails
+OK  math-precalculus-l3-11845: reference pass, stub fails
+OK  math-precalculus-l3-11983: reference pass, stub fails
+OK  math-precalculus-l3-12090: reference pass, stub fails
+OK  math-precalculus-l3-12295: reference pass, stub fails
+OK  math-precalculus-l3-12360: reference pass, stub fails
+OK  math-precalculus-l3-12361: reference pass, stub fails
+OK  math-precalculus-l3-12363: reference pass, stub fails
+OK  math-precalculus-l3-12412: reference pass, stub fails
+OK  math-precalculus-l4-11795: reference pass, stub fails
+OK  math-precalculus-l4-11836: reference pass, stub fails
+OK  math-precalculus-l4-11892: reference pass, stub fails
+OK  math-precalculus-l4-11947: reference pass, stub fails
+OK  math-precalculus-l4-12071: reference pass, stub fails
+OK  math-precalculus-l4-12072: reference pass, stub fails
+OK  math-precalculus-l4-12163: reference pass, stub fails
+OK  math-precalculus-l4-12235: reference pass, stub fails
+OK  math-precalculus-l4-12414: reference pass, stub fails
+OK  math-precalculus-l5-11773: reference pass, stub fails
+OK  math-precalculus-l5-11824: reference pass, stub fails
+OK  math-precalculus-l5-11868: reference pass, stub fails
+OK  math-precalculus-l5-11931: reference pass, stub fails
+OK  math-precalculus-l5-12050: reference pass, stub fails
+OK  math-precalculus-l5-12129: reference pass, stub fails
+OK  math-precalculus-l5-12354: reference pass, stub fails
+OK  math-precalculus-l5-12379: reference pass, stub fails
+OK  math-precalculus-l5-12381: reference pass, stub fails
+OK  python-affine-cipher: reference pass, stub fails
+OK  python-all-your-base: reference pass, stub fails
+OK  python-allergies: reference pass, stub fails
+OK  python-bank-account: reference pass, stub fails
+OK  python-binary-search-tree: reference pass, stub fails
+OK  python-bottle-song: reference pass, stub fails
+OK  python-camicia: reference pass, stub fails
+OK  python-change: reference pass, stub fails
+OK  python-circular-buffer: reference pass, stub fails
+OK  python-clock: reference pass, stub fails
+OK  python-complex-numbers: reference pass, stub fails
+OK  python-connect: reference pass, stub fails
+OK  python-crypto-square: reference pass, stub fails
+OK  python-dot-dsl: reference pass, stub fails
+OK  python-game-of-life: reference pass, stub fails
+OK  python-grade-school: reference pass, stub fails
+OK  python-grep: reference pass, stub fails
+OK  python-hangman: reference pass, stub fails
+OK  python-high-scores: reference pass, stub fails
+OK  python-killer-sudoku-helper: reference pass, stub fails
+OK  python-kindergarten-garden: reference pass, stub fails
+OK  python-knapsack: reference pass, stub fails
+OK  python-largest-series-product: reference pass, stub fails
+BAD python-ledger: reference pass, stub PASS (bad)
+OK  python-linked-list: reference pass, stub fails
+OK  python-matrix: reference pass, stub fails
+OK  python-meetup: reference pass, stub fails
+OK  python-paasio: reference pass, stub fails
+OK  python-palindrome-products: reference pass, stub fails
+OK  python-pascals-triangle: reference pass, stub fails
+OK  python-pythagorean-triplet: reference pass, stub fails
+OK  python-rail-fence-cipher: reference pass, stub fails
+OK  python-relative-distance: reference pass, stub fails
+OK  python-rest-api: reference pass, stub fails
+OK  python-robot-simulator: reference pass, stub fails
+OK  python-saddle-points: reference pass, stub fails
+OK  python-satellite: reference pass, stub fails
+OK  python-scale-generator: reference pass, stub fails
+OK  python-sieve: reference pass, stub fails
+OK  python-simple-cipher: reference pass, stub fails
+OK  python-simple-linked-list: reference pass, stub fails
+OK  python-spiral-matrix: reference pass, stub fails
+OK  python-state-of-tic-tac-toe: reference pass, stub fails
+OK  python-swift-scheduling: reference pass, stub fails
+OK  python-tree-building: reference pass, stub fails
+OK  python-variable-length-quantity: reference pass, stub fails
+OK  python-zebra-puzzle: reference pass, stub fails
+OK  rust-accumulate: reference pass, stub fails
+OK  rust-acronym: reference pass, stub fails
+OK  rust-affine-cipher: reference pass, stub fails
+OK  rust-all-your-base: reference pass, stub fails
+OK  rust-allergies: reference pass, stub fails
+OK  rust-anagram: reference pass, stub fails
+OK  rust-atbash-cipher: reference pass, stub fails
+OK  rust-binary-search: reference pass, stub fails
+OK  rust-circular-buffer: reference pass, stub fails
+OK  rust-clock: reference pass, stub fails
+OK  rust-crypto-square: reference pass, stub fails
+OK  rust-dot-dsl: reference pass, stub fails
+OK  rust-fizzy: reference pass, stub fails
+OK  rust-grade-school: reference pass, stub fails
+OK  rust-grep: reference pass, stub fails
+OK  rust-hamming: reference pass, stub fails
+OK  rust-isogram: reference pass, stub fails
+OK  rust-knapsack: reference pass, stub fails
+OK  rust-largest-series-product: reference pass, stub fails
+OK  rust-list-ops: reference pass, stub fails
+OK  rust-luhn-from: reference pass, stub fails
+OK  rust-luhn-trait: reference pass, stub fails
+OK  rust-macros: reference pass, stub fails
+OK  rust-matrix: reference pass, stub fails
+OK  rust-nucleotide-count: reference pass, stub fails
+OK  rust-paasio: reference pass, stub fails
+OK  rust-palindrome-products: reference pass, stub fails
+OK  rust-pangram: reference pass, stub fails
+OK  rust-parallel-letter-frequency: reference pass, stub fails
+OK  rust-pascals-triangle: reference pass, stub fails
+OK  rust-perfect-numbers: reference pass, stub fails
+OK  rust-phone-number: reference pass, stub fails
+OK  rust-protein-translation: reference pass, stub fails
+OK  rust-pythagorean-triplet: reference pass, stub fails
+OK  rust-queen-attack: reference pass, stub fails
+OK  rust-rail-fence-cipher: reference pass, stub fails
+OK  rust-rna-transcription: reference pass, stub fails
+OK  rust-robot-name: reference pass, stub fails
+OK  rust-robot-simulator: reference pass, stub fails
+OK  rust-roman-numerals: reference pass, stub fails
+OK  rust-rotational-cipher: reference pass, stub fails
+OK  rust-run-length-encoding: reference pass, stub fails
+OK  rust-saddle-points: reference pass, stub fails
+OK  rust-scrabble-score: reference pass, stub fails
+OK  rust-secret-handshake: reference pass, stub fails
+OK  rust-sieve: reference pass, stub fails
+OK  rust-simple-cipher: reference pass, stub fails
+OK  rust-simple-linked-list: reference pass, stub fails
+OK  rust-spiral-matrix: reference pass, stub fails
+OK  rust-sublist: reference pass, stub fails
+OK  rust-triangle: reference pass, stub fails
+OK  rust-variable-length-quantity: reference pass, stub fails
+OK  rust-word-count: reference pass, stub fails
+OK  rust-xorcism: reference pass, stub fails
+
+412/416 tasks valid

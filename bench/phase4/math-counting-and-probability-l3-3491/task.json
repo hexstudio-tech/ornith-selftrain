@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l3-3491",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 3, row 3491",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 5,
+  "reference_solution": "From 1 to 5 books can be in the library, and the rest are checked out. Therefore, there are $\\boxed{5}$ possibilities."
+}

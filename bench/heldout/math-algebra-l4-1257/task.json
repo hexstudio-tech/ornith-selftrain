@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l4-1257",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 4, row 1257",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 66,
+  "reference_solution": "We rewrite the left side $16^{16}+16^{16}+16^{16}+16^{16}$ as $4\\cdot16^{16}=2^2\\cdot(2^4)^{16}=2^2\\cdot2^{64}=2^{66}$. We have $2^{66}=2^x$, so the value of $x$ is $\\boxed{66}$."
+}

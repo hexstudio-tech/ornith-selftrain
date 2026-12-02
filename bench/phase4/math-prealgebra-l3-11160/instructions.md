@@ -1,0 +1,1 @@
+How many perfect cubes are between 100 and 900?

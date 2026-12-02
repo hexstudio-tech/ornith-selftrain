@@ -1,0 +1,17 @@
+{
+  "id": "c-yacht",
+  "category": "c",
+  "language": "c",
+  "split": "heldout",
+  "difficulty": 4,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/yacht",
+  "license": "MIT",
+  "solution_files": [
+    "yacht.c",
+    "yacht.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

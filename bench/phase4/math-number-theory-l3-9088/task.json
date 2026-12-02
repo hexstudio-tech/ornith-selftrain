@@ -1,0 +1,11 @@
+{
+  "id": "math-number-theory-l3-9088",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, number_theory, Level 3, row 9088",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 7,
+  "reference_solution": "We see that $7882 \\equiv 2 \\pmod{5}$.  The only integer $n$ such that $4 \\le n \\le 8$ and $n \\equiv 2 \\pmod{5}$ is $n = \\boxed{7}$."
+}

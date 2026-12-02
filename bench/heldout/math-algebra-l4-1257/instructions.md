@@ -1,0 +1,1 @@
+What is the value of $x$ in the equation $16^{16}+16^{16}+16^{16}+16^{16}=2^x$?

@@ -1,0 +1,11 @@
+{
+  "id": "math-number-theory-l4-8666",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, number_theory, Level 4, row 8666",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 3,
+  "reference_solution": "Recall that $a^3+b^3 = (a+b)(a^2-ab+b^2)$. By the Euclidean Algorithm, we obtain: \\begin{align*}\n\\text{gcd}\\left(\\frac{a^3+b^3}{a+b}, ab\\right) &= \\text{gcd}(a^2-ab+b^2, ab) \\\\\n&= \\text{gcd}(a^2-2ab+b^2, ab) \\\\\n&= \\text{gcd}((a-b)^2, ab) \\\\\n&= \\text{gcd}(36, ab).\n\\end{align*}Thus, $\\text{gcd}(36, ab) = 9$. Trying values of $b$,  we find that $b = 1 \\Rightarrow a=7$ and $ab = 7\\Rightarrow \\text{gcd}(36, ab) = 1$. If $b = 2$, then $a=8$ and $ab=16 \\Rightarrow \\text{gcd}(36, ab) = 4$. Finally, $b = 3 \\Rightarrow a=9$ and $ab=27 \\Rightarrow \\text{gcd}(36, ab) = 9$. Therefore, the minimum possible value for $b$ is  $\\boxed{3}$."
+}

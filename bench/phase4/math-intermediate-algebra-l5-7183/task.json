@@ -1,0 +1,11 @@
+{
+  "id": "math-intermediate-algebra-l5-7183",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, intermediate_algebra, Level 5, row 7183",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": -12,
+  "reference_solution": "Since we know that $A,B,C$ are integers, we know that the vertical asymptotes occur at the vertical lines $x = -2$ and $x = 3$. Also, since the degree of the numerator and denominator of $f$ are the same, it follows that the horizontal asymptote of $f$ occurs at the horizontal line $y = 1/A$.\n\nWe see from the graph that $1/A < 1.$  Also, we are told that for sufficiently large values of $x,$ $f(x) > 0.4,$ so\n\\[0.4 \\le \\frac{1}{A} < 1.\\]As $A$ is an integer, it follows that $A = 2$.\n\nHence, the denominator of the function is given by $Ax^2 + Bx + C = 2(x+2)(x-3) = 2x^2 - 2x - 12$. Then, $A+B+C = 2 - 2 - 12 = \\boxed{-12}$."
+}

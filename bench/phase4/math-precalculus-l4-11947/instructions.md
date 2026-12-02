@@ -1,0 +1,1 @@
+How many values of $x$, $-19<x<98$, satisfy $\cos^2 x + 2\sin^2 x = 1?$  (Note: $x$ is measured in radians.)

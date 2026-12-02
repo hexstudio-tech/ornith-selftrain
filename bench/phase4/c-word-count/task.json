@@ -1,0 +1,17 @@
+{
+  "id": "c-word-count",
+  "category": "c",
+  "language": "c",
+  "split": "phase4",
+  "difficulty": 6,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/word-count",
+  "license": "MIT",
+  "solution_files": [
+    "word_count.c",
+    "word_count.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

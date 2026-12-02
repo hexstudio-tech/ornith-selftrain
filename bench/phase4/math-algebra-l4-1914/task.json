@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l4-1914",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 4, row 1914",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 2,
+  "reference_solution": "Summing all three of the given equations yields $2a + 2b + 2c = (12 - 14 + 7) - 3a - 3b - 3c$, so $5a + 5b + 5c = 5$. It follows that $2a + 2b + 2c = \\boxed{2}$."
+}

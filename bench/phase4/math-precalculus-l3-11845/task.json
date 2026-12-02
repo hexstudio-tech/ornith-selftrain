@@ -1,0 +1,11 @@
+{
+  "id": "math-precalculus-l3-11845",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, precalculus, Level 3, row 11845",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 49,
+  "reference_solution": "We have that\n\\[\\mathbf{D} = \\begin{pmatrix} 7 & 0 \\\\ 0 & 7 \\end{pmatrix},\\]so $\\det \\mathbf{D} = \\boxed{49}.$"
+}

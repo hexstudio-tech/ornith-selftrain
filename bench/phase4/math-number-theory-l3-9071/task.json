@@ -1,0 +1,11 @@
+{
+  "id": "math-number-theory-l3-9071",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, number_theory, Level 3, row 9071",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 50055,
+  "reference_solution": "The prime factorization of 50 is $2\\cdot5^2$ and the prime factorization of 5005 is $5\\cdot7\\cdot11\\cdot13$. The greatest common divisor is 5 and the least common multiple is $2\\cdot5^2\\cdot7\\cdot11\\cdot13=2\\cdot5\\cdot5005=50050$. The sum of the GCD and LCM is $\\boxed{50055}$."
+}

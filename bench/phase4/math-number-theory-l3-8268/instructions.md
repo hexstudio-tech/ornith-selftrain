@@ -1,0 +1,1 @@
+How many $3$-digit squares are palindromes?

@@ -1,0 +1,11 @@
+{
+  "id": "math-geometry-l5-5074",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, geometry, Level 5, row 5074",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 135,
+  "reference_solution": "We wish to find the radius of one circle, so that we can find the total area.\nNotice that for them to contain the entire circle, each pair of circles must be tangent on the larger circle. Now consider two adjacent smaller circles. This means that the line connecting the radii is a segment of length $2r$ that is tangent to the larger circle at the midpoint of the two centers. Thus, we have essentially have a regular dodecagon whose vertices are the centers of the smaller triangles circumscribed about a circle of radius $1$.\nWe thus know that the apothem of the dodecagon is equal to $1$. To find the side length, we make a triangle consisting of a vertex, the midpoint of a side, and the center of the dodecagon, which we denote $A, M,$ and $O$ respectively. Notice that $OM=1$, and that $\\triangle OMA$ is a right triangle with hypotenuse $OA$ and $m \\angle MOA = 15^\\circ$. Thus $AM = (1) \\tan{15^\\circ} = 2 - \\sqrt {3}$, which is the radius of one of the circles. The area of one circle is thus $\\pi(2 - \\sqrt {3})^{2} = \\pi (7 - 4 \\sqrt {3})$, so the area of all $12$ circles is $\\pi (84 - 48 \\sqrt {3})$, giving an answer of $84 + 48 + 3 = \\boxed{135}$."
+}

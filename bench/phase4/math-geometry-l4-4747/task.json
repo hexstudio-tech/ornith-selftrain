@@ -1,0 +1,11 @@
+{
+  "id": "math-geometry-l4-4747",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, geometry, Level 4, row 4747",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 30,
+  "reference_solution": "Label points $O,A,B,C,D,E$ as follows.\n\n[asy]\ndraw((0,0) -- (3,0) -- (3,3) -- (0,3)--cycle) ; draw((3,0)-- (12,0) -- (12,9) -- (3, 9)--cycle);\n\nlabel ( \"3\", (0,1.5), W); label ( \"3\", (1.5 ,0), S); label ( \"9\", (3+9/2 ,0), S);label ( \"9\", (12 ,9/2), E);\ndraw( (0,0) -- (12, 9));\nfill( (3, 9/4) -- (12, 9) -- (3,9)-- cycle , darkgray);\nlabel(\"$O$\",(0,0),SW); label(\"$A$\",(3,0),S); label(\"$B$\",(12,0),SE); label(\"$C$\",(12,9),NE); label(\"$D$\",(3,9),NW); label(\"$E$\",(3,2.25),E);\n\n[/asy]\n\nThe shaded area is the area of $\\triangle CDE$.  To find this area, we examine pairs of similar triangles to find desired side lengths.\n\nFirst, we have $\\triangle EOA \\sim \\triangle COB$, so we have \\[\\frac{EA}{CB}=\\frac{OA}{OB}=\\frac{3}{3+9}=\\frac{1}{4},\\] and since we know $CB=9$, we can find that $EA=9/4$.  This means that $DE=9-9/4=27/4$.\n\nSince we know $DE$ and $DC$, we can now find the area of triangle $CDE$.  The desired area is $\\frac{27/4 \\cdot 9}{2}=\\frac{243}{8}=30.375$.  This value, rounded to the nearest integer as requested, is $\\boxed{30}$."
+}

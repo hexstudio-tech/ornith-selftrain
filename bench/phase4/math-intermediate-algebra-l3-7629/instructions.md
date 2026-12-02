@@ -1,0 +1,1 @@
+Find the last three digits of $9^{105}.$

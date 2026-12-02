@@ -1,0 +1,11 @@
+{
+  "id": "math-intermediate-algebra-l4-6453",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, intermediate_algebra, Level 4, row 6453",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 12,
+  "reference_solution": "From $z^{24} = 1,$ $z^{24} - 1 = 0,$ so\n\\[(z^{12} + 1)(z^{12} - 1) = 0.\\]Then\n\\[(z^{12} + 1)(z^6 + 1)(z^6 - 1) = 0.\\]Thus, for 6 of the roots, $z^6 = -1,$ for another 6 of the roots, $z^6 = 1,$ and for the remaining 12 roots, $(z^6)^2 + 1 = 0,$ so $z^6$ is not real.  Therefore, for $\\boxed{12}$ of the roots, $z^6$ is real."
+}

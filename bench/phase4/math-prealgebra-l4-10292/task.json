@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l4-10292",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 4, row 10292",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 7,
+  "reference_solution": "7 players are taking biology, so $12 - 7 = 5$ players are not taking biology, which means 5 players are taking chemistry alone.  Since 2 are taking both, there are $5 + 2 = \\boxed{7}$ players taking chemistry."
+}

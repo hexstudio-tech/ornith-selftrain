@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l4-10123",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 4, row 10123",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 120,
+  "reference_solution": "The area of a rhombus can be expressed as: $\\frac{d_1 d_2}{2}$, where $d_1 , d_2$ are the lengths of the diagonals.  (Think of each quadrant as a triangle, and sum those areas - you'll see it comes out to this formula)  Plugging in $d_1 = 24$ and $d_2 = 10$, we get $\\frac{24\\cdot 10}{2} = \\boxed{120}$ square units."
+}

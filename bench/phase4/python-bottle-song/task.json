@@ -1,0 +1,16 @@
+{
+  "id": "python-bottle-song",
+  "category": "python",
+  "language": "python",
+  "split": "phase4",
+  "difficulty": 3,
+  "source": "Exercism python track",
+  "source_url": "https://github.com/exercism/python/tree/main/exercises/practice/bottle-song",
+  "license": "MIT",
+  "solution_files": [
+    "bottle_song.py"
+  ],
+  "context_files": [],
+  "test_cmd": "python3 -m pytest -q",
+  "timeout": 300
+}

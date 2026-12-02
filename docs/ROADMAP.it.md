@@ -18,8 +18,8 @@ Regole che valgono per tutte le fasi:
 |---|---|---|---|
 | 1 | Benchmark di base (17 task) | — | ✅ fatto |
 | 2 | Configurazione di inferenza: budget di ragionamento, KV-cache, sampling | ore | ✅ fatto |
-| 3 | Steering e modifica dei pesi (*weight-space programming*) contro l'overthinking | giorni | ▶ prossima |
-| 4 | Dati auto-generati: best-of-N filtrato dai test | notti di calcolo | pianificata |
+| 3 | Steering e modifica dei pesi (*weight-space programming*) contro l'overthinking | giorni | ✅ fatta (negativa) |
+| 4 | Dati auto-generati: best-of-N filtrato dai test | notti di calcolo | ▶ [esperimento piccolo](PHASE4S.it.md) in corso |
 | 5 | Fine-tuning: SFT con rejection sampling, poi DPO | GPU a noleggio | pianificata |
 
 ---
@@ -109,6 +109,12 @@ regressioni sui task di ragionamento; inoltre un vettore casuale della stessa no
 con scala positiva (stessa idea, segno opposto). Porta gli interventi del budget dal 60–68% all'11% ma il pass@2 scende
 da 12 a 8,5; a 0,015 l'accuratezza tiene ma un budget di 6k è più veloce. Il criterio non è soddisfatto; i gradini 2–3 non si fanno. Diario: [`PHASE3.it.md`](PHASE3.it.md).
 
+**Fase 3b: chiusa, risultato negativo** (2 dic 2026). Il gradino 2 in forma più mirata: togliere dai pesi (LoRA di
+rango 1 sui 50 componenti principali) solo la spinta a ricontrollare *dopo* che la soluzione è completa. Taglia di un
+terzo le parole di esitazione, ma il modello ricontrolla altrettanto con altre parole: interventi del budget invariati
+(57–67%), pass@2 11–12, run un po' più lente. Il dubbio utile e quello inutile hanno quasi la stessa direzione (coseno
+0,84–0,93). Diario: [`PHASE3B.it.md`](PHASE3B.it.md).
+
 ---
 
 ## Fase 4 — Dati auto-generati
@@ -121,7 +127,7 @@ Si conservano:
 
 Servono **almeno 300–500 task** con test che non siano nel benchmark, altrimenti si addestra sul compito d'esame.
 Fonti: esercizi Exercism non usati nel benchmark, task generati e verificati, progetti reali dello stack Next.js /
-Tailwind v4 / R3F. Con ~28 token/s sono circa 85 task a notte con N=4.
+Tailwind v4 / R3F. Piano e stime di GPU (circa 9–12 notti, prima il pilota): [`PHASE4.it.md`](PHASE4.it.md) §8.
 
 Strategia, fonti (scaricate e fissate) e come il modello impara anche oltre i propri successi: [`PHASE4.it.md`](PHASE4.it.md).
 

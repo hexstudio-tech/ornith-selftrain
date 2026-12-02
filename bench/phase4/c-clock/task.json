@@ -1,0 +1,17 @@
+{
+  "id": "c-clock",
+  "category": "c",
+  "language": "c",
+  "split": "phase4",
+  "difficulty": 4,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/clock",
+  "license": "MIT",
+  "solution_files": [
+    "clock.c",
+    "clock.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

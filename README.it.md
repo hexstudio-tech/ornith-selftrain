@@ -17,8 +17,8 @@ lanciare e controlla i risultati. Non indipendente: una persona resta al comando
 |---|---|---|
 | 1 | Benchmark di base: 17 task verificati automaticamente, quasi tutti pubblici | ✅ fatto |
 | 2 | Configurazione di inferenza: budget di ragionamento, precisione della KV-cache, sampling ([quaderno di laboratorio](docs/PHASE2.it.md)) | ✅ fatto |
-| 3 | Steering e modifica dei pesi contro l'overthinking ([weight-space programming](docs/weight-space-programming.it.md), con Claude Opus 5.5 come "programmatore dei pesi") | ▶ prossima |
-| 4 | Dati di training auto-generati: soluzioni best-of-N filtrate dai test, mai da un LLM giudice | pianificata |
+| 3 | Steering e modifica dei pesi contro l'overthinking ([weight-space programming](docs/weight-space-programming.it.md), con Claude Opus 5.5 come "programmatore dei pesi"; diari: [3](docs/PHASE3.it.md), [3b](docs/PHASE3B.it.md)) | ✅ fatto (risultato negativo) |
+| 4 | Dati di training auto-generati: soluzioni best-of-N filtrate dai test, mai da un LLM giudice ([strategia](docs/PHASE4.it.md)). Prima un [esperimento piccolo su 20 task](docs/PHASE4S.it.md), soprattutto Rust | ▶ in corso |
 | 5 | Fine-tuning (SFT con rejection sampling, poi DPO su coppie passa/fallisce), rimisurato sul benchmark | pianificata |
 
 Dettagli, obiettivi e criteri di passaggio di ogni fase: [docs/ROADMAP.it.md](docs/ROADMAP.it.md).
@@ -130,6 +130,7 @@ I risultati finiscono in `results/<modello>/<data>/`.
 
 ## Limiti (da leggere prima di citare i numeri)
 
+- **Dal 2 dic 2026 `bench/tasks/` contiene anche `bash-prune-snapshots`** (18 task). I numeri delle fasi 1–3 sono sui 17 originali.
 - **17 task sono pochi**: un task vale ~6 punti. Serve a seguire i progressi di una configurazione nel tempo, non a
   fare classifiche tra modelli.
 - **Contaminazione**: i task pubblici (Exercism, AIME 2025, ARC-AGI) potrebbero essere nei dati di training di qualunque modello.

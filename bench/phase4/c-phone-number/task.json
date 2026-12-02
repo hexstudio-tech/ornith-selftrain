@@ -1,0 +1,17 @@
+{
+  "id": "c-phone-number",
+  "category": "c",
+  "language": "c",
+  "split": "phase4",
+  "difficulty": 5,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/phone-number",
+  "license": "MIT",
+  "solution_files": [
+    "phone_number.c",
+    "phone_number.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l4-3511",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 4, row 3511",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 100,
+  "reference_solution": "Every positive integer appears in Pascal's triangle!  The number 100 appears in the row that starts 1, 100.  So, the answer is $\\boxed{100}$.  Tricky, tricky!"
+}

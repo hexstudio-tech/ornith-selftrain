@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l3-10118",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 3, row 10118",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": -15,
+  "reference_solution": "Note that 12 and 36 have a common factor of 12. Also, 7 and 35 have a common factor of 7. Since there is one negative sign among all the factors, our result will be negative. We get \\[\n9\\cdot\\frac{12}{7}\\cdot \\frac{-35}{36}=-9\\cdot\\frac{\\cancel{12}}{\\cancel{7}}\\cdot \\frac{\\cancelto{5}{35}}{\\cancelto{3}{36}} \\quad =-\\frac{9\\cdot 5}{3}\n\\]Now, we see that 9 and 3 have a common factor of 3. So, we get \\[\n-\\frac{9\\cdot 5}{3}=-\\frac{\\cancelto{3}{9}\\cdot 5}{\\cancel{3}}=\\boxed{-15}.\n\\]"
+}

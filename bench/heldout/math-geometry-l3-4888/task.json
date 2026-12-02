@@ -1,0 +1,11 @@
+{
+  "id": "math-geometry-l3-4888",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, geometry, Level 3, row 4888",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 85,
+  "reference_solution": "The sum of the smaller two sides must exceed the greatest side, so if $x$ is the missing side then $x+33>42\\implies x>9$.  The smallest integer greater than 9 is 10, so the least perimeter is $10+33+42=\\boxed{85}$ units."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "math-geometry-l3-4720",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, geometry, Level 3, row 4720",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 2,
+  "reference_solution": "Writing $BP=x$ and $PD=6-x$, we have that $BP < 3$. Power of a point at $P$ gives $AP \\cdot PC = BP \\cdot PD$ or $8=x(6-x)$. This can be solved for $x=2$ and $x=4$, and we discard the latter, leaving $BP = \\boxed{2}$."
+}

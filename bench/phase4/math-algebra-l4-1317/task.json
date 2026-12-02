@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l4-1317",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 4, row 1317",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 194,
+  "reference_solution": "The equation $f^{-1}(x)=4$ is equivalent to $x=f(4)$.  Therefore we want to find the value $f(4)$. We compute $f(4) = 3 \\cdot 4^3 + 2 = \\boxed{194}$."
+}

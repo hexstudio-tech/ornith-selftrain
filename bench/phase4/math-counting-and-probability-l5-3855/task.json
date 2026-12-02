@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l5-3855",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 5, row 3855",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 116,
+  "reference_solution": "It is clear that his list begins with 1 one-digit integer, 10 two-digits integers, and 100 three-digit integers, making a total of $321$ digits.\nSo he needs another $1000-321=679$ digits before he stops. He can accomplish this by writing 169 four-digit numbers for a total of $321+4(169)=997$ digits. The last of these 169 four-digit numbers is 1168, so the next three digits will be $\\boxed{116}$."
+}

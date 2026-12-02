@@ -1,0 +1,16 @@
+{
+  "id": "javascript-rational-numbers",
+  "category": "javascript",
+  "language": "javascript",
+  "split": "heldout",
+  "difficulty": 5,
+  "source": "Exercism javascript track",
+  "source_url": "https://github.com/exercism/javascript/tree/main/exercises/practice/rational-numbers",
+  "license": "MIT",
+  "solution_files": [
+    "rational-numbers.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

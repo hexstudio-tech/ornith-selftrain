@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l4-3490",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 4, row 3490",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 672,
+  "reference_solution": "There are 3 different cases for the starting lineup.\n\nCase 1: Bob starts (and Yogi doesn't). In this case, the coach must choose 4 more players from the 10 remaining players (remember that Yogi won't play, so there are only 10 players left to select from).  Thus there are $\\binom{10}{4}$ lineups that the coach can choose.\n\nCase 2: Yogi starts (and Bob doesn't). As in Case 1, the coach must choose 4 more players from the 10 remaining players.  So there are $\\binom{10}{4}$ lineups in this case.\n\nCase 3: Neither Bob nor Yogi starts. In this case, the coach must choose all 5 players in the lineup from the 10 remaining players.  Hence there are $\\binom{10}{5}$ lineups in this case. To get the total number of starting lineups, we add the number of lineups in each of the cases: $$ \\binom{10}{4} + \\binom{10}{4} + \\binom{10}{5} = 210 + 210 + 252 = \\boxed{672}. $$"
+}

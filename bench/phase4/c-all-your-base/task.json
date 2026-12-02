@@ -1,0 +1,17 @@
+{
+  "id": "c-all-your-base",
+  "category": "c",
+  "language": "c",
+  "split": "phase4",
+  "difficulty": 4,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/all-your-base",
+  "license": "MIT",
+  "solution_files": [
+    "all_your_base.c",
+    "all_your_base.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

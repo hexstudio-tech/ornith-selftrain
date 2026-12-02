@@ -1,0 +1,11 @@
+{
+  "id": "math-intermediate-algebra-l4-7026",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, intermediate_algebra, Level 4, row 7026",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 1905,
+  "reference_solution": "We can easily prove by induction that $t_k > 1$ for $k$ even, and $0 < t_k < 1$ for $k$ odd.  Hence, $n$ is odd, and $t_{n - 1} = \\frac{87}{19}.$  Then $t_{n - 1}$ must have been generated from the rule of adding 1, which means $n - 1$ is even.  Furthermore, $\\frac{87}{19} = 4 + \\frac{11}{19},$ so this rule must have been applied four times.  Thus, $n - 1$ is divisible by 16, and\n\\[t_{\\frac{n - 1}{16}} = \\frac{11}{19}.\\]Since $\\frac{11}{19} < 1,$ this term must have been generated from the rule of taking the reciprocal, which means $\\frac{n - 1}{16}$ is odd.  Thus,\n\\[t_{\\frac{n - 17}{16}} = \\frac{19}{11}.\\]We can keep working backwards to produce the following terms:\n\\begin{align*}\nt_{\\frac{n - 17}{32}} &= \\frac{8}{11}, \\\\\nt_{\\frac{n - 49}{32}} &= \\frac{11}{8}, \\\\\nt_{\\frac{n - 49}{64}} &= \\frac{3}{8}, \\\\\nt_{\\frac{n - 113}{64}} &= \\frac{8}{3}, \\\\\nt_{\\frac{n - 113}{256}} &= \\frac{2}{3}, \\\\\nt_{\\frac{n - 369}{256}} &= \\frac{3}{2}, \\\\\nt_{\\frac{n - 369}{512}} &= \\frac{1}{2}, \\\\\nt_{\\frac{n - 881}{512}} &= 2, \\\\\nt_{\\frac{n - 881}{1024}} &= 1.\n\\end{align*}Then $\\frac{n - 881}{1024} = 1,$ so $n = \\boxed{1905}.$"
+}

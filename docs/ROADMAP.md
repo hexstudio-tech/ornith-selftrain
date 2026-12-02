@@ -18,8 +18,8 @@ Rules for every phase:
 |---|---|---|---|
 | 1 | Baseline benchmark (17 tasks) | — | ✅ done |
 | 2 | Inference config: reasoning budget, KV cache, sampling | hours | ✅ done |
-| 3 | Steering and weight editing (*weight-space programming*) against overthinking | days | ▶ next |
-| 4 | Self-generated data: best-of-N filtered by tests | nights of compute | planned |
+| 3 | Steering and weight editing (*weight-space programming*) against overthinking | days | ✅ done (negative) |
+| 4 | Self-generated data: best-of-N filtered by tests | nights of compute | ▶ [small experiment](PHASE4S.md) running |
 | 5 | Fine-tuning: rejection-sampling SFT, then DPO | rented GPU | planned |
 
 ---
@@ -109,6 +109,12 @@ reasoning tasks, and a random vector of the same norm must not give the same eff
 (same idea, opposite sign). It cuts budget hits from 60–68% to 11% but pass@2 drops from 12 to 8.5; at 0.015 accuracy
 holds but a 6k budget is faster. The criterion is not met; steps 2–3 are not done. Lab notebook: [`PHASE3.md`](PHASE3.md).
 
+**Phase 3b: done, negative result** (2 Dec 2026). Step 2 in a narrower form: remove from the weights (rank-1 LoRA on
+the top 50 components) only the urge to re-check *after* the solution is complete. It cuts the hesitation words by a
+third, but the model re-checks just as often in other words: budget hits unchanged (57–67%), pass@2 11–12, runs
+slightly slower. Useful and useless doubt share almost the same direction (cosine 0.84–0.93). Lab notebook:
+[`PHASE3B.md`](PHASE3B.md).
+
 ---
 
 ## Phase 4 — Self-generated data
@@ -121,7 +127,7 @@ We keep:
 
 We need **at least 300–500 tasks** with tests that are not in the benchmark, otherwise we would be training on the
 exam. Sources: Exercism exercises not used in the benchmark, generated and verified tasks, real projects in the
-Next.js / Tailwind v4 / R3F stack. At ~28 tokens/s that is about 85 tasks per night with N=4.
+Next.js / Tailwind v4 / R3F stack. Plan and GPU estimates (about 9–12 nights, pilot first): [`PHASE4.md`](PHASE4.md) §8.
 
 Strategy, sources (downloaded and pinned) and how the model also learns beyond its own successes: [`PHASE4.md`](PHASE4.md).
 

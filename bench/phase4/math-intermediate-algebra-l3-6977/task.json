@@ -1,0 +1,11 @@
+{
+  "id": "math-intermediate-algebra-l3-6977",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, intermediate_algebra, Level 3, row 6977",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 1,
+  "reference_solution": "From the given equations,\n\\begin{align*}\na - b &= \\frac{1}{c} - \\frac{1}{b}  =\\frac{b - c}{bc}, \\\\\nb - c &= \\frac{1}{a} - \\frac{1}{c} = \\frac{c - a}{ac}, \\\\\nc - a &= \\frac{1}{b} - \\frac{1}{a} = \\frac{a - b}{ab}.\n\\end{align*}Multiplying these equations, we get\n\\[(a - b)(b - c)(c - a) = \\frac{(a - b)(b - c)(c - a)}{a^2 b^2 c^2}.\\]Since $a,$ $b,$ and $c$ are distinct, we can cancel the factors of $a - b,$ $b - c,$ $c - a,$ to get\n\\[a^2 b^2 c^2 = 1.\\]Therefore, $|abc| = \\boxed{1}.$"
+}

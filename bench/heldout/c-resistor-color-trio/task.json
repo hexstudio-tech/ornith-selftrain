@@ -1,0 +1,17 @@
+{
+  "id": "c-resistor-color-trio",
+  "category": "c",
+  "language": "c",
+  "split": "heldout",
+  "difficulty": 3,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/resistor-color-trio",
+  "license": "MIT",
+  "solution_files": [
+    "resistor_color_trio.c",
+    "resistor_color_trio.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

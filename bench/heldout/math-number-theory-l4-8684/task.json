@@ -1,0 +1,11 @@
+{
+  "id": "math-number-theory-l4-8684",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, number_theory, Level 4, row 8684",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 10000,
+  "reference_solution": "Since changing the base does not change the underlying quantity being represented, the sum of the base-4 representations of 195 and 61 is the same as the base-4 representation of 195+61.  Recognizing that 195+61=256 is a power of 4, we put 1 in the place whose value is $4^4$ and 0 in the remaining places to obtain the sum $\\boxed{10000}$."
+}

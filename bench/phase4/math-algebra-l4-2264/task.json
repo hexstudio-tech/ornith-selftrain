@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l4-2264",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 4, row 2264",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 4,
+  "reference_solution": "Expanding the first given equation using the distributive property, we have \\begin{align*}\n&18=(x+y+z)(xy+xz+yz)\\\\\n&=x\\cdot(xy+xz+yz)+y\\cdot(xy+xz+yz)+z\\cdot(xy+xz+yz)\\\\\n&=x^2y+x^2z+xyz+xy^2+xyz+y^2z+xyz+xz^2+yz^2\\\\\n&=3xyz+x^2y+x^2z+xy^2+y^2z+xz^2+yz^2\n\\end{align*}Expanding the second given equation using the distributive property, we have \\begin{align*}\n6&=x^2(y+z)+y^2(x+z)+z^2(x+y)\\\\\n&=x^2y+x^2z+xy^2+y^2z+xz^2+yz^2.\\end{align*}We substitute the equation $$6=x^2y+x^2z+xy^2+y^2z+xz^2+yz^2$$into the expanded form of the first given equation to get \\[18=3xyz+6\\]or $xyz=\\boxed{4}$."
+}

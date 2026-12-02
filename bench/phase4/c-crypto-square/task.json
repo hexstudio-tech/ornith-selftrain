@@ -1,0 +1,17 @@
+{
+  "id": "c-crypto-square",
+  "category": "c",
+  "language": "c",
+  "split": "phase4",
+  "difficulty": 6,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/crypto-square",
+  "license": "MIT",
+  "solution_files": [
+    "crypto_square.c",
+    "crypto_square.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

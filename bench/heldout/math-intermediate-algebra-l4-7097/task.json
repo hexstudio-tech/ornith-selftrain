@@ -1,0 +1,11 @@
+{
+  "id": "math-intermediate-algebra-l4-7097",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, intermediate_algebra, Level 4, row 7097",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 78,
+  "reference_solution": "By Vieta's Formulas, we know that $a$ is the sum of the three roots of the polynomial $x^3-ax^2+bx-2010$. Again Vieta's Formulas tells us that $2010$ is the product of the three integer roots. Also, $2010$ factors into $2\\cdot3\\cdot5\\cdot67$. But, since there are only three roots to the polynomial, two of the four prime factors must be multiplied so that we are left with three roots. To minimize $a$, $2$ and $3$ should be multiplied, which means $a$ will be $6+5+67=\\boxed{78}.$"
+}

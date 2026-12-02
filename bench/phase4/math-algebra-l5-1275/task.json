@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l5-1275",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 5, row 1275",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 99,
+  "reference_solution": "Let the $x$-coordinates of the vertices of $P_1$ be $x_1,x_2,\\ldots,x_{33}$.  Then, by the midpoint formula, the $x$-coordinates of the vertices of $P_2$ are $\\frac{x_1+x_2}2,\\frac{x_2+x_3}2,\\ldots,\\frac{x_{33}+x_1}2 $.  The sum of these equals $\\frac{2x_1+2x_2+\\cdots +2x_{33}}2=x_1+x_2+\\cdots+x_{33}$.  Similarly, the sum of the $x$-coordinates of the vertices of $P_3$ equals the sum of the $x$-coordinates of the vertices of  $P_2$.  Thus the desired answer is $\\boxed{99}$."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "math-geometry-l5-5224",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, geometry, Level 5, row 5224",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 200,
+  "reference_solution": "The centroid of a triangle is $\\frac{2}{3}$ of the way from a vertex to the midpoint of the opposing side. Thus, the length of any diagonal of this quadrilateral is $20$. The diagonals are also parallel to sides of the square, so they are perpendicular to each other, and so the area of the quadrilateral is $\\frac{20\\cdot20}{2} = \\boxed{200}$."
+}

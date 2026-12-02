@@ -1,0 +1,17 @@
+{
+  "id": "c-pig-latin",
+  "category": "c",
+  "language": "c",
+  "split": "heldout",
+  "difficulty": 6,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/pig-latin",
+  "license": "MIT",
+  "solution_files": [
+    "pig_latin.c",
+    "pig_latin.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

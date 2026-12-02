@@ -1,0 +1,16 @@
+{
+  "id": "javascript-isbn-verifier",
+  "category": "javascript",
+  "language": "javascript",
+  "split": "heldout",
+  "difficulty": 4,
+  "source": "Exercism javascript track",
+  "source_url": "https://github.com/exercism/javascript/tree/main/exercises/practice/isbn-verifier",
+  "license": "MIT",
+  "solution_files": [
+    "isbn-verifier.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

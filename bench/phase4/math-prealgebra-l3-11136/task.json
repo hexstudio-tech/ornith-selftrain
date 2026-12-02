@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l3-11136",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 3, row 11136",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 9,
+  "reference_solution": "The greatest common factor of 3 and $6=2\\cdot3$ is 3. The least common multiple of 3 and $6=2\\cdot3$ is $2\\cdot3=6$. Their sum is $3+6=\\boxed{9}$."
+}

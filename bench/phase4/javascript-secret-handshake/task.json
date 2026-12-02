@@ -1,0 +1,16 @@
+{
+  "id": "javascript-secret-handshake",
+  "category": "javascript",
+  "language": "javascript",
+  "split": "phase4",
+  "difficulty": 6,
+  "source": "Exercism javascript track",
+  "source_url": "https://github.com/exercism/javascript/tree/main/exercises/practice/secret-handshake",
+  "license": "MIT",
+  "solution_files": [
+    "secret-handshake.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

@@ -1,0 +1,11 @@
+{
+  "id": "math-intermediate-algebra-l3-7702",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, intermediate_algebra, Level 3, row 7702",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 9,
+  "reference_solution": "Because $f(x)$ has real coefficients and $2i$ and $2+i$ are zeros, so are their conjugates $-2i$ and $2-i$. Therefore\n\n\\begin{align*}\nf(x)=(x+2i)(x-2i)(x-(2+i))(x-(2-i))&=(x^2+4)(x^2-4x+5)\\\\\n&=x^4-4x^3+9x^2-16x+20.\n\\end{align*}Hence $a+b+c+d=-4+9-16+20=\\boxed{9}$."
+}

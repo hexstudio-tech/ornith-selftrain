@@ -1,0 +1,11 @@
+{
+  "id": "math-geometry-l3-4889",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, geometry, Level 3, row 4889",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 16,
+  "reference_solution": "There are two diagonals, such as $x$, in each of the six faces for a total of twelve face diagonals. There are also four space diagonals, such as $y$, which are within the cube. This makes a total of $\\boxed{16}$."
+}

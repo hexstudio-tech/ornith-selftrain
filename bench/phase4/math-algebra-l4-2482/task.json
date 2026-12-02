@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l4-2482",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 4, row 2482",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 5,
+  "reference_solution": "Completing the square in each equation results in the equations $y=(x - 1)^2 + 2 $ and $y=(x + 2)^2 + 6$. Thus, $A = (1, 2)$ and $B = (-2, 6)$. We can then find the distance between $A$ and $B$ to be $\\sqrt{(1-(-2))^2 + (2-6)^2} = \\sqrt{9+16} =\\boxed{5}$."
+}

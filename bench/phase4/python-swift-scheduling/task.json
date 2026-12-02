@@ -1,0 +1,16 @@
+{
+  "id": "python-swift-scheduling",
+  "category": "python",
+  "language": "python",
+  "split": "phase4",
+  "difficulty": 4,
+  "source": "Exercism python track",
+  "source_url": "https://github.com/exercism/python/tree/main/exercises/practice/swift-scheduling",
+  "license": "MIT",
+  "solution_files": [
+    "swift_scheduling.py"
+  ],
+  "context_files": [],
+  "test_cmd": "python3 -m pytest -q",
+  "timeout": 300
+}

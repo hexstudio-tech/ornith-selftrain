@@ -1,0 +1,17 @@
+{
+  "id": "c-say",
+  "category": "c",
+  "language": "c",
+  "split": "heldout",
+  "difficulty": 7,
+  "source": "Exercism c track",
+  "source_url": "https://github.com/exercism/c/tree/main/exercises/practice/say",
+  "license": "MIT",
+  "solution_files": [
+    "say.c",
+    "say.h"
+  ],
+  "context_files": [],
+  "test_cmd": "make -s test",
+  "timeout": 300
+}

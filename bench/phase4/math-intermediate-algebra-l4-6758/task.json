@@ -1,0 +1,11 @@
+{
+  "id": "math-intermediate-algebra-l4-6758",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, intermediate_algebra, Level 4, row 6758",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 420,
+  "reference_solution": "The sum of the nine entries is\n\\[ad + bd + cd + ae + be + ce + af + bf + cf = (a + b + c)(d + e + f).\\]Note that the sum $(a + b + c) + (d + e + f) = 2 + 3 + 5 + 7 + 11 + 13 = 41$ is fixed, so to maximize $(a + b + c)(d + e + f),$ we want the two factors to be as close as possible, i.e. $20 \\times 21 = 420.$\n\nWe can achieve this by taking $\\{a,b,c\\} = \\{2,5,13\\}$ and $\\{d,e,f\\} = \\{3,7,11\\},$ so the maximum sum is $\\boxed{420}.$"
+}

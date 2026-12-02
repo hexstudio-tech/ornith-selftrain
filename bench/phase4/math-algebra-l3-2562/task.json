@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l3-2562",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 3, row 2562",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 16,
+  "reference_solution": "Writing the equation $\\log_{16} (r+16) = \\frac{5}{4}$ in exponential notation gives $r+16 = 16^{\\frac{5}{4}} = (2^4)^{\\frac{5}{4}} = 2^5 = 32$. Solving $r+16 = 32$ gives $r = \\boxed{16}$."
+}

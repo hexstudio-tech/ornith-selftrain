@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l5-10993",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 5, row 10993",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 96,
+  "reference_solution": "Each team plays 10 games in its own division and 6 games against teams in the other division. So each of the 12 teams plays 16 conference games. Because each game involves two teams, there are $\\frac{12\\times 16}{2}=\\boxed{96}$ games scheduled."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "javascript-series",
+  "category": "javascript",
+  "language": "javascript",
+  "split": "heldout",
+  "difficulty": 3,
+  "source": "Exercism javascript track",
+  "source_url": "https://github.com/exercism/javascript/tree/main/exercises/practice/series",
+  "license": "MIT",
+  "solution_files": [
+    "series.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

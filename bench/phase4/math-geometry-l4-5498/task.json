@@ -1,0 +1,11 @@
+{
+  "id": "math-geometry-l4-5498",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, geometry, Level 4, row 5498",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 26,
+  "reference_solution": "Since each column has a radius of 5 feet and height of 18 feet, the lateral surface area of each column is $2 \\pi (5) \\cdot 18 = 180 \\pi$ square feet. Thus, the lateral surface area of 16 columns is $180\\pi\\cdot16\\approx9043$ square feet. Since each gallon of paint covers 350 square feet, and since $9043/350\\approx25.8$, we need $\\boxed{26}$ gallons of paint."
+}

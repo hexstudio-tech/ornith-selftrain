@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l5-3444",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 5, row 3444",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 8,
+  "reference_solution": "To start, we can clearly draw $1\\times1$,$2\\times2$,$3\\times3$,and $4\\times4$ squares.  Next, we must consider the diagonals.  We can draw squares with sides of $\\sqrt{2}$ and $2\\sqrt{2}$ as shown: [asy]\ndraw((1,4)--(0,3)--(1,2)--(2,3)--cycle,blue);\ndraw((2,4)--(0,2)--(2,0)--(4,2)--cycle,red);\ndot((0,0));dot((1,0));dot((2,0));dot((3,0));dot((4,0));\ndot((0,1));dot((1,1));dot((2,1));dot((3,1));dot((4,1));\ndot((0,2));dot((1,2));dot((2,2));dot((3,2));dot((4,2));\ndot((0,3));dot((1,3));dot((2,3));dot((3,3));dot((4,3));\ndot((0,4));dot((1,4));dot((2,4));dot((3,4));dot((4,4));\n[/asy] In addition, we can draw squares with side lengths diagonals of $1\\times 2$ and $1\\times 3$ rectangles as shown: [asy]\ndraw((2,4)--(0,3)--(1,1)--(3,2)--cycle,red);\ndraw((3,4)--(0,3)--(1,0)--(4,1)--cycle,blue);\ndot((0,0));dot((1,0));dot((2,0));dot((3,0));dot((4,0));\ndot((0,1));dot((1,1));dot((2,1));dot((3,1));dot((4,1));\ndot((0,2));dot((1,2));dot((2,2));dot((3,2));dot((4,2));\ndot((0,3));dot((1,3));dot((2,3));dot((3,3));dot((4,3));\ndot((0,4));dot((1,4));dot((2,4));dot((3,4));dot((4,4));\n[/asy] Any larger squares will not be able to fit on the lattice. There are a total of $4+2+2=\\boxed{8}$ possible squares."
+}

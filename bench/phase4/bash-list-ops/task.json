@@ -1,0 +1,16 @@
+{
+  "id": "bash-list-ops",
+  "category": "bash",
+  "language": "bash",
+  "split": "phase4",
+  "difficulty": 7,
+  "source": "Exercism bash track",
+  "source_url": "https://github.com/exercism/bash/tree/main/exercises/practice/list-ops",
+  "license": "MIT",
+  "solution_files": [
+    "list_ops.sh"
+  ],
+  "context_files": [],
+  "test_cmd": "LC_ALL=C.UTF-8 BATS_RUN_SKIPPED=true npx bats .",
+  "timeout": 300
+}

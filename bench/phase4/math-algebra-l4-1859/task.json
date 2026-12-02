@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l4-1859",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 4, row 1859",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 6,
+  "reference_solution": "When we multiply both the numerator and denominator by the conjugate of the denominator, we get $\\frac{1+\\sqrt{3}}{1-\\sqrt{3}}$ = $\\frac{(1+\\sqrt{3})(1+\\sqrt{3})}{(1-\\sqrt{3})(1+\\sqrt{3})}$. Simplifying, we obtain $\\frac{1+2\\sqrt{3}+3}{1-3}$ = $\\frac{4+2\\sqrt{3}}{-2} = -2-\\sqrt{3}$. Thus $A=-2$, $B=-1$, $C=3$, and $ABC=\\boxed{6}$."
+}

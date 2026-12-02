@@ -1,0 +1,11 @@
+{
+  "id": "math-intermediate-algebra-l4-7074",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, intermediate_algebra, Level 4, row 7074",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 27,
+  "reference_solution": "By Cauchy-Schwarz,\n\\[(x + y + z) \\left( \\frac{4}{x} + \\frac{9}{y} + \\frac{16}{z} \\right) \\ge (2 + 3 + 4)^2 = 81,\\]so\n\\[\\frac{4}{x} + \\frac{9}{y} + \\frac{16}{z} \\ge \\frac{81}{3} = 27.\\]Equality occurs when $\\frac{x^2}{4} = \\frac{y^2}{9} = \\frac{z^2}{16}.$  Along with the condition $x + y + z = 3,$ we can solve to get $x = \\frac{2}{3},$ $y = 1,$ and $z = \\frac{4}{3},$ so the minimum value is $\\boxed{27}.$"
+}

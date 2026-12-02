@@ -1,0 +1,11 @@
+{
+  "id": "math-counting-and-probability-l5-3824",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, counting_and_probability, Level 5, row 3824",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 167,
+  "reference_solution": "The probability that he rolls a six twice when using the fair die is $\\frac{1}{6}\\times \\frac{1}{6}=\\frac{1}{36}$. The probability that he rolls a six twice using the biased die is $\\frac{2}{3}\\times \\frac{2}{3}=\\frac{4}{9}=\\frac{16}{36}$. Given that Charles rolled two sixes, we can see that it is $16$ times more likely that he chose the second die. Therefore the probability that he is using the fair die is $\\frac{1}{17}$, and the probability that he is using the biased die is $\\frac{16}{17}$. The probability of rolling a third six is\n\\[\\frac{1}{17}\\times \\frac{1}{6} + \\frac{16}{17} \\times \\frac{2}{3} = \\frac{1}{102}+\\frac{32}{51}=\\frac{65}{102}\\]Therefore, our desired $p+q$ is $65+102= \\boxed{167}$"
+}

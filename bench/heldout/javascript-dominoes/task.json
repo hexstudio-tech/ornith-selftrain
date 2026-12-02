@@ -1,0 +1,16 @@
+{
+  "id": "javascript-dominoes",
+  "category": "javascript",
+  "language": "javascript",
+  "split": "heldout",
+  "difficulty": 6,
+  "source": "Exercism javascript track",
+  "source_url": "https://github.com/exercism/javascript/tree/main/exercises/practice/dominoes",
+  "license": "MIT",
+  "solution_files": [
+    "dominoes.js"
+  ],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 300
+}

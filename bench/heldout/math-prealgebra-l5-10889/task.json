@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l5-10889",
+  "category": "reasoning",
+  "language": "math",
+  "split": "heldout",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 5, row 10889",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 13,
+  "reference_solution": "The average cost per pencil is equal to the total cost divided by the number of pencils. The total cost is $19.90+6.95=26.85$ dollars, or 2685 cents, and there are 200 pencils. Thus, the average cost is $\\frac{2685}{200}\\approx\\boxed{13}$ cents."
+}

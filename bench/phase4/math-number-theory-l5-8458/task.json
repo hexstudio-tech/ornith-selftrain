@@ -1,0 +1,11 @@
+{
+  "id": "math-number-theory-l5-8458",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, number_theory, Level 5, row 8458",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 318,
+  "reference_solution": "We know that the rule for divisibility by $3$ is that the digits of the number must add up to a multiple of $3$. So, it's clear that there are no other such two-digit numbers beyond the ones listed in the problem. Every number divisible by $3$ between $100$ and $199$ is in the sequence, so that gets us through the $39$th term of the sequence. Using the rule for divisibility by $3$, it is fairly simple to list out the remaining $11$ terms of the sequence: $201, 210, 213, 216, 219, 231, 261, 291, 312, 315, 318$. Thus, the $50$th term is $\\boxed{318}$."
+}

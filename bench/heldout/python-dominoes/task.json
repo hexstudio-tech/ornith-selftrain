@@ -1,0 +1,16 @@
+{
+  "id": "python-dominoes",
+  "category": "python",
+  "language": "python",
+  "split": "heldout",
+  "difficulty": 7,
+  "source": "Exercism python track",
+  "source_url": "https://github.com/exercism/python/tree/main/exercises/practice/dominoes",
+  "license": "MIT",
+  "solution_files": [
+    "dominoes.py"
+  ],
+  "context_files": [],
+  "test_cmd": "python3 -m pytest -q",
+  "timeout": 300
+}

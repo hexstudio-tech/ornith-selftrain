@@ -1,0 +1,11 @@
+{
+  "id": "math-intermediate-algebra-l5-7229",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, intermediate_algebra, Level 5, row 7229",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 50,
+  "reference_solution": "Note that $p(x)$ takes on the same values as $x^2 + 1$ for $x = 1,$ 2, 3, and 4.  So, let\n\\[q(x) = p(x) - x^2 - 1.\\]Then $q(x)$ is also a monic quartic polynomial.  Also, $q(1) = q(2) = q(3) = q(4) = 0,$ so\n\\[q(x) = (x - 1)(x - 2)(x - 3)(x - 4).\\]Hence, $p(x) = (x - 1)(x - 2)(x - 3)(x - 4) + x^2 + 1.$  We can set $x = 5,$ to get $p(5) = \\boxed{50}.$"
+}

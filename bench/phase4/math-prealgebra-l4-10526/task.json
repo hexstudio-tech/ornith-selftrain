@@ -1,0 +1,11 @@
+{
+  "id": "math-prealgebra-l4-10526",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, prealgebra, Level 4, row 10526",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": -4,
+  "reference_solution": "Adding $4x$ to both sides, we have $5 > 17+4x$. Then, subtracting $17$ from both sides, we have $-12 > 4x$. Finally, dividing both sides by $4$, we have $-3 > x$. This inequality states that $x$ is strictly less than $-3$. The largest integer satisfying that condition is $\\boxed{-4}$."
+}

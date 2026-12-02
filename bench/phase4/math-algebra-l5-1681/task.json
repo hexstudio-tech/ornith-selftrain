@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l5-1681",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 5, row 1681",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 22,
+  "reference_solution": "Multiplying both sides of the equation by $3jk$ to clear the denominator gives $3k + 3j = jk$. Re-arranging and applying Simon's Favorite Factoring Trick, it follows that $$jk - 3j - 3k + 9 = (j-3)(k-3) = 9.$$ Thus, $j-3$ and $k-3$ are pairs of positive factors of $9$, so $(j-3,k-3) = (1,9),(3,3),(9,1)$. These give $k = 4,6,12$, and their sum is $4 + 6 + 12 = \\boxed{22}$."
+}

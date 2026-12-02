@@ -1,0 +1,1 @@
+What is the sum of the greatest common divisor of $50$ and $5005$ and the least common multiple of $50$ and $5005$?

@@ -1,0 +1,11 @@
+{
+  "id": "math-algebra-l4-2320",
+  "category": "reasoning",
+  "language": "math",
+  "split": "phase4",
+  "source": "MATH (Hendrycks et al.), train split, algebra, Level 4, row 2320",
+  "source_url": "https://huggingface.co/datasets/EleutherAI/hendrycks_math",
+  "license": "MIT",
+  "answer": 12,
+  "reference_solution": "Dave rode a total of $40$ miles.  The $30$ mile segment took $\\frac{30}{10}=3$ hours, while the $10$ mile segment took $\\frac{10}{30}=\\frac{1}{3}$ hours, so the full ride took $3+\\frac{1}{3}=\\frac{10}{3}$ hours.\n\nSo the average speed was  $\\frac{40}{\\frac{10}{3}}=\\boxed{12}$ miles per hour."
+}
