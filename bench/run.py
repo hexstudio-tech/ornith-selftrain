@@ -11,8 +11,10 @@ Reasoning tasks: the last `ANSWER:` line of the reply is compared with task.json
 """
 import argparse
 import json
+import os
 import re
 import shutil
+import signal
 import subprocess
 import time
 import urllib.request
@@ -48,12 +50,15 @@ def prepare(task, dest, overlay=None):
 
 
 def run_tests(task, cwd):
+    # 8 GB per process and kill the whole group on timeout: a generated endless loop once took 18 GB of RAM
+    p = subprocess.Popen("ulimit -d 8388608; " + task["test_cmd"], shell=True, cwd=cwd, stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, text=True, start_new_session=True)
     try:
-        p = subprocess.run(task["test_cmd"], shell=True, cwd=cwd, capture_output=True, text=True,
-                           timeout=task.get("timeout", 300))
-        return p.returncode == 0, (p.stdout + p.stderr)
+        out, err = p.communicate(timeout=task.get("timeout", 300))
+        return p.returncode == 0, out + err
     except subprocess.TimeoutExpired as e:
-        return False, f"TIMEOUT after {e.timeout}s\n{e.stdout or ''}"
+        os.killpg(p.pid, signal.SIGKILL)
+        return False, f"TIMEOUT after {e.timeout}s\n{p.communicate()[0]}"
 
 
 def parse_files(reply, editable):
