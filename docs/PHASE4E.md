@@ -2,13 +2,13 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE4E.it.md)
 
-Status: **errors analysed, hints still to try** (3 Dec 2026). The errors come from the first exam run of the trained model
+Status: **errors analysed, hint test queued** (3 Dec 2026). The errors come from the first exam run of the trained model
 ([PHASE4S.md](PHASE4S.md)); the second run is still going and will be added.
 
 ## In short
 
-- In the first run the trained model fails 5 tasks out of 18. In **4 of the 5 a few lines are enough** to pass every test: the
-  algorithm is there, the details are wrong.
+- In the first run the trained model fails 5 tasks out of 18. Fixing only the wrong points, **all 5 pass**; in 4 of the 5 the
+  algorithm is there and the details are wrong.
 - The idea to try: instead of showing the solution, give a **hint** about where to look ("check line 186"), see whether the
   model fixes it by itself, and train on those fixes.
 - The hints that end up in training come **only from the training tasks**, never from the exam (§3).
@@ -25,7 +25,7 @@ numbers refer to the files in `results/Ornith-fast__p4s-lora-9k-a/`.
 | `python-forth` | The name of the defined word is no longer upper-cased (line 141): it was right in the first attempt and was **broken while fixing something else**. Error message different from the expected one (line 128) | "Line 141: words are case-insensitive. Line 128: read the expected message in the test" | ✅ passes |
 | `python-pov` | Only the text of two error messages (lines 57, 59 and 74) | "Compare your messages with the ones the tests expect, one by one" | ✅ passes |
 | `bash-prune-snapshots` | A missing `fi` (line 196); the `-n` condition is reversed and skips every file (lines 109, 190, 213); a missing option gives an empty `10#` (lines 69–71); names with spaces are split (line 125); directories starting with `-` (line 103) | One hint for each of the 5 points | ✅ passes, but needs all of them |
-| `rust-doubly-linked-list` | It **deleted `mod pre_implemented;`**, which the starting file contained. With the line back it compiles, but real errors remain: `next` and `prev` swapped in the insertions (lines 209–214 and 244–249), and a cursor that moves the head of the list when it moves (lines 141 and 158) | "Compare the top of your file with the starting one", then one hint per error | ❌ one line is not enough |
+| `rust-doubly-linked-list` | It **deleted `mod pre_implemented;`**, which the starting file contained. With the line back it compiles, but real errors remain: `next` and `prev` swapped in the insertions (lines 209–214 and 244–249), and a cursor that moves the head of the list when it moves (lines 141 and 158). After an insertion the cursor goes to the new node instead of staying where it was | "Compare the top of your file with the starting one", then one hint per error | ✅ passes, but needs all 4 |
 
 Four more tasks failed the first attempt and were fixed by the model in the second: `javascript-zipper` (loop in the wrong
 direction, line 18), `frontend-signup-form` (the CSS `display: flex` cancels `hidden`), `javascript-alphametics` (splits on `=`
@@ -53,10 +53,15 @@ traces. This is a hypothesis to check.
 
 | Step | What | On which tasks |
 |---|---|---|
-| A. Do they work? | Start from the failed attempt and give test errors + hint. **Control:** the same without the hint, with the same number of attempts | the 5 exam ones, as a diagnosis only, and the training ones |
+| A. Do they work? | Start from the failed attempt and give test errors + hint. **Control:** the same without the hint, with the same number of attempts | the 9 tasks failed at least once in the first run, **as a diagnosis only**: 3 trials per arm, 2 attempts |
 | B. Data | The successful fixes, **without the hint in the prompt**. The ones that mention it are dropped | training only (122 failed attempts already collected) |
 | C. LoRA 2 | Same training, with the previous 42 examples plus the new ones | – |
 | D. Measure | Base, LoRA 1 and LoRA 2, at least two runs each | exam, `bench/exam2/` and the 11 Rust tasks of `bench/heldout/` |
+
+Step A is queued after the second exam run: [`run.sh`](../results/phase4/hints/run.sh), hints in
+[`exam-a.json`](../results/phase4/hints/exam-a.json), code in `scripts/hint_repair.py`. It uses the same model that made the
+errors (LoRA 1). For the 5 failed tasks it starts from the second attempt, for the other 4 from the first. The hint works if the
+hint arm fixes clearly more cases than the control; whether it is worth training on is told by how many fixes never mention it.
 
 Rules decided before seeing the numbers:
 

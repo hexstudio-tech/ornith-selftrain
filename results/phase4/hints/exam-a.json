@@ -1,0 +1,32 @@
+[
+ {"task": "rust-decimal", "attempt": 2, "notes": [
+  "src/lib.rs, line 186: which sign does the result have when the first number is zero and the second is not?",
+  "src/lib.rs, lines 249-255: follow this code by hand while it compares `0` with `0.00`. Are the two lists of digits the same length?"]},
+ {"task": "python-forth", "attempt": 2, "notes": [
+  "forth.py, line 141: words are case-insensitive. Compare how the name is stored here with how it is looked up later.",
+  "forth.py, line 128: compare this message with the one the failed test expects."]},
+ {"task": "python-pov", "attempt": 2, "notes": [
+  "pov.py, lines 57, 59 and 74: compare each message with the one the failed tests expect. The three cases do not all want the same text."]},
+ {"task": "bash-prune-snapshots", "attempt": 2, "notes": [
+  "prune.sh, lines 191-197: is every `if` closed?",
+  "prune.sh, lines 109, 190 and 213: for which files does this condition skip the rest of the loop?",
+  "prune.sh, lines 69-71: what is the value of these variables when the option is not given?",
+  "prune.sh, line 125: what happens here to a file name that contains a space or a `*`?",
+  "prune.sh, line 103: what does `find` do when DIR starts with a dash?"]},
+ {"task": "rust-doubly-linked-list", "attempt": 2, "notes": [
+  "src/lib.rs, top of the file: compare it with the file you were given. Something that was there is gone.",
+  "src/lib.rs, lines 209-216 (insert_after) and 244-251 (insert_before): draw three nodes and check every `prev` and `next` after the insertion.",
+  "src/lib.rs, lines 140-142 and 157-159: should moving the cursor change the list?",
+  "src/lib.rs, lines 203-272: where should the cursor be after an insertion?"]},
+ {"task": "frontend-signup-form", "attempt": 1, "notes": [
+  "style.css, line 34: what does this rule do to the form when `app.js` sets its `hidden` attribute?"]},
+ {"task": "javascript-alphametics", "attempt": 1, "notes": [
+  "alphametics.js, line 7: how many parts does this give for the puzzle `I + BB == ILL`?",
+  "alphametics.js, line 43: what is `col` after the last column, and what must be true of the carry there?",
+  "alphametics.js: which value do the tests expect when there is no solution?"]},
+ {"task": "javascript-zipper", "attempt": 1, "notes": [
+  "zipper.js, line 18: which end of `path` is the parent of the focus? Compare with `up()`."]},
+ {"task": "python-sgf-parsing", "attempt": 1, "notes": [
+  "sgf_parsing.py, lines 73-81: follow this loop on `(;A[b][c][d])`.",
+  "sgf_parsing.py, lines 52-56: what happens when a node is followed directly by another `;` node?"]}
+]

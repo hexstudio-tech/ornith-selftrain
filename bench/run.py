@@ -132,12 +132,17 @@ def hint(task):
             "task. Never mention this example.\n\n" + files)
 
 
-def run_task(args, task, out_dir, rec_id):
+def feedback_prompt(feedback, notes=""):
+    return f"The tests failed:\n```\n{feedback[-4000:]}\n```\n{notes}Fix the code so all tests pass.\n\n" + FORMAT_RULES
+
+
+def run_task(args, task, out_dir, rec_id, messages=None, edits=None):
+    """messages, edits: continue a conversation instead of starting from the task (scripts/hint_repair.py)."""
     tdir = out_dir / rec_id
     shutil.rmtree(tdir, ignore_errors=True)
     tdir.mkdir(parents=True)
-    messages = [{"role": "user", "content": first_prompt(task) + (hint(task) if args.hint else "")}]
-    edits = {}  # files written so far: a retry builds on the previous attempt, like Aider
+    messages = messages or [{"role": "user", "content": first_prompt(task) + (hint(task) if args.hint else "")}]
+    edits = dict(edits or {})  # files written so far: a retry builds on the previous attempt, like Aider
     rec = {"id": rec_id, "task": task["id"], "category": task["category"], "attempts": [], "passed": False,
            "passed_at": None}
     for attempt in range(1, (1 if task["category"] == "reasoning" else args.attempts) + 1):
@@ -175,8 +180,7 @@ def run_task(args, task, out_dir, rec_id):
             rec["passed"], rec["passed_at"] = True, attempt
             break
         messages += [{"role": "assistant", "content": r["content"]},
-                     {"role": "user", "content": f"The tests failed:\n```\n{feedback[-4000:]}\n```\n"
-                      "Fix the code so all tests pass.\n\n" + FORMAT_RULES}]
+                     {"role": "user", "content": feedback_prompt(feedback)}]
     return rec
 
 

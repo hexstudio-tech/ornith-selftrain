@@ -2,7 +2,7 @@
 # Phase 2: run the benchmark on one llama-server configuration, then stop the server.
 # Usage: scripts/run_config.sh <label> [extra llama-server flags...]
 #   scripts/run_config.sh budget12k --reasoning-budget 12000 --reasoning-budget-message "Time is up. Write the final files now."
-# Env: TASKS_DIR (default bench/tasks), BENCH_ARGS (extra bench/run.py args, e.g. "--samples 4 --tasks a,b --resume DIR")
+# Env: BENCH (default bench/run.py; scripts/hint_repair.py takes the same args), TASKS_DIR (default bench/tasks), BENCH_ARGS (extra bench/run.py args, e.g. "--samples 4 --tasks a,b --resume DIR")
 # Base flags = the "fast" profile of the phase-1 baseline; extra flags come last, so they override.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -36,6 +36,6 @@ if [ "${RUN:-bench}" = probe ]; then  # phase 3, stage A: cheap prompt-only prob
   grep "Final estimate" "results/phase3/probe/$LABEL.ppl.log"
   exit
 fi
-python3 -u bench/run.py --base-url "http://127.0.0.1:$PORT/v1" --model "Ornith-fast__$LABEL" \
+python3 -u "${BENCH:-bench/run.py}" --base-url "http://127.0.0.1:$PORT/v1" --model "Ornith-fast__$LABEL" \
   --tasks-dir "${TASKS_DIR:-bench/tasks}" ${BENCH_ARGS:-} \
   --server-note "fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: ${*:-none}"

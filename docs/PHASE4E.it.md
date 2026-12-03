@@ -2,13 +2,13 @@
 
 🇬🇧 [English](PHASE4E.md) · 🇮🇹 Italiano
 
-Stato: **errori analizzati, indizi da provare** (3 dic 2026). Gli errori vengono dalla prima run d'esame del modello
+Stato: **errori analizzati, prova degli indizi in coda** (3 dic 2026). Gli errori vengono dalla prima run d'esame del modello
 addestrato ([PHASE4S.it.md](PHASE4S.it.md)); la seconda run è ancora in corso e verrà aggiunta.
 
 ## In breve
 
-- Nella prima run il modello addestrato fallisce 5 task su 18. In **4 su 5 bastano poche righe** per passare tutti i test:
-  l'algoritmo c'è, sbaglia i dettagli.
+- Nella prima run il modello addestrato fallisce 5 task su 18. Correggendo solo i punti sbagliati **passano tutti e 5**; in 4 su 5
+  l'algoritmo c'è e sono sbagliati i dettagli.
 - L'idea da provare: invece di mostrargli la soluzione, dargli un **indizio** su dove guardare ("controlla la riga 186"),
   vedere se si corregge da solo, e addestrarlo su quelle correzioni.
 - Gli indizi che finiscono nell'addestramento vengono **solo dai task di addestramento**, mai dall'esame (§3).
@@ -25,7 +25,7 @@ veri. Le righe si riferiscono ai file in `results/Ornith-fast__p4s-lora-9k-a/`.
 | `python-forth` | Il nome della parola definita non è più in maiuscolo (riga 141): nel primo tentativo era giusto, l'ha **rotto correggendo altro**. Messaggio d'errore diverso da quello atteso (riga 128) | "Riga 141: le parole non distinguono maiuscole e minuscole. Riga 128: leggi nel test il messaggio atteso" | ✅ passa |
 | `python-pov` | Solo i testi di due messaggi d'errore (righe 57, 59 e 74) | "Confronta i tuoi messaggi con quelli attesi dai test, uno per uno" | ✅ passa |
 | `bash-prune-snapshots` | Manca un `fi` (riga 196); la condizione `-n` è al contrario e salta tutti i file (righe 109, 190, 213); un'opzione assente dà `10#` vuoto (righe 69–71); nomi con spazi spezzati (riga 125); cartelle che iniziano con `-` (riga 103) | Un indizio per ciascuno dei 5 punti | ✅ passa, ma servono tutti |
-| `rust-doubly-linked-list` | Ha **cancellato `mod pre_implemented;`**, che il file di partenza gli dava. Rimettendola compila, ma restano errori veri: `next` e `prev` scambiati negli inserimenti (righe 209–214 e 244–249) e il cursore che, muovendosi, sposta la testa della lista (righe 141 e 158) | "Confronta l'inizio del tuo file con quello di partenza", poi un indizio per ogni errore | ❌ non basta una riga |
+| `rust-doubly-linked-list` | Ha **cancellato `mod pre_implemented;`**, che il file di partenza gli dava. Rimettendola compila, ma restano errori veri: `next` e `prev` scambiati negli inserimenti (righe 209–214 e 244–249) e il cursore che, muovendosi, sposta la testa della lista (righe 141 e 158). Dopo un inserimento il cursore va sul nodo nuovo invece di restare dov'era | "Confronta l'inizio del tuo file con quello di partenza", poi un indizio per ogni errore | ✅ passa, ma servono tutte e 4 |
 
 Altri 4 task sono falliti al primo tentativo e il modello li ha corretti da sé al secondo: `javascript-zipper` (ciclo nel verso sbagliato,
 riga 18), `frontend-signup-form` (il CSS `display: flex` annulla `hidden`), `javascript-alphametics` (divide su `=` invece di
@@ -53,10 +53,15 @@ dovrebbe lasciare meno tracce. È un'ipotesi da verificare.
 
 | Passo | Cosa | Su quali task |
 |---|---|---|
-| A. Funzionano? | Si riparte dal tentativo fallito e si danno errori dei test + indizio. **Controllo:** la stessa cosa senza indizio, con gli stessi tentativi | i 5 dell'esame, solo come diagnosi, e quelli di addestramento |
+| A. Funzionano? | Si riparte dal tentativo fallito e si danno errori dei test + indizio. **Controllo:** la stessa cosa senza indizio, con gli stessi tentativi | i 9 task sbagliati almeno una volta nella prima run, **solo come diagnosi**: 3 prove per parte, 2 tentativi |
 | B. Dati | Le correzioni riuscite, **senza l'indizio nel prompt**. Si scartano quelle che lo citano | solo addestramento (122 tentativi falliti già raccolti) |
 | C. LoRA 2 | Stesso addestramento, con i 42 esempi di prima più quelli nuovi | – |
 | D. Misura | Base, LoRA 1 e LoRA 2, almeno due run ciascuno | esame, `bench/exam2/` e gli 11 task Rust di `bench/heldout/` |
+
+Il passo A è in coda dopo la seconda run d'esame: [`run.sh`](../results/phase4/hints/run.sh), indizi in
+[`exam-a.json`](../results/phase4/hints/exam-a.json), codice in `scripts/hint_repair.py`. Usa lo stesso modello che ha fatto gli
+errori (LoRA 1). Per i 5 task falliti si riparte dal secondo tentativo, per gli altri 4 dal primo. L'indizio funziona se il gruppo
+con indizio corregge chiaramente più casi del controllo; se vale la pena addestrarci lo dice quante correzioni non lo citano.
 
 Regole decise prima di vedere i numeri:
 
