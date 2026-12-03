@@ -21,17 +21,28 @@ from pathlib import Path
 
 import torch
 import torch.nn.functional as F
+import torch.utils.checkpoint
 from safetensors import safe_open
 from transformers import AutoTokenizer
 from transformers.models.qwen3_5_moe.configuration_qwen3_5_moe import Qwen3_5MoeTextConfig
 from transformers.models.qwen3_5_moe.modeling_qwen3_5_moe import (
-    Qwen3_5MoeDecoderLayer, Qwen3_5MoeRMSNorm, Qwen3_5MoeTextRotaryEmbedding)
+    Qwen3_5MoeDecoderLayer, Qwen3_5MoeRMSNorm, Qwen3_5MoeSparseMoeBlock, Qwen3_5MoeTextRotaryEmbedding)
 
 PRE = "model.language_model."
 # HF module -> llama.cpp tensor. The linear-attention projections are left out: llama.cpp reorders their columns.
 TARGETS = {"mlp.shared_expert.gate_proj": "ffn_gate_shexp", "mlp.shared_expert.up_proj": "ffn_up_shexp",
            "mlp.shared_expert.down_proj": "ffn_down_shexp", "self_attn.q_proj": "attn_q", "self_attn.k_proj": "attn_k",
            "self_attn.v_proj": "attn_v", "self_attn.o_proj": "attn_output"}
+
+
+class ChunkedMoe(Qwen3_5MoeSparseMoeBlock):
+    """Same result in pieces (experts see one token at a time): the graph of 12,000 tokens x 8 experts does not fit 4 GB."""
+    CHUNK = 1024
+
+    def forward(self, x):
+        f = super().forward
+        return torch.cat([torch.utils.checkpoint.checkpoint(f, c, use_reentrant=False) if torch.is_grad_enabled() else f(c)
+                          for c in x.split(self.CHUNK, 1)], 1)
 
 
 class Streamed:
@@ -65,6 +76,7 @@ class Streamed:
         p = f"{PRE}layers.{i}."
         layer.load_state_dict({k[len(p):]: self.read(k) for k in self.map if k.startswith(p)}, strict=True, assign=True)
         layer.requires_grad_(False)
+        layer.mlp.__class__ = ChunkedMoe
         for name, mod in layer.named_modules():
             if name in TARGETS:
                 a, b = self.lora[f"{i}.{name}"]
@@ -72,9 +84,23 @@ class Streamed:
                     lambda m, x, y, a=a, b=b: y + (x[0].to(a.dtype) @ a.T @ b.T * self.scale).to(y.dtype))
         return layer
 
-    def run(self, layer, x):
+    def mixer(self, layer, x):  # first half of Qwen3_5MoeDecoderLayer.forward
+        h = layer.input_layernorm(x)
+        if layer.block_type == "linear_attention":
+            return x + layer.linear_attn(hidden_states=h, cache=None, attention_mask=None)
         pos = torch.arange(x.shape[1], device=self.device)[None]
-        return layer(x, position_embeddings=self.rope(x, pos[None].expand(3, 1, -1)), attention_mask=None, position_ids=pos)
+        return x + layer.self_attn(hidden_states=h, attention_mask=None, position_ids=pos, cache=None,
+                                   position_embeddings=self.rope(x, pos[None].expand(3, 1, -1)))[0]
+
+    def ffn(self, layer, x):  # second half
+        return x + layer.mlp(layer.post_attention_layernorm(x))
+
+    def warm_up(self):
+        """The linear-attention kernels tune themselves on first use and need 256 MB for it: do it now, on a short input."""
+        x = torch.randn(1, 256, self.cfg.hidden_size, device=self.device, dtype=self.dtype, requires_grad=True)
+        self.mixer(self.layer(self.cfg.layer_types.index("linear_attention")), x).sum().backward()
+        for a, b in self.lora.values():
+            a.grad = b.grad = None
 
     def head(self, h, ids, start, n_total, grad):
         """Summed loss / n_total on the tokens after the prompt, and its gradient on h. The logits are done in pieces."""
@@ -100,7 +126,7 @@ class Streamed:
             layer = self.layer(i)
             with torch.no_grad():
                 for h in hs:
-                    h.append(self.run(layer, h[-1].to(self.device)).cpu())
+                    h.append(self.ffn(layer, self.mixer(layer, h[-1].to(self.device))).cpu())
             del layer
         self.norm = Qwen3_5MoeRMSNorm(self.cfg.hidden_size, eps=self.cfg.rms_norm_eps)
         self.norm.weight = torch.nn.Parameter(self.read(PRE + "norm.weight"), requires_grad=False)
@@ -111,9 +137,15 @@ class Streamed:
             grads = [g for _, g in out]
             for i in reversed(range(self.cfg.num_hidden_layers)):
                 layer = self.layer(i)
+                for e, h in enumerate(hs):  # in two halves: the experts' 1.6 GB leave the GPU before the attention graph
+                    with torch.no_grad():
+                        x = self.mixer(layer, h[-1].to(self.device))
+                    self.ffn(layer, x.requires_grad_()).backward(grads[e].to(self.device))
+                    grads[e] = x.grad.cpu()
+                layer.mlp = x = None
                 for e, h in enumerate(hs):
                     x = h.pop().to(self.device).requires_grad_()
-                    self.run(layer, x).backward(grads[e].to(self.device))
+                    self.mixer(layer, x).backward(grads[e].to(self.device))
                     grads[e] = x.grad.cpu()
                 del layer
         return sum(loss for loss, _ in out)
@@ -159,6 +191,7 @@ def train(a):
     torch.backends.cuda.matmul.allow_tf32 = True
     data = load_data(a.data, a.model, Path(a.template).read_text(), a.max_tokens)
     m = Streamed(a.model, "cuda", torch.bfloat16, a.rank, a.scale)
+    m.warm_up()
     params = [p for ab in m.lora.values() for p in ab]
     print(f"LoRA: {len(m.lora)} matrices, {sum(p.numel() for p in params) / 1e6:.1f}M parameters", flush=True)
     opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.0)
@@ -202,6 +235,7 @@ def train(a):
 
 
 def self_check():
+    ChunkedMoe.CHUNK = 16  # shorter than the test sequences, so the pieces are tested too
     import tempfile
 
     from safetensors.torch import save_file
