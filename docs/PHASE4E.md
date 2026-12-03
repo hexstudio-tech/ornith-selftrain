@@ -2,8 +2,9 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE4E.it.md)
 
-Status: **errors analysed, hint test queued** (3 Dec 2026). The errors come from the first exam run of the trained model
-([PHASE4S.md](PHASE4S.md)); the second run is still going and will be added.
+Status: **errors analysed, hint test running** (3 Dec 2026). The errors come from the first exam run of the trained model
+([PHASE4S.md](PHASE4S.md)); the second one also ends at 13 of 18 (failed:
+Bash, `c-react`, `python-forth` and the two Rust tasks) and its errors are not analysed here.
 
 ## In short
 
@@ -58,7 +59,7 @@ traces. This is a hypothesis to check.
 | C. LoRA 2 | Same training, with the previous 42 examples plus the new ones | – |
 | D. Measure | Base, LoRA 1 and LoRA 2, at least two runs each | exam, `bench/exam2/` and the 11 Rust tasks of `bench/heldout/` |
 
-Step A is queued after the second exam run: [`run.sh`](../results/phase4/hints/run.sh), hints in
+Step A has been running since 3 December, about 19:30: [`run.sh`](../results/phase4/hints/run.sh), hints in
 [`exam-a.json`](../results/phase4/hints/exam-a.json), code in `scripts/hint_repair.py`. It uses the same model that made the
 errors (LoRA 1). For the 5 failed tasks it starts from the second attempt, for the other 4 from the first. The hint works if the
 hint arm fixes clearly more cases than the control; whether it is worth training on is told by how many fixes never mention it.

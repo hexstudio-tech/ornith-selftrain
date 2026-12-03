@@ -2,8 +2,9 @@
 
 🇬🇧 [English](PHASE4E.md) · 🇮🇹 Italiano
 
-Stato: **errori analizzati, prova degli indizi in coda** (3 dic 2026). Gli errori vengono dalla prima run d'esame del modello
-addestrato ([PHASE4S.it.md](PHASE4S.it.md)); la seconda run è ancora in corso e verrà aggiunta.
+Stato: **errori analizzati, prova degli indizi in corso** (3 dic 2026). Gli errori vengono dalla prima run d'esame del modello
+addestrato ([PHASE4S.it.md](PHASE4S.it.md)); la seconda chiude anch'essa a 13 su 18
+(falliti: Bash, `c-react`, `python-forth` e i due Rust) e i suoi errori non sono analizzati qui.
 
 ## In breve
 
@@ -58,7 +59,7 @@ dovrebbe lasciare meno tracce. È un'ipotesi da verificare.
 | C. LoRA 2 | Stesso addestramento, con i 42 esempi di prima più quelli nuovi | – |
 | D. Misura | Base, LoRA 1 e LoRA 2, almeno due run ciascuno | esame, `bench/exam2/` e gli 11 task Rust di `bench/heldout/` |
 
-Il passo A è in coda dopo la seconda run d'esame: [`run.sh`](../results/phase4/hints/run.sh), indizi in
+Il passo A è in corso dal 3 dicembre, ore 19:30 circa: [`run.sh`](../results/phase4/hints/run.sh), indizi in
 [`exam-a.json`](../results/phase4/hints/exam-a.json), codice in `scripts/hint_repair.py`. Usa lo stesso modello che ha fatto gli
 errori (LoRA 1). Per i 5 task falliti si riparte dal secondo tentativo, per gli altri 4 dal primo. L'indizio funziona se il gruppo
 con indizio corregge chiaramente più casi del controllo; se vale la pena addestrarci lo dice quante correzioni non lo citano.

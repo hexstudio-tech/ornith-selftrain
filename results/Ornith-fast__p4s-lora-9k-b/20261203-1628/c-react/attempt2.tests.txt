@@ -1,0 +1,8 @@
+Compiling tests.out
+./react.c: In function ‘cell_index’:
+./react.c:44:20: error: invalid operands to binary - (have ‘struct cell *’ and ‘struct cell **’)
+   44 |     return (int)(c - &(r->cells[0]));
+      |                    ^ ~~~~~~~~~~~~~~
+      |                      |
+      |                      struct cell **
+make: *** [makefile:37: tests.out] Error 1

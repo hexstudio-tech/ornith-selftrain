@@ -2,8 +2,8 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE4S.it.md)
 
-Status: **running** (3 Dec 2026). The LoRA is trained; the second exam run is still missing. Partial results in §6, errors and
-next step in [PHASE4E.md](PHASE4E.md).
+Status: **finished** (3 Dec 2026). The LoRA does no harm and does slightly better overall, but **Rust does not improve**. Results in
+§6, errors and next step in [PHASE4E.md](PHASE4E.md).
 
 ## In short
 
@@ -52,7 +52,7 @@ reading the results.
 | 3 | Build the SFT data with the [PHASE4 §7.1](PHASE4.md) rule | CPU | seconds | ✅ 42 examples from 17 tasks (`scripts/build_sft.py`) |
 | 4 | Feasibility test of local training (§4) | local GPU | 4 min per step | ✅ ([`train.sh`](../results/phase4/small/train.sh)) |
 | 5 | Train the LoRA | local GPU | 2 h | ✅ 33 steps |
-| 6 | Exam × 2 runs with the LoRA, same config as step 1 | local GPU | ~4 h | ▶ first run done |
+| 6 | Exam × 2 runs with the LoRA, same config as step 1 | local GPU | 5 h 5 min | ✅ |
 
 The 9k budget sits between 6k and 12k and had never been measured: that is why step 1 also repeats the exam with the
 base model. The only valid comparison is 9k against 9k.
@@ -100,7 +100,7 @@ Limits to keep in mind:
 **If it works:** move on to the full phase-4 collection. **If it does not:** check whether the LoRA at least learned
 the 20 tasks. If so, more data is needed; if not, the problem is in the training.
 
-## 6. Results (partial, 3 Dec 2026)
+## 6. Results (3 Dec 2026)
 
 **Training tasks, base model** (4 samples, 2 attempts): 49 of 80 samples solved.
 
@@ -126,10 +126,16 @@ are solutions the model could already write.
 | Base 9k, run a | 8 | 12 | 12 | 20/28 | 7.6 |
 | Base 9k, run b | 7 | 9 | 9 | 19/29 | 8.2 |
 | **LoRA, run a** | **9** | **13** | **13** | 16/27 | 7.0 |
-| LoRA, run b | running | | | | |
+| **LoRA, run b** | **9** | **13** | **13** | 18/27 | 9.9 |
 
-- One task more than the best base run, when the two base runs are 3 apart: **not a proven improvement yet**.
-- **Rust, the main signal:** 1 attempt of 4 compiles (base: 1 of 4 and 0 of 4), 0 tasks solved of 2 (base: 1 and 0).
-- Bash failed in all three runs.
+Read with the criteria of §5:
+
+- **Rust, the main signal: no improvement.** 1 attempt of 8 compiles (base: 1 of 8) and 0 trials of 4 pass (base: 1 of 4).
+- **No harm: met.** 13 and 13 on the historical 17, against 12 and 9 for the base.
+- **Overall: a hint, not proof.** 26 trials of 36 solved against 21, but the best base run is one task away and the two base runs are
+  3 apart. `javascript-alphametics` and `python-sgf-parsing` pass in both LoRA runs and in neither base run.
+- `bash-prune-snapshots`, `python-forth` and `rust-doubly-linked-list` fail in all four runs.
+
+LoRA run b was slower (about 23 tokens per second against 31 in run a); the cause was not verified.
 
 During the test a PC reboot interrupted LoRA run a between tasks 10 and 11; it was resumed with `--resume`.

@@ -1,0 +1,116 @@
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --border: #666666;
+  --header-bg: #f0f0f0;
+  --btn-bg: #004680;
+  --btn-bg-hover: #003a66;
+  --btn-text: #ffffff;
+  --disabled-bg: #555555;
+  --focus: #005a9c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+#filter {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.5rem 0.6rem;
+  font-size: 1rem;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+}
+
+#filter:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+caption {
+  font-weight: 600;
+  padding: 0.5rem;
+  text-align: left;
+  caption-side: top;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  background: var(--header-bg);
+  vertical-align: bottom;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border: none;
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+}
+
+button:hover {
+  background: var(--btn-bg-hover);
+}
+
+button:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  background: var(--disabled-bg);
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+#page-info {
+  font-weight: 600;
+}

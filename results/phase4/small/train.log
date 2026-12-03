@@ -1,0 +1,217 @@
+Fetching 33 files:   0%|          | 0/33 [00:00<?, ?it/s]Fetching 33 files: 100%|██████████| 33/33 [00:00<00:00, 1812.25it/s]
+42 examples, 186554 tokens, longest 12055; dropped as too long: []
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+/home/david/ornith-train-env/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+LoRA: 160 matrices, 8.4M parameters
+step 1/33  loss 0.0470  grad 0.391  lr 3.3e-05  257s  GPU peak 3.0 GB
+step 2/33  loss 0.1687  grad 0.361  lr 6.5e-05  258s  GPU peak 3.0 GB
+step 3/33  loss 0.1621  grad 0.368  lr 9.4e-05  268s  GPU peak 3.0 GB
+step 4/33  loss 0.0898  grad 0.314  lr 9.1e-05  155s  GPU peak 3.0 GB
+step 5/33  loss 0.1384  grad 0.308  lr 8.8e-05  263s  GPU peak 3.2 GB
+step 6/33  loss 0.1704  grad 0.360  lr 8.5e-05  226s  GPU peak 3.2 GB
+step 7/33  loss 0.1126  grad 0.351  lr 8.2e-05  179s  GPU peak 3.2 GB
+step 8/33  loss 0.1476  grad 0.353  lr 7.9e-05  240s  GPU peak 3.2 GB
+step 9/33  loss 0.1442  grad 0.338  lr 7.6e-05  270s  GPU peak 3.2 GB
+step 10/33  loss 0.1578  grad 0.390  lr 7.3e-05  221s  GPU peak 3.2 GB
+step 11/33  loss 0.1128  grad 0.685  lr 7.0e-05  104s  GPU peak 3.2 GB
+step 12/33  loss 0.0421  grad 0.315  lr 6.7e-05  157s  GPU peak 3.2 GB
+step 13/33  loss 0.1362  grad 0.356  lr 6.4e-05  222s  GPU peak 3.2 GB
+step 14/33  loss 0.1098  grad 0.378  lr 6.1e-05  179s  GPU peak 3.2 GB
+step 15/33  loss 0.1065  grad 0.393  lr 5.8e-05  161s  GPU peak 3.2 GB
+step 16/33  loss 0.1251  grad 0.294  lr 5.5e-05  338s  GPU peak 3.2 GB
+step 17/33  loss 0.0992  grad 0.352  lr 5.2e-05  245s  GPU peak 3.2 GB
+step 18/33  loss 0.1486  grad 0.362  lr 4.8e-05  227s  GPU peak 3.2 GB
+step 19/33  loss 0.0561  grad 0.315  lr 4.5e-05  239s  GPU peak 3.2 GB
+step 20/33  loss 0.1162  grad 0.270  lr 4.2e-05  245s  GPU peak 3.2 GB
+step 21/33  loss 0.1109  grad 0.376  lr 3.9e-05  235s  GPU peak 3.2 GB
+step 22/33  loss 0.1475  grad 0.495  lr 3.6e-05  152s  GPU peak 3.2 GB
+step 23/33  loss 0.1206  grad 0.281  lr 3.3e-05  299s  GPU peak 3.2 GB
+step 24/33  loss 0.0978  grad 0.247  lr 3.0e-05  280s  GPU peak 3.2 GB
+step 25/33  loss 0.1192  grad 0.313  lr 2.7e-05  209s  GPU peak 3.2 GB
+step 26/33  loss 0.0872  grad 0.455  lr 2.4e-05  173s  GPU peak 3.2 GB
+step 27/33  loss 0.1299  grad 0.313  lr 2.1e-05  325s  GPU peak 3.2 GB
+step 28/33  loss 0.1281  grad 0.356  lr 1.8e-05  216s  GPU peak 3.2 GB
+step 29/33  loss 0.0825  grad 0.325  lr 1.5e-05  196s  GPU peak 3.2 GB
+step 30/33  loss 0.0760  grad 0.416  lr 1.2e-05  179s  GPU peak 3.2 GB
+step 31/33  loss 0.0553  grad 0.338  lr 1.0e-05  169s  GPU peak 3.2 GB
+step 32/33  loss 0.1075  grad 0.334  lr 1.0e-05  228s  GPU peak 3.2 GB
+step 33/33  loss 0.0528  grad 0.309  lr 1.0e-05  117s  GPU peak 3.2 GB
+wrote results/phase4/small/lora/lora.gguf
+[1/18] bash-prune-snapshots
+  bash-prune-snapshots attempt 1: fail (363.1s)
+  bash-prune-snapshots attempt 2: fail (350.8s)
+[2/18] c-react
+  c-react attempt 1: PASS (346.3s)
+[3/18] c-wordy
+  c-wordy attempt 1: PASS (268.4s)
+[4/18] frontend-data-table
+  frontend-data-table attempt 1: PASS (353.8s)
+[5/18] frontend-navbar
+  frontend-navbar attempt 1: PASS (297.3s)
+[6/18] frontend-pricing-grid
+  frontend-pricing-grid attempt 1: PASS (336.1s)
+[7/18] frontend-signup-form
+  frontend-signup-form attempt 1: fail (331.5s)
+  frontend-signup-form attempt 2: PASS (353.0s)
+[8/18] frontend-todo-app
+  frontend-todo-app attempt 1: PASS (384.8s)
+[9/18] javascript-alphametics
+  javascript-alphametics attempt 1: fail (285.4s)
+  javascript-alphametics attempt 2: PASS (315.9s)
+[10/18] javascript-zipper
+  javascript-zipper attempt 1: fail (86.4s)
+  javascript-zipper attempt 2: PASS (122.5s)
+[11/18] python-forth
+  python-forth attempt 1: fail (309.4s)
+Fetching 33 files:   0%|          | 0/33 [00:00<?, ?it/s]Fetching 33 files: 100%|██████████| 33/33 [00:00<00:00, 1751.08it/s]
+[1/8] python-forth
+  python-forth attempt 1: fail (344.6s)
+  python-forth attempt 2: fail (330.4s)
+[2/8] python-pov
+  python-pov attempt 1: fail (316.1s)
+  python-pov attempt 2: fail (48.9s)
+[3/8] python-sgf-parsing
+  python-sgf-parsing attempt 1: fail (335.9s)
+  python-sgf-parsing attempt 2: PASS (344.6s)
+[4/8] reasoning-aime2025-i-05
+  reasoning-aime2025-i-05 attempt 1: PASS (318.0s)
+[5/8] reasoning-aime2025-i-08
+  reasoning-aime2025-i-08 attempt 1: PASS (72.5s)
+[6/8] reasoning-arc-0c786b71
+  reasoning-arc-0c786b71 attempt 1: PASS (280.4s)
+[7/8] rust-decimal
+  rust-decimal attempt 1: fail (377.5s)
+  rust-decimal attempt 2: fail (93.4s)
+[8/8] rust-doubly-linked-list
+  rust-doubly-linked-list attempt 1: fail (373.6s)
+  rust-doubly-linked-list attempt 2: fail (103.8s)
+# Results: Ornith-fast__p4s-lora-9k-a
+
+- Date: 2026-12-03 13:36
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ncmoe 40 -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --lora results/phase4/small/lora/lora.gguf
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| bash | 1 | 0 | 0 |
+| c | 2 | 2 | 2 |
+| frontend | 5 | 4 | 5 |
+| javascript | 2 | 0 | 2 |
+| python | 3 | 0 | 1 |
+| reasoning | 3 | 3 | 3 |
+| rust | 2 | 0 | 0 |
+| **Total** | **18** | **9 (50%)** | **13 (72%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| bash-prune-snapshots | FAIL | 2 | 21912 | 714 |
+| c-react | pass@1 | 1 | 11279 | 346 |
+| c-wordy | pass@1 | 1 | 8759 | 268 |
+| frontend-data-table | pass@1 | 1 | 11319 | 354 |
+| frontend-navbar | pass@1 | 1 | 9697 | 297 |
+| frontend-pricing-grid | pass@1 | 1 | 10914 | 336 |
+| frontend-signup-form | pass@2 | 2 | 21666 | 684 |
+| frontend-todo-app | pass@1 | 1 | 11288 | 385 |
+| javascript-alphametics | pass@2 | 2 | 19022 | 601 |
+| javascript-zipper | pass@2 | 2 | 6536 | 209 |
+| python-forth | FAIL | 2 | 20250 | 675 |
+| python-pov | FAIL | 2 | 10885 | 365 |
+| python-sgf-parsing | pass@2 | 2 | 20226 | 680 |
+| reasoning-aime2025-i-05 | pass@1 | 1 | 9813 | 318 |
+| reasoning-aime2025-i-08 | pass@1 | 1 | 2302 | 72 |
+| reasoning-arc-0c786b71 | pass@1 | 1 | 8694 | 280 |
+| rust-decimal | FAIL | 2 | 14193 | 471 |
+| rust-doubly-linked-list | FAIL | 2 | 14623 | 477 |
+[1/18] bash-prune-snapshots
+  bash-prune-snapshots attempt 1: fail (540.3s)
+  bash-prune-snapshots attempt 2: fail (357.7s)
+[2/18] c-react
+  c-react attempt 1: fail (347.8s)
+  c-react attempt 2: fail (179.8s)
+[3/18] c-wordy
+  c-wordy attempt 1: PASS (342.8s)
+[4/18] frontend-data-table
+  frontend-data-table attempt 1: PASS (361.2s)
+[5/18] frontend-navbar
+  frontend-navbar attempt 1: PASS (471.1s)
+[6/18] frontend-pricing-grid
+  frontend-pricing-grid attempt 1: PASS (1239.9s)
+[7/18] frontend-signup-form
+  frontend-signup-form attempt 1: fail (539.3s)
+  frontend-signup-form attempt 2: PASS (618.5s)
+[8/18] frontend-todo-app
+  frontend-todo-app attempt 1: fail (937.2s)
+  frontend-todo-app attempt 2: PASS (183.7s)
+[9/18] javascript-alphametics
+  javascript-alphametics attempt 1: PASS (120.2s)
+[10/18] javascript-zipper
+  javascript-zipper attempt 1: PASS (69.1s)
+[11/18] python-forth
+  python-forth attempt 1: fail (399.1s)
+  python-forth attempt 2: fail (527.2s)
+[12/18] python-pov
+  python-pov attempt 1: fail (311.0s)
+  python-pov attempt 2: PASS (39.7s)
+[13/18] python-sgf-parsing
+  python-sgf-parsing attempt 1: fail (328.4s)
+  python-sgf-parsing attempt 2: PASS (330.5s)
+[14/18] reasoning-aime2025-i-05
+  reasoning-aime2025-i-05 attempt 1: PASS (230.3s)
+[15/18] reasoning-aime2025-i-08
+  reasoning-aime2025-i-08 attempt 1: PASS (109.8s)
+[16/18] reasoning-arc-0c786b71
+  reasoning-arc-0c786b71 attempt 1: PASS (195.2s)
+[17/18] rust-decimal
+  rust-decimal attempt 1: fail (524.7s)
+  rust-decimal attempt 2: fail (441.5s)
+[18/18] rust-doubly-linked-list
+  rust-doubly-linked-list attempt 1: fail (465.0s)
+  rust-doubly-linked-list attempt 2: fail (508.7s)
+# Results: Ornith-fast__p4s-lora-9k-b
+
+- Date: 2026-12-03 16:28
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ncmoe 40 -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --lora results/phase4/small/lora/lora.gguf
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| bash | 1 | 0 | 0 |
+| c | 2 | 1 | 1 |
+| frontend | 5 | 3 | 5 |
+| javascript | 2 | 2 | 2 |
+| python | 3 | 0 | 2 |
+| reasoning | 3 | 3 | 3 |
+| rust | 2 | 0 | 0 |
+| **Total** | **18** | **9 (50%)** | **13 (72%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| bash-prune-snapshots | FAIL | 2 | 27001 | 898 |
+| c-react | FAIL | 2 | 16089 | 528 |
+| c-wordy | pass@1 | 1 | 10511 | 343 |
+| frontend-data-table | pass@1 | 1 | 11104 | 361 |
+| frontend-navbar | pass@1 | 1 | 10866 | 471 |
+| frontend-pricing-grid | pass@1 | 1 | 10950 | 1240 |
+| frontend-signup-form | pass@2 | 2 | 22213 | 1158 |
+| frontend-todo-app | pass@2 | 2 | 16046 | 1121 |
+| javascript-alphametics | pass@1 | 1 | 2974 | 120 |
+| javascript-zipper | pass@1 | 1 | 1649 | 69 |
+| python-forth | FAIL | 2 | 20139 | 926 |
+| python-pov | pass@2 | 2 | 10730 | 351 |
+| python-sgf-parsing | pass@2 | 2 | 20096 | 659 |
+| reasoning-aime2025-i-05 | pass@1 | 1 | 7206 | 230 |
+| reasoning-aime2025-i-08 | pass@1 | 1 | 3438 | 110 |
+| reasoning-arc-0c786b71 | pass@1 | 1 | 6095 | 195 |
+| rust-decimal | FAIL | 2 | 28758 | 966 |
+| rust-doubly-linked-list | FAIL | 2 | 23481 | 974 |
+| Run | Pass@1 | Pass@2 | Budget hits | Cut at 24k | Avg reasoning chars | Avg completion tokens | Min/task | By category (pass@2) |
+|---|---|---|---|---|---|---|---|---|
+| Ornith-fast__p4s-exam-9k-a/20261202-1829 | 8/18 | 12/18 | 20/28 (71%) | 1 | 25209 | 9453 | 7.6 | bash 0/1, c 2/2, frontend 5/5, javascript 1/2, python 0/3, reasoning 3/3, rust 1/2 |
+| Ornith-fast__p4s-exam-9k-b/20261202-2048 | 7/18 | 9/18 | 19/29 (66%) | 1 | 23700 | 9874 | 8.2 | bash 0/1, c 1/2, frontend 3/5, javascript 1/2, python 1/3, reasoning 3/3, rust 0/2 |
+| Ornith-fast__p4s-lora-9k-a/20261203-1336 | 9/18 | 13/18 | 16/27 (59%) | 0 | 23603 | 8643 | 7.0 | bash 0/1, c 2/2, frontend 5/5, javascript 2/2, python 1/3, reasoning 3/3, rust 0/2 |
+| Ornith-fast__p4s-lora-9k-b/20261203-1628 | 9/18 | 13/18 | 18/27 (67%) | 0 | 24762 | 9235 | 9.9 | bash 0/1, c 1/2, frontend 5/5, javascript 2/2, python 2/3, reasoning 3/3, rust 0/2 |
