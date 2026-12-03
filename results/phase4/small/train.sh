@@ -9,7 +9,9 @@ hf download ornith-ai/Ornith-1.5-35B-A3B --revision 10fbf86fed7ecee4a061f8b499a6
 export PYTORCH_ALLOC_CONF=expandable_segments:True
 fit() { ~/ornith-train-env/bin/python -u scripts/train_lora_stream.py --data $D/sft.jsonl --out $D/lora "$@"; }
 if [ ! -f $D/lora/lora.gguf ]; then
-  fit || { [ ! -f $D/lora/state.pt ] && echo "first step failed, trying again with shorter examples" && fit --max-tokens 8000; } || exit 1
+  mkdir -p $D/lora; MT=$(cat $D/lora/max_tokens 2>/dev/null || echo 14000)  # a resumed run must keep the same examples
+  fit --max-tokens $MT || { [ ! -f $D/lora/state.pt ] && echo "first step failed, trying again with shorter examples" &&
+    echo 8000 > $D/lora/max_tokens && fit --max-tokens 8000; } || exit 1
 fi
 MSG=$'\n\nTime is up. Stop thinking and write the final answer now.'
 for r in a b; do

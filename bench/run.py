@@ -144,6 +144,10 @@ def run_task(args, task, out_dir, rec_id):
         try:
             r = chat(args, messages)
         except Exception as e:  # keep going: one failed request must not kill the run
+            try:
+                urllib.request.urlopen(f"{args.base_url}/models", timeout=30)
+            except OSError:  # a dead server is not a failed task: stop here, --resume runs this one again
+                raise SystemExit(f"server gone during {rec_id}: {e!r}")
             rec["attempts"].append({"error": repr(e)})
             break
         (tdir / f"attempt{attempt}.prompt.md").write_text(messages[-1]["content"])  # exact input, for training data

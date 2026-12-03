@@ -13,7 +13,8 @@ SERVER=${SERVER:-$HOME/llama.cpp/build/bin/llama-server}
 MODEL=${MODEL:-$HOME/models/ornith-35b/Ornith-1.5-35B-A3B-Q4_K_M.gguf}
 TEMPLATE=${TEMPLATE:-$HOME/ornith/ornith-35b-template.jinja}
 BASE=(-m "$MODEL" --jinja --chat-template-file "$TEMPLATE" --host 127.0.0.1 --port "$PORT"
-      -ngl 99 -ncmoe 36 -c 49152 -np 1 -fa on -t 6 -ctk q4_0 -ctv q4_0 --temp 0.6 --top-p 0.95 --top-k 20)
+      -ngl 99 -ncmoe 36 -c 49152 -np 1 -fa on -t 6 -ctk q4_0 -ctv q4_0 --temp 0.6 --top-p 0.95 --top-k 20
+      --cache-ram 0)  # the default keeps up to 8 GB of old prompts in RAM: it got the server OOM-killed
 
 LOG=$(mktemp -t "llama-$LABEL.XXXX.log")
 "$SERVER" "${BASE[@]}" "$@" >"$LOG" 2>&1 &
