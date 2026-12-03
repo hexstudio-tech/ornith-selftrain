@@ -1,0 +1,164 @@
+round 1 (more repairs): bash-list-ops,bash-rail-fence-cipher,bash-satellite,rust-fizzy,rust-xorcism
+[1/10] bash-list-ops__s1
+  bash-list-ops attempt 1: fail (301.0s)
+  bash-list-ops attempt 2: fail (305.8s)
+  bash-list-ops attempt 3: fail (305.9s)
+  bash-list-ops attempt 4: fail (314.0s)
+  bash-list-ops attempt 5: fail (316.5s)
+[2/10] bash-list-ops__s2
+  bash-list-ops attempt 1: fail (289.3s)
+  bash-list-ops attempt 2: fail (301.8s)
+  bash-list-ops attempt 3: fail (306.1s)
+  bash-list-ops attempt 4: fail (309.3s)
+  bash-list-ops attempt 5: fail (336.2s)
+[3/10] bash-rail-fence-cipher__s1
+  bash-rail-fence-cipher attempt 1: fail (293.8s)
+  bash-rail-fence-cipher attempt 2: fail (301.1s)
+  bash-rail-fence-cipher attempt 3: fail (305.4s)
+  bash-rail-fence-cipher attempt 4: fail (305.1s)
+  bash-rail-fence-cipher attempt 5: fail (316.4s)
+[4/10] bash-rail-fence-cipher__s2
+round 1 (more repairs): bash-list-ops,bash-rail-fence-cipher,bash-satellite,rust-fizzy,rust-xorcism
+[1/7] bash-rail-fence-cipher__s2
+  bash-rail-fence-cipher attempt 1: fail (307.4s)
+  bash-rail-fence-cipher attempt 2: fail (315.9s)
+  bash-rail-fence-cipher attempt 3: fail (322.5s)
+  bash-rail-fence-cipher attempt 4: fail (17.6s)
+  bash-rail-fence-cipher attempt 5: PASS (48.2s)
+[2/7] bash-satellite__s1
+  bash-satellite attempt 1: fail (588.6s)
+  bash-satellite attempt 2: fail (35.4s)
+  bash-satellite attempt 3: fail (6.8s)
+  bash-satellite attempt 4: fail (7.0s)
+  bash-satellite attempt 5: fail (295.2s)
+[3/7] bash-satellite__s2
+  bash-satellite attempt 1: fail (304.4s)
+  bash-satellite attempt 2: fail (316.8s)
+  bash-satellite attempt 3: fail (398.4s)
+round 1 (more repairs): bash-list-ops,bash-rail-fence-cipher,bash-satellite,rust-fizzy,rust-xorcism
+[1/5] bash-satellite__s2
+  bash-satellite attempt 1: fail (320.4s)
+  bash-satellite attempt 2: fail (132.2s)
+  bash-satellite attempt 3: fail (308.1s)
+  bash-satellite attempt 4: fail (180.5s)
+  bash-satellite attempt 5: fail (317.2s)
+[2/5] rust-fizzy__s1
+  rust-fizzy attempt 1: fail (303.8s)
+  rust-fizzy attempt 2: fail (340.7s)
+  rust-fizzy attempt 3: fail (308.4s)
+  rust-fizzy attempt 4: fail (105.2s)
+  rust-fizzy attempt 5: fail (748.0s)
+[3/5] rust-fizzy__s2
+  rust-fizzy attempt 1: fail (304.7s)
+  rust-fizzy attempt 2: fail (212.6s)
+  rust-fizzy attempt 3: fail (314.9s)
+  rust-fizzy attempt 4: PASS (35.6s)
+[4/5] rust-xorcism__s1
+  rust-xorcism attempt 1: fail (313.1s)
+  rust-xorcism attempt 2: PASS (316.1s)
+[5/5] rust-xorcism__s2
+  rust-xorcism attempt 1: fail (722.4s)
+  rust-xorcism attempt 2: fail (386.9s)
+  rust-xorcism attempt 3: fail (343.9s)
+  rust-xorcism attempt 4: fail (339.3s)
+  rust-xorcism attempt 5: fail (343.7s)
+# Results: Ornith-fast__p4s-teach-repair
+
+- Date: 2026-12-03 06:14
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ncmoe 40 -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now.
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| bash | 6 | 0 | 1 |
+| rust | 4 | 0 | 2 |
+| **Total** | **10** | **0 (0%)** | **3 (30%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| bash-list-ops__s1 | FAIL | 5 | 50130 | 1543 |
+| bash-list-ops__s2 | FAIL | 5 | 50364 | 1543 |
+| bash-rail-fence-cipher__s1 | FAIL | 5 | 49609 | 1522 |
+| bash-rail-fence-cipher__s2 | pass@5 | 5 | 32422 | 1012 |
+| bash-satellite__s1 | FAIL | 5 | 20703 | 933 |
+| bash-satellite__s2 | FAIL | 5 | 40575 | 1258 |
+| rust-fizzy__s1 | FAIL | 5 | 58659 | 1806 |
+| rust-fizzy__s2 | pass@4 | 4 | 28258 | 868 |
+| rust-xorcism__s1 | pass@2 | 2 | 20726 | 629 |
+| rust-xorcism__s2 | FAIL | 5 | 66678 | 2136 |
+round 2 (reference shown): bash-list-ops,bash-satellite,rust-xorcism
+[1/12] bash-list-ops__s1
+  bash-list-ops attempt 1: PASS (242.7s)
+[2/12] bash-list-ops__s2
+  bash-list-ops attempt 1: PASS (257.4s)
+[3/12] bash-list-ops__s3
+  bash-list-ops attempt 1: PASS (290.9s)
+[4/12] bash-list-ops__s4
+  bash-list-ops attempt 1: PASS (288.9s)
+[5/12] bash-satellite__s1
+  bash-satellite attempt 1: PASS (292.6s)
+[6/12] bash-satellite__s2
+  bash-satellite attempt 1: PASS (286.8s)
+[7/12] bash-satellite__s3
+  bash-satellite attempt 1: PASS (293.0s)
+[8/12] bash-satellite__s4
+  bash-satellite attempt 1: PASS (290.6s)
+[9/12] rust-xorcism__s1
+  rust-xorcism attempt 1: PASS (334.5s)
+[10/12] rust-xorcism__s2
+  rust-xorcism attempt 1: PASS (324.0s)
+[11/12] rust-xorcism__s3
+  rust-xorcism attempt 1: PASS (329.2s)
+[12/12] rust-xorcism__s4
+  rust-xorcism attempt 1: PASS (325.3s)
+# Results: Ornith-fast__p4s-teach-hint
+
+- Date: 2026-12-03 10:26
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ncmoe 40 -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now.
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| bash | 8 | 8 | 8 |
+| rust | 4 | 4 | 4 |
+| **Total** | **12** | **12 (100%)** | **12 (100%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| bash-list-ops__s1 | pass@1 | 1 | 7986 | 243 |
+| bash-list-ops__s2 | pass@1 | 1 | 8733 | 257 |
+| bash-list-ops__s3 | pass@1 | 1 | 9859 | 291 |
+| bash-list-ops__s4 | pass@1 | 1 | 9787 | 289 |
+| bash-satellite__s1 | pass@1 | 1 | 9756 | 293 |
+| bash-satellite__s2 | pass@1 | 1 | 9733 | 287 |
+| bash-satellite__s3 | pass@1 | 1 | 9944 | 293 |
+| bash-satellite__s4 | pass@1 | 1 | 9850 | 291 |
+| rust-xorcism__s1 | pass@1 | 1 | 10915 | 334 |
+| rust-xorcism__s2 | pass@1 | 1 | 10931 | 324 |
+| rust-xorcism__s3 | pass@1 | 1 | 11095 | 329 |
+| rust-xorcism__s4 | pass@1 | 1 | 10971 | 325 |
+42 examples from 17/20 tasks -> results/phase4/small/sft.jsonl
+  bash-list-ops                    usable  0  picked 0  repairs 0  hinted 0  chars []
+  bash-rail-fence-cipher           usable  1  picked 1  repairs 1  hinted 0  chars [4133]
+  bash-satellite                   usable  0  picked 0  repairs 0  hinted 0  chars []
+  c-binary-search-tree             usable  3  picked 3  repairs 0  hinted 0  chars [5619, 5967, 9621]
+  c-linked-list                    usable  4  picked 3  repairs 0  hinted 0  chars [8169, 8348, 9217]
+  javascript-connect               usable  1  picked 1  repairs 0  hinted 0  chars [29001]
+  javascript-simple-linked-list    usable  3  picked 3  repairs 3  hinted 0  chars [20539, 22117, 32192]
+  python-rest-api                  usable  2  picked 2  repairs 2  hinted 0  chars [3715, 4316]
+  python-satellite                 usable  4  picked 3  repairs 2  hinted 0  chars [2080, 3050, 6827]
+  rust-circular-buffer             usable  3  picked 3  repairs 1  hinted 0  chars [2700, 11961, 31348]
+  rust-clock                       usable  3  picked 3  repairs 0  hinted 0  chars [3960, 7248, 7257]
+  rust-fizzy                       usable  1  picked 1  repairs 1  hinted 0  chars [3471]
+  rust-luhn-trait                  usable  2  picked 2  repairs 1  hinted 0  chars [1003, 7286]
+  rust-macros                      usable  3  picked 3  repairs 3  hinted 0  chars [1335, 1747, 2271]
+  rust-paasio                      usable  3  picked 3  repairs 1  hinted 0  chars [7847, 12616, 28008]
+  rust-parallel-letter-frequency   usable  2  picked 2  repairs 1  hinted 0  chars [4650, 31476]
+  rust-robot-simulator             usable  4  picked 3  repairs 0  hinted 0  chars [2721, 4461, 4777]
+  rust-simple-linked-list          usable  3  picked 3  repairs 2  hinted 0  chars [3328, 5254, 14312]
+  rust-sublist                     usable  4  picked 3  repairs 0  hinted 0  chars [4483, 5235, 5800]
+  rust-xorcism                     usable  0  picked 0  repairs 0  hinted 0  chars []

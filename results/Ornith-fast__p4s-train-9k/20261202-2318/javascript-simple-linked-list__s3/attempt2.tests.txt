@@ -1,0 +1,33 @@
+PASS ./simple-linked-list.spec.js
+  Element class
+    ✓ has constructor (1 ms)
+    ✓ value reflects constructor arg (1 ms)
+    ✓ has null for next by default
+  List class
+    ✓ has constructor
+    ✓ new lists should have length 0
+    ✓ can add a element (1 ms)
+    ✓ adding a element increments length
+    ✓ adding two elements increments twice
+    ✓ new Lists have a null head element
+    ✓ adding an Element to an empty list sets the head Element (1 ms)
+    ✓ adding a second Element updates the head Element
+    ✓ can get the next Element from the head
+    ✓ can be initialized with an array
+  Lists with multiple elements
+    ✓ with correct length
+    ✓ with correct head value (1 ms)
+    ✓ can traverse the list
+    ✓ can convert to an array
+    ✓ head of list is final element from input array
+    ✓ can convert longer list to an array
+    ✓ can be reversed
+    ✓ can be reversed when it has more elements
+    ✓ can reverse with many elements (1 ms)
+    ✓ can reverse a reversal
+
+Test Suites: 1 passed, 1 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        0.256 s, estimated 1 s
+Ran all test suites.

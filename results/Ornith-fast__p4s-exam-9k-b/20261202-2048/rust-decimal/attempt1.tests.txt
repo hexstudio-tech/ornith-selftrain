@@ -1,0 +1,15 @@
+error[E0609]: no field `scale` on type `Vec<u8>`
+   --> src/lib.rs:129:42
+    |
+129 |                 for _ in 0..(b.scale - a.scale) {
+    |                                          ^^^^^ unknown field
+
+error[E0609]: no field `scale` on type `Vec<u8>`
+   --> src/lib.rs:136:42
+    |
+136 |                 for _ in 0..(a.scale - b.scale) {
+    |                                          ^^^^^ unknown field
+
+For more information about this error, try `rustc --explain E0609`.
+error: could not compile `decimal` (lib) due to 2 previous errors
+error: could not compile `decimal` (lib test) due to 2 previous errors

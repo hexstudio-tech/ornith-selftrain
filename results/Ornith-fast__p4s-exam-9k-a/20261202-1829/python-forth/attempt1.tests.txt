@@ -1,0 +1,643 @@
+F.FFFF.FF.FFFFF..FFF.FF...F.FFFF.F..F.FF.FFF.FFF.FFF..                   [100%]
+=================================== FAILURES ===================================
+_________________ ForthTest.test_addition_can_add_two_numbers __________________
+
+self = <forth_test.ForthTest testMethod=test_addition_can_add_two_numbers>
+
+    def test_addition_can_add_two_numbers(self):
+>       self.assertEqual(evaluate(["1 2 +"]), [3])
+E       AssertionError: Lists differ: [1, 2, 4] != [3]
+E       
+E       First differing element 0:
+E       1
+E       3
+E       
+E       First list contains 2 additional elements.
+E       First extra element 1:
+E       2
+E       
+E       - [1, 2, 4]
+E       + [3]
+
+forth_test.py:21: AssertionError
+____ ForthTest.test_addition_errors_if_there_is_only_one_value_on_the_stack ____
+
+self = <forth_test.ForthTest testMethod=test_addition_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_addition_errors_if_there_is_only_one_value_on_the_stack(self):
+>       with self.assertRaises(StackUnderflowError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: StackUnderflowError not raised
+
+forth_test.py:32: AssertionError
+__________ ForthTest.test_addition_more_than_two_values_on_the_stack ___________
+
+self = <forth_test.ForthTest testMethod=test_addition_more_than_two_values_on_the_stack>
+
+    def test_addition_more_than_two_values_on_the_stack(self):
+>       self.assertEqual(evaluate(["1 2 3 +"]), [1, 5])
+E       AssertionError: Lists differ: [1, 2, 3, 6] != [1, 5]
+E       
+E       First differing element 1:
+E       2
+E       5
+E       
+E       First list contains 2 additional elements.
+E       First extra element 2:
+E       3
+E       
+E       - [1, 2, 3, 6]
+E       + [1, 5]
+
+forth_test.py:40: AssertionError
+______ ForthTest.test_case_insensitivity_definitions_are_case_insensitive ______
+
+self = <forth_test.ForthTest testMethod=test_case_insensitivity_definitions_are_case_insensitive>
+
+    def test_case_insensitivity_definitions_are_case_insensitive(self):
+>       self.assertEqual(evaluate([": SWAP DUP Dup dup ;", "1 swap"]), [1, 1, 1, 1])
+E       AssertionError: Lists differ: [1, 1, 1] != [1, 1, 1, 1]
+E       
+E       Second list contains 1 additional elements.
+E       First extra element 3:
+E       1
+E       
+E       - [1, 1, 1]
+E       + [1, 1, 1, 1]
+E       ?        +++
+
+forth_test.py:263: AssertionError
+__________ ForthTest.test_case_insensitivity_drop_is_case_insensitive __________
+
+self = <forth_test.ForthTest testMethod=test_case_insensitivity_drop_is_case_insensitive>
+
+    def test_case_insensitivity_drop_is_case_insensitive(self):
+>       self.assertEqual(evaluate(["1 2 3 4 DROP Drop drop"]), [1])
+E       AssertionError: Lists differ: [1, 2, 3, 4] != [1]
+E       
+E       First list contains 3 additional elements.
+E       First extra element 1:
+E       2
+E       
+E       - [1, 2, 3, 4]
+E       + [1]
+
+forth_test.py:251: AssertionError
+__________ ForthTest.test_case_insensitivity_over_is_case_insensitive __________
+
+self = <forth_test.ForthTest testMethod=test_case_insensitivity_over_is_case_insensitive>
+
+    def test_case_insensitivity_over_is_case_insensitive(self):
+>       self.assertEqual(evaluate(["1 2 OVER Over over"]), [1, 2, 1, 2, 1])
+E       AssertionError: Lists differ: [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] != [1, 2, 1, 2, 1]
+E       
+E       First differing element 2:
+E       2
+E       1
+E       
+E       First list contains 6 additional elements.
+E       First extra element 5:
+E       2
+E       
+E       - [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+E       + [1, 2, 1, 2, 1]
+
+forth_test.py:257: AssertionError
+__________ ForthTest.test_case_insensitivity_swap_is_case_insensitive __________
+
+self = <forth_test.ForthTest testMethod=test_case_insensitivity_swap_is_case_insensitive>
+
+    def test_case_insensitivity_swap_is_case_insensitive(self):
+>       self.assertEqual(evaluate(["1 2 SWAP 3 Swap 4 swap"]), [2, 3, 4, 1])
+E       AssertionError: Lists differ: [1, 2, 2, 2, 3, 3, 3, 4, 4, 4] != [2, 3, 4, 1]
+E       
+E       First differing element 0:
+E       1
+E       2
+E       
+E       First list contains 6 additional elements.
+E       First extra element 4:
+E       3
+E       
+E       - [1, 2, 2, 2, 3, 3, 3, 4, 4, 4]
+E       + [2, 3, 4, 1]
+
+forth_test.py:254: AssertionError
+________ ForthTest.test_combined_arithmetic_addition_and_multiplication ________
+
+self = <forth_test.ForthTest testMethod=test_combined_arithmetic_addition_and_multiplication>
+
+    def test_combined_arithmetic_addition_and_multiplication(self):
+>       self.assertEqual(evaluate(["1 3 4 + *"]), [7])
+E       AssertionError: Lists differ: [1, 3, 4, 8, 64] != [7]
+E       
+E       First differing element 0:
+E       1
+E       7
+E       
+E       First list contains 4 additional elements.
+E       First extra element 1:
+E       3
+E       
+E       - [1, 3, 4, 8, 64]
+E       + [7]
+
+forth_test.py:128: AssertionError
+_________ ForthTest.test_combined_arithmetic_addition_and_subtraction __________
+
+self = <forth_test.ForthTest testMethod=test_combined_arithmetic_addition_and_subtraction>
+
+    def test_combined_arithmetic_addition_and_subtraction(self):
+>       self.assertEqual(evaluate(["1 2 + 4 -"]), [-1])
+E       AssertionError: Lists differ: [1, 2, 4, 4, 0] != [-1]
+E       
+E       First differing element 0:
+E       1
+E       -1
+E       
+E       First list contains 4 additional elements.
+E       First extra element 1:
+E       2
+E       
+E       - [1, 2, 4, 4, 0]
+E       + [-1]
+
+forth_test.py:119: AssertionError
+________ ForthTest.test_combined_arithmetic_multiplication_and_addition ________
+
+self = <forth_test.ForthTest testMethod=test_combined_arithmetic_multiplication_and_addition>
+
+    def test_combined_arithmetic_multiplication_and_addition(self):
+>       self.assertEqual(evaluate(["1 3 4 * +"]), [13])
+E       AssertionError: Lists differ: [1, 3, 4, 16, 32] != [13]
+E       
+E       First differing element 0:
+E       1
+E       13
+E       
+E       First list contains 4 additional elements.
+E       First extra element 1:
+E       3
+E       
+E       - [1, 3, 4, 16, 32]
+E       + [13]
+
+forth_test.py:125: AssertionError
+________ ForthTest.test_combined_arithmetic_multiplication_and_division ________
+
+self = <forth_test.ForthTest testMethod=test_combined_arithmetic_multiplication_and_division>
+
+    def test_combined_arithmetic_multiplication_and_division(self):
+>       self.assertEqual(evaluate(["2 4 * 3 /"]), [2])
+E       AssertionError: Lists differ: [2, 4, 16, 3, 1] != [2]
+E       
+E       First list contains 4 additional elements.
+E       First extra element 1:
+E       4
+E       
+E       - [2, 4, 16, 3, 1]
+E       + [2]
+
+forth_test.py:122: AssertionError
+________________ ForthTest.test_division_can_divide_two_numbers ________________
+
+self = <forth_test.ForthTest testMethod=test_division_can_divide_two_numbers>
+
+    def test_division_can_divide_two_numbers(self):
+>       self.assertEqual(evaluate(["12 3 /"]), [4])
+E       AssertionError: Lists differ: [12, 3, 1] != [4]
+E       
+E       First differing element 0:
+E       12
+E       4
+E       
+E       First list contains 2 additional elements.
+E       First extra element 1:
+E       3
+E       
+E       - [12, 3, 1]
+E       + [4]
+
+forth_test.py:87: AssertionError
+____ ForthTest.test_division_errors_if_there_is_only_one_value_on_the_stack ____
+
+self = <forth_test.ForthTest testMethod=test_division_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_division_errors_if_there_is_only_one_value_on_the_stack(self):
+>       with self.assertRaises(StackUnderflowError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: StackUnderflowError not raised
+
+forth_test.py:108: AssertionError
+__________ ForthTest.test_division_more_than_two_values_on_the_stack ___________
+
+self = <forth_test.ForthTest testMethod=test_division_more_than_two_values_on_the_stack>
+
+    def test_division_more_than_two_values_on_the_stack(self):
+>       self.assertEqual(evaluate(["1 12 3 /"]), [1, 4])
+E       AssertionError: Lists differ: [1, 12, 3, 1] != [1, 4]
+E       
+E       First differing element 1:
+E       12
+E       4
+E       
+E       First list contains 2 additional elements.
+E       First extra element 2:
+E       3
+E       
+E       - [1, 12, 3, 1]
+E       + [1, 4]
+
+forth_test.py:116: AssertionError
+______________ ForthTest.test_division_performs_integer_division _______________
+
+self = <forth_test.ForthTest testMethod=test_division_performs_integer_division>
+
+    def test_division_performs_integer_division(self):
+>       self.assertEqual(evaluate(["8 3 /"]), [2])
+E       AssertionError: Lists differ: [8, 3, 1] != [2]
+E       
+E       First differing element 0:
+E       8
+E       2
+E       
+E       First list contains 2 additional elements.
+E       First extra element 1:
+E       3
+E       
+E       - [8, 3, 1]
+E       + [2]
+
+forth_test.py:90: AssertionError
+_ ForthTest.test_drop_removes_the_top_value_on_the_stack_if_it_is_not_the_only_one _
+
+self = <forth_test.ForthTest testMethod=test_drop_removes_the_top_value_on_the_stack_if_it_is_not_the_only_one>
+
+    def test_drop_removes_the_top_value_on_the_stack_if_it_is_not_the_only_one(self):
+>       self.assertEqual(evaluate(["1 2 drop"]), [1])
+E       AssertionError: Lists differ: [1, 2] != [1]
+E       
+E       First list contains 1 additional elements.
+E       First extra element 1:
+E       2
+E       
+E       - [1, 2]
+E       + [1]
+
+forth_test.py:148: AssertionError
+_ ForthTest.test_drop_removes_the_top_value_on_the_stack_if_it_is_the_only_one _
+
+self = <forth_test.ForthTest testMethod=test_drop_removes_the_top_value_on_the_stack_if_it_is_the_only_one>
+
+    def test_drop_removes_the_top_value_on_the_stack_if_it_is_the_only_one(self):
+>       self.assertEqual(evaluate(["1 drop"]), [])
+E       AssertionError: Lists differ: [1] != []
+E       
+E       First list contains 1 additional elements.
+E       First extra element 0:
+E       1
+E       
+E       - [1]
+E       ?  -
+E       
+E       + []
+
+forth_test.py:145: AssertionError
+____________ ForthTest.test_multiplication_can_multiply_two_numbers ____________
+
+self = <forth_test.ForthTest testMethod=test_multiplication_can_multiply_two_numbers>
+
+    def test_multiplication_can_multiply_two_numbers(self):
+>       self.assertEqual(evaluate(["2 4 *"]), [8])
+E       AssertionError: Lists differ: [2, 4, 16] != [8]
+E       
+E       First differing element 0:
+E       2
+E       8
+E       
+E       First list contains 2 additional elements.
+E       First extra element 1:
+E       4
+E       
+E       - [2, 4, 16]
+E       + [8]
+
+forth_test.py:65: AssertionError
+_ ForthTest.test_multiplication_errors_if_there_is_only_one_value_on_the_stack _
+
+self = <forth_test.ForthTest testMethod=test_multiplication_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_multiplication_errors_if_there_is_only_one_value_on_the_stack(self):
+>       with self.assertRaises(StackUnderflowError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: StackUnderflowError not raised
+
+forth_test.py:76: AssertionError
+_______ ForthTest.test_multiplication_more_than_two_values_on_the_stack ________
+
+self = <forth_test.ForthTest testMethod=test_multiplication_more_than_two_values_on_the_stack>
+
+    def test_multiplication_more_than_two_values_on_the_stack(self):
+>       self.assertEqual(evaluate(["1 2 3 *"]), [1, 6])
+E       AssertionError: Lists differ: [1, 2, 3, 9] != [1, 6]
+E       
+E       First differing element 1:
+E       2
+E       6
+E       
+E       First list contains 2 additional elements.
+E       First extra element 2:
+E       3
+E       
+E       - [1, 2, 3, 9]
+E       + [1, 6]
+
+forth_test.py:84: AssertionError
+___ ForthTest.test_over_copies_the_second_element_if_there_are_more_than_two ___
+
+self = <forth_test.ForthTest testMethod=test_over_copies_the_second_element_if_there_are_more_than_two>
+
+    def test_over_copies_the_second_element_if_there_are_more_than_two(self):
+>       self.assertEqual(evaluate(["1 2 3 over"]), [1, 2, 3, 2])
+E       AssertionError: Lists differ: [1, 2, 3, 3, 3, 3] != [1, 2, 3, 2]
+E       
+E       First differing element 3:
+E       3
+E       2
+E       
+E       First list contains 2 additional elements.
+E       First extra element 4:
+E       3
+E       
+E       - [1, 2, 3, 3, 3, 3]
+E       + [1, 2, 3, 2]
+
+forth_test.py:186: AssertionError
+_____ ForthTest.test_over_copies_the_second_element_if_there_are_only_two ______
+
+self = <forth_test.ForthTest testMethod=test_over_copies_the_second_element_if_there_are_only_two>
+
+    def test_over_copies_the_second_element_if_there_are_only_two(self):
+>       self.assertEqual(evaluate(["1 2 over"]), [1, 2, 1])
+E       AssertionError: Lists differ: [1, 2, 2, 2, 2] != [1, 2, 1]
+E       
+E       First differing element 2:
+E       2
+E       1
+E       
+E       First list contains 2 additional elements.
+E       First extra element 3:
+E       2
+E       
+E       - [1, 2, 2, 2, 2]
+E       + [1, 2, 1]
+
+forth_test.py:183: AssertionError
+______ ForthTest.test_over_errors_if_there_is_only_one_value_on_the_stack ______
+
+self = <forth_test.ForthTest testMethod=test_over_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_over_errors_if_there_is_only_one_value_on_the_stack(self):
+>       with self.assertRaises(StackUnderflowError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: StackUnderflowError not raised
+
+forth_test.py:197: AssertionError
+_____________ ForthTest.test_subtraction_can_subtract_two_numbers ______________
+
+self = <forth_test.ForthTest testMethod=test_subtraction_can_subtract_two_numbers>
+
+    def test_subtraction_can_subtract_two_numbers(self):
+>       self.assertEqual(evaluate(["3 4 -"]), [-1])
+E       AssertionError: Lists differ: [3, 4, 0] != [-1]
+E       
+E       First differing element 0:
+E       3
+E       -1
+E       
+E       First list contains 2 additional elements.
+E       First extra element 1:
+E       4
+E       
+E       - [3, 4, 0]
+E       + [-1]
+
+forth_test.py:43: AssertionError
+__ ForthTest.test_subtraction_errors_if_there_is_only_one_value_on_the_stack ___
+
+self = <forth_test.ForthTest testMethod=test_subtraction_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_subtraction_errors_if_there_is_only_one_value_on_the_stack(self):
+>       with self.assertRaises(StackUnderflowError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: StackUnderflowError not raised
+
+forth_test.py:54: AssertionError
+_________ ForthTest.test_subtraction_more_than_two_values_on_the_stack _________
+
+self = <forth_test.ForthTest testMethod=test_subtraction_more_than_two_values_on_the_stack>
+
+    def test_subtraction_more_than_two_values_on_the_stack(self):
+>       self.assertEqual(evaluate(["1 12 3 -"]), [1, 9])
+E       AssertionError: Lists differ: [1, 12, 3, 0] != [1, 9]
+E       
+E       First differing element 1:
+E       12
+E       9
+E       
+E       First list contains 2 additional elements.
+E       First extra element 2:
+E       3
+E       
+E       - [1, 12, 3, 0]
+E       + [1, 9]
+
+forth_test.py:62: AssertionError
+______ ForthTest.test_swap_errors_if_there_is_only_one_value_on_the_stack ______
+
+self = <forth_test.ForthTest testMethod=test_swap_errors_if_there_is_only_one_value_on_the_stack>
+
+    def test_swap_errors_if_there_is_only_one_value_on_the_stack(self):
+>       with self.assertRaises(StackUnderflowError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: StackUnderflowError not raised
+
+forth_test.py:175: AssertionError
+_ ForthTest.test_swap_swaps_the_top_two_values_on_the_stack_if_they_are_not_the_only_ones _
+
+self = <forth_test.ForthTest testMethod=test_swap_swaps_the_top_two_values_on_the_stack_if_they_are_not_the_only_ones>
+
+    def test_swap_swaps_the_top_two_values_on_the_stack_if_they_are_not_the_only_ones(
+        self,
+    ):
+>       self.assertEqual(evaluate(["1 2 3 swap"]), [1, 3, 2])
+E       AssertionError: Lists differ: [1, 2, 3, 3, 3] != [1, 3, 2]
+E       
+E       First differing element 1:
+E       2
+E       3
+E       
+E       First list contains 2 additional elements.
+E       First extra element 3:
+E       3
+E       
+E       - [1, 2, 3, 3, 3]
+E       + [1, 3, 2]
+
+forth_test.py:164: AssertionError
+_ ForthTest.test_swap_swaps_the_top_two_values_on_the_stack_if_they_are_the_only_ones _
+
+self = <forth_test.ForthTest testMethod=test_swap_swaps_the_top_two_values_on_the_stack_if_they_are_the_only_ones>
+
+    def test_swap_swaps_the_top_two_values_on_the_stack_if_they_are_the_only_ones(self):
+>       self.assertEqual(evaluate(["1 2 swap"]), [2, 1])
+E       AssertionError: Lists differ: [1, 2, 2, 2] != [2, 1]
+E       
+E       First differing element 0:
+E       1
+E       2
+E       
+E       First list contains 2 additional elements.
+E       First extra element 2:
+E       2
+E       
+E       - [1, 2, 2, 2]
+E       + [2, 1]
+
+forth_test.py:159: AssertionError
+_ ForthTest.test_user_defined_words_can_define_word_that_uses_word_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_define_word_that_uses_word_with_the_same_name>
+
+    def test_user_defined_words_can_define_word_that_uses_word_with_the_same_name(self):
+>       self.assertEqual(evaluate([": foo 10 ;", ": foo foo 1 + ;", "foo"]), [11])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+forth_test.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+forth.py:146: in evaluate
+    _run(tokens, stack, words)
+forth.py:131: in _run
+    _run(words[upper], stack, words)
+forth.py:131: in _run
+    _run(words[upper], stack, words)
+forth.py:131: in _run
+    _run(words[upper], stack, words)
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+______ ForthTest.test_user_defined_words_can_override_built_in_operators _______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_built_in_operators>
+
+    def test_user_defined_words_can_override_built_in_operators(self):
+>       self.assertEqual(evaluate([": + * ;", "3 4 +"]), [12])
+E       AssertionError: Lists differ: [3, 4, 8] != [12]
+E       
+E       First differing element 0:
+E       3
+E       12
+E       
+E       First list contains 2 additional elements.
+E       First extra element 1:
+E       4
+E       
+E       - [3, 4, 8]
+E       + [12]
+
+forth_test.py:219: AssertionError
+________ ForthTest.test_user_defined_words_can_override_built_in_words _________
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_override_built_in_words>
+
+    def test_user_defined_words_can_override_built_in_words(self):
+>       self.assertEqual(evaluate([": swap dup ;", "1 swap"]), [1, 1])
+E       AssertionError: Lists differ: [1, 1, 1] != [1, 1]
+E       
+E       First list contains 1 additional elements.
+E       First extra element 2:
+E       1
+E       
+E       - [1, 1, 1]
+E       ?     ---
+E       
+E       + [1, 1]
+
+forth_test.py:216: AssertionError
+_ ForthTest.test_user_defined_words_can_use_different_words_with_the_same_name _
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_can_use_different_words_with_the_same_name>
+
+    def test_user_defined_words_can_use_different_words_with_the_same_name(self):
+>       self.assertEqual(
+            evaluate([": foo 5 ;", ": bar foo ;", ": foo 6 ;", "bar foo"]), [5, 6]
+        )
+E       AssertionError: Lists differ: [6, 6] != [5, 6]
+E       
+E       First differing element 0:
+E       6
+E       5
+E       
+E       - [6, 6]
+E       ?  ^
+E       
+E       + [5, 6]
+E       ?  ^
+
+forth_test.py:222: AssertionError
+______ ForthTest.test_user_defined_words_cannot_redefine_negative_numbers ______
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_negative_numbers(self):
+>       with self.assertRaises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+forth_test.py:236: AssertionError
+____ ForthTest.test_user_defined_words_cannot_redefine_non_negative_numbers ____
+
+self = <forth_test.ForthTest testMethod=test_user_defined_words_cannot_redefine_non_negative_numbers>
+
+    def test_user_defined_words_cannot_redefine_non_negative_numbers(self):
+>       with self.assertRaises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: ValueError not raised
+
+forth_test.py:230: AssertionError
+=========================== short test summary info ============================
+FAILED forth_test.py::ForthTest::test_addition_can_add_two_numbers - Assertio...
+FAILED forth_test.py::ForthTest::test_addition_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_addition_more_than_two_values_on_the_stack
+FAILED forth_test.py::ForthTest::test_case_insensitivity_definitions_are_case_insensitive
+FAILED forth_test.py::ForthTest::test_case_insensitivity_drop_is_case_insensitive
+FAILED forth_test.py::ForthTest::test_case_insensitivity_over_is_case_insensitive
+FAILED forth_test.py::ForthTest::test_case_insensitivity_swap_is_case_insensitive
+FAILED forth_test.py::ForthTest::test_combined_arithmetic_addition_and_multiplication
+FAILED forth_test.py::ForthTest::test_combined_arithmetic_addition_and_subtraction
+FAILED forth_test.py::ForthTest::test_combined_arithmetic_multiplication_and_addition
+FAILED forth_test.py::ForthTest::test_combined_arithmetic_multiplication_and_division
+FAILED forth_test.py::ForthTest::test_division_can_divide_two_numbers - Asser...
+FAILED forth_test.py::ForthTest::test_division_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_division_more_than_two_values_on_the_stack
+FAILED forth_test.py::ForthTest::test_division_performs_integer_division - As...
+FAILED forth_test.py::ForthTest::test_drop_removes_the_top_value_on_the_stack_if_it_is_not_the_only_one
+FAILED forth_test.py::ForthTest::test_drop_removes_the_top_value_on_the_stack_if_it_is_the_only_one
+FAILED forth_test.py::ForthTest::test_multiplication_can_multiply_two_numbers
+FAILED forth_test.py::ForthTest::test_multiplication_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_multiplication_more_than_two_values_on_the_stack
+FAILED forth_test.py::ForthTest::test_over_copies_the_second_element_if_there_are_more_than_two
+FAILED forth_test.py::ForthTest::test_over_copies_the_second_element_if_there_are_only_two
+FAILED forth_test.py::ForthTest::test_over_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_subtraction_can_subtract_two_numbers - ...
+FAILED forth_test.py::ForthTest::test_subtraction_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_subtraction_more_than_two_values_on_the_stack
+FAILED forth_test.py::ForthTest::test_swap_errors_if_there_is_only_one_value_on_the_stack
+FAILED forth_test.py::ForthTest::test_swap_swaps_the_top_two_values_on_the_stack_if_they_are_not_the_only_ones
+FAILED forth_test.py::ForthTest::test_swap_swaps_the_top_two_values_on_the_stack_if_they_are_the_only_ones
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_define_word_that_uses_word_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_built_in_operators
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_override_built_in_words
+FAILED forth_test.py::ForthTest::test_user_defined_words_can_use_different_words_with_the_same_name
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_negative_numbers
+FAILED forth_test.py::ForthTest::test_user_defined_words_cannot_redefine_non_negative_numbers
+35 failed, 19 passed in 0.11s

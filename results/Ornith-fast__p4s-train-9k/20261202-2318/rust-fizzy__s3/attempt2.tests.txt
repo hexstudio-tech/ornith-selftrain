@@ -1,0 +1,29 @@
+error[E0369]: cannot calculate the remainder of `&T` divided by `T`
+  --> src/lib.rs:82:19
+   |
+82 |         |n: &T| n % T::from(3) == T::default(),
+   |                 - ^ ---------- T
+   |                 |
+   |                 &T
+   |
+help: consider extending the `where` clause, but there might be an alternative better way to express this requirement
+   |
+78 |     T: Rem<Output = T> + PartialEq + Display + Default + From<i32>, &T: Rem<T>
+   |                                                                     ++++++++++
+
+error[E0369]: cannot calculate the remainder of `&T` divided by `T`
+  --> src/lib.rs:86:19
+   |
+86 |         |n: &T| n % T::from(5) == T::default(),
+   |                 - ^ ---------- T
+   |                 |
+   |                 &T
+   |
+help: consider extending the `where` clause, but there might be an alternative better way to express this requirement
+   |
+78 |     T: Rem<Output = T> + PartialEq + Display + Default + From<i32>, &T: Rem<T>
+   |                                                                     ++++++++++
+
+For more information about this error, try `rustc --explain E0369`.
+error: could not compile `fizzy` (lib) due to 2 previous errors
+error: could not compile `fizzy` (lib test) due to 2 previous errors

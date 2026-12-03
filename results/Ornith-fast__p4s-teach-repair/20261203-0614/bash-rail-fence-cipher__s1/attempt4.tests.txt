@@ -1,0 +1,2 @@
+TIMEOUT after 300s
+b'1..12\nok 1 test_encode_encode_with_two_rails\nok 2 test_encode_encode_with_three_rails\nok 3 test_encode_encode_with_ending_in_the_middle\nok 4 test_decode_decode_with_three_rails\nok 5 test_decode_decode_with_five_rails\n'

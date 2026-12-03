@@ -1,0 +1,62 @@
+error[E0310]: the parameter type `T` may not live long enough
+  --> src/lib.rs:93:5
+   |
+93 | /     Fizzy::new()
+94 | |         .add_matcher(Matcher::new(move |n: &T| *n % three == zero, "fizz"))
+   | |                                                                           ^
+   | |                                                                           |
+   | |___________________________________________________________________________the parameter type `T` must be valid for the static lifetime...
+   |                                                                             ...so that the type `T` will meet its required lifetime bounds
+   |
+help: consider adding an explicit lifetime bound
+   |
+88 |     T: std::ops::Rem<Output = T> + PartialEq + Copy + std::fmt::Display + From<u8> + 'static,
+   |                                                                                    +++++++++
+
+error[E0310]: the parameter type `T` may not live long enough
+  --> src/lib.rs:93:5
+   |
+93 | /     Fizzy::new()
+94 | |         .add_matcher(Matcher::new(move |n: &T| *n % three == zero, "fizz"))
+95 | |         .add_matcher(Matcher::new(move |n: &T| *n % five == zero, "buzz"))
+   | |                                                                          ^
+   | |                                                                          |
+   | |__________________________________________________________________________the parameter type `T` must be valid for the static lifetime...
+   |                                                                            ...so that the type `T` will meet its required lifetime bounds
+   |
+help: consider adding an explicit lifetime bound
+   |
+88 |     T: std::ops::Rem<Output = T> + PartialEq + Copy + std::fmt::Display + From<u8> + 'static,
+   |                                                                                    +++++++++
+
+error[E0310]: the parameter type `T` may not live long enough
+  --> src/lib.rs:94:22
+   |
+94 |         .add_matcher(Matcher::new(move |n: &T| *n % three == zero, "fizz"))
+   |                      ^^^^^^^^^^^^
+   |                      |
+   |                      the parameter type `T` must be valid for the static lifetime...
+   |                      ...so that the type `T` will meet its required lifetime bounds
+   |
+help: consider adding an explicit lifetime bound
+   |
+88 |     T: std::ops::Rem<Output = T> + PartialEq + Copy + std::fmt::Display + From<u8> + 'static,
+   |                                                                                    +++++++++
+
+error[E0310]: the parameter type `T` may not live long enough
+  --> src/lib.rs:95:22
+   |
+95 |         .add_matcher(Matcher::new(move |n: &T| *n % five == zero, "buzz"))
+   |                      ^^^^^^^^^^^^
+   |                      |
+   |                      the parameter type `T` must be valid for the static lifetime...
+   |                      ...so that the type `T` will meet its required lifetime bounds
+   |
+help: consider adding an explicit lifetime bound
+   |
+88 |     T: std::ops::Rem<Output = T> + PartialEq + Copy + std::fmt::Display + From<u8> + 'static,
+   |                                                                                    +++++++++
+
+For more information about this error, try `rustc --explain E0310`.
+error: could not compile `fizzy` (lib test) due to 4 previous errors
+error: could not compile `fizzy` (lib) due to 4 previous errors

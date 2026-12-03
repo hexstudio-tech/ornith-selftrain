@@ -1,0 +1,12 @@
+{
+  "id": "bash-env-merge",
+  "category": "bash",
+  "language": "bash",
+  "source": "ornith-selftrain custom",
+  "source_url": "https://github.com/hexstudio-tech/ornith-selftrain/tree/main/bench/exam2/bash-env-merge",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "solution_files": ["env-merge.sh"],
+  "context_files": [],
+  "test_cmd": "LC_ALL=C.UTF-8 npx bats .",
+  "timeout": 120
+}

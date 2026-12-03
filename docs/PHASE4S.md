@@ -2,7 +2,8 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE4S.it.md)
 
-Status: **running** (2 Dec 2026). All steps are queued and start one after the other; nothing has been trained yet.
+Status: **running** (3 Dec 2026). The LoRA is trained; the second exam run is still missing. Partial results in §6, errors and
+next step in [PHASE4E.md](PHASE4E.md).
 
 ## In short
 
@@ -46,12 +47,12 @@ reading the results.
 
 | # | Step | Where | Estimate | Status |
 |---|---|---|---|---|
-| 1 | Base model at a **9k** budget: exam × 2 runs, 20 tasks × 4 samples ([`run.sh`](../results/phase4/small/run.sh)) | local GPU | ~13 h | ▶ running |
-| 2 | Teach the tasks never solved (below) | local GPU | a few hours | queued ([`teach.sh`](../results/phase4/small/teach.sh)) |
-| 3 | Build the SFT data with the [PHASE4 §7.1](PHASE4.md) rule | CPU | minutes | queued (`scripts/build_sft.py`) |
-| 4 | Feasibility test of local training (§4) | local GPU | first training step | queued ([`train.sh`](../results/phase4/small/train.sh)) |
-| 5 | Train the LoRA | local, if step 4 succeeds | to measure | queued |
-| 6 | Exam × 2 runs with the LoRA, same config as step 1 | local GPU | ~4 h | queued |
+| 1 | Base model at a **9k** budget: exam × 2 runs, 20 tasks × 4 samples ([`run.sh`](../results/phase4/small/run.sh)) | local GPU | 11 h 44 min | ✅ |
+| 2 | Teach the tasks never solved (below) | local GPU | ~5 h | ✅ ([`teach.sh`](../results/phase4/small/teach.sh)) |
+| 3 | Build the SFT data with the [PHASE4 §7.1](PHASE4.md) rule | CPU | seconds | ✅ 42 examples from 17 tasks (`scripts/build_sft.py`) |
+| 4 | Feasibility test of local training (§4) | local GPU | 4 min per step | ✅ ([`train.sh`](../results/phase4/small/train.sh)) |
+| 5 | Train the LoRA | local GPU | 2 h | ✅ 33 steps |
+| 6 | Exam × 2 runs with the LoRA, same config as step 1 | local GPU | ~4 h | ▶ first run done |
 
 The 9k budget sits between 6k and 12k and had never been measured: that is why step 1 also repeats the exam with the
 base model. The only valid comparison is 9k against 9k.
@@ -69,7 +70,7 @@ needed; they are public on Hugging Face.
 
 | Road | Download | Pros | Cons |
 |---|---|---|---|
-| **A. 35B locally, one layer at a time** | 72 GB | it is the model we really use | the original weights are read from the SSD one layer at a time (~1.7 GB), twice per step: slow. Code written (`scripts/train_lora_stream.py`), tried on the real model only forward and on the CPU: loss 0.136 on 300 tokens of one of its own traces, 34 s. **GPU memory and the backward pass are still untested** |
+| **A. 35B locally, one layer at a time** | 72 GB | it is the model we really use | the original weights are read from the SSD one layer at a time (~1.7 GB), twice per step: slow. Code written (`scripts/train_lora_stream.py`), **it works**: 3.2 GB of GPU with examples up to 12,055 tokens, next to the everyday server |
 | **B. 9B locally (QLoRA)** | 19 GB | standard tools | a different model: it needs its own exam baseline and says nothing certain about the 35B. With long traces 8 GB is borderline |
 | **C. 35B on a rented GPU** | 72 GB (on the server) | the simplest | not local: only if A and B fail, and only after an explicit decision |
 
@@ -78,7 +79,8 @@ Order: A, then B, then C. Step 4 is the first step of A: if the initial loss is 
 `train_lora_stream.py` passes every example of the batch through a layer before reading the next one, keeps in RAM what
 enters each layer, then walks back recomputing it. The LoRA (rank 16) touches the shared expert of every layer and the
 full-attention projections; routed experts and linear attention stay fixed. `--self-check` compares the gradients with
-plain autograd on a tiny model.
+plain autograd on a tiny model. To fit the GPU, the experts are computed in pieces of 1,024 tokens and each layer goes
+backward in two halves: first the experts, which then leave the GPU, then the attention.
 
 ## 5. How to read the result
 
@@ -97,3 +99,37 @@ Limits to keep in mind:
 
 **If it works:** move on to the full phase-4 collection. **If it does not:** check whether the LoRA at least learned
 the 20 tasks. If so, more data is needed; if not, the problem is in the training.
+
+## 6. Results (partial, 3 Dec 2026)
+
+**Training tasks, base model** (4 samples, 2 attempts): 49 of 80 samples solved.
+
+| Language | 1st attempt | Within the 2nd |
+|---|---|---|
+| Rust (11) | 21/44 | 30/44 |
+| C (2) | 7/8 | 8/8 |
+| Python (2) | 2/8 | 6/8 |
+| JavaScript (2) | 2/8 | 5/8 |
+| Bash (3) | 0/12 | 0/12 |
+
+**Teaching.** Of the 5 tasks never solved, the repair rounds unlocked 3 (`rail-fence-cipher`, `fizzy`, `xorcism`; the last one
+without a usable example). With the solution shown, the other two and `xorcism` pass 12 times out of 12, but the reasoning
+mentions the example 18 to 94 times: all dropped, as planned. That leaves **42 examples from 17 tasks**.
+
+**Training.** 3 passes over the 42 examples. Mean loss per pass: 0.132 → 0.109 → 0.096. It starts low, because nearly all of them
+are solutions the model could already write.
+
+**Exam (18 tasks, the 17 historical ones plus Bash):**
+
+| Config | pass@1 | pass@2 | of which on the historical 17 | Budget hits | Min/task |
+|---|---|---|---|---|---|
+| Base 9k, run a | 8 | 12 | 12 | 20/28 | 7.6 |
+| Base 9k, run b | 7 | 9 | 9 | 19/29 | 8.2 |
+| **LoRA, run a** | **9** | **13** | **13** | 16/27 | 7.0 |
+| LoRA, run b | running | | | | |
+
+- One task more than the best base run, when the two base runs are 3 apart: **not a proven improvement yet**.
+- **Rust, the main signal:** 1 attempt of 4 compiles (base: 1 of 4 and 0 of 4), 0 tasks solved of 2 (base: 1 and 0).
+- Bash failed in all three runs.
+
+During the test a PC reboot interrupted LoRA run a between tasks 10 and 11; it was resumed with `--resume`.

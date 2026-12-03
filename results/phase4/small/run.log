@@ -1,0 +1,491 @@
+[1/18] bash-prune-snapshots
+  bash-prune-snapshots attempt 1: fail (396.9s)
+  bash-prune-snapshots attempt 2: fail (353.7s)
+[2/18] c-react
+  c-react attempt 1: PASS (331.7s)
+[3/18] c-wordy
+  c-wordy attempt 1: fail (305.6s)
+  c-wordy attempt 2: PASS (50.4s)
+[4/18] frontend-data-table
+  frontend-data-table attempt 1: PASS (340.7s)
+[5/18] frontend-navbar
+  frontend-navbar attempt 1: PASS (324.1s)
+[6/18] frontend-pricing-grid
+  frontend-pricing-grid attempt 1: PASS (361.8s)
+[7/18] frontend-signup-form
+  frontend-signup-form attempt 1: fail (356.5s)
+  frontend-signup-form attempt 2: PASS (390.9s)
+[8/18] frontend-todo-app
+  frontend-todo-app attempt 1: fail (346.4s)
+  frontend-todo-app attempt 2: PASS (334.7s)
+[9/18] javascript-alphametics
+  javascript-alphametics attempt 1: fail (101.2s)
+  javascript-alphametics attempt 2: fail (43.4s)
+[10/18] javascript-zipper
+  javascript-zipper attempt 1: PASS (106.2s)
+[11/18] python-forth
+  python-forth attempt 1: fail (296.9s)
+  python-forth attempt 2: fail (300.5s)
+[12/18] python-pov
+  python-pov attempt 1: fail (290.8s)
+  python-pov attempt 2: fail (300.5s)
+[13/18] python-sgf-parsing
+  python-sgf-parsing attempt 1: fail (297.7s)
+  python-sgf-parsing attempt 2: fail (307.9s)
+[14/18] reasoning-aime2025-i-05
+  reasoning-aime2025-i-05 attempt 1: PASS (273.7s)
+[15/18] reasoning-aime2025-i-08
+  reasoning-aime2025-i-08 attempt 1: PASS (87.1s)
+[16/18] reasoning-arc-0c786b71
+  reasoning-arc-0c786b71 attempt 1: PASS (162.2s)
+[17/18] rust-decimal
+  rust-decimal attempt 1: fail (359.1s)
+  rust-decimal attempt 2: PASS (264.6s)
+[18/18] rust-doubly-linked-list
+  rust-doubly-linked-list attempt 1: fail (735.1s)
+  rust-doubly-linked-list attempt 2: fail (434.6s)
+# Results: Ornith-fast__p4s-exam-9k-a
+
+- Date: 2026-12-02 18:29
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ncmoe 40 -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now.
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| bash | 1 | 0 | 0 |
+| c | 2 | 1 | 2 |
+| frontend | 5 | 3 | 5 |
+| javascript | 2 | 1 | 1 |
+| python | 3 | 0 | 0 |
+| reasoning | 3 | 3 | 3 |
+| rust | 2 | 0 | 1 |
+| **Total** | **18** | **8 (44%)** | **12 (67%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| bash-prune-snapshots | FAIL | 2 | 24370 | 751 |
+| c-react | pass@1 | 1 | 11238 | 332 |
+| c-wordy | pass@2 | 2 | 11803 | 356 |
+| frontend-data-table | pass@1 | 1 | 11329 | 341 |
+| frontend-navbar | pass@1 | 1 | 10399 | 324 |
+| frontend-pricing-grid | pass@1 | 1 | 10881 | 362 |
+| frontend-signup-form | pass@2 | 2 | 21808 | 747 |
+| frontend-todo-app | pass@2 | 2 | 22322 | 681 |
+| javascript-alphametics | FAIL | 2 | 4729 | 145 |
+| javascript-zipper | pass@1 | 1 | 3544 | 106 |
+| python-forth | FAIL | 2 | 19945 | 597 |
+| python-pov | FAIL | 2 | 19692 | 591 |
+| python-sgf-parsing | FAIL | 2 | 20044 | 606 |
+| reasoning-aime2025-i-05 | pass@1 | 1 | 9304 | 274 |
+| reasoning-aime2025-i-08 | pass@1 | 1 | 2948 | 87 |
+| reasoning-arc-0c786b71 | pass@1 | 1 | 5459 | 162 |
+| rust-decimal | pass@2 | 2 | 18780 | 624 |
+| rust-doubly-linked-list | FAIL | 2 | 36094 | 1170 |
+[1/18] bash-prune-snapshots
+  bash-prune-snapshots attempt 1: fail (355.0s)
+  bash-prune-snapshots attempt 2: fail (353.6s)
+[2/18] c-react
+  c-react attempt 1: fail (371.3s)
+  c-react attempt 2: fail (769.5s)
+[3/18] c-wordy
+  c-wordy attempt 1: PASS (327.9s)
+[4/18] frontend-data-table
+  frontend-data-table attempt 1: fail (385.0s)
+  frontend-data-table attempt 2: fail (373.1s)
+[5/18] frontend-navbar
+  frontend-navbar attempt 1: PASS (318.8s)
+[6/18] frontend-pricing-grid
+  frontend-pricing-grid attempt 1: PASS (326.3s)
+[7/18] frontend-signup-form
+  frontend-signup-form attempt 1: fail (339.1s)
+  frontend-signup-form attempt 2: PASS (107.6s)
+[8/18] frontend-todo-app
+  frontend-todo-app attempt 1: fail (368.6s)
+  frontend-todo-app attempt 2: fail (390.5s)
+[9/18] javascript-alphametics
+  javascript-alphametics attempt 1: fail (57.2s)
+  javascript-alphametics attempt 2: fail (301.3s)
+[10/18] javascript-zipper
+  javascript-zipper attempt 1: PASS (290.0s)
+[11/18] python-forth
+  python-forth attempt 1: fail (306.1s)
+  python-forth attempt 2: fail (262.2s)
+[12/18] python-pov
+  python-pov attempt 1: fail (285.8s)
+  python-pov attempt 2: PASS (292.1s)
+[13/18] python-sgf-parsing
+  python-sgf-parsing attempt 1: fail (301.8s)
+  python-sgf-parsing attempt 2: fail (317.2s)
+[14/18] reasoning-aime2025-i-05
+  reasoning-aime2025-i-05 attempt 1: PASS (248.7s)
+[15/18] reasoning-aime2025-i-08
+  reasoning-aime2025-i-08 attempt 1: PASS (80.4s)
+[16/18] reasoning-arc-0c786b71
+  reasoning-arc-0c786b71 attempt 1: PASS (166.4s)
+[17/18] rust-decimal
+  rust-decimal attempt 1: fail (389.1s)
+  rust-decimal attempt 2: fail (141.2s)
+[18/18] rust-doubly-linked-list
+  rust-doubly-linked-list attempt 1: fail (514.3s)
+  rust-doubly-linked-list attempt 2: fail (159.8s)
+# Results: Ornith-fast__p4s-exam-9k-b
+
+- Date: 2026-12-02 20:48
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ncmoe 40 -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now.
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| bash | 1 | 0 | 0 |
+| c | 2 | 1 | 1 |
+| frontend | 5 | 2 | 3 |
+| javascript | 2 | 1 | 1 |
+| python | 3 | 0 | 1 |
+| reasoning | 3 | 3 | 3 |
+| rust | 2 | 0 | 0 |
+| **Total** | **18** | **7 (39%)** | **9 (50%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| bash-prune-snapshots | FAIL | 2 | 22798 | 709 |
+| c-react | FAIL | 2 | 35198 | 1141 |
+| c-wordy | pass@1 | 1 | 9812 | 328 |
+| frontend-data-table | FAIL | 2 | 23778 | 758 |
+| frontend-navbar | pass@1 | 1 | 10765 | 319 |
+| frontend-pricing-grid | pass@1 | 1 | 10974 | 326 |
+| frontend-signup-form | pass@2 | 2 | 14529 | 447 |
+| frontend-todo-app | FAIL | 2 | 24730 | 759 |
+| javascript-alphametics | FAIL | 2 | 11783 | 358 |
+| javascript-zipper | pass@1 | 1 | 9742 | 290 |
+| python-forth | FAIL | 2 | 18760 | 568 |
+| python-pov | pass@2 | 2 | 19154 | 578 |
+| python-sgf-parsing | FAIL | 2 | 20412 | 619 |
+| reasoning-aime2025-i-05 | pass@1 | 1 | 8445 | 249 |
+| reasoning-aime2025-i-08 | pass@1 | 1 | 2699 | 80 |
+| reasoning-arc-0c786b71 | pass@1 | 1 | 5526 | 166 |
+| rust-decimal | FAIL | 2 | 16846 | 530 |
+| rust-doubly-linked-list | FAIL | 2 | 20411 | 674 |
+[1/80] bash-list-ops__s1
+  bash-list-ops attempt 1: fail (342.4s)
+  bash-list-ops attempt 2: fail (390.5s)
+[2/80] bash-list-ops__s2
+  bash-list-ops attempt 1: fail (319.6s)
+  bash-list-ops attempt 2: fail (301.4s)
+[3/80] bash-list-ops__s3
+  bash-list-ops attempt 1: fail (289.5s)
+  bash-list-ops attempt 2: fail (733.6s)
+[4/80] bash-list-ops__s4
+  bash-list-ops attempt 1: fail (299.2s)
+  bash-list-ops attempt 2: fail (311.7s)
+[5/80] bash-rail-fence-cipher__s1
+  bash-rail-fence-cipher attempt 1: fail (320.4s)
+  bash-rail-fence-cipher attempt 2: fail (339.9s)
+[6/80] bash-rail-fence-cipher__s2
+  bash-rail-fence-cipher attempt 1: fail (294.7s)
+  bash-rail-fence-cipher attempt 2: fail (302.8s)
+[7/80] bash-rail-fence-cipher__s3
+  bash-rail-fence-cipher attempt 1: fail (295.9s)
+  bash-rail-fence-cipher attempt 2: fail (308.7s)
+[8/80] bash-rail-fence-cipher__s4
+  bash-rail-fence-cipher attempt 1: fail (290.3s)
+  bash-rail-fence-cipher attempt 2: fail (308.8s)
+[9/80] bash-satellite__s1
+  bash-satellite attempt 1: fail (299.3s)
+  bash-satellite attempt 2: fail (297.0s)
+[10/80] bash-satellite__s2
+  bash-satellite attempt 1: fail (294.7s)
+  bash-satellite attempt 2: fail (195.0s)
+[11/80] bash-satellite__s3
+  bash-satellite attempt 1: fail (288.0s)
+  bash-satellite attempt 2: fail (302.5s)
+[12/80] bash-satellite__s4
+  bash-satellite attempt 1: fail (298.2s)
+  bash-satellite attempt 2: fail (306.5s)
+[13/80] c-binary-search-tree__s1
+  c-binary-search-tree attempt 1: PASS (51.1s)
+[14/80] c-binary-search-tree__s2
+  c-binary-search-tree attempt 1: PASS (77.2s)
+[15/80] c-binary-search-tree__s3
+  c-binary-search-tree attempt 1: PASS (50.6s)
+[16/80] c-binary-search-tree__s4
+  c-binary-search-tree attempt 1: fail (57.5s)
+  c-binary-search-tree attempt 2: PASS (300.3s)
+[17/80] c-linked-list__s1
+  c-linked-list attempt 1: PASS (83.3s)
+[18/80] c-linked-list__s2
+  c-linked-list attempt 1: PASS (71.4s)
+[19/80] c-linked-list__s3
+  c-linked-list attempt 1: PASS (66.5s)
+[20/80] c-linked-list__s4
+  c-linked-list attempt 1: PASS (76.3s)
+[21/80] javascript-connect__s1
+  javascript-connect attempt 1: fail (291.2s)
+  javascript-connect attempt 2: fail (301.7s)
+[22/80] javascript-connect__s2
+  javascript-connect attempt 1: PASS (293.8s)
+[23/80] javascript-connect__s3
+  javascript-connect attempt 1: fail (285.2s)
+  javascript-connect attempt 2: fail (292.4s)
+[24/80] javascript-connect__s4
+  javascript-connect attempt 1: PASS (291.4s)
+[25/80] javascript-simple-linked-list__s1
+  javascript-simple-linked-list attempt 1: fail (46.0s)
+  javascript-simple-linked-list attempt 2: PASS (293.1s)
+[26/80] javascript-simple-linked-list__s2
+  javascript-simple-linked-list attempt 1: fail (87.0s)
+  javascript-simple-linked-list attempt 2: fail (50.7s)
+[27/80] javascript-simple-linked-list__s3
+  javascript-simple-linked-list attempt 1: fail (161.1s)
+  javascript-simple-linked-list attempt 2: PASS (287.4s)
+[28/80] javascript-simple-linked-list__s4
+  javascript-simple-linked-list attempt 1: fail (87.4s)
+  javascript-simple-linked-list attempt 2: PASS (172.0s)
+[29/80] python-rest-api__s1
+  python-rest-api attempt 1: fail (306.7s)
+  python-rest-api attempt 2: fail (48.4s)
+[30/80] python-rest-api__s2
+  python-rest-api attempt 1: fail (297.0s)
+  python-rest-api attempt 2: PASS (42.0s)
+[31/80] python-rest-api__s3
+  python-rest-api attempt 1: fail (295.6s)
+  python-rest-api attempt 2: fail (256.2s)
+[32/80] python-rest-api__s4
+  python-rest-api attempt 1: fail (296.4s)
+  python-rest-api attempt 2: PASS (39.8s)
+[33/80] python-satellite__s1
+  python-satellite attempt 1: PASS (61.5s)
+[34/80] python-satellite__s2
+  python-satellite attempt 1: PASS (188.5s)
+[35/80] python-satellite__s3
+  python-satellite attempt 1: fail (58.4s)
+  python-satellite attempt 2: PASS (23.3s)
+[36/80] python-satellite__s4
+  python-satellite attempt 1: fail (76.5s)
+  python-satellite attempt 2: PASS (32.0s)
+[37/80] rust-circular-buffer__s1
+  rust-circular-buffer attempt 1: fail (283.4s)
+  rust-circular-buffer attempt 2: fail (293.9s)
+[38/80] rust-circular-buffer__s2
+  rust-circular-buffer attempt 1: PASS (259.0s)
+[39/80] rust-circular-buffer__s3
+  rust-circular-buffer attempt 1: PASS (280.2s)
+[40/80] rust-circular-buffer__s4
+  rust-circular-buffer attempt 1: fail (287.2s)
+  rust-circular-buffer attempt 2: PASS (28.3s)
+[41/80] rust-clock__s1
+  rust-clock attempt 1: PASS (77.0s)
+[42/80] rust-clock__s2
+  rust-clock attempt 1: PASS (33.1s)
+[43/80] rust-clock__s3
+  rust-clock attempt 1: PASS (67.2s)
+[44/80] rust-clock__s4
+  rust-clock attempt 1: fail (32.4s)
+  rust-clock attempt 2: fail (102.1s)
+[45/80] rust-fizzy__s1
+  rust-fizzy attempt 1: fail (299.6s)
+  rust-fizzy attempt 2: fail (311.2s)
+[46/80] rust-fizzy__s2
+  rust-fizzy attempt 1: fail (308.1s)
+  rust-fizzy attempt 2: fail (199.8s)
+[47/80] rust-fizzy__s3
+  rust-fizzy attempt 1: fail (303.3s)
+  rust-fizzy attempt 2: fail (126.8s)
+[48/80] rust-fizzy__s4
+  rust-fizzy attempt 1: fail (308.3s)
+  rust-fizzy attempt 2: fail (317.5s)
+[49/80] rust-luhn-trait__s1
+  rust-luhn-trait attempt 1: PASS (282.9s)
+[50/80] rust-luhn-trait__s2
+  rust-luhn-trait attempt 1: fail (278.0s)
+  rust-luhn-trait attempt 2: PASS (13.5s)
+[51/80] rust-luhn-trait__s3
+  rust-luhn-trait attempt 1: PASS (285.0s)
+[52/80] rust-luhn-trait__s4
+  rust-luhn-trait attempt 1: PASS (71.6s)
+[53/80] rust-macros__s1
+  rust-macros attempt 1: fail (249.9s)
+  rust-macros attempt 2: fail (84.4s)
+[54/80] rust-macros__s2
+  rust-macros attempt 1: fail (85.0s)
+  rust-macros attempt 2: PASS (19.4s)
+[55/80] rust-macros__s3
+  rust-macros attempt 1: fail (63.5s)
+  rust-macros attempt 2: PASS (16.3s)
+[56/80] rust-macros__s4
+  rust-macros attempt 1: fail (148.6s)
+  rust-macros attempt 2: PASS (23.7s)
+[57/80] rust-paasio__s1
+  rust-paasio attempt 1: PASS (236.7s)
+[58/80] rust-paasio__s2
+  rust-paasio attempt 1: fail (78.1s)
+  rust-paasio attempt 2: PASS (73.2s)
+[59/80] rust-paasio__s3
+  rust-paasio attempt 1: PASS (105.3s)
+[60/80] rust-paasio__s4
+  rust-paasio attempt 1: fail (283.7s)
+  rust-paasio attempt 2: fail (412.6s)
+[61/80] rust-parallel-letter-frequency__s1
+  rust-parallel-letter-frequency attempt 1: PASS (281.1s)
+[62/80] rust-parallel-letter-frequency__s2
+  rust-parallel-letter-frequency attempt 1: fail (287.4s)
+  rust-parallel-letter-frequency attempt 2: PASS (39.7s)
+[63/80] rust-parallel-letter-frequency__s3
+  rust-parallel-letter-frequency attempt 1: PASS (281.2s)
+[64/80] rust-parallel-letter-frequency__s4
+  rust-parallel-letter-frequency attempt 1: fail (208.3s)
+  rust-parallel-letter-frequency attempt 2: fail (46.2s)
+[65/80] rust-robot-simulator__s1
+  rust-robot-simulator attempt 1: PASS (26.0s)
+[66/80] rust-robot-simulator__s2
+  rust-robot-simulator attempt 1: PASS (53.8s)
+[67/80] rust-robot-simulator__s3
+  rust-robot-simulator attempt 1: PASS (38.2s)
+[68/80] rust-robot-simulator__s4
+  rust-robot-simulator attempt 1: PASS (37.9s)
+[69/80] rust-simple-linked-list__s1
+  rust-simple-linked-list attempt 1: fail (112.5s)
+  rust-simple-linked-list attempt 2: PASS (33.1s)
+[70/80] rust-simple-linked-list__s2
+  rust-simple-linked-list attempt 1: fail (274.5s)
+  rust-simple-linked-list attempt 2: PASS (48.8s)
+[71/80] rust-simple-linked-list__s3
+  rust-simple-linked-list attempt 1: PASS (121.9s)
+[72/80] rust-simple-linked-list__s4
+  rust-simple-linked-list attempt 1: fail (299.7s)
+  rust-simple-linked-list attempt 2: fail (38.9s)
+[73/80] rust-sublist__s1
+  rust-sublist attempt 1: PASS (84.5s)
+[74/80] rust-sublist__s2
+  rust-sublist attempt 1: PASS (39.8s)
+[75/80] rust-sublist__s3
+  rust-sublist attempt 1: PASS (52.2s)
+[76/80] rust-sublist__s4
+  rust-sublist attempt 1: PASS (47.9s)
+[77/80] rust-xorcism__s1
+  rust-xorcism attempt 1: fail (305.8s)
+  rust-xorcism attempt 2: fail (196.9s)
+[78/80] rust-xorcism__s2
+  rust-xorcism attempt 1: fail (309.9s)
+  rust-xorcism attempt 2: fail (91.3s)
+[79/80] rust-xorcism__s3
+  rust-xorcism attempt 1: fail (321.2s)
+  rust-xorcism attempt 2: fail (329.0s)
+[80/80] rust-xorcism__s4
+  rust-xorcism attempt 1: fail (330.5s)
+  rust-xorcism attempt 2: fail (318.0s)
+# Results: Ornith-fast__p4s-train-9k
+
+- Date: 2026-12-02 23:18
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ncmoe 40 -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now.
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| bash | 12 | 0 | 0 |
+| c | 8 | 7 | 8 |
+| javascript | 8 | 2 | 5 |
+| python | 8 | 2 | 6 |
+| rust | 44 | 21 | 30 |
+| **Total** | **80** | **32 (40%)** | **49 (61%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| bash-list-ops__s1 | FAIL | 2 | 22547 | 733 |
+| bash-list-ops__s2 | FAIL | 2 | 19774 | 621 |
+| bash-list-ops__s3 | FAIL | 2 | 33837 | 1023 |
+| bash-list-ops__s4 | FAIL | 2 | 20321 | 611 |
+| bash-rail-fence-cipher__s1 | FAIL | 2 | 21345 | 660 |
+| bash-rail-fence-cipher__s2 | FAIL | 2 | 19956 | 598 |
+| bash-rail-fence-cipher__s3 | FAIL | 2 | 19927 | 605 |
+| bash-rail-fence-cipher__s4 | FAIL | 2 | 19970 | 599 |
+| bash-satellite__s1 | FAIL | 2 | 19938 | 596 |
+| bash-satellite__s2 | FAIL | 2 | 16405 | 490 |
+| bash-satellite__s3 | FAIL | 2 | 19812 | 590 |
+| bash-satellite__s4 | FAIL | 2 | 20261 | 605 |
+| c-binary-search-tree__s1 | pass@1 | 1 | 1624 | 51 |
+| c-binary-search-tree__s2 | pass@1 | 1 | 2649 | 77 |
+| c-binary-search-tree__s3 | pass@1 | 1 | 1729 | 51 |
+| c-binary-search-tree__s4 | pass@2 | 2 | 11937 | 358 |
+| c-linked-list__s1 | pass@1 | 1 | 2726 | 83 |
+| c-linked-list__s2 | pass@1 | 1 | 2456 | 71 |
+| c-linked-list__s3 | pass@1 | 1 | 2287 | 66 |
+| c-linked-list__s4 | pass@1 | 1 | 2619 | 76 |
+| javascript-connect__s1 | FAIL | 2 | 19754 | 593 |
+| javascript-connect__s2 | pass@1 | 1 | 9992 | 294 |
+| javascript-connect__s3 | FAIL | 2 | 19402 | 578 |
+| javascript-connect__s4 | pass@1 | 1 | 9920 | 291 |
+| javascript-simple-linked-list__s1 | pass@2 | 2 | 11123 | 339 |
+| javascript-simple-linked-list__s2 | FAIL | 2 | 4406 | 138 |
+| javascript-simple-linked-list__s3 | pass@2 | 2 | 15025 | 448 |
+| javascript-simple-linked-list__s4 | pass@2 | 2 | 8618 | 259 |
+| python-rest-api__s1 | FAIL | 2 | 11603 | 355 |
+| python-rest-api__s2 | pass@2 | 2 | 11178 | 339 |
+| python-rest-api__s3 | FAIL | 2 | 18408 | 552 |
+| python-rest-api__s4 | pass@2 | 2 | 11094 | 336 |
+| python-satellite__s1 | pass@1 | 1 | 2003 | 62 |
+| python-satellite__s2 | pass@1 | 1 | 6434 | 188 |
+| python-satellite__s3 | pass@2 | 2 | 2553 | 82 |
+| python-satellite__s4 | pass@2 | 2 | 3440 | 108 |
+| rust-circular-buffer__s1 | FAIL | 2 | 19278 | 577 |
+| rust-circular-buffer__s2 | pass@1 | 1 | 8806 | 259 |
+| rust-circular-buffer__s3 | pass@1 | 1 | 9526 | 280 |
+| rust-circular-buffer__s4 | pass@2 | 2 | 10505 | 316 |
+| rust-clock__s1 | pass@1 | 1 | 2584 | 77 |
+| rust-clock__s2 | pass@1 | 1 | 1139 | 33 |
+| rust-clock__s3 | pass@1 | 1 | 2301 | 67 |
+| rust-clock__s4 | FAIL | 2 | 4448 | 134 |
+| rust-fizzy__s1 | FAIL | 2 | 20300 | 611 |
+| rust-fizzy__s2 | FAIL | 2 | 16863 | 508 |
+| rust-fizzy__s3 | FAIL | 2 | 14326 | 430 |
+| rust-fizzy__s4 | FAIL | 2 | 20813 | 626 |
+| rust-luhn-trait__s1 | pass@1 | 1 | 9556 | 283 |
+| rust-luhn-trait__s2 | pass@2 | 2 | 9755 | 292 |
+| rust-luhn-trait__s3 | pass@1 | 1 | 9706 | 285 |
+| rust-luhn-trait__s4 | pass@1 | 1 | 2459 | 72 |
+| rust-macros__s1 | FAIL | 2 | 11020 | 334 |
+| rust-macros__s2 | pass@2 | 2 | 3342 | 104 |
+| rust-macros__s3 | pass@2 | 2 | 2509 | 80 |
+| rust-macros__s4 | pass@2 | 2 | 5652 | 172 |
+| rust-paasio__s1 | pass@1 | 1 | 7952 | 237 |
+| rust-paasio__s2 | pass@2 | 2 | 4873 | 151 |
+| rust-paasio__s3 | pass@1 | 1 | 3613 | 105 |
+| rust-paasio__s4 | FAIL | 2 | 23308 | 696 |
+| rust-parallel-letter-frequency__s1 | pass@1 | 1 | 9457 | 281 |
+| rust-parallel-letter-frequency__s2 | pass@2 | 2 | 10923 | 327 |
+| rust-parallel-letter-frequency__s3 | pass@1 | 1 | 9577 | 281 |
+| rust-parallel-letter-frequency__s4 | FAIL | 2 | 8437 | 254 |
+| rust-robot-simulator__s1 | pass@1 | 1 | 783 | 26 |
+| rust-robot-simulator__s2 | pass@1 | 1 | 1850 | 54 |
+| rust-robot-simulator__s3 | pass@1 | 1 | 1315 | 38 |
+| rust-robot-simulator__s4 | pass@1 | 1 | 1305 | 38 |
+| rust-simple-linked-list__s1 | pass@2 | 2 | 4633 | 146 |
+| rust-simple-linked-list__s2 | pass@2 | 2 | 10778 | 323 |
+| rust-simple-linked-list__s3 | pass@1 | 1 | 4182 | 122 |
+| rust-simple-linked-list__s4 | FAIL | 2 | 11274 | 339 |
+| rust-sublist__s1 | pass@1 | 1 | 2779 | 84 |
+| rust-sublist__s2 | pass@1 | 1 | 1369 | 40 |
+| rust-sublist__s3 | pass@1 | 1 | 1792 | 52 |
+| rust-sublist__s4 | pass@1 | 1 | 1645 | 48 |
+| rust-xorcism__s1 | FAIL | 2 | 16506 | 503 |
+| rust-xorcism__s2 | FAIL | 2 | 13338 | 401 |
+| rust-xorcism__s3 | FAIL | 2 | 21512 | 650 |
+| rust-xorcism__s4 | FAIL | 2 | 21496 | 648 |
+wrote 128 attempts -> results/phase4/small/train.jsonl
+tasks 20 · samples 80 · attempts 128 · 6.9 h (5.2 min/sample)
+yield (task with >= 1 pass, any attempt): 15/20
+mixed tasks (attempt 1 passes in some samples, not all): 9/20  -> right/wrong DPO pairs
+attempt-1 pass rate: 32/80
+budget hits: 60/128
+passing attempts 49, usable for SFT under §7.1: 44 (90%)
+useful yield: 6.4 SFT-usable attempts per hour
+  bash        attempt-1 pass 0/12
+  c           attempt-1 pass 7/8
+  javascript  attempt-1 pass 2/8
+  python      attempt-1 pass 2/8
+  rust        attempt-1 pass 21/44

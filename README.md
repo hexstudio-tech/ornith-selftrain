@@ -18,7 +18,7 @@ checking the results. Not independent: a human stays in charge.
 | 1 | Baseline benchmark: 17 automatically verified tasks, mostly public | ✅ done |
 | 2 | Inference config: reasoning budget, KV-cache precision, sampling ([lab notebook](docs/PHASE2.md)) | ✅ done |
 | 3 | Steering and weight editing against overthinking ([weight-space programming](docs/weight-space-programming.md), with Claude Opus 5.5 as the "weight programmer"; notebooks: [3](docs/PHASE3.md), [3b](docs/PHASE3B.md)) | ✅ done (negative result) |
-| 4 | Self-generated training data: best-of-N solutions filtered by tests, never by an LLM judge ([strategy](docs/PHASE4.md)). First a [small experiment on 20 tasks](docs/PHASE4S.md), mostly Rust | ▶ running |
+| 4 | Self-generated training data: best-of-N solutions filtered by tests, never by an LLM judge ([strategy](docs/PHASE4.md)). First a [small experiment on 20 tasks](docs/PHASE4S.md), mostly Rust; then [its errors and hints](docs/PHASE4E.md) | ▶ running |
 | 5 | Fine-tuning (rejection-sampling SFT, then DPO on pass/fail pairs), re-measured on the benchmark | planned |
 
 Details, goals and pass criteria for every phase: [docs/ROADMAP.md](docs/ROADMAP.md).

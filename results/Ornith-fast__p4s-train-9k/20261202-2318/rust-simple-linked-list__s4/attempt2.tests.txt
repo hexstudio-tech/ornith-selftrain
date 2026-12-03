@@ -1,0 +1,12 @@
+error[E0446]: private type `Iter<'a, T>` in public interface
+   --> src/lib.rs:114:5
+    |
+ 97 | struct Iter<'a, T> {
+    | ------------------ `Iter<'a, T>` declared as private
+...
+114 |     type IntoIter = Iter<'a, T>;
+    |     ^^^^^^^^^^^^^ can't leak private type
+
+For more information about this error, try `rustc --explain E0446`.
+error: could not compile `simple_linked_list` (lib) due to 1 previous error
+error: could not compile `simple_linked_list` (lib test) due to 1 previous error

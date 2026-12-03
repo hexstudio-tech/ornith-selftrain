@@ -1,0 +1,25 @@
+error: lifetime may not live long enough
+   --> tests/doubly-linked-list.rs:313:9
+    |
+312 |     fn a<'a>(x: LinkedList<&'static str>) -> LinkedList<&'a str> {
+    |          -- lifetime `'a` defined here
+313 |         x
+    |         ^ returning this value requires that `'a` must outlive `'static`
+    |
+    = note: requirement occurs because of the type `doubly_linked_list::LinkedList<&str>`, which makes the generic argument `&str` invariant
+    = note: the struct `doubly_linked_list::LinkedList<T>` is invariant over the parameter `T`
+    = help: see <https://doc.rust-lang.org/nomicon/subtyping.html> for more information about variance
+
+error: lifetime may not live long enough
+   --> tests/doubly-linked-list.rs:317:9
+    |
+316 |     fn a_iter<'a>(i: Iter<'static, &'static str>) -> Iter<'a, &'a str> {
+    |               -- lifetime `'a` defined here
+317 |         i
+    |         ^ returning this value requires that `'a` must outlive `'static`
+    |
+    = note: requirement occurs because of the type `doubly_linked_list::Iter<'_, &str>`, which makes the generic argument `&str` invariant
+    = note: the struct `doubly_linked_list::Iter<'a, T>` is invariant over the parameter `T`
+    = help: see <https://doc.rust-lang.org/nomicon/subtyping.html> for more information about variance
+
+error: could not compile `doubly-linked-list` (test "doubly-linked-list") due to 2 previous errors

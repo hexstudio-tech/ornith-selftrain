@@ -1,0 +1,108 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: #1a1a2e;
+  background-color: #ffffff;
+}
+
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: #1f2933;
+  color: #ffffff;
+}
+
+.site-name {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+}
+
+#menu-toggle {
+  display: none;
+  background-color: #3a4a5a;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#primary-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 0.25rem;
+}
+
+#primary-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  display: block;
+}
+
+#primary-nav a:hover,
+#menu-toggle:hover {
+  background-color: #455a6b;
+}
+
+#menu-toggle:focus-visible,
+#primary-nav a:focus-visible,
+.site-name:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  #menu-toggle {
+    display: inline-block;
+  }
+
+  #primary-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding: 0.5rem;
+    background-color: #1f2933;
+    border-top: 1px solid #455a6b;
+  }
+
+  nav.is-open #primary-nav {
+    display: flex;
+  }
+
+  #primary-nav a {
+    width: 100%;
+  }
+}
+
+main {
+  padding: 2rem 1rem;
+}

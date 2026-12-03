@@ -1,0 +1,8 @@
+error: expected one of `!`, `)`, `+`, `,`, or `::`, found `{`
+  --> src/lib.rs:36:56
+   |
+36 | pub struct Iter<'a, T>(std::marker::PhantomData<&'a T> {
+   |                                                        ^ expected one of `!`, `)`, `+`, `,`, or `::`
+
+error: could not compile `doubly-linked-list` (lib) due to 1 previous error
+error: could not compile `doubly-linked-list` (lib test) due to 1 previous error

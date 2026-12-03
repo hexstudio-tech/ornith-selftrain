@@ -1,0 +1,86 @@
+# Fase 4, passo successivo: gli errori di Ornith e gli indizi per correggerli
+
+🇬🇧 [English](PHASE4E.md) · 🇮🇹 Italiano
+
+Stato: **errori analizzati, indizi da provare** (3 dic 2026). Gli errori vengono dalla prima run d'esame del modello
+addestrato ([PHASE4S.it.md](PHASE4S.it.md)); la seconda run è ancora in corso e verrà aggiunta.
+
+## In breve
+
+- Nella prima run il modello addestrato fallisce 5 task su 18. In **4 su 5 bastano poche righe** per passare tutti i test:
+  l'algoritmo c'è, sbaglia i dettagli.
+- L'idea da provare: invece di mostrargli la soluzione, dargli un **indizio** su dove guardare ("controlla la riga 186"),
+  vedere se si corregge da solo, e addestrarlo su quelle correzioni.
+- Gli indizi che finiscono nell'addestramento vengono **solo dai task di addestramento**, mai dall'esame (§3).
+- Per misurare ci sono **8 task nuovi**, scritti per questo progetto: [`bench/exam2/`](../bench/exam2/) (§4).
+
+## 1. I 5 task falliti
+
+Ogni diagnosi è stata verificata applicando la correzione alla soluzione di Ornith (secondo tentativo) e rilanciando i test
+veri. Le righe si riferiscono ai file in `results/Ornith-fast__p4s-lora-9k-a/`.
+
+| Task | Cosa sbaglia | Indizio: dove guardare, non come correggere | Con la correzione |
+|---|---|---|---|
+| `rust-decimal` | Zero + x prende il segno dello zero (riga 186). Due zeri con un numero diverso di decimali non risultano uguali (riga 249) | "Riga 186: che segno ha il risultato se il primo numero è zero? Riga 249: cosa succede confrontando `0` con `0.00`?" | ✅ passa |
+| `python-forth` | Il nome della parola definita non è più in maiuscolo (riga 141): nel primo tentativo era giusto, l'ha **rotto correggendo altro**. Messaggio d'errore diverso da quello atteso (riga 128) | "Riga 141: le parole non distinguono maiuscole e minuscole. Riga 128: leggi nel test il messaggio atteso" | ✅ passa |
+| `python-pov` | Solo i testi di due messaggi d'errore (righe 57, 59 e 74) | "Confronta i tuoi messaggi con quelli attesi dai test, uno per uno" | ✅ passa |
+| `bash-prune-snapshots` | Manca un `fi` (riga 196); la condizione `-n` è al contrario e salta tutti i file (righe 109, 190, 213); un'opzione assente dà `10#` vuoto (righe 69–71); nomi con spazi spezzati (riga 125); cartelle che iniziano con `-` (riga 103) | Un indizio per ciascuno dei 5 punti | ✅ passa, ma servono tutti |
+| `rust-doubly-linked-list` | Ha **cancellato `mod pre_implemented;`**, che il file di partenza gli dava. Rimettendola compila, ma restano errori veri: `next` e `prev` scambiati negli inserimenti (righe 209–214 e 244–249) e il cursore che, muovendosi, sposta la testa della lista (righe 141 e 158) | "Confronta l'inizio del tuo file con quello di partenza", poi un indizio per ogni errore | ❌ non basta una riga |
+
+Altri 4 task sono falliti al primo tentativo e il modello li ha corretti da sé al secondo: `javascript-zipper` (ciclo nel verso sbagliato,
+riga 18), `frontend-signup-form` (il CSS `display: flex` annulla `hidden`), `javascript-alphametics` (divide su `=` invece di
+`==` e non ha il caso finale), `python-sgf-parsing` (più valori per la stessa proprietà).
+
+## 2. Cosa hanno in comune
+
+1. **Sbaglia l'ultimo pezzo, non l'idea.** Segni, zeri, messaggi, una parola chiave mancante.
+2. **Gli errori sono a strati.** In `rust-decimal` il primo tentativo non compila perché manca `#[derive(Debug)]`.
+   Aggiungendo solo quella riga restano gli stessi 3 test falliti del secondo tentativo: erano già lì, nascosti dall'errore di
+   compilazione. Con 2 tentativi il modello non arriva mai al secondo strato.
+3. **Riscrivendo tutto il file perde pezzi.** In tutte le run del progetto, 25 tentativi su 52 di `rust-doubly-linked-list`
+   cancellano `mod pre_implemented;`.
+4. **In Rust il problema è compilare.** Nei 20 task di addestramento, 40 tentativi Rust falliti su 51 non compilano. L'errore
+   più comune è un trait che manca (E0277, in 23 tentativi), poi metodi inesistenti (E0599, 11), lifetime (E0310, 7) e
+   operatori su riferimenti (E0369, 7).
+5. **Due task sono in parte ingiusti.** `python-forth` e `python-pov` vogliono messaggi d'errore esatti che le istruzioni non
+   dicono: si scoprono solo leggendo i test falliti. I task nuovi (§4) dichiarano ogni testo che controllano.
+
+## 3. L'esperimento degli indizi
+
+**Perché non la soluzione intera.** Nella prima prova le soluzioni mostrate hanno dato 12 successi su 12, ma nessuno
+utilizzabile: il ragionamento citava "the worked example" da 18 a 94 volte. Un indizio corto lascia il lavoro al modello, e
+dovrebbe lasciare meno tracce. È un'ipotesi da verificare.
+
+| Passo | Cosa | Su quali task |
+|---|---|---|
+| A. Funzionano? | Si riparte dal tentativo fallito e si danno errori dei test + indizio. **Controllo:** la stessa cosa senza indizio, con gli stessi tentativi | i 5 dell'esame, solo come diagnosi, e quelli di addestramento |
+| B. Dati | Le correzioni riuscite, **senza l'indizio nel prompt**. Si scartano quelle che lo citano | solo addestramento (122 tentativi falliti già raccolti) |
+| C. LoRA 2 | Stesso addestramento, con i 42 esempi di prima più quelli nuovi | – |
+| D. Misura | Base, LoRA 1 e LoRA 2, almeno due run ciascuno | esame, `bench/exam2/` e gli 11 task Rust di `bench/heldout/` |
+
+Regole decise prima di vedere i numeri:
+
+- **Gli errori dell'esame non entrano nel LoRA.** Se ci entrassero, quei 18 task direbbero solo se li ha imparati a memoria, e
+  si perderebbe il confronto con tutte le fasi precedenti. Si usano errori **dello stesso tipo** commessi sui task di
+  addestramento.
+- **Il controllo senza indizio è obbligatorio.** Senza, non si distingue l'effetto dell'indizio da quello di un tentativo in più.
+- **L'indizio dice dove e che cosa osservare**, mai il codice corretto.
+
+## 4. I task nuovi (`bench/exam2/`)
+
+Scritti da zero, quindi il modello non può averli già visti. Ognuno ha una soluzione di riferimento che passa e un punto di
+partenza che fallisce. Non sono mai usati per addestrare: `scripts/build_sft.py` si rifiuta.
+
+| Task | Cosa si scrive | Tipo di errore che mette alla prova |
+|---|---|---|
+| `rust-interval-set` | insieme di intervalli con `\|`, `&`, `-` | trait e derive mancanti, operatori su riferimenti |
+| `rust-text-cursor` | cursore che modifica un testo, con annulla | prestiti `&mut`, caratteri e byte |
+| `rust-rule-engine` | motore di regole con closure | lifetime e closure in `Box`, tipi senza trait |
+| `rust-iter-runs` | tre metodi per ogni iteratore | bound generici, pigrizia |
+| `rust-time-span` | durate come `1h30m`, con errori precisi | trait standard, messaggi ed errori |
+| `python-text-macros` | macro di testo, espanse quando si definiscono | maiuscole/minuscole, ordine delle espansioni |
+| `javascript-json-path` | leggere e cambiare dati senza modificarli | verso del percorso, casi limite |
+| `bash-env-merge` | unire file `.env` senza eseguirli | virgolette, opzioni assenti, nomi con spazi |
+
+**Limiti.** 8 task sono pochi: il numero di riferimento sarà la somma di più run, non un task in più o in meno. E sono stati
+scritti conoscendo gli errori di Ornith, quindi dicono se quei difetti migliorano, non quanto è bravo in generale.

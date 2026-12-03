@@ -1,0 +1,322 @@
+{
+  "model": "Ornith-fast__p4s-teach-hint",
+  "base_url": "http://127.0.0.1:9102/v1",
+  "started": "2026-12-03 10:26",
+  "server": "fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ncmoe 40 -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message \n\nTime is up. Stop thinking and write the final answer now.",
+  "tasks": [
+    {
+      "id": "bash-list-ops__s1",
+      "task": "bash-list-ops",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 7986,
+            "prompt_tokens": 1757,
+            "total_tokens": 9743,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 242.7,
+          "reasoning_chars": 26061,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "bash-list-ops__s2",
+      "task": "bash-list-ops",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 8733,
+            "prompt_tokens": 1757,
+            "total_tokens": 10490,
+            "prompt_tokens_details": {
+              "cached_tokens": 1753
+            }
+          },
+          "seconds": 257.4,
+          "reasoning_chars": 30629,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "bash-list-ops__s3",
+      "task": "bash-list-ops",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9859,
+            "prompt_tokens": 1757,
+            "total_tokens": 11616,
+            "prompt_tokens_details": {
+              "cached_tokens": 1753
+            }
+          },
+          "seconds": 290.9,
+          "reasoning_chars": 31968,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "bash-list-ops__s4",
+      "task": "bash-list-ops",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9787,
+            "prompt_tokens": 1757,
+            "total_tokens": 11544,
+            "prompt_tokens_details": {
+              "cached_tokens": 1753
+            }
+          },
+          "seconds": 288.9,
+          "reasoning_chars": 34264,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "bash-satellite__s1",
+      "task": "bash-satellite",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9756,
+            "prompt_tokens": 1130,
+            "total_tokens": 10886,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 292.6,
+          "reasoning_chars": 33776,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "bash-satellite__s2",
+      "task": "bash-satellite",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9733,
+            "prompt_tokens": 1130,
+            "total_tokens": 10863,
+            "prompt_tokens_details": {
+              "cached_tokens": 1126
+            }
+          },
+          "seconds": 286.8,
+          "reasoning_chars": 31102,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "bash-satellite__s3",
+      "task": "bash-satellite",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9944,
+            "prompt_tokens": 1130,
+            "total_tokens": 11074,
+            "prompt_tokens_details": {
+              "cached_tokens": 1126
+            }
+          },
+          "seconds": 293.0,
+          "reasoning_chars": 31812,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "bash-satellite__s4",
+      "task": "bash-satellite",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9850,
+            "prompt_tokens": 1130,
+            "total_tokens": 10980,
+            "prompt_tokens_details": {
+              "cached_tokens": 1126
+            }
+          },
+          "seconds": 290.6,
+          "reasoning_chars": 32357,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "rust-xorcism__s1",
+      "task": "rust-xorcism",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10915,
+            "prompt_tokens": 2868,
+            "total_tokens": 13783,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 334.5,
+          "reasoning_chars": 32130,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "rust-xorcism__s2",
+      "task": "rust-xorcism",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10931,
+            "prompt_tokens": 2868,
+            "total_tokens": 13799,
+            "prompt_tokens_details": {
+              "cached_tokens": 2864
+            }
+          },
+          "seconds": 324.0,
+          "reasoning_chars": 30945,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "rust-xorcism__s3",
+      "task": "rust-xorcism",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11095,
+            "prompt_tokens": 2868,
+            "total_tokens": 13963,
+            "prompt_tokens_details": {
+              "cached_tokens": 2864
+            }
+          },
+          "seconds": 329.2,
+          "reasoning_chars": 29247,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "rust-xorcism__s4",
+      "task": "rust-xorcism",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10971,
+            "prompt_tokens": 2868,
+            "total_tokens": 13839,
+            "prompt_tokens_details": {
+              "cached_tokens": 2864
+            }
+          },
+          "seconds": 325.3,
+          "reasoning_chars": 27559,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    }
+  ]
+}

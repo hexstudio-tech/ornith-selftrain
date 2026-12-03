@@ -1,0 +1,282 @@
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+__________________________ RestApiTest.test_add_user ___________________________
+
+self = <rest_api_test.RestApiTest testMethod=test_add_user>
+
+    def test_add_user(self):
+        database = {"users": []}
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f4f326f3b60>, database = {'users': []}
+
+    def __init__(self, database=None):
+        # name -> {"owes": {...}, "owed_by": {...}}
+        self._users = {}
+    
+        if database:
+            for entry in database:
+>               name = entry["name"]
+                       ^^^^^^^^^^^^^
+E               TypeError: string indices must be integers, not 'str'
+
+rest_api.py:19: TypeError
+________________ RestApiTest.test_borrower_has_negative_balance ________________
+
+self = <rest_api_test.RestApiTest testMethod=test_borrower_has_negative_balance>
+
+    def test_borrower_has_negative_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {"Chuck": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Chuck", "owes": {}, "owed_by": {"Bob": 3.0}, "balance": 3.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f4f3252e490>
+database = {'users': [{'name': 'Adam', 'owes': {}, 'owed_by': {}, 'balance': 0.0}, {'name': 'Bob', 'owes': {'Chuck': 3.0}, 'owed_by': {}, 'balance': -3.0}, {'name': 'Chuck', 'owes': {}, 'owed_by': {'Bob': 3.0}, 'balance': 3.0}]}
+
+    def __init__(self, database=None):
+        # name -> {"owes": {...}, "owed_by": {...}}
+        self._users = {}
+    
+        if database:
+            for entry in database:
+>               name = entry["name"]
+                       ^^^^^^^^^^^^^
+E               TypeError: string indices must be integers, not 'str'
+
+rest_api.py:19: TypeError
+__________________ RestApiTest.test_both_users_have_0_balance __________________
+
+self = <rest_api_test.RestApiTest testMethod=test_both_users_have_0_balance>
+
+    def test_both_users_have_0_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {}, "owed_by": {}, "balance": 0.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f4f3252e990>
+database = {'users': [{'name': 'Adam', 'owes': {}, 'owed_by': {}, 'balance': 0.0}, {'name': 'Bob', 'owes': {}, 'owed_by': {}, 'balance': 0.0}]}
+
+    def __init__(self, database=None):
+        # name -> {"owes": {...}, "owed_by": {...}}
+        self._users = {}
+    
+        if database:
+            for entry in database:
+>               name = entry["name"]
+                       ^^^^^^^^^^^^^
+E               TypeError: string indices must be integers, not 'str'
+
+rest_api.py:19: TypeError
+_______________________ RestApiTest.test_get_single_user _______________________
+
+self = <rest_api_test.RestApiTest testMethod=test_get_single_user>
+
+    def test_get_single_user(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {}, "owed_by": {}, "balance": 0.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f4f326d7360>
+database = {'users': [{'name': 'Adam', 'owes': {}, 'owed_by': {}, 'balance': 0.0}, {'name': 'Bob', 'owes': {}, 'owed_by': {}, 'balance': 0.0}]}
+
+    def __init__(self, database=None):
+        # name -> {"owes": {...}, "owed_by": {...}}
+        self._users = {}
+    
+        if database:
+            for entry in database:
+>               name = entry["name"]
+                       ^^^^^^^^^^^^^
+E               TypeError: string indices must be integers, not 'str'
+
+rest_api.py:19: TypeError
+_________________ RestApiTest.test_lender_has_negative_balance _________________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_has_negative_balance>
+
+    def test_lender_has_negative_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {"Chuck": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Chuck", "owes": {}, "owed_by": {"Bob": 3.0}, "balance": 3.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f4f326d7bb0>
+database = {'users': [{'name': 'Adam', 'owes': {}, 'owed_by': {}, 'balance': 0.0}, {'name': 'Bob', 'owes': {'Chuck': 3.0}, 'owed_by': {}, 'balance': -3.0}, {'name': 'Chuck', 'owes': {}, 'owed_by': {'Bob': 3.0}, 'balance': 3.0}]}
+
+    def __init__(self, database=None):
+        # name -> {"owes": {...}, "owed_by": {...}}
+        self._users = {}
+    
+        if database:
+            for entry in database:
+>               name = entry["name"]
+                       ^^^^^^^^^^^^^
+E               TypeError: string indices must be integers, not 'str'
+
+rest_api.py:19: TypeError
+____________________ RestApiTest.test_lender_owes_borrower _____________________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower>
+
+    def test_lender_owes_borrower(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f4f3250f530>
+database = {'users': [{'name': 'Adam', 'owes': {'Bob': 3.0}, 'owed_by': {}, 'balance': -3.0}, {'name': 'Bob', 'owes': {}, 'owed_by': {'Adam': 3.0}, 'balance': 3.0}]}
+
+    def __init__(self, database=None):
+        # name -> {"owes": {...}, "owed_by": {...}}
+        self._users = {}
+    
+        if database:
+            for entry in database:
+>               name = entry["name"]
+                       ^^^^^^^^^^^^^
+E               TypeError: string indices must be integers, not 'str'
+
+rest_api.py:19: TypeError
+___________ RestApiTest.test_lender_owes_borrower_less_than_new_loan ___________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower_less_than_new_loan>
+
+    def test_lender_owes_borrower_less_than_new_loan(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f4f32565370>
+database = {'users': [{'name': 'Adam', 'owes': {'Bob': 3.0}, 'owed_by': {}, 'balance': -3.0}, {'name': 'Bob', 'owes': {}, 'owed_by': {'Adam': 3.0}, 'balance': 3.0}]}
+
+    def __init__(self, database=None):
+        # name -> {"owes": {...}, "owed_by": {...}}
+        self._users = {}
+    
+        if database:
+            for entry in database:
+>               name = entry["name"]
+                       ^^^^^^^^^^^^^
+E               TypeError: string indices must be integers, not 'str'
+
+rest_api.py:19: TypeError
+____________ RestApiTest.test_lender_owes_borrower_same_as_new_loan ____________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower_same_as_new_loan>
+
+    def test_lender_owes_borrower_same_as_new_loan(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f4f325658c0>
+database = {'users': [{'name': 'Adam', 'owes': {'Bob': 3.0}, 'owed_by': {}, 'balance': -3.0}, {'name': 'Bob', 'owes': {}, 'owed_by': {'Adam': 3.0}, 'balance': 3.0}]}
+
+    def __init__(self, database=None):
+        # name -> {"owes": {...}, "owed_by": {...}}
+        self._users = {}
+    
+        if database:
+            for entry in database:
+>               name = entry["name"]
+                       ^^^^^^^^^^^^^
+E               TypeError: string indices must be integers, not 'str'
+
+rest_api.py:19: TypeError
+__________________________ RestApiTest.test_no_users ___________________________
+
+self = <rest_api_test.RestApiTest testMethod=test_no_users>
+
+    def test_no_users(self):
+        database = {"users": []}
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f4f325da750>, database = {'users': []}
+
+    def __init__(self, database=None):
+        # name -> {"owes": {...}, "owed_by": {...}}
+        self._users = {}
+    
+        if database:
+            for entry in database:
+>               name = entry["name"]
+                       ^^^^^^^^^^^^^
+E               TypeError: string indices must be integers, not 'str'
+
+rest_api.py:19: TypeError
+=========================== short test summary info ============================
+FAILED rest_api_test.py::RestApiTest::test_add_user - TypeError: string indic...
+FAILED rest_api_test.py::RestApiTest::test_borrower_has_negative_balance - Ty...
+FAILED rest_api_test.py::RestApiTest::test_both_users_have_0_balance - TypeEr...
+FAILED rest_api_test.py::RestApiTest::test_get_single_user - TypeError: strin...
+FAILED rest_api_test.py::RestApiTest::test_lender_has_negative_balance - Type...
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower - TypeError: ...
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower_less_than_new_loan
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower_same_as_new_loan
+FAILED rest_api_test.py::RestApiTest::test_no_users - TypeError: string indic...
+9 failed in 0.03s

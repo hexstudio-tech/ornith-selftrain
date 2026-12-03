@@ -1,0 +1,244 @@
+.FF.FFFF.                                                                [100%]
+=================================== FAILURES ===================================
+________________ RestApiTest.test_borrower_has_negative_balance ________________
+
+self = <rest_api_test.RestApiTest testMethod=test_borrower_has_negative_balance>
+
+    def test_borrower_has_negative_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {"Chuck": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Chuck", "owes": {}, "owed_by": {"Bob": 3.0}, "balance": 3.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 3.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rest_api.py:81: in post
+    self._add_owe(borrower, lender, amount)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f7ce5438e10>
+a = {'name': 'Bob', 'owes': {'Chuck': 3.0}, 'owed_by': {}, 'balance': -3.0}
+b = {'name': 'Adam', 'owes': {}, 'owed_by': {}, 'balance': 0.0}, amount = 3.0
+
+    def _add_owe(self, a, b, amount):
+        """Record that user 'a' owes user 'b' the given amount.
+    
+        Net against any existing reciprocal debt between the two users so
+        that only one direction of the relationship is ever recorded.
+        """
+        # Update a's perspective: net (a owes b) += amount
+>       net_a = a["owes"].get(b, 0.0) - a["owed_by"].get(b, 0.0) + amount
+                ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')
+
+rest_api.py:31: TypeError
+__________________ RestApiTest.test_both_users_have_0_balance __________________
+
+self = <rest_api_test.RestApiTest testMethod=test_both_users_have_0_balance>
+
+    def test_both_users_have_0_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {}, "owed_by": {}, "balance": 0.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 3.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rest_api.py:81: in post
+    self._add_owe(borrower, lender, amount)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f7ce543a210>
+a = {'name': 'Bob', 'owes': {}, 'owed_by': {}, 'balance': 0.0}
+b = {'name': 'Adam', 'owes': {}, 'owed_by': {}, 'balance': 0.0}, amount = 3.0
+
+    def _add_owe(self, a, b, amount):
+        """Record that user 'a' owes user 'b' the given amount.
+    
+        Net against any existing reciprocal debt between the two users so
+        that only one direction of the relationship is ever recorded.
+        """
+        # Update a's perspective: net (a owes b) += amount
+>       net_a = a["owes"].get(b, 0.0) - a["owed_by"].get(b, 0.0) + amount
+                ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')
+
+rest_api.py:31: TypeError
+_________________ RestApiTest.test_lender_has_negative_balance _________________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_has_negative_balance>
+
+    def test_lender_has_negative_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {"Chuck": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Chuck", "owes": {}, "owed_by": {"Bob": 3.0}, "balance": 3.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Bob", "borrower": "Adam", "amount": 3.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rest_api.py:81: in post
+    self._add_owe(borrower, lender, amount)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f7ce56c6fd0>
+a = {'name': 'Adam', 'owes': {}, 'owed_by': {}, 'balance': 0.0}
+b = {'name': 'Bob', 'owes': {'Chuck': 3.0}, 'owed_by': {}, 'balance': -3.0}
+amount = 3.0
+
+    def _add_owe(self, a, b, amount):
+        """Record that user 'a' owes user 'b' the given amount.
+    
+        Net against any existing reciprocal debt between the two users so
+        that only one direction of the relationship is ever recorded.
+        """
+        # Update a's perspective: net (a owes b) += amount
+>       net_a = a["owes"].get(b, 0.0) - a["owed_by"].get(b, 0.0) + amount
+                ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')
+
+rest_api.py:31: TypeError
+____________________ RestApiTest.test_lender_owes_borrower _____________________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower>
+
+    def test_lender_owes_borrower(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 2.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rest_api.py:81: in post
+    self._add_owe(borrower, lender, amount)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f7ce56fe450>
+a = {'name': 'Bob', 'owes': {}, 'owed_by': {'Adam': 3.0}, 'balance': 3.0}
+b = {'name': 'Adam', 'owes': {'Bob': 3.0}, 'owed_by': {}, 'balance': -3.0}
+amount = 2.0
+
+    def _add_owe(self, a, b, amount):
+        """Record that user 'a' owes user 'b' the given amount.
+    
+        Net against any existing reciprocal debt between the two users so
+        that only one direction of the relationship is ever recorded.
+        """
+        # Update a's perspective: net (a owes b) += amount
+>       net_a = a["owes"].get(b, 0.0) - a["owed_by"].get(b, 0.0) + amount
+                ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')
+
+rest_api.py:31: TypeError
+___________ RestApiTest.test_lender_owes_borrower_less_than_new_loan ___________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower_less_than_new_loan>
+
+    def test_lender_owes_borrower_less_than_new_loan(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 4.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rest_api.py:81: in post
+    self._add_owe(borrower, lender, amount)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f7ce5460f30>
+a = {'name': 'Bob', 'owes': {}, 'owed_by': {'Adam': 3.0}, 'balance': 3.0}
+b = {'name': 'Adam', 'owes': {'Bob': 3.0}, 'owed_by': {}, 'balance': -3.0}
+amount = 4.0
+
+    def _add_owe(self, a, b, amount):
+        """Record that user 'a' owes user 'b' the given amount.
+    
+        Net against any existing reciprocal debt between the two users so
+        that only one direction of the relationship is ever recorded.
+        """
+        # Update a's perspective: net (a owes b) += amount
+>       net_a = a["owes"].get(b, 0.0) - a["owed_by"].get(b, 0.0) + amount
+                ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')
+
+rest_api.py:31: TypeError
+____________ RestApiTest.test_lender_owes_borrower_same_as_new_loan ____________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower_same_as_new_loan>
+
+    def test_lender_owes_borrower_same_as_new_loan(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 3.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rest_api.py:81: in post
+    self._add_owe(borrower, lender, amount)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f7ce5461150>
+a = {'name': 'Bob', 'owes': {}, 'owed_by': {'Adam': 3.0}, 'balance': 3.0}
+b = {'name': 'Adam', 'owes': {'Bob': 3.0}, 'owed_by': {}, 'balance': -3.0}
+amount = 3.0
+
+    def _add_owe(self, a, b, amount):
+        """Record that user 'a' owes user 'b' the given amount.
+    
+        Net against any existing reciprocal debt between the two users so
+        that only one direction of the relationship is ever recorded.
+        """
+        # Update a's perspective: net (a owes b) += amount
+>       net_a = a["owes"].get(b, 0.0) - a["owed_by"].get(b, 0.0) + amount
+                ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cannot use 'dict' as a dict key (unhashable type: 'dict')
+
+rest_api.py:31: TypeError
+=========================== short test summary info ============================
+FAILED rest_api_test.py::RestApiTest::test_borrower_has_negative_balance - Ty...
+FAILED rest_api_test.py::RestApiTest::test_both_users_have_0_balance - TypeEr...
+FAILED rest_api_test.py::RestApiTest::test_lender_has_negative_balance - Type...
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower - TypeError: ...
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower_less_than_new_loan
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower_same_as_new_loan
+6 failed, 3 passed in 0.03s

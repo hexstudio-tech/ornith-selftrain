@@ -2,8 +2,8 @@
 
 🇬🇧 [English](PHASE4S.md) · 🇮🇹 Italiano
 
-Stato: **in corso** (2 dic 2026). Tutti i passi sono in coda e partono da soli uno dopo l'altro; nessun addestramento ancora
-fatto.
+Stato: **in corso** (3 dic 2026). Il LoRA è addestrato; manca la seconda run d'esame. Risultati parziali nel §6, errori e passo
+successivo in [PHASE4E.it.md](PHASE4E.it.md).
 
 ## In breve
 
@@ -48,12 +48,12 @@ risultati.
 
 | # | Passo | Dove | Stima | Stato |
 |---|---|---|---|---|
-| 1 | Modello base a budget **9k**: esame × 2 run, 20 task × 4 campioni ([`run.sh`](../results/phase4/small/run.sh)) | GPU locale | ~13 h | ▶ in corso |
-| 2 | Insegnare i task mai risolti (sotto) | GPU locale | poche ore | in coda ([`teach.sh`](../results/phase4/small/teach.sh)) |
-| 3 | Costruire i dati SFT con la regola di [PHASE4 §7.1](PHASE4.it.md) | CPU | minuti | in coda (`scripts/build_sft.py`) |
-| 4 | Prova di fattibilità dell'addestramento in locale (§4) | GPU locale | primo passo dell'addestramento | in coda ([`train.sh`](../results/phase4/small/train.sh)) |
-| 5 | Addestrare il LoRA | locale, se il passo 4 riesce | da misurare | in coda |
-| 6 | Esame × 2 run con il LoRA, stessa configurazione del passo 1 | GPU locale | ~4 h | in coda |
+| 1 | Modello base a budget **9k**: esame × 2 run, 20 task × 4 campioni ([`run.sh`](../results/phase4/small/run.sh)) | GPU locale | 11 h 44 min | ✅ |
+| 2 | Insegnare i task mai risolti (sotto) | GPU locale | ~5 h | ✅ ([`teach.sh`](../results/phase4/small/teach.sh)) |
+| 3 | Costruire i dati SFT con la regola di [PHASE4 §7.1](PHASE4.it.md) | CPU | secondi | ✅ 42 esempi da 17 task (`scripts/build_sft.py`) |
+| 4 | Prova di fattibilità dell'addestramento in locale (§4) | GPU locale | 4 min a passo | ✅ ([`train.sh`](../results/phase4/small/train.sh)) |
+| 5 | Addestrare il LoRA | GPU locale | 2 h | ✅ 33 passi |
+| 6 | Esame × 2 run con il LoRA, stessa configurazione del passo 1 | GPU locale | ~4 h | ▶ prima run finita |
 
 Il budget di 9k è una via di mezzo fra 6k e 12k e non era mai stato misurato: per questo il passo 1 rifà anche l'esame
 con il modello base. Il confronto valido è solo 9k contro 9k.
@@ -71,7 +71,7 @@ Servono i pesi originali, pubblici su Hugging Face.
 
 | Strada | Download | Pro | Contro |
 |---|---|---|---|
-| **A. 35B in locale, un layer alla volta** | 72 GB | è il modello che si usa davvero | i pesi originali si leggono dall'SSD un layer alla volta (~1,7 GB), due volte per passo: lento. Codice scritto (`scripts/train_lora_stream.py`), provato sul modello vero solo in avanti e su CPU: perdita 0,136 su 300 token di una sua traccia, 34 s. **Memoria della GPU e passaggio all'indietro ancora da provare** |
+| **A. 35B in locale, un layer alla volta** | 72 GB | è il modello che si usa davvero | i pesi originali si leggono dall'SSD un layer alla volta (~1,7 GB), due volte per passo: lento. Codice scritto (`scripts/train_lora_stream.py`), **funziona**: 3,2 GB di GPU con esempi fino a 12.055 token, accanto al server di tutti i giorni |
 | **B. 9B in locale (QLoRA)** | 19 GB | strumenti standard | modello diverso: serve il suo riferimento sull'esame e il risultato non dice nulla di certo sul 35B. Con tracce lunghe 8 GB sono al limite |
 | **C. 35B su GPU a noleggio** | 72 GB (sul server) | la più semplice | non è locale: solo se A e B falliscono, e solo dopo una decisione esplicita |
 
@@ -80,7 +80,8 @@ Ordine: A, poi B, poi C. Il passo 4 è il primo passo di A: se la perdita inizia
 `train_lora_stream.py` fa passare tutti gli esempi del gruppo da un layer prima di leggere il successivo, tiene in RAM ciò
 che entra in ogni layer e poi torna indietro ricalcolando. Il LoRA (rango 16) tocca l'esperto condiviso di ogni layer e
 le proiezioni dell'attenzione piena; gli esperti instradati e l'attenzione lineare restano fermi. `--self-check`
-confronta i gradienti con quelli standard su un modello minuscolo.
+confronta i gradienti con quelli standard su un modello minuscolo. Per stare nella GPU gli esperti si calcolano a pezzi di 1.024
+token e ogni layer torna indietro in due metà: prima gli esperti, che poi lasciano la GPU, e dopo l'attenzione.
 
 ## 5. Come si legge il risultato
 
@@ -99,3 +100,37 @@ Limiti da tenere presenti:
 
 **Se funziona:** si passa alla raccolta completa della fase 4. **Se non funziona:** si guarda se il LoRA ha almeno
 imparato i 20 task. Se sì, servono più dati; se no, il problema è nell'addestramento.
+
+## 6. Risultati (parziali, 3 dic 2026)
+
+**Task di addestramento, modello base** (4 campioni, 2 tentativi): 49 campioni risolti su 80.
+
+| Lingua | 1° tentativo | Entro il 2° |
+|---|---|---|
+| Rust (11) | 21/44 | 30/44 |
+| C (2) | 7/8 | 8/8 |
+| Python (2) | 2/8 | 6/8 |
+| JavaScript (2) | 2/8 | 5/8 |
+| Bash (3) | 0/12 | 0/12 |
+
+**Insegnamento.** Dei 5 task mai risolti, i giri di correzione ne hanno sbloccati 3 (`rail-fence-cipher`, `fizzy`, `xorcism`;
+quest'ultimo senza un esempio utilizzabile). Mostrando la soluzione, gli altri due e `xorcism` passano 12 volte su 12, ma i
+ragionamenti citano l'esempio da 18 a 94 volte: scartati tutti, come previsto. Restano **42 esempi da 17 task**.
+
+**Addestramento.** 3 giri sui 42 esempi. Perdita media per giro: 0,132 → 0,109 → 0,096. Parte già bassa, perché sono quasi
+tutte soluzioni che il modello sapeva scrivere.
+
+**Esame (18 task, 17 storici più il Bash):**
+
+| Configurazione | pass@1 | pass@2 | di cui sui 17 storici | Interventi del budget | Min/task |
+|---|---|---|---|---|---|
+| Base 9k, run a | 8 | 12 | 12 | 20/28 | 7,6 |
+| Base 9k, run b | 7 | 9 | 9 | 19/29 | 8,2 |
+| **LoRA, run a** | **9** | **13** | **13** | 16/27 | 7,0 |
+| LoRA, run b | in corso | | | | |
+
+- Un task in più della base migliore, quando le due run base distano 3: **non è ancora un miglioramento dimostrato**.
+- **Rust, il segnale principale:** compila 1 tentativo su 4 (base: 1 su 4 e 0 su 4), 0 task risolti su 2 (base: 1 e 0).
+- Il Bash è fallito in tutte e tre le run.
+
+Durante la prova un riavvio del PC ha interrotto la run a del LoRA fra il task 10 e l'11; è stata ripresa con `--resume`.

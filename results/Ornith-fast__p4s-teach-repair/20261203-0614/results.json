@@ -1,0 +1,876 @@
+{
+  "model": "Ornith-fast__p4s-teach-repair",
+  "base_url": "http://127.0.0.1:9102/v1",
+  "started": "2026-12-03 06:14",
+  "server": "fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ncmoe 40 -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message \n\nTime is up. Stop thinking and write the final answer now.",
+  "tasks": [
+    {
+      "id": "bash-list-ops__s1",
+      "task": "bash-list-ops",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10031,
+            "prompt_tokens": 1091,
+            "total_tokens": 11122,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 301.0,
+          "reasoning_chars": 29715,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9984,
+            "prompt_tokens": 3557,
+            "total_tokens": 13541,
+            "prompt_tokens_details": {
+              "cached_tokens": 1087
+            }
+          },
+          "seconds": 305.8,
+          "reasoning_chars": 31667,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9912,
+            "prompt_tokens": 5983,
+            "total_tokens": 15895,
+            "prompt_tokens_details": {
+              "cached_tokens": 3553
+            }
+          },
+          "seconds": 305.9,
+          "reasoning_chars": 32534,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10109,
+            "prompt_tokens": 8336,
+            "total_tokens": 18445,
+            "prompt_tokens_details": {
+              "cached_tokens": 5979
+            }
+          },
+          "seconds": 314.0,
+          "reasoning_chars": 32262,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10094,
+            "prompt_tokens": 10897,
+            "total_tokens": 20991,
+            "prompt_tokens_details": {
+              "cached_tokens": 8332
+            }
+          },
+          "seconds": 316.5,
+          "reasoning_chars": 35836,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "bash-list-ops__s2",
+      "task": "bash-list-ops",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9813,
+            "prompt_tokens": 1091,
+            "total_tokens": 10904,
+            "prompt_tokens_details": {
+              "cached_tokens": 1087
+            }
+          },
+          "seconds": 289.3,
+          "reasoning_chars": 28672,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9871,
+            "prompt_tokens": 3303,
+            "total_tokens": 13174,
+            "prompt_tokens_details": {
+              "cached_tokens": 1087
+            }
+          },
+          "seconds": 301.8,
+          "reasoning_chars": 34322,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9908,
+            "prompt_tokens": 5613,
+            "total_tokens": 15521,
+            "prompt_tokens_details": {
+              "cached_tokens": 3299
+            }
+          },
+          "seconds": 306.1,
+          "reasoning_chars": 29915,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9951,
+            "prompt_tokens": 7752,
+            "total_tokens": 17703,
+            "prompt_tokens_details": {
+              "cached_tokens": 5609
+            }
+          },
+          "seconds": 309.3,
+          "reasoning_chars": 24653,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10821,
+            "prompt_tokens": 9651,
+            "total_tokens": 20472,
+            "prompt_tokens_details": {
+              "cached_tokens": 7748
+            }
+          },
+          "seconds": 336.2,
+          "reasoning_chars": 24497,
+          "files_written": [
+            "list_ops.sh"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "bash-rail-fence-cipher__s1",
+      "task": "bash-rail-fence-cipher",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9837,
+            "prompt_tokens": 936,
+            "total_tokens": 10773,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 293.8,
+          "reasoning_chars": 21821,
+          "files_written": [
+            "rail_fence_cipher.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9922,
+            "prompt_tokens": 2633,
+            "total_tokens": 12555,
+            "prompt_tokens_details": {
+              "cached_tokens": 932
+            }
+          },
+          "seconds": 301.1,
+          "reasoning_chars": 24527,
+          "files_written": [
+            "rail_fence_cipher.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10017,
+            "prompt_tokens": 4557,
+            "total_tokens": 14574,
+            "prompt_tokens_details": {
+              "cached_tokens": 2629
+            }
+          },
+          "seconds": 305.4,
+          "reasoning_chars": 29860,
+          "files_written": [
+            "rail_fence_cipher.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9953,
+            "prompt_tokens": 6576,
+            "total_tokens": 16529,
+            "prompt_tokens_details": {
+              "cached_tokens": 4553
+            }
+          },
+          "seconds": 305.1,
+          "reasoning_chars": 29651,
+          "files_written": [
+            "rail_fence_cipher.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9880,
+            "prompt_tokens": 7695,
+            "total_tokens": 17575,
+            "prompt_tokens_details": {
+              "cached_tokens": 6572
+            }
+          },
+          "seconds": 316.4,
+          "reasoning_chars": 30381,
+          "files_written": [
+            "rail_fence_cipher.sh"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "bash-rail-fence-cipher__s2",
+      "task": "bash-rail-fence-cipher",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10163,
+            "prompt_tokens": 936,
+            "total_tokens": 11099,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 307.4,
+          "reasoning_chars": 25985,
+          "files_written": [
+            "rail_fence_cipher.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10229,
+            "prompt_tokens": 3146,
+            "total_tokens": 13375,
+            "prompt_tokens_details": {
+              "cached_tokens": 932
+            }
+          },
+          "seconds": 315.9,
+          "reasoning_chars": 32510,
+          "files_written": [
+            "rail_fence_cipher.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10444,
+            "prompt_tokens": 5422,
+            "total_tokens": 15866,
+            "prompt_tokens_details": {
+              "cached_tokens": 3142
+            }
+          },
+          "seconds": 322.5,
+          "reasoning_chars": 31637,
+          "files_written": [
+            "rail_fence_cipher.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 234,
+            "prompt_tokens": 7913,
+            "total_tokens": 8147,
+            "prompt_tokens_details": {
+              "cached_tokens": 5418
+            }
+          },
+          "seconds": 17.6,
+          "reasoning_chars": 210,
+          "files_written": [
+            "rail_fence_cipher.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1352,
+            "prompt_tokens": 9487,
+            "total_tokens": 10839,
+            "prompt_tokens_details": {
+              "cached_tokens": 7909
+            }
+          },
+          "seconds": 48.2,
+          "reasoning_chars": 910,
+          "files_written": [
+            "rail_fence_cipher.sh"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 5
+    },
+    {
+      "id": "bash-satellite__s1",
+      "task": "bash-satellite",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9902,
+            "prompt_tokens": 517,
+            "total_tokens": 10419,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 588.6,
+          "reasoning_chars": 30835,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 953,
+            "prompt_tokens": 2281,
+            "total_tokens": 3234,
+            "prompt_tokens_details": {
+              "cached_tokens": 513
+            }
+          },
+          "seconds": 35.4,
+          "reasoning_chars": 3248,
+          "files_written": [],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 3215,
+            "total_tokens": 3279,
+            "prompt_tokens_details": {
+              "cached_tokens": 2277
+            }
+          },
+          "seconds": 6.8,
+          "reasoning_chars": 69,
+          "files_written": [],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 76,
+            "prompt_tokens": 4137,
+            "total_tokens": 4213,
+            "prompt_tokens_details": {
+              "cached_tokens": 3211
+            }
+          },
+          "seconds": 7.0,
+          "reasoning_chars": 63,
+          "files_written": [],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9708,
+            "prompt_tokens": 5073,
+            "total_tokens": 14781,
+            "prompt_tokens_details": {
+              "cached_tokens": 4133
+            }
+          },
+          "seconds": 295.2,
+          "reasoning_chars": 32889,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "bash-satellite__s2",
+      "task": "bash-satellite",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10143,
+            "prompt_tokens": 517,
+            "total_tokens": 10660,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 320.4,
+          "reasoning_chars": 27156,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 4211,
+            "prompt_tokens": 2227,
+            "total_tokens": 6438,
+            "prompt_tokens_details": {
+              "cached_tokens": 513
+            }
+          },
+          "seconds": 132.2,
+          "reasoning_chars": 11272,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10013,
+            "prompt_tokens": 3771,
+            "total_tokens": 13784,
+            "prompt_tokens_details": {
+              "cached_tokens": 2223
+            }
+          },
+          "seconds": 308.1,
+          "reasoning_chars": 31787,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 5856,
+            "prompt_tokens": 5256,
+            "total_tokens": 11112,
+            "prompt_tokens_details": {
+              "cached_tokens": 3767
+            }
+          },
+          "seconds": 180.5,
+          "reasoning_chars": 17235,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10352,
+            "prompt_tokens": 6693,
+            "total_tokens": 17045,
+            "prompt_tokens_details": {
+              "cached_tokens": 5252
+            }
+          },
+          "seconds": 317.2,
+          "reasoning_chars": 32121,
+          "files_written": [
+            "satellite.sh"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "rust-fizzy__s1",
+      "task": "rust-fizzy",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10157,
+            "prompt_tokens": 884,
+            "total_tokens": 11041,
+            "prompt_tokens_details": {
+              "cached_tokens": 1
+            }
+          },
+          "seconds": 303.8,
+          "reasoning_chars": 28919,
+          "files_written": [],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11237,
+            "prompt_tokens": 2568,
+            "total_tokens": 13805,
+            "prompt_tokens_details": {
+              "cached_tokens": 880
+            }
+          },
+          "seconds": 340.7,
+          "reasoning_chars": 23420,
+          "files_written": [],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9951,
+            "prompt_tokens": 5332,
+            "total_tokens": 15283,
+            "prompt_tokens_details": {
+              "cached_tokens": 2564
+            }
+          },
+          "seconds": 308.4,
+          "reasoning_chars": 29906,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 3314,
+            "prompt_tokens": 6844,
+            "total_tokens": 10158,
+            "prompt_tokens_details": {
+              "cached_tokens": 5328
+            }
+          },
+          "seconds": 105.2,
+          "reasoning_chars": 8146,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "length",
+          "usage": {
+            "completion_tokens": 24000,
+            "prompt_tokens": 9215,
+            "total_tokens": 33215,
+            "prompt_tokens_details": {
+              "cached_tokens": 6840
+            }
+          },
+          "seconds": 748.0,
+          "reasoning_chars": 27329,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "rust-fizzy__s2",
+      "task": "rust-fizzy",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10314,
+            "prompt_tokens": 884,
+            "total_tokens": 11198,
+            "prompt_tokens_details": {
+              "cached_tokens": 880
+            }
+          },
+          "seconds": 304.7,
+          "reasoning_chars": 28954,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 6821,
+            "prompt_tokens": 3428,
+            "total_tokens": 10249,
+            "prompt_tokens_details": {
+              "cached_tokens": 880
+            }
+          },
+          "seconds": 212.6,
+          "reasoning_chars": 17338,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10165,
+            "prompt_tokens": 5914,
+            "total_tokens": 16079,
+            "prompt_tokens_details": {
+              "cached_tokens": 3424
+            }
+          },
+          "seconds": 314.9,
+          "reasoning_chars": 29411,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 958,
+            "prompt_tokens": 7338,
+            "total_tokens": 8296,
+            "prompt_tokens_details": {
+              "cached_tokens": 5910
+            }
+          },
+          "seconds": 35.6,
+          "reasoning_chars": 126,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 4
+    },
+    {
+      "id": "rust-xorcism__s1",
+      "task": "rust-xorcism",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10402,
+            "prompt_tokens": 1477,
+            "total_tokens": 11879,
+            "prompt_tokens_details": {
+              "cached_tokens": 1
+            }
+          },
+          "seconds": 313.1,
+          "reasoning_chars": 27071,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10324,
+            "prompt_tokens": 3757,
+            "total_tokens": 14081,
+            "prompt_tokens_details": {
+              "cached_tokens": 1473
+            }
+          },
+          "seconds": 316.1,
+          "reasoning_chars": 29531,
+          "files_written": [
+            "Cargo.toml",
+            "src/lib.rs"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "rust-xorcism__s2",
+      "task": "rust-xorcism",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "length",
+          "usage": {
+            "completion_tokens": 24000,
+            "prompt_tokens": 1477,
+            "total_tokens": 25477,
+            "prompt_tokens_details": {
+              "cached_tokens": 1473
+            }
+          },
+          "seconds": 722.4,
+          "reasoning_chars": 28167,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10668,
+            "prompt_tokens": 17279,
+            "total_tokens": 27947,
+            "prompt_tokens_details": {
+              "cached_tokens": 1473
+            }
+          },
+          "seconds": 386.9,
+          "reasoning_chars": 31768,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10780,
+            "prompt_tokens": 19443,
+            "total_tokens": 30223,
+            "prompt_tokens_details": {
+              "cached_tokens": 17275
+            }
+          },
+          "seconds": 343.9,
+          "reasoning_chars": 21794,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10552,
+            "prompt_tokens": 21526,
+            "total_tokens": 32078,
+            "prompt_tokens_details": {
+              "cached_tokens": 19439
+            }
+          },
+          "seconds": 339.3,
+          "reasoning_chars": 20167,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10678,
+            "prompt_tokens": 23381,
+            "total_tokens": 34059,
+            "prompt_tokens_details": {
+              "cached_tokens": 21522
+            }
+          },
+          "seconds": 343.7,
+          "reasoning_chars": 23298,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    }
+  ]
+}

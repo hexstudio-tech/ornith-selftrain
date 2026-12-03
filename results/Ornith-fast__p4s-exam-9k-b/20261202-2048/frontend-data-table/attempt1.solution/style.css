@@ -1,0 +1,145 @@
+:root {
+  --bg: #f4f6f8;
+  --text: #1a1a1a;
+  --border: #333b45;
+  --header-bg: #2c3e50;
+  --header-text: #ffffff;
+  --btn-bg: #2c5282;
+  --btn-text: #ffffff;
+  --btn-hover: #22406a;
+  --btn-disabled-bg: #56606b;
+  --row-alt: #eef1f4;
+  --focus: #005fcc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 1.5rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.controls label {
+  font-weight: 600;
+}
+
+#filter {
+  padding: 0.5rem 0.6rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+  min-width: 220px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+caption {
+  padding: 0.5rem;
+  font-weight: 600;
+  caption-side: top;
+  text-align: left;
+}
+
+thead th {
+  background: var(--header-bg);
+  color: var(--header-text);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+thead th button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--header-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+thead th button:hover {
+  text-decoration: underline;
+}
+
+tbody td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td {
+  background: var(--row-alt);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pagination button {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+
+.pagination button:disabled {
+  background: var(--btn-disabled-bg);
+  color: var(--btn-text);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+#page-info {
+  font-weight: 600;
+  min-width: 90px;
+  text-align: center;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

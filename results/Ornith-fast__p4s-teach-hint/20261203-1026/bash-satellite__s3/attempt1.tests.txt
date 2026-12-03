@@ -1,0 +1,10 @@
+1..9
+ok 1 test_empty_tree
+ok 2 test_tree_with_one_item
+ok 3 test_tree_with_many_items
+ok 4 test_reject_traversals_of_different_length
+ok 5 test_reject_inconsistent_traversals_of_same_length
+ok 6 test_reject_traversals_with_repeated_items
+ok 7 test_a_degenerate_binary_tree
+ok 8 test_another_degenerate_binary_tree
+ok 9 test_tree_with_many_more_items

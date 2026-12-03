@@ -1,0 +1,351 @@
+error: expected expression, found `let` statement
+ --> tests/macros.rs:7:39
+  |
+7 |     let computed: HashMap<u32, u32> = hashmap!();
+  |                                       ^^^^^^^^^^
+  |
+  = note: only supported directly in conditions of `if` and `while` expressions
+  = note: this error originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: macro expansion ignores `hm` and any tokens following
+ --> src/lib.rs:5:9
+  |
+5 |         hm
+  |         ^^
+  |
+ ::: tests/macros.rs:7:39
+  |
+7 |     let computed: HashMap<u32, u32> = hashmap!();
+  |                                       ---------- caused by the macro expansion here
+  |
+  = note: the usage of `hashmap!` is likely invalid in expression context
+
+error: expected expression, found `let` statement
+  --> tests/macros.rs:37:9
+   |
+37 | /         hashmap!(
+38 | |             'h' => 89,
+39 | |             'a' => 1,
+40 | |             's' => 19,
+41 | |             'h' => 8,
+42 | |         ),
+   | |_________^
+   |
+   = note: only supported directly in conditions of `if` and `while` expressions
+   = note: this error originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: macro expansion ignores `hm` and any tokens following
+  --> src/lib.rs:5:9
+   |
+ 5 |           hm
+   |           ^^
+   |
+  ::: tests/macros.rs:37:9
+   |
+37 | /         hashmap!(
+38 | |             'h' => 89,
+39 | |             'a' => 1,
+40 | |             's' => 19,
+41 | |             'h' => 8,
+42 | |         ),
+   | |_________- caused by the macro expansion here
+   |
+   = note: the usage of `hashmap!` is likely invalid in expression context
+
+error: expected expression, found `let` statement
+  --> tests/macros.rs:64:24
+   |
+64 |             "empty" => hashmap!()
+   |                        ^^^^^^^^^^
+   |
+   = note: only supported directly in conditions of `if` and `while` expressions
+   = note: this error originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: macro expansion ignores `hm` and any tokens following
+  --> src/lib.rs:5:9
+   |
+ 5 |         hm
+   |         ^^
+   |
+  ::: tests/macros.rs:64:24
+   |
+64 |             "empty" => hashmap!()
+   |                        ---------- caused by the macro expansion here
+   |
+   = note: the usage of `hashmap!` is likely invalid in expression context
+help: you might be missing a semicolon here
+  --> tests/macros.rs:64:34
+   |
+64 |             "empty" => hashmap!();
+   |                                  +
+
+error: expected expression, found `let` statement
+  --> tests/macros.rs:84:59
+   |
+84 |         let _empty: ::std::collections::HashMap<(), ()> = macros::hashmap!();
+   |                                                           ^^^^^^^^^^^^^^^^^^
+   |
+   = note: only supported directly in conditions of `if` and `while` expressions
+   = note: this error originates in the macro `macros::hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: macro expansion ignores `hm` and any tokens following
+  --> src/lib.rs:5:9
+   |
+ 5 |         hm
+   |         ^^
+   |
+  ::: tests/macros.rs:84:59
+   |
+84 |         let _empty: ::std::collections::HashMap<(), ()> = macros::hashmap!();
+   |                                                           ------------------ caused by the macro expansion here
+   |
+   = note: the usage of `hashmap!` is likely invalid in expression context
+
+error: expected expression, found `let` statement
+   --> tests/macros.rs:112:55
+    |
+112 |     let _empty: ::std::collections::HashMap<(), ()> = hashmap!();
+    |                                                       ^^^^^^^^^^
+    |
+    = note: only supported directly in conditions of `if` and `while` expressions
+    = note: this error originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: macro expansion ignores `hm` and any tokens following
+   --> src/lib.rs:5:9
+    |
+  5 |         hm
+    |         ^^
+    |
+   ::: tests/macros.rs:112:55
+    |
+112 |     let _empty: ::std::collections::HashMap<(), ()> = hashmap!();
+    |                                                       ---------- caused by the macro expansion here
+    |
+    = note: the usage of `hashmap!` is likely invalid in expression context
+
+error: expected expression, found `let` statement
+   --> tests/macros.rs:114:26
+    |
+114 |     let _with_trailing = hashmap!(1 => 2, 3 => 4,);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: only supported directly in conditions of `if` and `while` expressions
+    = note: this error originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: macro expansion ignores `hm` and any tokens following
+   --> src/lib.rs:5:9
+    |
+  5 |         hm
+    |         ^^
+    |
+   ::: tests/macros.rs:114:26
+    |
+114 |     let _with_trailing = hashmap!(1 => 2, 3 => 4,);
+    |                          ------------------------- caused by the macro expansion here
+    |
+    = note: the usage of `hashmap!` is likely invalid in expression context
+
+error: expected expression, found `let` statement
+  --> tests/macros.rs:78:30
+   |
+78 |         let _with_trailing = hashmap!(23 => 623, 34 => 21,);
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: only supported directly in conditions of `if` and `while` expressions
+   = note: this error originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: macro expansion ignores `hm` and any tokens following
+  --> src/lib.rs:5:9
+   |
+ 5 |         hm
+   |         ^^
+   |
+  ::: tests/macros.rs:78:30
+   |
+78 |         let _with_trailing = hashmap!(23 => 623, 34 => 21,);
+   |                              ------------------------------ caused by the macro expansion here
+   |
+   = note: the usage of `hashmap!` is likely invalid in expression context
+
+error: expected expression, found `let` statement
+  --> tests/macros.rs:76:59
+   |
+76 |         let _empty: ::std::collections::HashMap<(), ()> = hashmap!();
+   |                                                           ^^^^^^^^^^
+   |
+   = note: only supported directly in conditions of `if` and `while` expressions
+   = note: this error originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: macro expansion ignores `hm` and any tokens following
+  --> src/lib.rs:5:9
+   |
+ 5 |         hm
+   |         ^^
+   |
+  ::: tests/macros.rs:76:59
+   |
+76 |         let _empty: ::std::collections::HashMap<(), ()> = hashmap!();
+   |                                                           ---------- caused by the macro expansion here
+   |
+   = note: the usage of `hashmap!` is likely invalid in expression context
+
+error: cannot find macro `hashmap` in this scope
+  --> tests/macros.rs:86:30
+   |
+86 |         let _with_trailing = macros::hashmap!(23 => 623, 34 => 21,);
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `macros::hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: cannot find macro `hashmap` in this scope
+  --> tests/macros.rs:85:30
+   |
+85 |         let _without_comma = macros::hashmap!(23=> 623, 34 => 21);
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `macros::hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: cannot find type `HashMap` in this scope
+  --> tests/macros.rs:76:59
+   |
+76 |         let _empty: ::std::collections::HashMap<(), ()> = hashmap!();
+   |                                                           ^^^^^^^^^^ use of undeclared type `HashMap`
+   |
+   = note: this error originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider importing one of these structs
+   |
+71 +     use crate::HashMap;
+   |
+71 +     use std::collections::HashMap;
+   |
+
+error[E0433]: cannot find type `HashMap` in this scope
+  --> tests/macros.rs:77:30
+   |
+77 |         let _without_comma = hashmap!(23=> 623, 34 => 21);
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `HashMap`
+   |
+   = note: this error originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider importing one of these structs
+   |
+71 +     use crate::HashMap;
+   |
+71 +     use std::collections::HashMap;
+   |
+
+error[E0433]: cannot find type `HashMap` in this scope
+  --> tests/macros.rs:78:30
+   |
+78 |         let _with_trailing = hashmap!(23 => 623, 34 => 21,);
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `HashMap`
+   |
+   = note: this error originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider importing one of these structs
+   |
+71 +     use crate::HashMap;
+   |
+71 +     use std::collections::HashMap;
+   |
+
+error[E0433]: cannot find type `HashMap` in this scope
+  --> tests/macros.rs:84:59
+   |
+84 |         let _empty: ::std::collections::HashMap<(), ()> = macros::hashmap!();
+   |                                                           ^^^^^^^^^^^^^^^^^^ use of undeclared type `HashMap`
+   |
+   = note: this error originates in the macro `macros::hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider importing one of these structs
+   |
+71 +     use crate::HashMap;
+   |
+71 +     use std::collections::HashMap;
+   |
+
+warning: trailing semicolon in macro used in expression position
+ --> tests/macros.rs:7:39
+  |
+7 |     let computed: HashMap<u32, u32> = hashmap!();
+  |                                       ^^^^^^^^^^
+  |
+  = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+  = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+  = note: `#[warn(semicolon_in_expressions_from_non_local_macros)]` (part of `#[warn(future_incompatible)]`) on by default
+  = note: this warning originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+  --> tests/macros.rs:37:9
+   |
+37 | /         hashmap!(
+38 | |             'h' => 89,
+39 | |             'a' => 1,
+40 | |             's' => 19,
+41 | |             'h' => 8,
+42 | |         ),
+   | |_________^
+   |
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+   = note: this warning originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+  --> tests/macros.rs:64:24
+   |
+64 |             "empty" => hashmap!()
+   |                        ^^^^^^^^^^
+   |
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+   = note: this warning originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+  --> tests/macros.rs:76:59
+   |
+76 |         let _empty: ::std::collections::HashMap<(), ()> = hashmap!();
+   |                                                           ^^^^^^^^^^
+   |
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+   = note: this warning originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+  --> tests/macros.rs:78:30
+   |
+78 |         let _with_trailing = hashmap!(23 => 623, 34 => 21,);
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+   = note: this warning originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+  --> tests/macros.rs:84:59
+   |
+84 |         let _empty: ::std::collections::HashMap<(), ()> = macros::hashmap!();
+   |                                                           ^^^^^^^^^^^^^^^^^^
+   |
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+   = note: this warning originates in the macro `macros::hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+   --> tests/macros.rs:112:55
+    |
+112 |     let _empty: ::std::collections::HashMap<(), ()> = hashmap!();
+    |                                                       ^^^^^^^^^^
+    |
+    = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+    = note: this warning originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+   --> tests/macros.rs:114:26
+    |
+114 |     let _with_trailing = hashmap!(1 => 2, 3 => 4,);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+    = note: this warning originates in the macro `hashmap` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `macros` (test "macros") due to 22 previous errors; 8 warnings emitted

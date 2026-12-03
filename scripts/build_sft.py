@@ -51,7 +51,8 @@ def main():
     ap.add_argument("--unsolved", action="store_true")
     a = ap.parse_args()
     tasks = {t["id"]: t for t in load_tasks(set(), a.tasks_dir)}
-    assert tasks and not any((ROOT / "bench/tasks" / t).exists() for t in tasks), "exam tasks must never be trained on"
+    assert tasks and not any((ROOT / "bench" / d / t).exists() for d in ("tasks", "exam2", "heldout") for t in tasks), \
+        "exam tasks must never be trained on"
     by_task = {}
     for run in a.runs:
         for row in attempts(Path(run).resolve(), tasks):

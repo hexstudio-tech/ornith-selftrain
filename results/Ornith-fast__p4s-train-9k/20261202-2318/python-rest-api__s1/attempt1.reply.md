@@ -1,0 +1,141 @@
+Looking at this task, I need to implement a RESTful API for tracking IOUs between roommates. Let me analyze the requirements:
+
+1. **User object** with `owes`, `owed_by`, and `balance` fields
+2. **GET /users** - list users (optionally filtered, sorted by name)
+3. **POST /add** - create a user
+4. **POST /iou** - record a debt, netting existing balances between the two parties
+
+Key insight: IOUs between the same pair must be **netted** (e.g., Adam owes Bob 2, then Bob owes Adam 1 → Adam owes Bob 1). Empty `owes`/`owed_by` dicts should be omitted.
+
+rest_api.py
+```python
+class RestAPI:
+    """A minimal RESTful API for tracking IOUs between roommates.
+
+    Internally each user is stored as::
+
+        {"owes": {other: net_amount_owed_to_other},
+         "owed_by": {other: net_amount_other_ows}}
+
+    When an IOU is recorded the two parties' balances are netted against each
+    other so that only the outstanding direction of a debt is kept.
+    """
+
+    def __init__(self, database=None):
+        # name -> {"owes": {...}, "owed_by": {...}}
+        self._users = {}
+
+        if database:
+            for entry in database:
+                name = entry["name"]
+                owes = {}
+                owed_by = {}
+
+                for other, amount in entry.get("owes", {}).items():
+                    owes[other] = owes.get(other, 0.0) + amount
+                for other, amount in entry.get("owed_by", {}).items():
+                    owed_by[other] = owed_by.get(other, 0.0) + amount
+
+                # Net the two directions against each other.
+                for other in list(owes.keys()):
+                    if other not in owed_by:
+                        continue
+                    diff = owes[other] - owed_by[other]
+                    if diff > 0:
+                        owes[other] = diff
+                        del owed_by[other]
+                    elif diff < 0:
+                        owed_by[other] = -diff
+                        del owes[other]
+                    else:
+                        del owes[other]
+                        del owed_by[other]
+
+                self._users[name] = {"owes": owes, "owed_by": owed_by}
+
+    # ------------------------------------------------------------------ #
+    # Helpers
+    # ------------------------------------------------------------------ #
+    def _user_object(self, name):
+        """Return the public representation of a single user."""
+        user = self._users[name]
+        balance = sum(user["owed_by"].values()) - sum(user["owes"].values())
+        return {
+            "name": name,
+            "owes": dict(user["owes"]),
+            "owed_by": dict(user["owed_by"]),
+            "balance": balance,
+        }
+
+    def _list_response(self, names):
+        if names is None:
+            names = list(self._users.keys())
+        ordered = sorted(names)
+        return {"users": [self._user_object(name) for name in ordered]}
+
+    def _record_iou(self, lender, borrower, amount):
+        """Record that ``borrower`` owes ``lender`` the given ``amount``.
+
+        The two existing balances for this pair are netted afterwards.
+        """
+        borrower_record = self._users[borrower]
+        lender_record = self._users[lender]
+
+        # borrower now owes lender `amount`.
+        borrower_record["owes"][lender] = (
+            borrower_record["owes"].get(lender, 0.0) + amount
+        )
+        # lender is now owed `amount` by borrower.
+        lender_record["owed_by"][borrower] = (
+            lender_record["owed_by"].get(borrower, 0.0) + amount
+        )
+
+        # Net the two opposing balances between the same pair.
+        owed = borrower_record["owes"].get(lender, 0.0)
+        owed_by = lender_record["owed_by"].get(borrower, 0.0)
+        net = owed - owed_by
+
+        if net > 0:
+            # Net positive: borrower still owes lender `net`.
+            borrower_record["owes"][lender] = net
+            del lender_record["owed_by"][borrower]
+        elif net < 0:
+            # Net negative: lender still owes borrower `-net`.
+            lender_record["owed_by"][borrower] = -net
+            del borrower_record["owes"][lender]
+        else:
+            # Balanced out completely.
+            borrower_record["owes"].pop(lender, None)
+            lender_record["owed_by"].pop(borrower, None)
+
+    # ------------------------------------------------------------------ #
+    # HTTP surface
+    # ------------------------------------------------------------------ #
+    def get(self, url, payload=None):
+        if url == "/users":
+            payload = payload or {}
+            return self._list_response(payload.get("users"))
+        raise NotImplementedError("Unsupported GET URL: {}".format(url))
+
+    def post(self, url, payload=None):
+        payload = payload or {}
+
+        if url == "/add":
+            name = payload["user"]
+            if name not in self._users:
+                self._users[name] = {"owes": {}, "owed_by": {}}
+            return self._user_object(name)
+
+        if url == "/iou":
+            lender = payload["lender"]
+            borrower = payload["borrower"]
+            amount = payload["amount"]
+
+            if lender not in self._users or borrower not in self._users:
+                raise KeyError("Both lender and borrower must exist.")
+
+            self._record_iou(lender, borrower, amount)
+            return self._list_response([lender, borrower])
+
+        raise NotImplementedError("Unsupported POST URL: {}".format(url))
+```

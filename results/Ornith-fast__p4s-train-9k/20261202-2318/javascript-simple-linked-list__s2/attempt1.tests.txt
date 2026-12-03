@@ -1,0 +1,317 @@
+FAIL ./simple-linked-list.spec.js
+  Element class
+    ✓ has constructor (1 ms)
+    ✓ value reflects constructor arg
+    ✓ has null for next by default
+  List class
+    ✓ has constructor
+    ✓ new lists should have length 0 (1 ms)
+    ✓ can add a element
+    ✓ adding a element increments length
+    ✓ adding two elements increments twice
+    ✓ new Lists have a null head element (1 ms)
+    ✕ adding an Element to an empty list sets the head Element (1 ms)
+    ✕ adding a second Element updates the head Element (5 ms)
+    ✕ can get the next Element from the head
+    ✕ can be initialized with an array (1 ms)
+  Lists with multiple elements
+    ✓ with correct length
+    ✕ with correct head value
+    ✕ can traverse the list
+    ✓ can convert to an array (1 ms)
+    ✕ head of list is final element from input array
+    ✕ can convert longer list to an array (1 ms)
+    ✕ can be reversed (1 ms)
+    ✕ can be reversed when it has more elements
+    ✕ can reverse with many elements (1 ms)
+    ✕ can reverse a reversal
+
+  ● List class › adding an Element to an empty list sets the head Element
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 1
+    Received: {"_next": null, "_value": 1}
+
+      61 |     const element = new Element(1);
+      62 |     list.add(element);
+    > 63 |     expect(list.head.value).toEqual(1);
+         |                             ^
+      64 |   });
+      65 |
+      66 |   test('adding a second Element updates the head Element', () => {
+
+      at Object.toEqual (simple-linked-list.spec.js:63:29)
+
+  ● List class › adding a second Element updates the head Element
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 3
+    Received: {"_next": null, "_value": 3}
+
+      70 |     list.add(element1);
+      71 |     list.add(element2);
+    > 72 |     expect(list.head.value).toEqual(3);
+         |                             ^
+      73 |   });
+      74 |
+      75 |   test('can get the next Element from the head', () => {
+
+      at Object.toEqual (simple-linked-list.spec.js:72:29)
+
+  ● List class › can get the next Element from the head
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 1
+    Received: {"_next": null, "_value": 1}
+
+      79 |     list.add(element1);
+      80 |     list.add(element2);
+    > 81 |     expect(list.head.next.value).toEqual(1);
+         |                                  ^
+      82 |   });
+      83 |
+      84 |   test('can be initialized with an array', () => {
+
+      at Object.toEqual (simple-linked-list.spec.js:81:34)
+
+  ● List class › can be initialized with an array
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 3
+    Received: 1
+
+      85 |     const list = new List([1, 2, 3]);
+      86 |     expect(list.length).toEqual(3);
+    > 87 |     expect(list.head.value).toEqual(3);
+         |                             ^
+      88 |   });
+      89 | });
+      90 |
+
+      at Object.toEqual (simple-linked-list.spec.js:87:29)
+
+  ● Lists with multiple elements › with correct head value
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 10
+    Received: 1
+
+       98 |   });
+       99 |   test('with correct head value', () => {
+    > 100 |     expect(list.head.value).toEqual(10);
+          |                             ^
+      101 |   });
+      102 |   test('can traverse the list', () => {
+      103 |     expect(list.head.next.next.next.value).toEqual(7);
+
+      at Object.toEqual (simple-linked-list.spec.js:100:29)
+
+  ● Lists with multiple elements › can traverse the list
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 7
+    Received: 4
+
+      101 |   });
+      102 |   test('can traverse the list', () => {
+    > 103 |     expect(list.head.next.next.next.value).toEqual(7);
+          |                                            ^
+      104 |   });
+      105 |   test('can convert to an array', () => {
+      106 |     const oneList = new List([1]);
+
+      at Object.toEqual (simple-linked-list.spec.js:103:44)
+
+  ● Lists with multiple elements › head of list is final element from input array
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 2
+    Received: 1
+
+      109 |   test('head of list is final element from input array', () => {
+      110 |     const twoList = new List([1, 2]);
+    > 111 |     expect(twoList.head.value).toEqual(2);
+          |                                ^
+      112 |   });
+      113 |   test('can convert longer list to an array', () => {
+      114 |     expect(list.toArray()).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+
+      at Object.toEqual (simple-linked-list.spec.js:111:32)
+
+  ● Lists with multiple elements › can convert longer list to an array
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 9
+    + Received  + 9
+
+      Array [
+    -   10,
+    -   9,
+    -   8,
+    -   7,
+    -   6,
+    -   5,
+    -   4,
+    -   3,
+    -   2,
+        1,
+    +   2,
+    +   3,
+    +   4,
+    +   5,
+    +   6,
+    +   7,
+    +   8,
+    +   9,
+    +   10,
+      ]
+
+      112 |   });
+      113 |   test('can convert longer list to an array', () => {
+    > 114 |     expect(list.toArray()).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+          |                            ^
+      115 |   });
+      116 |   test('can be reversed', () => {
+      117 |     const twoList = new List([1, 2]);
+
+      at Object.toEqual (simple-linked-list.spec.js:114:28)
+
+  ● Lists with multiple elements › can be reversed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   1,
+        2,
+    +   1,
+      ]
+
+      116 |   test('can be reversed', () => {
+      117 |     const twoList = new List([1, 2]);
+    > 118 |     expect(twoList.reverse().toArray()).toEqual([1, 2]);
+          |                                         ^
+      119 |   });
+      120 |   test('can be reversed when it has more elements', () => {
+      121 |     const threeList = new List([1, 2, 3]);
+
+      at Object.toEqual (simple-linked-list.spec.js:118:41)
+
+  ● Lists with multiple elements › can be reversed when it has more elements
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   1,
+    -   2,
+        3,
+    +   2,
+    +   1,
+      ]
+
+      120 |   test('can be reversed when it has more elements', () => {
+      121 |     const threeList = new List([1, 2, 3]);
+    > 122 |     expect(threeList.reverse().toArray()).toEqual([1, 2, 3]);
+          |                                           ^
+      123 |   });
+      124 |   test('can reverse with many elements', () => {
+      125 |     expect(list.reverse().toArray()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+
+      at Object.toEqual (simple-linked-list.spec.js:122:43)
+
+  ● Lists with multiple elements › can reverse with many elements
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 9
+    + Received  + 9
+
+      Array [
+    -   1,
+    -   2,
+    -   3,
+    -   4,
+    -   5,
+    -   6,
+    -   7,
+    -   8,
+    -   9,
+        10,
+    +   9,
+    +   8,
+    +   7,
+    +   6,
+    +   5,
+    +   4,
+    +   3,
+    +   2,
+    +   1,
+      ]
+
+      123 |   });
+      124 |   test('can reverse with many elements', () => {
+    > 125 |     expect(list.reverse().toArray()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+          |                                      ^
+      126 |   });
+      127 |   test('can reverse a reversal', () => {
+      128 |     expect(list.reverse().reverse().toArray()).toEqual([
+
+      at Object.toEqual (simple-linked-list.spec.js:125:38)
+
+  ● Lists with multiple elements › can reverse a reversal
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 9
+    + Received  + 9
+
+      Array [
+    -   10,
+    -   9,
+    -   8,
+    -   7,
+    -   6,
+    -   5,
+    -   4,
+    -   3,
+    -   2,
+        1,
+    +   2,
+    +   3,
+    +   4,
+    +   5,
+    +   6,
+    +   7,
+    +   8,
+    +   9,
+    +   10,
+      ]
+
+      126 |   });
+      127 |   test('can reverse a reversal', () => {
+    > 128 |     expect(list.reverse().reverse().toArray()).toEqual([
+          |                                                ^
+      129 |       10, 9, 8, 7, 6, 5, 4, 3, 2, 1,
+      130 |     ]);
+      131 |   });
+
+      at Object.toEqual (simple-linked-list.spec.js:128:48)
+
+Test Suites: 1 failed, 1 total
+Tests:       12 failed, 11 passed, 23 total
+Snapshots:   0 total
+Time:        0.282 s, estimated 1 s
+Ran all test suites.

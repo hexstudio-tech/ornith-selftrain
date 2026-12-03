@@ -1,0 +1,1 @@
+The error is simple: calling a field that holds a boxed closure requires parentheses around the field access. Let me fix that.

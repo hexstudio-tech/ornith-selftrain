@@ -1,0 +1,24 @@
+Compiling tests.out
+./test_linked_list.c:204:test_pop_gets_element_from_the_list:[42mPASS[00m
+./test_linked_list.c:205:test_push_pop_respectively_add_remove_at_the_end_of_the_list:[42mPASS[00m
+./test_linked_list.c:206:test_shift_gets_an_element_from_the_list:[42mPASS[00m
+./test_linked_list.c:207:test_shift_gets_first_element_from_the_list:[42mPASS[00m
+./test_linked_list.c:208:test_unshift_adds_element_at_start_of_the_list:[42mPASS[00m
+./test_linked_list.c:209:test_pop_push_shift_and_unshift_can_be_used_in_any_order:[42mPASS[00m
+./test_linked_list.c:210:test_count_an_empty_list:[42mPASS[00m
+./test_linked_list.c:211:test_count_a_list_with_items:[42mPASS[00m
+./test_linked_list.c:212:test_count_is_correct_after_mutation:[42mPASS[00m
+./test_linked_list.c:213:test_popping_to_empty_doesn_t_break_the_list:[42mPASS[00m
+./test_linked_list.c:214:test_shifting_to_empty_doesn_t_break_the_list:[42mPASS[00m
+./test_linked_list.c:215:test_deletes_the_only_element:[42mPASS[00m
+./test_linked_list.c:216:test_deletes_the_element_with_the_specified_value_from_the_list:[42mPASS[00m
+./test_linked_list.c:217:test_deletes_the_element_with_the_specified_value_from_the_list_re_assigns_tail:[42mPASS[00m
+./test_linked_list.c:219:test_deletes_the_element_with_the_specified_value_from_the_list_re_assigns_head:[42mPASS[00m
+./test_linked_list.c:221:test_deletes_the_first_of_two_elements:[42mPASS[00m
+./test_linked_list.c:222:test_deletes_the_second_of_two_elements:[42mPASS[00m
+./test_linked_list.c:223:test_delete_does_not_modify_the_list_if_the_element_is_not_found:[42mPASS[00m
+./test_linked_list.c:224:test_deletes_only_the_first_occurrence:[42mPASS[00m
+
+-----------------------
+19 Tests 0 Failures 0 Ignored 
+[42mOK[00m

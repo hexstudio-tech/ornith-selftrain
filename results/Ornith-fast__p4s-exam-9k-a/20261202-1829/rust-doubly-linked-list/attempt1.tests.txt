@@ -1,0 +1,11 @@
+error: this file contains an unclosed delimiter
+   --> src/lib.rs:158:9
+    |
+ 79 | impl<T> Cursor<'_, T> {
+    |                       - unclosed delimiter
+...
+158 |     ...
+    |        ^
+
+error: could not compile `doubly-linked-list` (lib) due to 1 previous error
+error: could not compile `doubly-linked-list` (lib test) due to 1 previous error
