@@ -8,7 +8,7 @@ One line per example: task, messages (the conversation so far), reasoning, reply
   - the first message is always the plain task: the reference shown by `run.py --hint` is removed, and a hinted trace
     that talks about it is dropped;
   - a repair keeps its history (failed reply, test output), so the model learns to fix from real errors;
-  - per task, the shortest ones.
+  - per task, the shortest ones; --keep FILE puts the examples of an earlier file first, untouched.
 """
 import argparse
 import json
@@ -35,6 +35,13 @@ def example(row, task):
     if hinted and LEAK.search(reasoning + row["reply"]):
         return None
     messages = [{"role": "user", "content": first_prompt(task)}]
+    if (d / "history.json").exists():  # scripts/hint_repair.py: the sample starts from an older failed conversation
+        start = (d / "attempt1.prompt.md").read_text()
+        if "A reviewer read your last answer" in start:
+            return None
+        history = json.loads((d / "history.json").read_text())
+        assert history[0] == messages[0], f"{d}: the conversation does not start from the plain task"
+        messages = history + [{"role": "user", "content": start}]
     for i in range(1, row["attempt"]):
         messages += [{"role": "assistant", "content": (d / f"attempt{i}.reply.md").read_text()},
                      {"role": "user", "content": (d / f"attempt{i + 1}.prompt.md").read_text()}]
@@ -49,6 +56,7 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--per-task", type=int, default=3)
     ap.add_argument("--unsolved", action="store_true")
+    ap.add_argument("--keep")
     a = ap.parse_args()
     tasks = {t["id"]: t for t in load_tasks(set(), a.tasks_dir)}
     assert tasks and not any((ROOT / "bench" / d / t).exists() for d in ("tasks", "exam2", "heldout") for t in tasks), \
@@ -64,9 +72,12 @@ def main():
         print(",".join(sorted(t for t, v in by_task.items() if not v)))
         return
     picked = [e for v in by_task.values() for e in sorted(v, key=lambda e: len(e["reasoning"]) + len(e["reply"]))[:a.per_task]]
+    if a.keep:
+        picked = [json.loads(line) for line in Path(a.keep).read_text().splitlines()] + picked
+        assert all(e["task"] in tasks for e in picked)
     assert not any("Time is up" in e["reasoning"] for e in picked)
     Path(a.out).write_text("".join(json.dumps(e) + "\n" for e in picked))
-    print(f"{len(picked)} examples from {sum(bool(v) for v in by_task.values())}/{len(by_task)} tasks -> {a.out}")
+    print(f"{len(picked)} examples from {len({e['task'] for e in picked})} tasks -> {a.out}")
     for t, v in sorted(by_task.items()):
         p = [e for e in picked if e["task"] == t]
         print(f"  {t:32} usable {len(v):2}  picked {len(p)}  repairs {sum(e['attempt'] > 1 for e in p)}  "

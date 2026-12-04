@@ -55,7 +55,7 @@ dovrebbe lasciare meno tracce. È un'ipotesi da verificare.
 | Passo | Cosa | Su quali task |
 |---|---|---|
 | A. Funzionano? | Si riparte dal tentativo fallito e si danno errori dei test + indizio. **Controllo:** la stessa cosa senza indizio, con gli stessi tentativi | i 9 task sbagliati almeno una volta nella prima run, **solo come diagnosi**: 3 prove per parte, 2 tentativi |
-| B. Dati | Le correzioni riuscite, **senza l'indizio nel prompt**. Si scartano quelle che lo citano | solo addestramento (122 tentativi falliti già raccolti) |
+| B. Dati | Visto il passo A, **senza indizi**: il modello base riparte da 30 conversazioni fallite, con 3 tentativi in più ([`repairs.sh`](../results/phase4/lora2/repairs.sh)). Le 18 correzioni utilizzabili già raccolte sono tutte nel LoRA 1 | solo addestramento |
 | C. LoRA 2 | Stesso addestramento, con i 42 esempi di prima più quelli nuovi | – |
 | D. Misura | Base, LoRA 1 e LoRA 2, almeno due run ciascuno | esame, `bench/exam2/` e gli 11 task Rust di `bench/heldout/` |
 

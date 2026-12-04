@@ -4,7 +4,8 @@ Takes failed attempts of a past run, rebuilds the same conversation up to the fa
 two arms with the same number of attempts: `hint` (test output + notes on where to look) and `plain` (test output only).
 Run it through scripts/run_config.sh:
   BENCH=scripts/hint_repair.py BENCH_ARGS="--hints FILE.json --source RUN_DIR --samples 3" scripts/run_config.sh LABEL ...
-FILE.json: [{"task": id, "attempt": the failed attempt, "notes": [...]}].
+FILE.json: [{"task": id, "attempt": the failed attempt, "notes": [...]}], plus "sample": its folder, if the run has several per task.
+With `--arms plain` it collects repairs for training (docs/PHASE4E.md §3, step B); scripts/build_sft.py reads them.
   python3 scripts/hint_repair.py --report RESULTS_DIR     # table of a finished or running test
 """
 import argparse
@@ -22,9 +23,9 @@ ARMS = ("plain", "hint")
 LEAK = re.compile(r"\b(hints?|notes?|reviewers?)\b", re.I)
 
 
-def conversation(source, task, attempt, notes):
+def conversation(source, task, attempt, notes, sample=None):
     """The messages up to the failed attempt and the files it left, as bench/run.py had them."""
-    d = source / task["id"]
+    d = source / (sample or task["id"])
     messages, edits = [], {}
     for i in range(1, attempt + 1):
         messages += [{"role": "user", "content": (d / f"attempt{i}.prompt.md").read_text()},
@@ -58,6 +59,7 @@ def main():
     ap.add_argument("--hints")
     ap.add_argument("--source", help="results dir of the run with the failed attempts")
     ap.add_argument("--samples", type=int, default=3)
+    ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--attempts", type=int, default=2)
     ap.add_argument("--resume", default="")
     ap.add_argument("--base-url")
@@ -80,13 +82,15 @@ def main():
         "source": a.source, "hints": cases, "tasks": []}
     done = {r["id"] for r in data["tasks"]}
     # all cases once per arm before the second sample: a partial run is already a fair comparison
-    jobs = [(c, arm, f"{c['task']}__{arm}{k}") for k in range(1, a.samples + 1) for c in cases for arm in ARMS]
+    jobs = [(c, arm, f"{c.get('sample', c['task'])}__{arm}{k}") for k in range(1, a.samples + 1) for c in cases for arm in a.arms.split(",")]
     for n, (c, arm, rec_id) in enumerate(jobs, 1):
         if rec_id in done:
             continue
         print(f"[{n}/{len(jobs)}] {rec_id}", flush=True)
-        messages, edits = conversation(source, tasks[c["task"]], c["attempt"], c["notes"] if arm == "hint" else [])
+        messages, edits = conversation(source, tasks[c["task"]], c["attempt"], c["notes"] if arm == "hint" else [], c.get("sample"))
+        history = json.dumps(messages[:-1])  # run_task extends the list; its attempt1.prompt.md is the last message
         data["tasks"].append(run_task(a, tasks[c["task"]], out_dir, rec_id, messages, edits) | {"arm": arm})
+        (out_dir / rec_id / "history.json").write_text(history)
         file.write_text(json.dumps(data, indent=2))
     report(out_dir)
 
