@@ -3,6 +3,7 @@
 # Usage: scripts/run_config.sh <label> [extra llama-server flags...]
 #   scripts/run_config.sh budget12k --reasoning-budget 12000 --reasoning-budget-message "Time is up. Write the final files now."
 # Env: BENCH (default bench/run.py; scripts/hint_repair.py takes the same args), TASKS_DIR (default bench/tasks), BENCH_ARGS (extra bench/run.py args, e.g. "--samples 4 --tasks a,b --resume DIR")
+# NCMOE (default 36): a later -ncmoe flag can only raise it, llama.cpp adds the two up.
 # Base flags = the "fast" profile of the phase-1 baseline; extra flags come last, so they override.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,7 +14,7 @@ SERVER=${SERVER:-$HOME/llama.cpp/build/bin/llama-server}
 MODEL=${MODEL:-$HOME/models/ornith-35b/Ornith-1.5-35B-A3B-Q4_K_M.gguf}
 TEMPLATE=${TEMPLATE:-$HOME/ornith/ornith-35b-template.jinja}
 BASE=(-m "$MODEL" --jinja --chat-template-file "$TEMPLATE" --host 127.0.0.1 --port "$PORT"
-      -ngl 99 -ncmoe 36 -c 49152 -np 1 -fa on -t 6 -ctk q4_0 -ctv q4_0 --temp 0.6 --top-p 0.95 --top-k 20
+      -ngl 99 -ncmoe "${NCMOE:-36}" -c 49152 -np 1 -fa on -t 6 -ctk q4_0 -ctv q4_0 --temp 0.6 --top-p 0.95 --top-k 20
       --cache-ram 0)  # the default keeps up to 8 GB of old prompts in RAM: it got the server OOM-killed
 
 LOG=$(mktemp -t "llama-$LABEL.XXXX.log")
@@ -38,4 +39,4 @@ if [ "${RUN:-bench}" = probe ]; then  # phase 3, stage A: cheap prompt-only prob
 fi
 python3 -u "${BENCH:-bench/run.py}" --base-url "http://127.0.0.1:$PORT/v1" --model "Ornith-fast__$LABEL" \
   --tasks-dir "${TASKS_DIR:-bench/tasks}" ${BENCH_ARGS:-} \
-  --server-note "fast profile (Q4_K_M, -ncmoe 36, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: ${*:-none}"
+  --server-note "fast profile (Q4_K_M, -ncmoe ${NCMOE:-36}, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: ${*:-none}"
