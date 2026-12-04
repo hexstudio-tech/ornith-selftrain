@@ -1,0 +1,40 @@
+..................F....                                                  [100%]
+=================================== FAILURES ===================================
+_____________________ SgfParsingTest.test_two_child_trees ______________________
+
+self = <sgf_parsing_test.SgfParsingTest testMethod=test_two_child_trees>
+
+    def test_two_child_trees(self):
+        input_string = "(;A[B](;B[C])(;C[D]))"
+        expected = SgfTree(
+            properties={"A": ["B"]},
+            children=[SgfTree({"B": ["C"]}), SgfTree({"C": ["D"]})],
+        )
+>       self.assertEqual(parse(input_string), expected)
+                         ^^^^^^^^^^^^^^^^^^^
+
+sgf_parsing_test.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sgf_parsing.py:32: in parse
+    node, index = _parse_group(input_string, 0)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sgf_parsing.py:50: in _parse_group
+    node, index = _parse_node(s, index)
+                  ^^^^^^^^^^^^^^^^^^^^^
+sgf_parsing.py:80: in _parse_node
+    child, index = _parse_node(s, index)
+                   ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = '(;A[B](;B[C])(;C[D]))', index = 6
+
+    def _parse_node(s, index):
+        # s[index] must be ';'
+        if index >= len(s) or s[index] != ';':
+>           raise ValueError("tree with no nodes")
+E           ValueError: tree with no nodes
+
+sgf_parsing.py:69: ValueError
+=========================== short test summary info ============================
+FAILED sgf_parsing_test.py::SgfParsingTest::test_two_child_trees - ValueError...
+1 failed, 22 passed in 0.02s

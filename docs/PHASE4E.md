@@ -2,7 +2,7 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE4E.it.md)
 
-Status: **errors analysed, hint test running** (3 Dec 2026). The errors come from the first exam run of the trained model
+Status: **errors analysed, hint test finished** (4 Dec 2026, results at the end). The errors come from the first exam run of the trained model
 ([PHASE4S.md](PHASE4S.md)); the second one also ends at 13 of 18 (failed:
 Bash, `c-react`, `python-forth` and the two Rust tasks) and its errors are not analysed here.
 
@@ -59,7 +59,7 @@ traces. This is a hypothesis to check.
 | C. LoRA 2 | Same training, with the previous 42 examples plus the new ones | – |
 | D. Measure | Base, LoRA 1 and LoRA 2, at least two runs each | exam, `bench/exam2/` and the 11 Rust tasks of `bench/heldout/` |
 
-Step A has been running since 3 December, about 19:30: [`run.sh`](../results/phase4/hints/run.sh), hints in
+Step A is finished (3-4 December): [`run.sh`](../results/phase4/hints/run.sh), hints in
 [`exam-a.json`](../results/phase4/hints/exam-a.json), code in `scripts/hint_repair.py`. It uses the same model that made the
 errors (LoRA 1). For the 5 failed tasks it starts from the second attempt, for the other 4 from the first. The hint works if the
 hint arm fixes clearly more cases than the control; whether it is worth training on is told by how many fixes never mention it.
@@ -90,3 +90,24 @@ fails. They are never trained on: `scripts/build_sft.py` refuses.
 
 **Limits.** 8 tasks are few: the reference number will be the sum of several runs, not one task more or less. And they were
 written knowing Ornith's errors, so they tell whether those flaws improve, not how good it is in general.
+
+## Results of step A (4 Dec 2026)
+
+Trials solved within the second attempt, 3 per task and arm:
+
+| Task | Without hint | With hint |
+|---|---|---|
+| rust-decimal, python-forth, python-pov, frontend-signup-form, javascript-alphametics, javascript-zipper | 18/18 | 18/18 |
+| bash-prune-snapshots | 0/3 | 1/3 |
+| python-sgf-parsing | 1/2 (one void trial) | 1/3 |
+| rust-doubly-linked-list | 0/3 | 0/3 |
+| **Total** | **19/26** | **20/27** |
+
+- **The hint does not fix clearly more cases.** On the 26 valid pairs the result is 19 to 19. On the first attempt: 17 to 17.
+- The void trial (`python-sgf-parsing__plain2`) is a request that timed out after 40 minutes with no reply. The script counts it as
+  failed (19/27). The two trials before it were already very slow; the cause was not verified.
+- **In `rust-doubly-linked-list` it helps compiling:** 6 attempts of 6 with the hint, 2 of 6 without. The program then nearly always
+  crashes on a double free; the best one passes 17 tests of 19.
+- **In `bash-prune-snapshots`** the last failed attempt always stops at the same test, the directory starting with `-`, even when
+  the hint points at that line.
+- Only 3 of the 20 fixes with a hint never mention the reviewer: the others cannot be used for training as they are.

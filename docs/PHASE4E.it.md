@@ -2,7 +2,7 @@
 
 🇬🇧 [English](PHASE4E.md) · 🇮🇹 Italiano
 
-Stato: **errori analizzati, prova degli indizi in corso** (3 dic 2026). Gli errori vengono dalla prima run d'esame del modello
+Stato: **errori analizzati, prova degli indizi conclusa** (4 dic 2026, risultati in fondo). Gli errori vengono dalla prima run d'esame del modello
 addestrato ([PHASE4S.it.md](PHASE4S.it.md)); la seconda chiude anch'essa a 13 su 18
 (falliti: Bash, `c-react`, `python-forth` e i due Rust) e i suoi errori non sono analizzati qui.
 
@@ -59,7 +59,7 @@ dovrebbe lasciare meno tracce. È un'ipotesi da verificare.
 | C. LoRA 2 | Stesso addestramento, con i 42 esempi di prima più quelli nuovi | – |
 | D. Misura | Base, LoRA 1 e LoRA 2, almeno due run ciascuno | esame, `bench/exam2/` e gli 11 task Rust di `bench/heldout/` |
 
-Il passo A è in corso dal 3 dicembre, ore 19:30 circa: [`run.sh`](../results/phase4/hints/run.sh), indizi in
+Il passo A è concluso (3-4 dicembre): [`run.sh`](../results/phase4/hints/run.sh), indizi in
 [`exam-a.json`](../results/phase4/hints/exam-a.json), codice in `scripts/hint_repair.py`. Usa lo stesso modello che ha fatto gli
 errori (LoRA 1). Per i 5 task falliti si riparte dal secondo tentativo, per gli altri 4 dal primo. L'indizio funziona se il gruppo
 con indizio corregge chiaramente più casi del controllo; se vale la pena addestrarci lo dice quante correzioni non lo citano.
@@ -90,3 +90,24 @@ partenza che fallisce. Non sono mai usati per addestrare: `scripts/build_sft.py`
 
 **Limiti.** 8 task sono pochi: il numero di riferimento sarà la somma di più run, non un task in più o in meno. E sono stati
 scritti conoscendo gli errori di Ornith, quindi dicono se quei difetti migliorano, non quanto è bravo in generale.
+
+## Risultati del passo A (4 dic 2026)
+
+Prove riuscite entro il secondo tentativo, 3 per task e per gruppo:
+
+| Task | Senza indizio | Con indizio |
+|---|---|---|
+| rust-decimal, python-forth, python-pov, frontend-signup-form, javascript-alphametics, javascript-zipper | 18/18 | 18/18 |
+| bash-prune-snapshots | 0/3 | 1/3 |
+| python-sgf-parsing | 1/2 (una prova nulla) | 1/3 |
+| rust-doubly-linked-list | 0/3 | 0/3 |
+| **Totale** | **19/26** | **20/27** |
+
+- **L'indizio non corregge chiaramente più casi.** Sulle 26 coppie valide il risultato è 19 a 19. Al primo tentativo: 17 a 17.
+- La prova nulla (`python-sgf-parsing__plain2`) è una richiesta scaduta dopo 40 minuti senza risposta. Lo script la conta come fallita
+  (19/27). Le due prove precedenti erano già molto lente; la causa non è verificata.
+- **In `rust-doubly-linked-list` aiuta a compilare:** 6 tentativi su 6 con l'indizio, 2 su 6 senza. Poi il programma quasi sempre
+  va in crash per memoria liberata due volte; il migliore passa 17 test su 19.
+- **In `bash-prune-snapshots`** l'ultimo tentativo fallito si ferma sempre sullo stesso test, la cartella che inizia con `-`, anche
+  quando l'indizio indica quella riga.
+- Solo 3 correzioni su 20 con indizio non citano mai il revisore: le altre non sono utilizzabili così come sono per l'addestramento.

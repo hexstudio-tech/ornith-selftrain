@@ -1,0 +1,140 @@
+[1/54] rust-decimal__plain1
+  rust-decimal attempt 1: PASS (275.5s)
+[2/54] rust-decimal__hint1
+  rust-decimal attempt 1: fail (420.4s)
+  rust-decimal attempt 2: PASS (190.7s)
+[3/54] python-forth__plain1
+  python-forth attempt 1: PASS (341.7s)
+[4/54] python-forth__hint1
+  python-forth attempt 1: PASS (331.1s)
+[5/54] python-pov__plain1
+  python-pov attempt 1: PASS (36.9s)
+[6/54] python-pov__hint1
+  python-pov attempt 1: PASS (26.8s)
+[7/54] bash-prune-snapshots__plain1
+  bash-prune-snapshots attempt 1: fail (312.6s)
+  bash-prune-snapshots attempt 2: fail (365.4s)
+[8/54] bash-prune-snapshots__hint1
+  bash-prune-snapshots attempt 1: fail (355.8s)
+  bash-prune-snapshots attempt 2: fail (448.9s)
+[9/54] rust-doubly-linked-list__plain1
+  rust-doubly-linked-list attempt 1: fail (416.5s)
+  rust-doubly-linked-list attempt 2: fail (421.9s)
+[10/54] rust-doubly-linked-list__hint1
+  rust-doubly-linked-list attempt 1: fail (377.2s)
+  rust-doubly-linked-list attempt 2: fail (393.3s)
+[11/54] frontend-signup-form__plain1
+  frontend-signup-form attempt 1: PASS (361.0s)
+[12/54] frontend-signup-form__hint1
+  frontend-signup-form attempt 1: PASS (125.1s)
+[13/54] javascript-alphametics__plain1
+  javascript-alphametics attempt 1: PASS (257.1s)
+[14/54] javascript-alphametics__hint1
+  javascript-alphametics attempt 1: PASS (173.4s)
+[15/54] javascript-zipper__plain1
+  javascript-zipper attempt 1: fail (215.2s)
+  javascript-zipper attempt 2: PASS (122.2s)
+[16/54] javascript-zipper__hint1
+  javascript-zipper attempt 1: PASS (54.8s)
+[17/54] python-sgf-parsing__plain1
+  python-sgf-parsing attempt 1: fail (338.4s)
+  python-sgf-parsing attempt 2: fail (285.4s)
+[18/54] python-sgf-parsing__hint1
+  python-sgf-parsing attempt 1: fail (362.7s)
+  python-sgf-parsing attempt 2: fail (354.9s)
+[19/54] rust-decimal__plain2
+  rust-decimal attempt 1: PASS (496.8s)
+[20/54] rust-decimal__hint2
+  rust-decimal attempt 1: PASS (876.5s)
+[21/54] python-forth__plain2
+  python-forth attempt 1: PASS (1044.1s)
+[22/54] python-forth__hint2
+  python-forth attempt 1: PASS (215.9s)
+[23/54] python-pov__plain2
+  python-pov attempt 1: PASS (54.0s)
+[24/54] python-pov__hint2
+  python-pov attempt 1: PASS (35.7s)
+[25/54] bash-prune-snapshots__plain2
+  bash-prune-snapshots attempt 1: fail (488.7s)
+  bash-prune-snapshots attempt 2: fail (102.8s)
+[26/54] bash-prune-snapshots__hint2
+  bash-prune-snapshots attempt 1: fail (358.0s)
+  bash-prune-snapshots attempt 2: PASS (96.4s)
+[27/54] rust-doubly-linked-list__plain2
+  rust-doubly-linked-list attempt 1: fail (153.9s)
+  rust-doubly-linked-list attempt 2: fail (111.2s)
+[28/54] rust-doubly-linked-list__hint2
+  rust-doubly-linked-list attempt 1: fail (394.8s)
+  rust-doubly-linked-list attempt 2: fail (457.5s)
+[29/54] frontend-signup-form__plain2
+  frontend-signup-form attempt 1: PASS (444.6s)
+[30/54] frontend-signup-form__hint2
+  frontend-signup-form attempt 1: PASS (229.1s)
+[31/54] javascript-alphametics__plain2
+  javascript-alphametics attempt 1: PASS (335.8s)
+[32/54] javascript-alphametics__hint2
+  javascript-alphametics attempt 1: PASS (1281.2s)
+[33/54] javascript-zipper__plain2
+  javascript-zipper attempt 1: PASS (2003.3s)
+[34/54] javascript-zipper__hint2
+  javascript-zipper attempt 1: PASS (1306.6s)
+[35/54] python-sgf-parsing__plain2
+[36/54] python-sgf-parsing__hint2
+  python-sgf-parsing attempt 1: fail (569.3s)
+  python-sgf-parsing attempt 2: PASS (183.9s)
+[37/54] rust-decimal__plain3
+  rust-decimal attempt 1: PASS (394.1s)
+[38/54] rust-decimal__hint3
+  rust-decimal attempt 1: PASS (171.7s)
+[39/54] python-forth__plain3
+  python-forth attempt 1: PASS (276.1s)
+[40/54] python-forth__hint3
+  python-forth attempt 1: PASS (146.9s)
+[41/54] python-pov__plain3
+  python-pov attempt 1: PASS (39.4s)
+[42/54] python-pov__hint3
+  python-pov attempt 1: PASS (28.2s)
+[43/54] bash-prune-snapshots__plain3
+  bash-prune-snapshots attempt 1: fail (275.9s)
+  bash-prune-snapshots attempt 2: fail (138.2s)
+[44/54] bash-prune-snapshots__hint3
+  bash-prune-snapshots attempt 1: fail (303.0s)
+  bash-prune-snapshots attempt 2: fail (364.4s)
+[45/54] rust-doubly-linked-list__plain3
+  rust-doubly-linked-list attempt 1: fail (409.3s)
+  rust-doubly-linked-list attempt 2: fail (107.9s)
+[46/54] rust-doubly-linked-list__hint3
+  rust-doubly-linked-list attempt 1: fail (379.0s)
+  rust-doubly-linked-list attempt 2: fail (393.5s)
+[47/54] frontend-signup-form__plain3
+  frontend-signup-form attempt 1: PASS (355.0s)
+[48/54] frontend-signup-form__hint3
+  frontend-signup-form attempt 1: PASS (344.2s)
+[49/54] javascript-alphametics__plain3
+  javascript-alphametics attempt 1: PASS (323.1s)
+[50/54] javascript-alphametics__hint3
+  javascript-alphametics attempt 1: PASS (313.6s)
+[51/54] javascript-zipper__plain3
+  javascript-zipper attempt 1: PASS (308.1s)
+[52/54] javascript-zipper__hint3
+  javascript-zipper attempt 1: PASS (55.9s)
+[53/54] python-sgf-parsing__plain3
+  python-sgf-parsing attempt 1: fail (331.5s)
+  python-sgf-parsing attempt 2: PASS (79.5s)
+[54/54] python-sgf-parsing__hint3
+  python-sgf-parsing attempt 1: fail (318.0s)
+  python-sgf-parsing attempt 2: fail (329.2s)
+| Task | plain: 1st attempt | plain: within the 2nd | hint: 1st attempt | hint: within the 2nd |
+|---|---|---|---|---|
+| rust-decimal | 3/3 | 3/3 | 2/3 | 3/3 |
+| python-forth | 3/3 | 3/3 | 3/3 | 3/3 |
+| python-pov | 3/3 | 3/3 | 3/3 | 3/3 |
+| bash-prune-snapshots | 0/3 | 0/3 | 0/3 | 1/3 |
+| rust-doubly-linked-list | 0/3 | 0/3 | 0/3 | 0/3 |
+| frontend-signup-form | 3/3 | 3/3 | 3/3 | 3/3 |
+| javascript-alphametics | 3/3 | 3/3 | 3/3 | 3/3 |
+| javascript-zipper | 2/3 | 3/3 | 3/3 | 3/3 |
+| python-sgf-parsing | 0/3 | 1/3 | 0/3 | 1/3 |
+| **Total** | 17/27 | 19/27 | 17/27 | 20/27 |
+
+fixed with the hint: 20, of which never mention it: 3

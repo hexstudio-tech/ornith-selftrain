@@ -1,0 +1,239 @@
+error[E0753]: expected outer doc comment
+ --> src/lib.rs:6:1
+  |
+6 | //! A doubly linked list implemented with raw pointers.
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+  |
+6 - //! A doubly linked list implemented with raw pointers.
+6 + // A doubly linked list implemented with raw pointers.
+  |
+
+error[E0753]: expected outer doc comment
+ --> src/lib.rs:7:1
+  |
+7 | //!
+  | ^^^
+  |
+  = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+  |
+7 - //!
+7 + //
+  |
+
+error[E0753]: expected outer doc comment
+ --> src/lib.rs:8:1
+  |
+8 | //! # Safety invariants
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+  |
+8 - //! # Safety invariants
+8 + // # Safety invariants
+  |
+
+error[E0753]: expected outer doc comment
+ --> src/lib.rs:9:1
+  |
+9 | //!
+  | ^^^
+  |
+  = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+  |
+9 - //!
+9 + //
+  |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:10:1
+   |
+10 | //! * Every node reachable from `head` (following `next`) and from `tail`
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+10 - //! * Every node reachable from `head` (following `next`) and from `tail`
+10 + // * Every node reachable from `head` (following `next`) and from `tail`
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:11:1
+   |
+11 | //!   (following `prev`) is uniquely owned by this `LinkedList`. No other
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+11 - //!   (following `prev`) is uniquely owned by this `LinkedList`. No other
+11 + //   (following `prev`) is uniquely owned by this `LinkedList`. No other
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:12:1
+   |
+12 | //!   `LinkedList` owns or aliases any of these nodes.
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+12 - //!   `LinkedList` owns or aliases any of these nodes.
+12 + //   `LinkedList` owns or aliases any of these nodes.
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:13:1
+   |
+13 | //! * `head` and `tail` are `None` iff `len == 0`.
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+13 - //! * `head` and `tail` are `None` iff `len == 0`.
+13 + // * `head` and `tail` are `None` iff `len == 0`.
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:14:1
+   |
+14 | //! * If `head` is `Some(h)`, then `(*h).prev` is `None`.
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+14 - //! * If `head` is `Some(h)`, then `(*h).prev` is `None`.
+14 + // * If `head` is `Some(h)`, then `(*h).prev` is `None`.
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:15:1
+   |
+15 | //! * If `tail` is `Some(t)`, then `(*t).next` is `None`.
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+15 - //! * If `tail` is `Some(t)`, then `(*t).next` is `None`.
+15 + // * If `tail` is `Some(t)`, then `(*t).next` is `None`.
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:16:1
+   |
+16 | //! * Following `next` from `head` and `prev` from `tail` visits every node
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+16 - //! * Following `next` from `head` and `prev` from `tail` visits every node
+16 + // * Following `next` from `head` and `prev` from `tail` visits every node
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:17:1
+   |
+17 | //!   exactly once, so the two directions are consistent.
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+17 - //!   exactly once, so the two directions are consistent.
+17 + //   exactly once, so the two directions are consistent.
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:18:1
+   |
+18 | //! * At most one live `&mut T` (or `&T`) to any node's data exists at a time.
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+18 - //! * At most one live `&mut T` (or `&T`) to any node's data exists at a time.
+18 + // * At most one live `&mut T` (or `&T`) to any node's data exists at a time.
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:19:1
+   |
+19 | //!   The cursor enforces this by only ever exposing data through a
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+19 - //!   The cursor enforces this by only ever exposing data through a
+19 + //   The cursor enforces this by only ever exposing data through a
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:20:1
+   |
+20 | //!   `&mut LinkedList`.
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+20 - //!   `&mut LinkedList`.
+20 + //   `&mut LinkedList`.
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:21:1
+   |
+21 | //!
+   | ^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+21 - //!
+21 + //
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:22:1
+   |
+22 | //! All `unsafe` blocks rely on these invariants being maintained by the safe
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: inner doc comments like this (starting with `//!` or `/*!`) can only appear before items
+help: you might have meant to write a regular comment
+   |
+22 - //! All `unsafe` blocks rely on these invariants being maintained by the safe
+22 + // All `unsafe` blocks rely on these invariants being maintained by the safe
+   |
+
+error[E0753]: expected outer doc comment
+  --> src/lib.rs:23:1
+   |
+23 | //! API. Any function where the caller must uphold them is `unsafe`.
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+24 |
+25 | use std::marker::PhantomData;
+   | ----------------------------- the inner doc comment doesn't annotate this `use` import
+   |
+help: to annotate the `use` import, change the doc comment from inner to outer style
+   |
+23 - //! API. Any function where the caller must uphold them is `unsafe`.
+23 + /// API. Any function where the caller must uphold them is `unsafe`.
+   |
+
+For more information about this error, try `rustc --explain E0753`.
+error: could not compile `doubly-linked-list` (lib test) due to 18 previous errors
+error: could not compile `doubly-linked-list` (lib) due to 18 previous errors

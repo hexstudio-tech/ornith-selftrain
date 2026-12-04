@@ -1,0 +1,19 @@
+1..12
+ok 1 daily keeps the newest N and deletes the rest
+ok 2 weekly uses ISO weeks, also across the year boundary
+ok 3 monthly skips empty months without counting them
+ok 4 rules are combined as a union
+ok 5 each name is its own group, even when one is a prefix of another
+ok 6 names with spaces, glob characters, leading dash and dot
+ok 7 other files, directories and impossible dates are never touched
+ok 8 dry run prints the same and deletes nothing
+ok 9 numbers with leading zeros are decimal
+ok 10 empty directory
+not ok 11 DIR after -- may start with a dash
+# (from function `out' in file ./prune.bats, line 11,
+#  in test file ./prune.bats, line 102)
+#   `out "delete db_2026-01-01.tar.gz" "keep db_2026-01-02.tar.gz" "kept 1, deleted 1"' failed
+# status 0
+# kept 0, deleted 0
+#
+ok 12 invalid usage is refused and deletes nothing
