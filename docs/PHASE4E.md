@@ -56,6 +56,7 @@ traces. This is a hypothesis to check.
 |---|---|---|
 | A. Do they work? | Start from the failed attempt and give test errors + hint. **Control:** the same without the hint, with the same number of attempts | the 9 tasks failed at least once in the first run, **as a diagnosis only**: 3 trials per arm, 2 attempts |
 | B. Data | Given step A, **no hints**: the base model restarts from 30 failed conversations, with 3 more attempts ([`repairs.sh`](../results/phase4/lora2/repairs.sh)). The 18 usable repairs collected so far are all in LoRA 1 | training only |
+| B2. More data | 43 Rust training tasks never used before, 3 samples, 2 attempts ([`collect.sh`](../results/phase4/lora2/collect.sh)) | training only |
 | C. LoRA 2 | Same training, with the previous 42 examples plus the new ones | – |
 | D. Measure | Base, LoRA 1 and LoRA 2, at least two runs each | exam, `bench/exam2/` and the 11 Rust tasks of `bench/heldout/` |
 
