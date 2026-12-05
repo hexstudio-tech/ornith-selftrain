@@ -1,0 +1,57 @@
+error: expected identifier, found reserved keyword `gen`
+  --> src/lib.rs:79:9
+   |
+79 |     rng.gen::<u64>() % modulus
+   |         ^^^ expected identifier, found reserved keyword
+   |
+help: escape `gen` to use it as an identifier
+   |
+79 |     rng.r#gen::<u64>() % modulus
+   |         ++
+
+warning: unused import: `rand::SeedableRng`
+ --> src/lib.rs:7:5
+  |
+7 | use rand::SeedableRng;
+  |     ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0599]: no associated function or constant named `from_entropy` found for struct `StdRng` in the current scope
+   --> src/lib.rs:46:35
+    |
+ 46 |             let mut rng = StdRng::from_entropy();
+    |                                   ^^^^^^^^^^^^ associated function or constant not found in `StdRng`
+    |
+help: there is an associated function `from_rng` with a similar name
+   --> /home/david/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_core-0.10.1/src/seedable_rng.rs:147:5
+    |
+147 |     fn from_rng<R: Rng + ?Sized>(rng: &mut R) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `r#gen` found for mutable reference `&mut R` in the current scope
+  --> src/lib.rs:79:9
+   |
+79 |     rng.gen::<u64>() % modulus
+   |         ^^^ method not found in `&mut R`
+
+error[E0382]: use of moved value: `name`
+  --> src/lib.rs:63:20
+   |
+60 |         let name = generate_random_name(rng);
+   |             ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait
+61 |         let mut used = used.lock().unwrap();
+62 |         if used.insert(name) {
+   |                        ---- value moved here
+63 |             return name;
+   |                    ^^^^ value used here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+62 |         if used.insert(name.clone()) {
+   |                            ++++++++
+
+Some errors have detailed explanations: E0382, E0599.
+For more information about an error, try `rustc --explain E0382`.
+error: could not compile `robot_name` (lib) due to 4 previous errors; 1 warning emitted
+error: could not compile `robot_name` (lib test) due to 4 previous errors; 1 warning emitted

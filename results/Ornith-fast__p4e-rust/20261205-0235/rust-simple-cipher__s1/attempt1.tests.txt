@@ -1,0 +1,19 @@
+error[E0382]: borrow of moved value: `key`
+  --> src/lib.rs:42:18
+   |
+36 |     let key: String = (0..100)
+   |         --- move occurs because `key` has type `String`, which does not implement the `Copy` trait
+...
+42 |     (key, encode(&key, s).unwrap())
+   |      ---         ^^^^ value borrowed here after move
+   |      |
+   |      value moved here
+   |
+   = note: borrow occurs due to deref coercion to `str`
+help: consider cloning the value if the performance cost is acceptable
+   |
+42 |     (key.clone(), encode(&key, s).unwrap())
+   |         ++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `simple_cipher` (lib) due to 1 previous error

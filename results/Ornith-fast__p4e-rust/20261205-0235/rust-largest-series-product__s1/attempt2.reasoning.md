@@ -1,0 +1,1 @@
+The error is that `to_digit(10)` returns `u32`, not `u64`. I need to convert the digits to `u64`. Let me fix this by mapping `u32` to `u64` with `as u64`.

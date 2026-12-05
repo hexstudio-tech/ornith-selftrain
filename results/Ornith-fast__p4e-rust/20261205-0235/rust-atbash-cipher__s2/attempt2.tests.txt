@@ -1,0 +1,15 @@
+error[E0599]: no method named `as_u8` found for type `char` in the current scope
+  --> src/lib.rs:12:30
+   |
+12 |                 let byte = c.as_u8();
+   |                              ^^^^^ method not found in `char`
+
+error[E0599]: no method named `as_u8` found for type `char` in the current scope
+  --> src/lib.rs:38:30
+   |
+38 |                 let byte = c.as_u8();
+   |                              ^^^^^ method not found in `char`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `atbash_cipher` (lib) due to 2 previous errors
+error: could not compile `atbash_cipher` (lib test) due to 2 previous errors

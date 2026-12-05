@@ -1,0 +1,514 @@
+[1/129] rust-accumulate__s1
+  rust-accumulate attempt 1: PASS (45.9s)
+[2/129] rust-accumulate__s2
+  rust-accumulate attempt 1: fail (72.7s)
+  rust-accumulate attempt 2: fail (258.7s)
+[3/129] rust-accumulate__s3
+  rust-accumulate attempt 1: fail (160.3s)
+  rust-accumulate attempt 2: PASS (20.5s)
+[4/129] rust-acronym__s1
+  rust-acronym attempt 1: fail (76.8s)
+  rust-acronym attempt 2: fail (49.6s)
+[5/129] rust-acronym__s2
+  rust-acronym attempt 1: fail (129.1s)
+  rust-acronym attempt 2: fail (42.9s)
+[6/129] rust-acronym__s3
+  rust-acronym attempt 1: fail (111.0s)
+  rust-acronym attempt 2: PASS (68.1s)
+[7/129] rust-affine-cipher__s1
+  rust-affine-cipher attempt 1: fail (276.9s)
+  rust-affine-cipher attempt 2: fail (32.2s)
+[8/129] rust-affine-cipher__s2
+  rust-affine-cipher attempt 1: PASS (149.7s)
+[9/129] rust-affine-cipher__s3
+  rust-affine-cipher attempt 1: PASS (171.3s)
+[10/129] rust-all-your-base__s1
+  rust-all-your-base attempt 1: fail (61.7s)
+  rust-all-your-base attempt 2: PASS (33.1s)
+[11/129] rust-all-your-base__s2
+  rust-all-your-base attempt 1: PASS (76.9s)
+[12/129] rust-all-your-base__s3
+  rust-all-your-base attempt 1: fail (113.4s)
+  rust-all-your-base attempt 2: PASS (30.1s)
+[13/129] rust-allergies__s1
+  rust-allergies attempt 1: fail (71.7s)
+  rust-allergies attempt 2: PASS (113.4s)
+[14/129] rust-allergies__s2
+  rust-allergies attempt 1: fail (75.8s)
+  rust-allergies attempt 2: PASS (16.9s)
+[15/129] rust-allergies__s3
+  rust-allergies attempt 1: PASS (41.6s)
+[16/129] rust-anagram__s1
+  rust-anagram attempt 1: PASS (49.6s)
+[17/129] rust-anagram__s2
+  rust-anagram attempt 1: PASS (85.5s)
+[18/129] rust-anagram__s3
+  rust-anagram attempt 1: PASS (59.6s)
+[19/129] rust-atbash-cipher__s1
+  rust-atbash-cipher attempt 1: PASS (48.0s)
+[20/129] rust-atbash-cipher__s2
+  rust-atbash-cipher attempt 1: fail (37.4s)
+  rust-atbash-cipher attempt 2: fail (18.6s)
+[21/129] rust-atbash-cipher__s3
+  rust-atbash-cipher attempt 1: PASS (35.1s)
+[22/129] rust-binary-search__s1
+  rust-binary-search attempt 1: PASS (158.8s)
+[23/129] rust-binary-search__s2
+  rust-binary-search attempt 1: PASS (236.7s)
+[24/129] rust-binary-search__s3
+  rust-binary-search attempt 1: fail (259.6s)
+  rust-binary-search attempt 2: fail (32.1s)
+[25/129] rust-crypto-square__s1
+  rust-crypto-square attempt 1: fail (261.4s)
+  rust-crypto-square attempt 2: fail (51.5s)
+[26/129] rust-crypto-square__s2
+  rust-crypto-square attempt 1: PASS (84.3s)
+[27/129] rust-crypto-square__s3
+  rust-crypto-square attempt 1: PASS (214.9s)
+[28/129] rust-dot-dsl__s1
+  rust-dot-dsl attempt 1: fail (165.6s)
+  rust-dot-dsl attempt 2: fail (275.6s)
+[29/129] rust-dot-dsl__s2
+  rust-dot-dsl attempt 1: fail (268.8s)
+  rust-dot-dsl attempt 2: fail (186.3s)
+[30/129] rust-dot-dsl__s3
+  rust-dot-dsl attempt 1: fail (260.1s)
+  rust-dot-dsl attempt 2: fail (280.3s)
+[31/129] rust-grade-school__s1
+  rust-grade-school attempt 1: fail (271.5s)
+  rust-grade-school attempt 2: PASS (25.4s)
+[32/129] rust-grade-school__s2
+  rust-grade-school attempt 1: fail (97.3s)
+  rust-grade-school attempt 2: PASS (106.5s)
+[33/129] rust-grade-school__s3
+  rust-grade-school attempt 1: PASS (256.7s)
+[34/129] rust-grep__s1
+  rust-grep attempt 1: PASS (228.9s)
+[35/129] rust-grep__s2
+  rust-grep attempt 1: PASS (173.0s)
+[36/129] rust-grep__s3
+  rust-grep attempt 1: fail (268.5s)
+  rust-grep attempt 2: PASS (49.1s)
+[37/129] rust-hamming__s1
+  rust-hamming attempt 1: PASS (33.8s)
+[38/129] rust-hamming__s2
+  rust-hamming attempt 1: fail (28.5s)
+  rust-hamming attempt 2: PASS (29.4s)
+[39/129] rust-hamming__s3
+  rust-hamming attempt 1: PASS (38.2s)
+[40/129] rust-isogram__s1
+  rust-isogram attempt 1: fail (27.7s)
+  rust-isogram attempt 2: PASS (48.2s)
+[41/129] rust-isogram__s2
+  rust-isogram attempt 1: PASS (19.1s)
+[42/129] rust-isogram__s3
+  rust-isogram attempt 1: PASS (19.7s)
+[43/129] rust-knapsack__s1
+  rust-knapsack attempt 1: PASS (74.2s)
+[44/129] rust-knapsack__s2
+  rust-knapsack attempt 1: fail (54.5s)
+  rust-knapsack attempt 2: PASS (16.0s)
+[45/129] rust-knapsack__s3
+  rust-knapsack attempt 1: PASS (54.1s)
+[46/129] rust-largest-series-product__s1
+  rust-largest-series-product attempt 1: fail (141.3s)
+  rust-largest-series-product attempt 2: PASS (18.0s)
+[47/129] rust-largest-series-product__s2
+  rust-largest-series-product attempt 1: fail (70.7s)
+  rust-largest-series-product attempt 2: PASS (14.6s)
+[48/129] rust-largest-series-product__s3
+  rust-largest-series-product attempt 1: fail (139.7s)
+  rust-largest-series-product attempt 2: PASS (17.0s)
+[49/129] rust-list-ops__s1
+  rust-list-ops attempt 1: fail (283.7s)
+  rust-list-ops attempt 2: PASS (49.5s)
+[50/129] rust-list-ops__s2
+  rust-list-ops attempt 1: fail (280.3s)
+  rust-list-ops attempt 2: PASS (53.2s)
+[51/129] rust-list-ops__s3
+  rust-list-ops attempt 1: PASS (111.9s)
+[52/129] rust-luhn-from__s1
+  rust-luhn-from attempt 1: PASS (149.0s)
+[53/129] rust-luhn-from__s2
+  rust-luhn-from attempt 1: PASS (94.5s)
+[54/129] rust-luhn-from__s3
+  rust-luhn-from attempt 1: PASS (151.3s)
+[55/129] rust-matrix__s1
+  rust-matrix attempt 1: PASS (74.1s)
+[56/129] rust-matrix__s2
+  rust-matrix attempt 1: fail (52.3s)
+  rust-matrix attempt 2: PASS (33.9s)
+[57/129] rust-matrix__s3
+  rust-matrix attempt 1: PASS (113.0s)
+[58/129] rust-nucleotide-count__s1
+  rust-nucleotide-count attempt 1: PASS (52.5s)
+[59/129] rust-nucleotide-count__s2
+  rust-nucleotide-count attempt 1: PASS (40.9s)
+[60/129] rust-nucleotide-count__s3
+  rust-nucleotide-count attempt 1: PASS (28.0s)
+[61/129] rust-palindrome-products__s1
+  rust-palindrome-products attempt 1: PASS (164.3s)
+[62/129] rust-palindrome-products__s2
+  rust-palindrome-products attempt 1: fail (262.7s)
+  rust-palindrome-products attempt 2: PASS (107.2s)
+[63/129] rust-palindrome-products__s3
+  rust-palindrome-products attempt 1: fail (144.8s)
+  rust-palindrome-products attempt 2: PASS (28.2s)
+[64/129] rust-pangram__s1
+  rust-pangram attempt 1: PASS (19.0s)
+[65/129] rust-pangram__s2
+  rust-pangram attempt 1: fail (15.8s)
+  rust-pangram attempt 2: fail (11.3s)
+[66/129] rust-pangram__s3
+  rust-pangram attempt 1: PASS (9.0s)
+[67/129] rust-pascals-triangle__s1
+  rust-pascals-triangle attempt 1: fail (29.6s)
+  rust-pascals-triangle attempt 2: fail (63.6s)
+[68/129] rust-pascals-triangle__s2
+  rust-pascals-triangle attempt 1: PASS (40.0s)
+[69/129] rust-pascals-triangle__s3
+  rust-pascals-triangle attempt 1: PASS (31.5s)
+[70/129] rust-perfect-numbers__s1
+  rust-perfect-numbers attempt 1: PASS (212.3s)
+[71/129] rust-perfect-numbers__s2
+  rust-perfect-numbers attempt 1: fail (87.7s)
+  rust-perfect-numbers attempt 2: PASS (58.2s)
+[72/129] rust-perfect-numbers__s3
+  rust-perfect-numbers attempt 1: PASS (144.0s)
+[73/129] rust-phone-number__s1
+  rust-phone-number attempt 1: PASS (131.6s)
+[74/129] rust-phone-number__s2
+  rust-phone-number attempt 1: fail (118.5s)
+  rust-phone-number attempt 2: fail (41.0s)
+[75/129] rust-phone-number__s3
+  rust-phone-number attempt 1: PASS (109.0s)
+[76/129] rust-protein-translation__s1
+  rust-protein-translation attempt 1: PASS (64.8s)
+[77/129] rust-protein-translation__s2
+  rust-protein-translation attempt 1: fail (134.6s)
+  rust-protein-translation attempt 2: PASS (44.8s)
+[78/129] rust-protein-translation__s3
+  rust-protein-translation attempt 1: PASS (82.0s)
+[79/129] rust-pythagorean-triplet__s1
+  rust-pythagorean-triplet attempt 1: fail (54.9s)
+  rust-pythagorean-triplet attempt 2: PASS (178.5s)
+[80/129] rust-pythagorean-triplet__s2
+  rust-pythagorean-triplet attempt 1: fail (89.1s)
+  rust-pythagorean-triplet attempt 2: PASS (35.4s)
+[81/129] rust-pythagorean-triplet__s3
+  rust-pythagorean-triplet attempt 1: PASS (64.2s)
+[82/129] rust-queen-attack__s1
+  rust-queen-attack attempt 1: PASS (40.9s)
+[83/129] rust-queen-attack__s2
+  rust-queen-attack attempt 1: PASS (26.8s)
+[84/129] rust-queen-attack__s3
+  rust-queen-attack attempt 1: fail (104.9s)
+  rust-queen-attack attempt 2: PASS (46.0s)
+[85/129] rust-rail-fence-cipher__s1
+  rust-rail-fence-cipher attempt 1: fail (203.2s)
+  rust-rail-fence-cipher attempt 2: PASS (28.6s)
+[86/129] rust-rail-fence-cipher__s2
+  rust-rail-fence-cipher attempt 1: PASS (262.9s)
+[87/129] rust-rail-fence-cipher__s3
+  rust-rail-fence-cipher attempt 1: fail (262.3s)
+  rust-rail-fence-cipher attempt 2: PASS (26.3s)
+[88/129] rust-rna-transcription__s1
+  rust-rna-transcription attempt 1: PASS (63.9s)
+[89/129] rust-rna-transcription__s2
+  rust-rna-transcription attempt 1: PASS (28.5s)
+[90/129] rust-rna-transcription__s3
+  rust-rna-transcription attempt 1: PASS (54.3s)
+[91/129] rust-robot-name__s1
+  rust-robot-name attempt 1: fail (267.4s)
+  rust-robot-name attempt 2: fail (106.5s)
+[92/129] rust-robot-name__s2
+  rust-robot-name attempt 1: fail (266.2s)
+  rust-robot-name attempt 2: fail (274.7s)
+[93/129] rust-robot-name__s3
+  rust-robot-name attempt 1: fail (262.7s)
+  rust-robot-name attempt 2: fail (269.2s)
+[94/129] rust-roman-numerals__s1
+  rust-roman-numerals attempt 1: PASS (36.9s)
+[95/129] rust-roman-numerals__s2
+  rust-roman-numerals attempt 1: PASS (24.1s)
+[96/129] rust-roman-numerals__s3
+  rust-roman-numerals attempt 1: PASS (30.9s)
+[97/129] rust-rotational-cipher__s1
+  rust-rotational-cipher attempt 1: fail (32.2s)
+  rust-rotational-cipher attempt 2: PASS (29.7s)
+[98/129] rust-rotational-cipher__s2
+  rust-rotational-cipher attempt 1: PASS (18.0s)
+[99/129] rust-rotational-cipher__s3
+  rust-rotational-cipher attempt 1: PASS (20.9s)
+[100/129] rust-run-length-encoding__s1
+  rust-run-length-encoding attempt 1: PASS (29.7s)
+[101/129] rust-run-length-encoding__s2
+  rust-run-length-encoding attempt 1: PASS (28.2s)
+[102/129] rust-run-length-encoding__s3
+  rust-run-length-encoding attempt 1: PASS (44.6s)
+[103/129] rust-saddle-points__s1
+  rust-saddle-points attempt 1: PASS (250.1s)
+[104/129] rust-saddle-points__s2
+  rust-saddle-points attempt 1: fail (44.5s)
+  rust-saddle-points attempt 2: PASS (11.2s)
+[105/129] rust-saddle-points__s3
+  rust-saddle-points attempt 1: fail (66.0s)
+  rust-saddle-points attempt 2: fail (94.7s)
+[106/129] rust-scrabble-score__s1
+  rust-scrabble-score attempt 1: PASS (16.8s)
+[107/129] rust-scrabble-score__s2
+  rust-scrabble-score attempt 1: PASS (7.9s)
+[108/129] rust-scrabble-score__s3
+  rust-scrabble-score attempt 1: PASS (16.1s)
+[109/129] rust-secret-handshake__s1
+  rust-secret-handshake attempt 1: PASS (26.5s)
+[110/129] rust-secret-handshake__s2
+  rust-secret-handshake attempt 1: PASS (23.0s)
+[111/129] rust-secret-handshake__s3
+  rust-secret-handshake attempt 1: PASS (26.4s)
+[112/129] rust-sieve__s1
+  rust-sieve attempt 1: fail (114.7s)
+  rust-sieve attempt 2: PASS (27.2s)
+[113/129] rust-sieve__s2
+  rust-sieve attempt 1: PASS (28.0s)
+[114/129] rust-sieve__s3
+  rust-sieve attempt 1: fail (113.7s)
+  rust-sieve attempt 2: fail (21.7s)
+[115/129] rust-simple-cipher__s1
+  rust-simple-cipher attempt 1: fail (256.4s)
+  rust-simple-cipher attempt 2: PASS (23.6s)
+[116/129] rust-simple-cipher__s2
+  rust-simple-cipher attempt 1: fail (266.8s)
+  rust-simple-cipher attempt 2: PASS (21.6s)
+[117/129] rust-simple-cipher__s3
+  rust-simple-cipher attempt 1: fail (212.7s)
+  rust-simple-cipher attempt 2: PASS (22.8s)
+[118/129] rust-spiral-matrix__s1
+  rust-spiral-matrix attempt 1: fail (96.5s)
+  rust-spiral-matrix attempt 2: fail (21.5s)
+[119/129] rust-spiral-matrix__s2
+  rust-spiral-matrix attempt 1: PASS (55.1s)
+[120/129] rust-spiral-matrix__s3
+  rust-spiral-matrix attempt 1: PASS (100.0s)
+[121/129] rust-triangle__s1
+  rust-triangle attempt 1: fail (265.7s)
+  rust-triangle attempt 2: PASS (266.0s)
+[122/129] rust-triangle__s2
+  rust-triangle attempt 1: fail (262.5s)
+  rust-triangle attempt 2: fail (130.5s)
+[123/129] rust-triangle__s3
+  rust-triangle attempt 1: PASS (271.2s)
+[124/129] rust-variable-length-quantity__s1
+  rust-variable-length-quantity attempt 1: fail (262.4s)
+  rust-variable-length-quantity attempt 2: fail (160.3s)
+[125/129] rust-variable-length-quantity__s2
+  rust-variable-length-quantity attempt 1: PASS (242.7s)
+[126/129] rust-variable-length-quantity__s3
+  rust-variable-length-quantity attempt 1: PASS (219.2s)
+[127/129] rust-word-count__s1
+  rust-word-count attempt 1: PASS (88.7s)
+[128/129] rust-word-count__s2
+  rust-word-count attempt 1: PASS (132.3s)
+[129/129] rust-word-count__s3
+  rust-word-count attempt 1: PASS (103.9s)
+# Results: Ornith-fast__p4e-rust
+
+- Date: 2026-12-05 02:35
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 33, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now.
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| rust | 129 | 74 | 108 |
+| **Total** | **129** | **74 (57%)** | **108 (84%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| rust-accumulate__s1 | pass@1 | 1 | 1677 | 46 |
+| rust-accumulate__s2 | FAIL | 2 | 12223 | 331 |
+| rust-accumulate__s3 | pass@2 | 2 | 6666 | 181 |
+| rust-acronym__s1 | FAIL | 2 | 4554 | 126 |
+| rust-acronym__s2 | FAIL | 2 | 6343 | 172 |
+| rust-acronym__s3 | pass@2 | 2 | 6635 | 179 |
+| rust-affine-cipher__s1 | FAIL | 2 | 11195 | 309 |
+| rust-affine-cipher__s2 | pass@1 | 1 | 5651 | 150 |
+| rust-affine-cipher__s3 | pass@1 | 1 | 6451 | 171 |
+| rust-all-your-base__s1 | pass@2 | 2 | 3185 | 95 |
+| rust-all-your-base__s2 | pass@1 | 1 | 2924 | 77 |
+| rust-all-your-base__s3 | pass@2 | 2 | 5134 | 144 |
+| rust-allergies__s1 | pass@2 | 2 | 6759 | 185 |
+| rust-allergies__s2 | pass@2 | 2 | 3340 | 93 |
+| rust-allergies__s3 | pass@1 | 1 | 1585 | 42 |
+| rust-anagram__s1 | pass@1 | 1 | 1797 | 50 |
+| rust-anagram__s2 | pass@1 | 1 | 3246 | 86 |
+| rust-anagram__s3 | pass@1 | 1 | 2274 | 60 |
+| rust-atbash-cipher__s1 | pass@1 | 1 | 1718 | 48 |
+| rust-atbash-cipher__s2 | FAIL | 2 | 1967 | 56 |
+| rust-atbash-cipher__s3 | pass@1 | 1 | 1339 | 35 |
+| rust-binary-search__s1 | pass@1 | 1 | 5893 | 159 |
+| rust-binary-search__s2 | pass@1 | 1 | 8919 | 237 |
+| rust-binary-search__s3 | FAIL | 2 | 10764 | 292 |
+| rust-crypto-square__s1 | FAIL | 2 | 11430 | 313 |
+| rust-crypto-square__s2 | pass@1 | 1 | 3209 | 84 |
+| rust-crypto-square__s3 | pass@1 | 1 | 8112 | 215 |
+| rust-dot-dsl__s1 | FAIL | 2 | 16168 | 441 |
+| rust-dot-dsl__s2 | FAIL | 2 | 16807 | 455 |
+| rust-dot-dsl__s3 | FAIL | 2 | 20025 | 540 |
+| rust-grade-school__s1 | pass@2 | 2 | 10834 | 297 |
+| rust-grade-school__s2 | pass@2 | 2 | 7579 | 204 |
+| rust-grade-school__s3 | pass@1 | 1 | 9653 | 257 |
+| rust-grep__s1 | pass@1 | 1 | 8452 | 229 |
+| rust-grep__s2 | pass@1 | 1 | 6522 | 173 |
+| rust-grep__s3 | pass@2 | 2 | 11717 | 318 |
+| rust-hamming__s1 | pass@1 | 1 | 1223 | 34 |
+| rust-hamming__s2 | pass@2 | 2 | 2090 | 58 |
+| rust-hamming__s3 | pass@1 | 1 | 1456 | 38 |
+| rust-isogram__s1 | pass@2 | 2 | 2604 | 76 |
+| rust-isogram__s2 | pass@1 | 1 | 729 | 19 |
+| rust-isogram__s3 | pass@1 | 1 | 751 | 20 |
+| rust-knapsack__s1 | pass@1 | 1 | 2745 | 74 |
+| rust-knapsack__s2 | pass@2 | 2 | 2508 | 70 |
+| rust-knapsack__s3 | pass@1 | 1 | 2064 | 54 |
+| rust-largest-series-product__s1 | pass@2 | 2 | 5770 | 159 |
+| rust-largest-series-product__s2 | pass@2 | 2 | 3106 | 85 |
+| rust-largest-series-product__s3 | pass@2 | 2 | 5824 | 157 |
+| rust-list-ops__s1 | pass@2 | 2 | 12077 | 333 |
+| rust-list-ops__s2 | pass@2 | 2 | 12270 | 334 |
+| rust-list-ops__s3 | pass@1 | 1 | 4242 | 112 |
+| rust-luhn-from__s1 | pass@1 | 1 | 5600 | 149 |
+| rust-luhn-from__s2 | pass@1 | 1 | 3574 | 94 |
+| rust-luhn-from__s3 | pass@1 | 1 | 5742 | 151 |
+| rust-matrix__s1 | pass@1 | 1 | 2688 | 74 |
+| rust-matrix__s2 | pass@2 | 2 | 3043 | 86 |
+| rust-matrix__s3 | pass@1 | 1 | 4288 | 113 |
+| rust-nucleotide-count__s1 | pass@1 | 1 | 1903 | 52 |
+| rust-nucleotide-count__s2 | pass@1 | 1 | 1558 | 41 |
+| rust-nucleotide-count__s3 | pass@1 | 1 | 1050 | 28 |
+| rust-palindrome-products__s1 | pass@1 | 1 | 6104 | 164 |
+| rust-palindrome-products__s2 | pass@2 | 2 | 13695 | 370 |
+| rust-palindrome-products__s3 | pass@2 | 2 | 6317 | 173 |
+| rust-pangram__s1 | pass@1 | 1 | 670 | 19 |
+| rust-pangram__s2 | FAIL | 2 | 927 | 27 |
+| rust-pangram__s3 | pass@1 | 1 | 342 | 9 |
+| rust-pascals-triangle__s1 | FAIL | 2 | 3270 | 93 |
+| rust-pascals-triangle__s2 | pass@1 | 1 | 1507 | 40 |
+| rust-pascals-triangle__s3 | pass@1 | 1 | 1202 | 32 |
+| rust-perfect-numbers__s1 | pass@1 | 1 | 7907 | 212 |
+| rust-perfect-numbers__s2 | pass@2 | 2 | 5306 | 146 |
+| rust-perfect-numbers__s3 | pass@1 | 1 | 5463 | 144 |
+| rust-phone-number__s1 | pass@1 | 1 | 4888 | 132 |
+| rust-phone-number__s2 | FAIL | 2 | 5793 | 160 |
+| rust-phone-number__s3 | pass@1 | 1 | 4127 | 109 |
+| rust-protein-translation__s1 | pass@1 | 1 | 2365 | 65 |
+| rust-protein-translation__s2 | pass@2 | 2 | 6639 | 179 |
+| rust-protein-translation__s3 | pass@1 | 1 | 3092 | 82 |
+| rust-pythagorean-triplet__s1 | pass@2 | 2 | 8556 | 233 |
+| rust-pythagorean-triplet__s2 | pass@2 | 2 | 4441 | 124 |
+| rust-pythagorean-triplet__s3 | pass@1 | 1 | 2446 | 64 |
+| rust-queen-attack__s1 | pass@1 | 1 | 1454 | 41 |
+| rust-queen-attack__s2 | pass@1 | 1 | 1023 | 27 |
+| rust-queen-attack__s3 | pass@2 | 2 | 5468 | 151 |
+| rust-rail-fence-cipher__s1 | pass@2 | 2 | 8406 | 232 |
+| rust-rail-fence-cipher__s2 | pass@1 | 1 | 9897 | 263 |
+| rust-rail-fence-cipher__s3 | pass@2 | 2 | 10661 | 289 |
+| rust-rna-transcription__s1 | pass@1 | 1 | 2314 | 64 |
+| rust-rna-transcription__s2 | pass@1 | 1 | 1075 | 28 |
+| rust-rna-transcription__s3 | pass@1 | 1 | 2074 | 54 |
+| rust-robot-name__s1 | FAIL | 2 | 13756 | 374 |
+| rust-robot-name__s2 | FAIL | 2 | 20078 | 541 |
+| rust-robot-name__s3 | FAIL | 2 | 19740 | 532 |
+| rust-roman-numerals__s1 | pass@1 | 1 | 1344 | 37 |
+| rust-roman-numerals__s2 | pass@1 | 1 | 916 | 24 |
+| rust-roman-numerals__s3 | pass@1 | 1 | 1170 | 31 |
+| rust-rotational-cipher__s1 | pass@2 | 2 | 2102 | 62 |
+| rust-rotational-cipher__s2 | pass@1 | 1 | 683 | 18 |
+| rust-rotational-cipher__s3 | pass@1 | 1 | 791 | 21 |
+| rust-run-length-encoding__s1 | pass@1 | 1 | 1062 | 30 |
+| rust-run-length-encoding__s2 | pass@1 | 1 | 1068 | 28 |
+| rust-run-length-encoding__s3 | pass@1 | 1 | 1686 | 45 |
+| rust-saddle-points__s1 | pass@1 | 1 | 9246 | 250 |
+| rust-saddle-points__s2 | pass@2 | 2 | 1946 | 56 |
+| rust-saddle-points__s3 | FAIL | 2 | 5817 | 161 |
+| rust-scrabble-score__s1 | pass@1 | 1 | 583 | 17 |
+| rust-scrabble-score__s2 | pass@1 | 1 | 301 | 8 |
+| rust-scrabble-score__s3 | pass@1 | 1 | 613 | 16 |
+| rust-secret-handshake__s1 | pass@1 | 1 | 911 | 26 |
+| rust-secret-handshake__s2 | pass@1 | 1 | 874 | 23 |
+| rust-secret-handshake__s3 | pass@1 | 1 | 1006 | 26 |
+| rust-sieve__s1 | pass@2 | 2 | 5022 | 142 |
+| rust-sieve__s2 | pass@1 | 1 | 1063 | 28 |
+| rust-sieve__s3 | FAIL | 2 | 4936 | 135 |
+| rust-simple-cipher__s1 | pass@2 | 2 | 10104 | 280 |
+| rust-simple-cipher__s2 | pass@2 | 2 | 10498 | 288 |
+| rust-simple-cipher__s3 | pass@2 | 2 | 8593 | 236 |
+| rust-spiral-matrix__s1 | FAIL | 2 | 4212 | 118 |
+| rust-spiral-matrix__s2 | pass@1 | 1 | 2077 | 55 |
+| rust-spiral-matrix__s3 | pass@1 | 1 | 3794 | 100 |
+| rust-triangle__s1 | pass@2 | 2 | 19436 | 532 |
+| rust-triangle__s2 | FAIL | 2 | 14468 | 393 |
+| rust-triangle__s3 | pass@1 | 1 | 10167 | 271 |
+| rust-variable-length-quantity__s1 | FAIL | 2 | 15501 | 423 |
+| rust-variable-length-quantity__s2 | pass@1 | 1 | 9120 | 243 |
+| rust-variable-length-quantity__s3 | pass@1 | 1 | 8261 | 219 |
+| rust-word-count__s1 | pass@1 | 1 | 3273 | 89 |
+| rust-word-count__s2 | pass@1 | 1 | 5009 | 132 |
+| rust-word-count__s3 | pass@1 | 1 | 3895 | 104 |
+162 examples from 60 tasks -> results/phase4/lora2/sft.jsonl
+  bash-list-ops                    usable  1  picked 1  repairs 1  hinted 0  chars [29763]
+  bash-rail-fence-cipher           usable  2  picked 3  repairs 2  hinted 0  chars [4133, 5273, 5853]
+  bash-satellite                   usable  0  picked 0  repairs 0  hinted 0  chars []
+  javascript-connect               usable  0  picked 1  repairs 0  hinted 0  chars [29001]
+  javascript-simple-linked-list    usable  1  picked 4  repairs 3  hinted 0  chars [20539, 22117, 32192, 19743]
+  python-rest-api                  usable  1  picked 3  repairs 2  hinted 0  chars [3715, 4316, 4447]
+  rust-accumulate                  usable  2  picked 2  repairs 1  hinted 0  chars [2210, 6117]
+  rust-acronym                     usable  1  picked 1  repairs 1  hinted 0  chars [9236]
+  rust-affine-cipher               usable  2  picked 2  repairs 0  hinted 0  chars [15770, 18845]
+  rust-all-your-base               usable  3  picked 3  repairs 2  hinted 0  chars [2914, 3363, 8759]
+  rust-allergies                   usable  3  picked 3  repairs 2  hinted 0  chars [1533, 5288, 13413]
+  rust-anagram                     usable  3  picked 3  repairs 0  hinted 0  chars [6699, 8421, 12562]
+  rust-atbash-cipher               usable  2  picked 2  repairs 0  hinted 0  chars [4030, 5144]
+  rust-binary-search               usable  2  picked 2  repairs 0  hinted 0  chars [19543, 30051]
+  rust-circular-buffer             usable  1  picked 4  repairs 1  hinted 0  chars [2700, 11961, 31348, 2844]
+  rust-crypto-square               usable  2  picked 2  repairs 0  hinted 0  chars [9423, 24796]
+  rust-dot-dsl                     usable  0  picked 0  repairs 0  hinted 0  chars []
+  rust-fizzy                       usable  3  picked 4  repairs 4  hinted 0  chars [3471, 3671, 3839, 14815]
+  rust-grade-school                usable  2  picked 2  repairs 2  hinted 0  chars [2839, 13959]
+  rust-grep                        usable  3  picked 3  repairs 1  hinted 0  chars [6724, 27069, 34261]
+  rust-hamming                     usable  3  picked 3  repairs 1  hinted 0  chars [3088, 4089, 4433]
+  rust-isogram                     usable  3  picked 3  repairs 1  hinted 0  chars [2744, 2932, 6559]
+  rust-knapsack                    usable  3  picked 3  repairs 1  hinted 0  chars [1417, 5117, 7001]
+  rust-largest-series-product      usable  3  picked 3  repairs 3  hinted 0  chars [1279, 1598, 1659]
+  rust-list-ops                    usable  3  picked 3  repairs 2  hinted 0  chars [5153, 5460, 13831]
+  rust-luhn-from                   usable  3  picked 3  repairs 0  hinted 0  chars [12151, 19401, 19536]
+  rust-macros                      usable  1  picked 4  repairs 3  hinted 0  chars [1335, 1747, 2271, 32228]
+  rust-matrix                      usable  3  picked 3  repairs 1  hinted 0  chars [4029, 8654, 14640]
+  rust-nucleotide-count            usable  3  picked 3  repairs 0  hinted 0  chars [3521, 5453, 6522]
+  rust-paasio                      usable  0  picked 3  repairs 1  hinted 0  chars [7847, 12616, 28008]
+  rust-palindrome-products         usable  3  picked 3  repairs 2  hinted 0  chars [3648, 14611, 21972]
+  rust-pangram                     usable  2  picked 2  repairs 0  hinted 0  chars [1197, 2484]
+  rust-parallel-letter-frequency   usable  1  picked 3  repairs 1  hinted 0  chars [4650, 31476, 6005]
+  rust-pascals-triangle            usable  2  picked 2  repairs 0  hinted 0  chars [3698, 4919]
+  rust-perfect-numbers             usable  3  picked 3  repairs 1  hinted 0  chars [5636, 16058, 23335]
+  rust-phone-number                usable  2  picked 2  repairs 0  hinted 0  chars [13439, 15647]
+  rust-protein-translation         usable  3  picked 3  repairs 1  hinted 0  chars [5314, 7897, 10174]
+  rust-pythagorean-triplet         usable  3  picked 3  repairs 2  hinted 0  chars [3242, 6791, 16703]
+  rust-queen-attack                usable  3  picked 3  repairs 1  hinted 0  chars [3629, 5066, 5711]
+  rust-rail-fence-cipher           usable  3  picked 3  repairs 2  hinted 0  chars [2763, 3106, 23213]
+  rust-rna-transcription           usable  3  picked 3  repairs 0  hinted 0  chars [3428, 7122, 8365]
+  rust-robot-name                  usable  0  picked 0  repairs 0  hinted 0  chars []
+  rust-roman-numerals              usable  3  picked 3  repairs 0  hinted 0  chars [2676, 3180, 3971]
+  rust-rotational-cipher           usable  3  picked 3  repairs 1  hinted 0  chars [1844, 2446, 2518]
+  rust-run-length-encoding         usable  3  picked 3  repairs 0  hinted 0  chars [3636, 3648, 5688]
+  rust-saddle-points               usable  1  picked 1  repairs 1  hinted 0  chars [857]
+  rust-scrabble-score              usable  3  picked 3  repairs 0  hinted 0  chars [853, 1495, 1581]
+  rust-secret-handshake            usable  3  picked 3  repairs 0  hinted 0  chars [2323, 2460, 2943]
+  rust-sieve                       usable  2  picked 2  repairs 1  hinted 0  chars [3154, 3404]
+  rust-simple-cipher               usable  3  picked 3  repairs 3  hinted 0  chars [1883, 2018, 2184]
+  rust-simple-linked-list          usable  1  picked 4  repairs 2  hinted 0  chars [3328, 5254, 14312, 4156]
+  rust-spiral-matrix               usable  2  picked 2  repairs 0  hinted 0  chars [5325, 11120]
+  rust-triangle                    usable  1  picked 1  repairs 0  hinted 0  chars [25416]
+  rust-variable-length-quantity    usable  2  picked 2  repairs 0  hinted 0  chars [23295, 27995]
+  rust-word-count                  usable  3  picked 3  repairs 0  hinted 0  chars [12010, 13755, 17235]
+  rust-xorcism                     usable  3  picked 3  repairs 2  hinted 0  chars [3058, 6242, 9476]

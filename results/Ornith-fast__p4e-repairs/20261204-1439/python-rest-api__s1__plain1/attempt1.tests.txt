@@ -1,0 +1,292 @@
+FFFFFFFF.                                                                [100%]
+=================================== FAILURES ===================================
+__________________________ RestApiTest.test_add_user ___________________________
+
+self = <rest_api_test.RestApiTest testMethod=test_add_user>
+
+    def test_add_user(self):
+        database = {"users": []}
+        api = RestAPI(database)
+        payload = json.dumps({"user": "Adam"})
+>       response = api.post("/add", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7fbece6d7b60>, url = '/add'
+payload = '{"user": "Adam"}'
+
+    def post(self, url, payload=None):
+        payload = payload or {}
+    
+        if url == "/add":
+>           name = payload["user"]
+                   ^^^^^^^^^^^^^^^
+E           TypeError: string indices must be integers, not 'str'
+
+rest_api.py:128: TypeError
+________________ RestApiTest.test_borrower_has_negative_balance ________________
+
+self = <rest_api_test.RestApiTest testMethod=test_borrower_has_negative_balance>
+
+    def test_borrower_has_negative_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {"Chuck": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Chuck", "owes": {}, "owed_by": {"Bob": 3.0}, "balance": 3.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 3.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7fbece48a490>, url = '/iou'
+payload = '{"lender": "Adam", "borrower": "Bob", "amount": 3.0}'
+
+    def post(self, url, payload=None):
+        payload = payload or {}
+    
+        if url == "/add":
+            name = payload["user"]
+            if name not in self._users:
+                self._users[name] = {"owes": {}, "owed_by": {}}
+            return json.dumps(self._user_object(name))
+    
+        if url == "/iou":
+>           lender = payload["lender"]
+                     ^^^^^^^^^^^^^^^^^
+E           TypeError: string indices must be integers, not 'str'
+
+rest_api.py:134: TypeError
+__________________ RestApiTest.test_both_users_have_0_balance __________________
+
+self = <rest_api_test.RestApiTest testMethod=test_both_users_have_0_balance>
+
+    def test_both_users_have_0_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {}, "owed_by": {}, "balance": 0.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 3.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7fbece48a990>, url = '/iou'
+payload = '{"lender": "Adam", "borrower": "Bob", "amount": 3.0}'
+
+    def post(self, url, payload=None):
+        payload = payload or {}
+    
+        if url == "/add":
+            name = payload["user"]
+            if name not in self._users:
+                self._users[name] = {"owes": {}, "owed_by": {}}
+            return json.dumps(self._user_object(name))
+    
+        if url == "/iou":
+>           lender = payload["lender"]
+                     ^^^^^^^^^^^^^^^^^
+E           TypeError: string indices must be integers, not 'str'
+
+rest_api.py:134: TypeError
+_______________________ RestApiTest.test_get_single_user _______________________
+
+self = <rest_api_test.RestApiTest testMethod=test_get_single_user>
+
+    def test_get_single_user(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {}, "owed_by": {}, "balance": 0.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"users": ["Bob"]})
+>       response = api.get("/users", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7fbece6bb360>, url = '/users'
+payload = '{"users": ["Bob"]}'
+
+    def get(self, url, payload=None):
+        if url == "/users":
+            payload = payload or {}
+>           return json.dumps(self._list_response(payload.get("users")))
+                                                  ^^^^^^^^^^^
+E           AttributeError: 'str' object has no attribute 'get'
+
+rest_api.py:116: AttributeError
+_________________ RestApiTest.test_lender_has_negative_balance _________________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_has_negative_balance>
+
+    def test_lender_has_negative_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {"Chuck": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Chuck", "owes": {}, "owed_by": {"Bob": 3.0}, "balance": 3.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Bob", "borrower": "Adam", "amount": 3.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7fbece6bbbb0>, url = '/iou'
+payload = '{"lender": "Bob", "borrower": "Adam", "amount": 3.0}'
+
+    def post(self, url, payload=None):
+        payload = payload or {}
+    
+        if url == "/add":
+            name = payload["user"]
+            if name not in self._users:
+                self._users[name] = {"owes": {}, "owed_by": {}}
+            return json.dumps(self._user_object(name))
+    
+        if url == "/iou":
+>           lender = payload["lender"]
+                     ^^^^^^^^^^^^^^^^^
+E           TypeError: string indices must be integers, not 'str'
+
+rest_api.py:134: TypeError
+____________________ RestApiTest.test_lender_owes_borrower _____________________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower>
+
+    def test_lender_owes_borrower(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 2.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7fbece6f2f90>, url = '/iou'
+payload = '{"lender": "Adam", "borrower": "Bob", "amount": 2.0}'
+
+    def post(self, url, payload=None):
+        payload = payload or {}
+    
+        if url == "/add":
+            name = payload["user"]
+            if name not in self._users:
+                self._users[name] = {"owes": {}, "owed_by": {}}
+            return json.dumps(self._user_object(name))
+    
+        if url == "/iou":
+>           lender = payload["lender"]
+                     ^^^^^^^^^^^^^^^^^
+E           TypeError: string indices must be integers, not 'str'
+
+rest_api.py:134: TypeError
+___________ RestApiTest.test_lender_owes_borrower_less_than_new_loan ___________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower_less_than_new_loan>
+
+    def test_lender_owes_borrower_less_than_new_loan(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 4.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7fbece4b96a0>, url = '/iou'
+payload = '{"lender": "Adam", "borrower": "Bob", "amount": 4.0}'
+
+    def post(self, url, payload=None):
+        payload = payload or {}
+    
+        if url == "/add":
+            name = payload["user"]
+            if name not in self._users:
+                self._users[name] = {"owes": {}, "owed_by": {}}
+            return json.dumps(self._user_object(name))
+    
+        if url == "/iou":
+>           lender = payload["lender"]
+                     ^^^^^^^^^^^^^^^^^
+E           TypeError: string indices must be integers, not 'str'
+
+rest_api.py:134: TypeError
+____________ RestApiTest.test_lender_owes_borrower_same_as_new_loan ____________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower_same_as_new_loan>
+
+    def test_lender_owes_borrower_same_as_new_loan(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 3.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7fbece4b9d00>, url = '/iou'
+payload = '{"lender": "Adam", "borrower": "Bob", "amount": 3.0}'
+
+    def post(self, url, payload=None):
+        payload = payload or {}
+    
+        if url == "/add":
+            name = payload["user"]
+            if name not in self._users:
+                self._users[name] = {"owes": {}, "owed_by": {}}
+            return json.dumps(self._user_object(name))
+    
+        if url == "/iou":
+>           lender = payload["lender"]
+                     ^^^^^^^^^^^^^^^^^
+E           TypeError: string indices must be integers, not 'str'
+
+rest_api.py:134: TypeError
+=========================== short test summary info ============================
+FAILED rest_api_test.py::RestApiTest::test_add_user - TypeError: string indic...
+FAILED rest_api_test.py::RestApiTest::test_borrower_has_negative_balance - Ty...
+FAILED rest_api_test.py::RestApiTest::test_both_users_have_0_balance - TypeEr...
+FAILED rest_api_test.py::RestApiTest::test_get_single_user - AttributeError: ...
+FAILED rest_api_test.py::RestApiTest::test_lender_has_negative_balance - Type...
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower - TypeError: ...
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower_less_than_new_loan
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower_same_as_new_loan
+8 failed, 1 passed in 0.03s

@@ -1,0 +1,1 @@
+The error is that `allergen` is `&Allergen` (a reference), so I need to dereference before casting. Let me fix `is_allergic_to` to use `*allergen as u32`.

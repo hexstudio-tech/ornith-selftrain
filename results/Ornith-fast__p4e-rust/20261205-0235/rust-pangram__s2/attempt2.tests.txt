@@ -1,0 +1,15 @@
+error[E0599]: no method named `to_ascii_alphabetic` found for type `char` in the current scope
+ --> src/lib.rs:5:53
+  |
+5 |         if let Some(lower) = c.to_ascii_lowercase().to_ascii_alphabetic() {
+  |                                                     ^^^^^^^^^^^^^^^^^^^
+  |
+help: there is a method `is_ascii_alphabetic` with a similar name
+  |
+5 -         if let Some(lower) = c.to_ascii_lowercase().to_ascii_alphabetic() {
+5 +         if let Some(lower) = c.to_ascii_lowercase().is_ascii_alphabetic() {
+  |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `pangram` (lib) due to 1 previous error
+error: could not compile `pangram` (lib test) due to 1 previous error

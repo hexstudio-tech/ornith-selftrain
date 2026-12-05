@@ -1,0 +1,143 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 18 tests
+cleans_numbers_with_dots --- FAILED
+cleans_numbers_with_multiple_spaces --- FAILED
+cleans_the_number --- FAILED
+invalid_if_area_code_starts_with_0_on_valid_11_digit_number --- FAILED
+invalid_if_area_code_starts_with_0 --- FAILED
+invalid_if_area_code_starts_with_1 --- FAILED
+invalid_if_area_code_starts_with_1_on_valid_11_digit_number --- FAILED
+invalid_if_exchange_code_starts_with_0 --- FAILED
+invalid_if_exchange_code_starts_with_0_on_valid_11_digit_number --- FAILED
+invalid_if_exchange_code_starts_with_1 --- FAILED
+invalid_if_exchange_code_starts_with_1_on_valid_11_digit_number --- FAILED
+invalid_when_11_digits_does_not_start_with_a_1 --- FAILED
+invalid_when_9_digits --- FAILED
+invalid_when_more_than_11_digits --- FAILED
+invalid_with_letters --- FAILED
+invalid_with_punctuations --- FAILED
+valid_when_11_digits_and_starting_with_1 --- FAILED
+valid_when_11_digits_and_starting_with_1_even_with_punctuation --- FAILED
+
+failures:
+
+---- cleans_numbers_with_dots stdout ----
+
+thread 'cleans_numbers_with_dots' (3461270) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '223.456.7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- cleans_numbers_with_multiple_spaces stdout ----
+
+thread 'cleans_numbers_with_multiple_spaces' (3461271) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '223 456   7890   ', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- cleans_the_number stdout ----
+
+thread 'cleans_the_number' (3461272) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '(223) 456-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_if_area_code_starts_with_0_on_valid_11_digit_number stdout ----
+
+thread 'invalid_if_area_code_starts_with_0_on_valid_11_digit_number' (3461274) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '1 (023) 456-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_if_area_code_starts_with_0 stdout ----
+
+thread 'invalid_if_area_code_starts_with_0' (3461273) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '(023) 456-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_if_area_code_starts_with_1 stdout ----
+
+thread 'invalid_if_area_code_starts_with_1' (3461275) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '(123) 456-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_if_area_code_starts_with_1_on_valid_11_digit_number stdout ----
+
+thread 'invalid_if_area_code_starts_with_1_on_valid_11_digit_number' (3461276) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '1 (123) 456-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_if_exchange_code_starts_with_0 stdout ----
+
+thread 'invalid_if_exchange_code_starts_with_0' (3461277) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '(223) 056-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_if_exchange_code_starts_with_0_on_valid_11_digit_number stdout ----
+
+thread 'invalid_if_exchange_code_starts_with_0_on_valid_11_digit_number' (3461278) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '1 (223) 056-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_if_exchange_code_starts_with_1 stdout ----
+
+thread 'invalid_if_exchange_code_starts_with_1' (3461279) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '(223) 156-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_if_exchange_code_starts_with_1_on_valid_11_digit_number stdout ----
+
+thread 'invalid_if_exchange_code_starts_with_1_on_valid_11_digit_number' (3461280) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '1 (223) 156-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_when_11_digits_does_not_start_with_a_1 stdout ----
+
+thread 'invalid_when_11_digits_does_not_start_with_a_1' (3461281) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '22234567890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_when_9_digits stdout ----
+
+thread 'invalid_when_9_digits' (3461282) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '123456789', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_when_more_than_11_digits stdout ----
+
+thread 'invalid_when_more_than_11_digits' (3461283) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '321234567890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_with_letters stdout ----
+
+thread 'invalid_with_letters' (3461284) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '523-abc-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- invalid_with_punctuations stdout ----
+
+thread 'invalid_with_punctuations' (3461285) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '523-@:!-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- valid_when_11_digits_and_starting_with_1 stdout ----
+
+thread 'valid_when_11_digits_and_starting_with_1' (3461286) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '12234567890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+---- valid_when_11_digits_and_starting_with_1_even_with_punctuation stdout ----
+
+thread 'valid_when_11_digits_and_starting_with_1_even_with_punctuation' (3461287) panicked at src/lib.rs:2:5:
+not yet implemented: Given the number entered by user '+1 (223) 456-7890', convert it into SMS-friendly format. If the entered number is not a valid NANP number, return None.
+
+
+failures:
+    cleans_numbers_with_dots
+    cleans_numbers_with_multiple_spaces
+    cleans_the_number
+    invalid_if_area_code_starts_with_0
+    invalid_if_area_code_starts_with_0_on_valid_11_digit_number
+    invalid_if_area_code_starts_with_1
+    invalid_if_area_code_starts_with_1_on_valid_11_digit_number
+    invalid_if_exchange_code_starts_with_0
+    invalid_if_exchange_code_starts_with_0_on_valid_11_digit_number
+    invalid_if_exchange_code_starts_with_1
+    invalid_if_exchange_code_starts_with_1_on_valid_11_digit_number
+    invalid_when_11_digits_does_not_start_with_a_1
+    invalid_when_9_digits
+    invalid_when_more_than_11_digits
+    invalid_with_letters
+    invalid_with_punctuations
+    valid_when_11_digits_and_starting_with_1
+    valid_when_11_digits_and_starting_with_1_even_with_punctuation
+
+test result: FAILED. 0 passed; 18 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test phone_number`

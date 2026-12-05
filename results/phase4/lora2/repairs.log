@@ -1,0 +1,134 @@
+[1/30] bash-list-ops__s1__plain1
+  bash-list-ops attempt 1: fail (774.4s)
+  bash-list-ops attempt 2: fail (1187.3s)
+  bash-list-ops attempt 3: fail (495.5s)
+[2/30] bash-list-ops__s2__plain1
+  bash-list-ops attempt 1: fail (876.8s)
+  bash-list-ops attempt 2: fail (647.8s)
+  bash-list-ops attempt 3: PASS (1166.2s)
+[3/30] bash-list-ops__s3__plain1
+[3/30] bash-list-ops__s3__plain1
+[3/30] bash-list-ops__s3__plain1
+  bash-list-ops attempt 1: fail (341.9s)
+  bash-list-ops attempt 2: fail (286.2s)
+  bash-list-ops attempt 3: PASS (287.2s)
+[4/30] bash-list-ops__s4__plain1
+  bash-list-ops attempt 1: fail (291.4s)
+  bash-list-ops attempt 2: fail (284.4s)
+  bash-list-ops attempt 3: fail (288.3s)
+[5/30] bash-rail-fence-cipher__s1__plain1
+  bash-rail-fence-cipher attempt 1: fail (301.0s)
+  bash-rail-fence-cipher attempt 2: fail (61.2s)
+  bash-rail-fence-cipher attempt 3: PASS (284.0s)
+[6/30] bash-rail-fence-cipher__s2__plain1
+  bash-rail-fence-cipher attempt 1: fail (284.7s)
+  bash-rail-fence-cipher attempt 2: fail (103.1s)
+  bash-rail-fence-cipher attempt 3: fail (254.4s)
+[7/30] bash-rail-fence-cipher__s3__plain1
+  bash-rail-fence-cipher attempt 1: fail (292.1s)
+  bash-rail-fence-cipher attempt 2: fail (281.6s)
+  bash-rail-fence-cipher attempt 3: PASS (57.9s)
+[8/30] bash-rail-fence-cipher__s4__plain1
+  bash-rail-fence-cipher attempt 1: PASS (60.4s)
+[9/30] bash-satellite__s1__plain1
+  bash-satellite attempt 1: fail (670.5s)
+  bash-satellite attempt 2: fail (397.0s)
+  bash-satellite attempt 3: fail (305.1s)
+[10/30] bash-satellite__s2__plain1
+  bash-satellite attempt 1: fail (279.2s)
+  bash-satellite attempt 2: fail (272.3s)
+  bash-satellite attempt 3: fail (273.1s)
+[11/30] bash-satellite__s3__plain1
+  bash-satellite attempt 1: fail (286.0s)
+  bash-satellite attempt 2: fail (84.1s)
+  bash-satellite attempt 3: fail (315.5s)
+[12/30] bash-satellite__s4__plain1
+  bash-satellite attempt 1: fail (198.9s)
+  bash-satellite attempt 2: fail (271.3s)
+  bash-satellite attempt 3: fail (666.6s)
+[13/30] javascript-connect__s1__plain1
+  javascript-connect attempt 1: fail (283.4s)
+  javascript-connect attempt 2: fail (272.8s)
+  javascript-connect attempt 3: fail (305.3s)
+[14/30] javascript-connect__s3__plain1
+  javascript-connect attempt 1: fail (273.6s)
+  javascript-connect attempt 2: PASS (273.6s)
+[15/30] javascript-simple-linked-list__s2__plain1
+  javascript-simple-linked-list attempt 1: PASS (160.8s)
+[16/30] python-rest-api__s1__plain1
+  python-rest-api attempt 1: fail (297.1s)
+  python-rest-api attempt 2: fail (120.5s)
+  python-rest-api attempt 3: fail (294.5s)
+[17/30] python-rest-api__s3__plain1
+  python-rest-api attempt 1: PASS (54.1s)
+[18/30] rust-circular-buffer__s1__plain1
+  rust-circular-buffer attempt 1: PASS (33.4s)
+[19/30] rust-fizzy__s1__plain1
+  rust-fizzy attempt 1: fail (52.0s)
+  rust-fizzy attempt 2: PASS (130.1s)
+[20/30] rust-fizzy__s2__plain1
+  rust-fizzy attempt 1: fail (294.0s)
+  rust-fizzy attempt 2: PASS (34.6s)
+[21/30] rust-fizzy__s3__plain1
+  rust-fizzy attempt 1: fail (52.0s)
+  rust-fizzy attempt 2: fail (65.0s)
+  rust-fizzy attempt 3: fail (285.8s)
+[22/30] rust-fizzy__s4__plain1
+  rust-fizzy attempt 1: fail (54.2s)
+  rust-fizzy attempt 2: fail (106.7s)
+  rust-fizzy attempt 3: PASS (35.3s)
+[23/30] rust-macros__s1__plain1
+  rust-macros attempt 1: PASS (239.0s)
+[24/30] rust-paasio__s4__plain1
+  rust-paasio attempt 1: fail (80.2s)
+  rust-paasio attempt 2: fail (30.9s)
+  rust-paasio attempt 3: fail (384.1s)
+[25/30] rust-parallel-letter-frequency__s4__plain1
+  rust-parallel-letter-frequency attempt 1: PASS (53.8s)
+[26/30] rust-simple-linked-list__s4__plain1
+  rust-simple-linked-list attempt 1: PASS (44.1s)
+[27/30] rust-xorcism__s1__plain1
+  rust-xorcism attempt 1: fail (44.0s)
+  rust-xorcism attempt 2: PASS (29.7s)
+[28/30] rust-xorcism__s2__plain1
+  rust-xorcism attempt 1: fail (48.0s)
+  rust-xorcism attempt 2: fail (38.2s)
+  rust-xorcism attempt 3: PASS (63.3s)
+[29/30] rust-xorcism__s3__plain1
+  rust-xorcism attempt 1: PASS (100.7s)
+[30/30] rust-xorcism__s4__plain1
+  rust-xorcism attempt 1: fail (304.1s)
+  rust-xorcism attempt 2: fail (50.3s)
+  rust-xorcism attempt 3: fail (314.8s)
+| Task | plain: 1st attempt | plain: within the 2nd | hint: 1st attempt | hint: within the 2nd |
+|---|---|---|---|---|
+| bash-list-ops | 0/4 | 2/4 | 0/0 | 0/0 |
+| bash-rail-fence-cipher | 1/4 | 3/4 | 0/0 | 0/0 |
+| bash-satellite | 0/4 | 0/4 | 0/0 | 0/0 |
+| javascript-connect | 0/2 | 1/2 | 0/0 | 0/0 |
+| javascript-simple-linked-list | 1/1 | 1/1 | 0/0 | 0/0 |
+| python-rest-api | 1/2 | 1/2 | 0/0 | 0/0 |
+| rust-circular-buffer | 1/1 | 1/1 | 0/0 | 0/0 |
+| rust-fizzy | 0/4 | 3/4 | 0/0 | 0/0 |
+| rust-macros | 1/1 | 1/1 | 0/0 | 0/0 |
+| rust-paasio | 0/1 | 0/1 | 0/0 | 0/0 |
+| rust-parallel-letter-frequency | 1/1 | 1/1 | 0/0 | 0/0 |
+| rust-simple-linked-list | 1/1 | 1/1 | 0/0 | 0/0 |
+| rust-xorcism | 1/4 | 3/4 | 0/0 | 0/0 |
+| **Total** | 8/30 | 18/30 | 0/0 | 0/0 |
+
+fixed with the hint: 0, of which never mention it: 0
+57 examples from 19 tasks -> results/phase4/lora2/sft.jsonl
+  bash-list-ops                    usable  1  picked 1  repairs 1  hinted 0  chars [29763]
+  bash-rail-fence-cipher           usable  2  picked 3  repairs 2  hinted 0  chars [4133, 5273, 5853]
+  bash-satellite                   usable  0  picked 0  repairs 0  hinted 0  chars []
+  javascript-connect               usable  0  picked 1  repairs 0  hinted 0  chars [29001]
+  javascript-simple-linked-list    usable  1  picked 4  repairs 3  hinted 0  chars [20539, 22117, 32192, 19743]
+  python-rest-api                  usable  1  picked 3  repairs 2  hinted 0  chars [3715, 4316, 4447]
+  rust-circular-buffer             usable  1  picked 4  repairs 1  hinted 0  chars [2700, 11961, 31348, 2844]
+  rust-fizzy                       usable  3  picked 4  repairs 4  hinted 0  chars [3471, 3671, 3839, 14815]
+  rust-macros                      usable  1  picked 4  repairs 3  hinted 0  chars [1335, 1747, 2271, 32228]
+  rust-paasio                      usable  0  picked 3  repairs 1  hinted 0  chars [7847, 12616, 28008]
+  rust-parallel-letter-frequency   usable  1  picked 3  repairs 1  hinted 0  chars [4650, 31476, 6005]
+  rust-simple-linked-list          usable  1  picked 4  repairs 2  hinted 0  chars [3328, 5254, 14312, 4156]
+  rust-xorcism                     usable  3  picked 3  repairs 2  hinted 0  chars [3058, 6242, 9476]

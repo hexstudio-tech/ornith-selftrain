@@ -1,0 +1,144 @@
+# Results: Ornith-fast__p4e-rust
+
+- Date: 2026-12-05 02:35
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 33, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now.
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| rust | 129 | 74 | 108 |
+| **Total** | **129** | **74 (57%)** | **108 (84%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| rust-accumulate__s1 | pass@1 | 1 | 1677 | 46 |
+| rust-accumulate__s2 | FAIL | 2 | 12223 | 331 |
+| rust-accumulate__s3 | pass@2 | 2 | 6666 | 181 |
+| rust-acronym__s1 | FAIL | 2 | 4554 | 126 |
+| rust-acronym__s2 | FAIL | 2 | 6343 | 172 |
+| rust-acronym__s3 | pass@2 | 2 | 6635 | 179 |
+| rust-affine-cipher__s1 | FAIL | 2 | 11195 | 309 |
+| rust-affine-cipher__s2 | pass@1 | 1 | 5651 | 150 |
+| rust-affine-cipher__s3 | pass@1 | 1 | 6451 | 171 |
+| rust-all-your-base__s1 | pass@2 | 2 | 3185 | 95 |
+| rust-all-your-base__s2 | pass@1 | 1 | 2924 | 77 |
+| rust-all-your-base__s3 | pass@2 | 2 | 5134 | 144 |
+| rust-allergies__s1 | pass@2 | 2 | 6759 | 185 |
+| rust-allergies__s2 | pass@2 | 2 | 3340 | 93 |
+| rust-allergies__s3 | pass@1 | 1 | 1585 | 42 |
+| rust-anagram__s1 | pass@1 | 1 | 1797 | 50 |
+| rust-anagram__s2 | pass@1 | 1 | 3246 | 86 |
+| rust-anagram__s3 | pass@1 | 1 | 2274 | 60 |
+| rust-atbash-cipher__s1 | pass@1 | 1 | 1718 | 48 |
+| rust-atbash-cipher__s2 | FAIL | 2 | 1967 | 56 |
+| rust-atbash-cipher__s3 | pass@1 | 1 | 1339 | 35 |
+| rust-binary-search__s1 | pass@1 | 1 | 5893 | 159 |
+| rust-binary-search__s2 | pass@1 | 1 | 8919 | 237 |
+| rust-binary-search__s3 | FAIL | 2 | 10764 | 292 |
+| rust-crypto-square__s1 | FAIL | 2 | 11430 | 313 |
+| rust-crypto-square__s2 | pass@1 | 1 | 3209 | 84 |
+| rust-crypto-square__s3 | pass@1 | 1 | 8112 | 215 |
+| rust-dot-dsl__s1 | FAIL | 2 | 16168 | 441 |
+| rust-dot-dsl__s2 | FAIL | 2 | 16807 | 455 |
+| rust-dot-dsl__s3 | FAIL | 2 | 20025 | 540 |
+| rust-grade-school__s1 | pass@2 | 2 | 10834 | 297 |
+| rust-grade-school__s2 | pass@2 | 2 | 7579 | 204 |
+| rust-grade-school__s3 | pass@1 | 1 | 9653 | 257 |
+| rust-grep__s1 | pass@1 | 1 | 8452 | 229 |
+| rust-grep__s2 | pass@1 | 1 | 6522 | 173 |
+| rust-grep__s3 | pass@2 | 2 | 11717 | 318 |
+| rust-hamming__s1 | pass@1 | 1 | 1223 | 34 |
+| rust-hamming__s2 | pass@2 | 2 | 2090 | 58 |
+| rust-hamming__s3 | pass@1 | 1 | 1456 | 38 |
+| rust-isogram__s1 | pass@2 | 2 | 2604 | 76 |
+| rust-isogram__s2 | pass@1 | 1 | 729 | 19 |
+| rust-isogram__s3 | pass@1 | 1 | 751 | 20 |
+| rust-knapsack__s1 | pass@1 | 1 | 2745 | 74 |
+| rust-knapsack__s2 | pass@2 | 2 | 2508 | 70 |
+| rust-knapsack__s3 | pass@1 | 1 | 2064 | 54 |
+| rust-largest-series-product__s1 | pass@2 | 2 | 5770 | 159 |
+| rust-largest-series-product__s2 | pass@2 | 2 | 3106 | 85 |
+| rust-largest-series-product__s3 | pass@2 | 2 | 5824 | 157 |
+| rust-list-ops__s1 | pass@2 | 2 | 12077 | 333 |
+| rust-list-ops__s2 | pass@2 | 2 | 12270 | 334 |
+| rust-list-ops__s3 | pass@1 | 1 | 4242 | 112 |
+| rust-luhn-from__s1 | pass@1 | 1 | 5600 | 149 |
+| rust-luhn-from__s2 | pass@1 | 1 | 3574 | 94 |
+| rust-luhn-from__s3 | pass@1 | 1 | 5742 | 151 |
+| rust-matrix__s1 | pass@1 | 1 | 2688 | 74 |
+| rust-matrix__s2 | pass@2 | 2 | 3043 | 86 |
+| rust-matrix__s3 | pass@1 | 1 | 4288 | 113 |
+| rust-nucleotide-count__s1 | pass@1 | 1 | 1903 | 52 |
+| rust-nucleotide-count__s2 | pass@1 | 1 | 1558 | 41 |
+| rust-nucleotide-count__s3 | pass@1 | 1 | 1050 | 28 |
+| rust-palindrome-products__s1 | pass@1 | 1 | 6104 | 164 |
+| rust-palindrome-products__s2 | pass@2 | 2 | 13695 | 370 |
+| rust-palindrome-products__s3 | pass@2 | 2 | 6317 | 173 |
+| rust-pangram__s1 | pass@1 | 1 | 670 | 19 |
+| rust-pangram__s2 | FAIL | 2 | 927 | 27 |
+| rust-pangram__s3 | pass@1 | 1 | 342 | 9 |
+| rust-pascals-triangle__s1 | FAIL | 2 | 3270 | 93 |
+| rust-pascals-triangle__s2 | pass@1 | 1 | 1507 | 40 |
+| rust-pascals-triangle__s3 | pass@1 | 1 | 1202 | 32 |
+| rust-perfect-numbers__s1 | pass@1 | 1 | 7907 | 212 |
+| rust-perfect-numbers__s2 | pass@2 | 2 | 5306 | 146 |
+| rust-perfect-numbers__s3 | pass@1 | 1 | 5463 | 144 |
+| rust-phone-number__s1 | pass@1 | 1 | 4888 | 132 |
+| rust-phone-number__s2 | FAIL | 2 | 5793 | 160 |
+| rust-phone-number__s3 | pass@1 | 1 | 4127 | 109 |
+| rust-protein-translation__s1 | pass@1 | 1 | 2365 | 65 |
+| rust-protein-translation__s2 | pass@2 | 2 | 6639 | 179 |
+| rust-protein-translation__s3 | pass@1 | 1 | 3092 | 82 |
+| rust-pythagorean-triplet__s1 | pass@2 | 2 | 8556 | 233 |
+| rust-pythagorean-triplet__s2 | pass@2 | 2 | 4441 | 124 |
+| rust-pythagorean-triplet__s3 | pass@1 | 1 | 2446 | 64 |
+| rust-queen-attack__s1 | pass@1 | 1 | 1454 | 41 |
+| rust-queen-attack__s2 | pass@1 | 1 | 1023 | 27 |
+| rust-queen-attack__s3 | pass@2 | 2 | 5468 | 151 |
+| rust-rail-fence-cipher__s1 | pass@2 | 2 | 8406 | 232 |
+| rust-rail-fence-cipher__s2 | pass@1 | 1 | 9897 | 263 |
+| rust-rail-fence-cipher__s3 | pass@2 | 2 | 10661 | 289 |
+| rust-rna-transcription__s1 | pass@1 | 1 | 2314 | 64 |
+| rust-rna-transcription__s2 | pass@1 | 1 | 1075 | 28 |
+| rust-rna-transcription__s3 | pass@1 | 1 | 2074 | 54 |
+| rust-robot-name__s1 | FAIL | 2 | 13756 | 374 |
+| rust-robot-name__s2 | FAIL | 2 | 20078 | 541 |
+| rust-robot-name__s3 | FAIL | 2 | 19740 | 532 |
+| rust-roman-numerals__s1 | pass@1 | 1 | 1344 | 37 |
+| rust-roman-numerals__s2 | pass@1 | 1 | 916 | 24 |
+| rust-roman-numerals__s3 | pass@1 | 1 | 1170 | 31 |
+| rust-rotational-cipher__s1 | pass@2 | 2 | 2102 | 62 |
+| rust-rotational-cipher__s2 | pass@1 | 1 | 683 | 18 |
+| rust-rotational-cipher__s3 | pass@1 | 1 | 791 | 21 |
+| rust-run-length-encoding__s1 | pass@1 | 1 | 1062 | 30 |
+| rust-run-length-encoding__s2 | pass@1 | 1 | 1068 | 28 |
+| rust-run-length-encoding__s3 | pass@1 | 1 | 1686 | 45 |
+| rust-saddle-points__s1 | pass@1 | 1 | 9246 | 250 |
+| rust-saddle-points__s2 | pass@2 | 2 | 1946 | 56 |
+| rust-saddle-points__s3 | FAIL | 2 | 5817 | 161 |
+| rust-scrabble-score__s1 | pass@1 | 1 | 583 | 17 |
+| rust-scrabble-score__s2 | pass@1 | 1 | 301 | 8 |
+| rust-scrabble-score__s3 | pass@1 | 1 | 613 | 16 |
+| rust-secret-handshake__s1 | pass@1 | 1 | 911 | 26 |
+| rust-secret-handshake__s2 | pass@1 | 1 | 874 | 23 |
+| rust-secret-handshake__s3 | pass@1 | 1 | 1006 | 26 |
+| rust-sieve__s1 | pass@2 | 2 | 5022 | 142 |
+| rust-sieve__s2 | pass@1 | 1 | 1063 | 28 |
+| rust-sieve__s3 | FAIL | 2 | 4936 | 135 |
+| rust-simple-cipher__s1 | pass@2 | 2 | 10104 | 280 |
+| rust-simple-cipher__s2 | pass@2 | 2 | 10498 | 288 |
+| rust-simple-cipher__s3 | pass@2 | 2 | 8593 | 236 |
+| rust-spiral-matrix__s1 | FAIL | 2 | 4212 | 118 |
+| rust-spiral-matrix__s2 | pass@1 | 1 | 2077 | 55 |
+| rust-spiral-matrix__s3 | pass@1 | 1 | 3794 | 100 |
+| rust-triangle__s1 | pass@2 | 2 | 19436 | 532 |
+| rust-triangle__s2 | FAIL | 2 | 14468 | 393 |
+| rust-triangle__s3 | pass@1 | 1 | 10167 | 271 |
+| rust-variable-length-quantity__s1 | FAIL | 2 | 15501 | 423 |
+| rust-variable-length-quantity__s2 | pass@1 | 1 | 9120 | 243 |
+| rust-variable-length-quantity__s3 | pass@1 | 1 | 8261 | 219 |
+| rust-word-count__s1 | pass@1 | 1 | 3273 | 89 |
+| rust-word-count__s2 | pass@1 | 1 | 5009 | 132 |
+| rust-word-count__s3 | pass@1 | 1 | 3895 | 104 |

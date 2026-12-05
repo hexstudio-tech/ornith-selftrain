@@ -1,0 +1,143 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 18 tests
+equilateral::all_sides_are_equal --- FAILED
+equilateral::any_side_is_unequal --- FAILED
+equilateral::no_sides_are_equal --- FAILED
+invalid::all_zero_sides_is_not_a_triangle --- FAILED
+invalid::first_triangle_inequality_violation --- FAILED
+invalid::may_not_violate_triangle_inequality --- FAILED
+invalid::second_triangle_inequality_violation --- FAILED
+invalid::third_triangle_inequality_violation --- FAILED
+isosceles::equilateral_triangles_are_also_isosceles --- FAILED
+isosceles::first_and_last_sides_are_equal --- FAILED
+isosceles::first_two_sides_are_equal --- FAILED
+isosceles::last_two_sides_are_equal --- FAILED
+isosceles::no_sides_are_equal --- FAILED
+scalene::all_sides_are_equal --- FAILED
+scalene::first_and_second_sides_are_equal --- FAILED
+scalene::first_and_third_sides_are_equal --- FAILED
+scalene::no_sides_are_equal --- FAILED
+scalene::second_and_third_sides_are_equal --- FAILED
+
+failures:
+
+---- equilateral::all_sides_are_equal stdout ----
+
+thread 'equilateral::all_sides_are_equal' (3483687) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [2, 2, 2]. Return None if the sides are invalid.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- equilateral::any_side_is_unequal stdout ----
+
+thread 'equilateral::any_side_is_unequal' (3483688) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [2, 3, 2]. Return None if the sides are invalid.
+
+---- equilateral::no_sides_are_equal stdout ----
+
+thread 'equilateral::no_sides_are_equal' (3483689) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [5, 4, 6]. Return None if the sides are invalid.
+
+---- invalid::all_zero_sides_is_not_a_triangle stdout ----
+
+thread 'invalid::all_zero_sides_is_not_a_triangle' (3483690) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [0, 0, 0]. Return None if the sides are invalid.
+
+---- invalid::first_triangle_inequality_violation stdout ----
+
+thread 'invalid::first_triangle_inequality_violation' (3483691) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [1, 1, 3]. Return None if the sides are invalid.
+
+---- invalid::may_not_violate_triangle_inequality stdout ----
+
+thread 'invalid::may_not_violate_triangle_inequality' (3483692) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [7, 3, 2]. Return None if the sides are invalid.
+
+---- invalid::second_triangle_inequality_violation stdout ----
+
+thread 'invalid::second_triangle_inequality_violation' (3483693) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [1, 3, 1]. Return None if the sides are invalid.
+
+---- invalid::third_triangle_inequality_violation stdout ----
+
+thread 'invalid::third_triangle_inequality_violation' (3483694) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [3, 1, 1]. Return None if the sides are invalid.
+
+---- isosceles::equilateral_triangles_are_also_isosceles stdout ----
+
+thread 'isosceles::equilateral_triangles_are_also_isosceles' (3483695) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [4, 4, 4]. Return None if the sides are invalid.
+
+---- isosceles::first_and_last_sides_are_equal stdout ----
+
+thread 'isosceles::first_and_last_sides_are_equal' (3483696) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [4, 3, 4]. Return None if the sides are invalid.
+
+---- isosceles::first_two_sides_are_equal stdout ----
+
+thread 'isosceles::first_two_sides_are_equal' (3483697) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [4, 4, 3]. Return None if the sides are invalid.
+
+---- isosceles::last_two_sides_are_equal stdout ----
+
+thread 'isosceles::last_two_sides_are_equal' (3483698) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [3, 4, 4]. Return None if the sides are invalid.
+
+---- isosceles::no_sides_are_equal stdout ----
+
+thread 'isosceles::no_sides_are_equal' (3483699) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [2, 3, 4]. Return None if the sides are invalid.
+
+---- scalene::all_sides_are_equal stdout ----
+
+thread 'scalene::all_sides_are_equal' (3483700) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [4, 4, 4]. Return None if the sides are invalid.
+
+---- scalene::first_and_second_sides_are_equal stdout ----
+
+thread 'scalene::first_and_second_sides_are_equal' (3483701) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [4, 4, 3]. Return None if the sides are invalid.
+
+---- scalene::first_and_third_sides_are_equal stdout ----
+
+thread 'scalene::first_and_third_sides_are_equal' (3483702) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [3, 4, 3]. Return None if the sides are invalid.
+
+---- scalene::no_sides_are_equal stdout ----
+
+thread 'scalene::no_sides_are_equal' (3483703) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [5, 4, 6]. Return None if the sides are invalid.
+
+---- scalene::second_and_third_sides_are_equal stdout ----
+
+thread 'scalene::second_and_third_sides_are_equal' (3483704) panicked at src/lib.rs:5:9:
+not yet implemented: Construct new Triangle from following sides: [4, 3, 3]. Return None if the sides are invalid.
+
+
+failures:
+    equilateral::all_sides_are_equal
+    equilateral::any_side_is_unequal
+    equilateral::no_sides_are_equal
+    invalid::all_zero_sides_is_not_a_triangle
+    invalid::first_triangle_inequality_violation
+    invalid::may_not_violate_triangle_inequality
+    invalid::second_triangle_inequality_violation
+    invalid::third_triangle_inequality_violation
+    isosceles::equilateral_triangles_are_also_isosceles
+    isosceles::first_and_last_sides_are_equal
+    isosceles::first_two_sides_are_equal
+    isosceles::last_two_sides_are_equal
+    isosceles::no_sides_are_equal
+    scalene::all_sides_are_equal
+    scalene::first_and_second_sides_are_equal
+    scalene::first_and_third_sides_are_equal
+    scalene::no_sides_are_equal
+    scalene::second_and_third_sides_are_equal
+
+test result: FAILED. 0 passed; 18 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test triangle`

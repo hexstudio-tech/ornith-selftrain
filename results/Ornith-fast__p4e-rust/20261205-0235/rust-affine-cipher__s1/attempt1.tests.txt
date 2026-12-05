@@ -1,0 +1,5 @@
+error: invalid float, expected nothing
+ --> Cargo.toml:3:14
+  |
+3 | version = 0.1.0
+  |              ^^

@@ -1,0 +1,1 @@
+The error is because `to_ascii_lowercase()` returns a `char`, not an `Option`. I should simplify the code.

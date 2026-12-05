@@ -1,0 +1,1 @@
+The error is that the version in Cargo.toml needs to be a string (quoted). Let me fix that.

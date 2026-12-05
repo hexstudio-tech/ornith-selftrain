@@ -1,0 +1,1 @@
+The error is clear. In `encode_random`, I move `key` into the tuple before I borrow it for `encode`. I need to borrow `key` first, then move it. Let me fix by encoding first, then returning.

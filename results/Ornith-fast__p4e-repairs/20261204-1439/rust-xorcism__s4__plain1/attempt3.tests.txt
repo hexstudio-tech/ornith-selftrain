@@ -1,0 +1,30 @@
+warning: unused imports: `Read` and `Write`
+ --> src/lib.rs:2:15
+  |
+2 | use std::io::{Read, Write};
+  |               ^^^^  ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0382]: use of moved value: `data`
+  --> src/lib.rs:58:18
+   |
+44 |     pub fn munge<Data>(&mut self, data: Data) -> impl Iterator<Item = u8>
+   |                                   ---- move occurs because `data` has type `Data`, which does not implement the `Copy` trait
+...
+51 |         self.pos = (self.pos + data.count()) % key_len;
+   |                                     ------- `data` moved due to this method call
+...
+58 |             .zip(data)
+   |                  ^^^^ value used here after move
+   |
+note: `std::iter::Iterator::count` takes ownership of the receiver `self`, which moves `data`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:224:13
+help: consider further restricting type parameter `Data` with trait `Copy`
+   |
+46 |         Data: Iterator + Copy,
+   |                        ++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `xorcism` (lib test) due to 1 previous error; 1 warning emitted
+error: could not compile `xorcism` (lib) due to 1 previous error; 1 warning emitted

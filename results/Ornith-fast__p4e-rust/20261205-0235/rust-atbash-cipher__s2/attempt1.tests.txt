@@ -1,0 +1,19 @@
+error[E0369]: cannot subtract `u8` from `char`
+  --> src/lib.rs:12:28
+   |
+12 |                 (b'z' - (c - b'a')) as char
+   |                          - ^ ---- u8
+   |                          |
+   |                          char
+
+error[E0369]: cannot subtract `u8` from `char`
+  --> src/lib.rs:37:28
+   |
+37 |                 (b'z' - (c - b'a')) as char
+   |                          - ^ ---- u8
+   |                          |
+   |                          char
+
+For more information about this error, try `rustc --explain E0369`.
+error: could not compile `atbash_cipher` (lib) due to 2 previous errors
+error: could not compile `atbash_cipher` (lib test) due to 2 previous errors

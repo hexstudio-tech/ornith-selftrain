@@ -1,0 +1,36 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+all_caps_word --- FAILED
+... 4/10
+camelcase --- FAILED
+.....
+failures:
+
+---- all_caps_word stdout ----
+
+thread 'all_caps_word' (3430499) panicked at tests/acronym.rs:35:5:
+assertion `left == right` failed
+  left: "GNUIMP"
+ right: "GIMP"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- camelcase stdout ----
+
+thread 'camelcase' (3430502) panicked at tests/acronym.rs:89:5:
+assertion `left == right` failed
+  left: "HTEML"
+ right: "HTML"
+
+
+failures:
+    all_caps_word
+    camelcase
+
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test acronym`

@@ -1,0 +1,14 @@
+error[E0308]: mismatched types
+  --> src/lib.rs:27:31
+   |
+27 |         .filter(|&(_, prime)| prime)
+   |                               ^^^^^ expected `bool`, found `&bool`
+   |
+help: consider dereferencing the borrow
+   |
+27 |         .filter(|&(_, prime)| *prime)
+   |                               +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `sieve` (lib) due to 1 previous error
+error: could not compile `sieve` (lib test) due to 1 previous error

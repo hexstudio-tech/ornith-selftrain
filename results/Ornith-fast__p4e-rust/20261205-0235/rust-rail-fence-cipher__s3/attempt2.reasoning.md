@@ -1,0 +1,1 @@
+The error is clear - the `next()` method returns a `&char` but `push` expects a `char`. I need to dereference it. Let me fix that line.

@@ -1,0 +1,1 @@
+The error is that `key` is moved into the tuple before being borrowed in `encode(&key, s)`. I need to call `encode` first, then move the key.

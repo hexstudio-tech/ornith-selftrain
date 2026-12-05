@@ -1,0 +1,266 @@
+.FF.FFFF.                                                                [100%]
+=================================== FAILURES ===================================
+________________ RestApiTest.test_borrower_has_negative_balance ________________
+
+self = <rest_api_test.RestApiTest testMethod=test_borrower_has_negative_balance>
+
+    def test_borrower_has_negative_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {"Chuck": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Chuck", "owes": {}, "owed_by": {"Bob": 3.0}, "balance": 3.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f49dec34e10>
+database = {'users': [{'name': 'Adam', 'owes': {}, 'owed_by': {}, 'balance': 0.0}, {'name': 'Bob', 'owes': {'Chuck': 3.0}, 'owed_by': {}, 'balance': -3.0}, {'name': 'Chuck', 'owes': {}, 'owed_by': {'Bob': 3.0}, 'balance': 3.0}]}
+
+    def __init__(self, database=None):
+        # net_owed[a][b] = net amount that a owes b
+        self._net_owed = {}
+    
+        if database:
+            # The database may be given either as {"users": [...]} or as a
+            # bare list of user entries.
+            if isinstance(database, dict):
+                entries = database.get("users", [])
+            else:
+                entries = database
+    
+            for entry in entries:
+                name = entry["name"]
+                self._ensure_user(name)
+    
+                # ``name`` owes ``other``.
+                for other, amount in entry.get("owes", {}).items():
+>                   self._net_owed[name][other] += amount
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   KeyError: 'Chuck'
+
+rest_api.py:35: KeyError
+__________________ RestApiTest.test_both_users_have_0_balance __________________
+
+self = <rest_api_test.RestApiTest testMethod=test_both_users_have_0_balance>
+
+    def test_both_users_have_0_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {}, "owed_by": {}, "balance": 0.0},
+            ]
+        }
+        api = RestAPI(database)
+        payload = json.dumps({"lender": "Adam", "borrower": "Bob", "amount": 3.0})
+>       response = api.post("/iou", payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+rest_api.py:128: in post
+    self._record_iou(lender, borrower, amount)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f49dec365d0>, lender = 'Adam'
+borrower = 'Bob', amount = 3.0
+
+    def _record_iou(self, lender, borrower, amount):
+        """Record that ``borrower`` owes ``lender`` the given ``amount``.
+    
+        Only the net direction between the two parties is kept.
+        """
+        self._ensure_user(lender)
+        self._ensure_user(borrower)
+    
+        # borrower now owes lender `amount`.
+>       self._net_owed[borrower][lender] += amount
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'Adam'
+
+rest_api.py:94: KeyError
+_________________ RestApiTest.test_lender_has_negative_balance _________________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_has_negative_balance>
+
+    def test_lender_has_negative_balance(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {}, "owed_by": {}, "balance": 0.0},
+                {"name": "Bob", "owes": {"Chuck": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Chuck", "owes": {}, "owed_by": {"Bob": 3.0}, "balance": 3.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f49deddaea0>
+database = {'users': [{'name': 'Adam', 'owes': {}, 'owed_by': {}, 'balance': 0.0}, {'name': 'Bob', 'owes': {'Chuck': 3.0}, 'owed_by': {}, 'balance': -3.0}, {'name': 'Chuck', 'owes': {}, 'owed_by': {'Bob': 3.0}, 'balance': 3.0}]}
+
+    def __init__(self, database=None):
+        # net_owed[a][b] = net amount that a owes b
+        self._net_owed = {}
+    
+        if database:
+            # The database may be given either as {"users": [...]} or as a
+            # bare list of user entries.
+            if isinstance(database, dict):
+                entries = database.get("users", [])
+            else:
+                entries = database
+    
+            for entry in entries:
+                name = entry["name"]
+                self._ensure_user(name)
+    
+                # ``name`` owes ``other``.
+                for other, amount in entry.get("owes", {}).items():
+>                   self._net_owed[name][other] += amount
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   KeyError: 'Chuck'
+
+rest_api.py:35: KeyError
+____________________ RestApiTest.test_lender_owes_borrower _____________________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower>
+
+    def test_lender_owes_borrower(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f49dec12570>
+database = {'users': [{'name': 'Adam', 'owes': {'Bob': 3.0}, 'owed_by': {}, 'balance': -3.0}, {'name': 'Bob', 'owes': {}, 'owed_by': {'Adam': 3.0}, 'balance': 3.0}]}
+
+    def __init__(self, database=None):
+        # net_owed[a][b] = net amount that a owes b
+        self._net_owed = {}
+    
+        if database:
+            # The database may be given either as {"users": [...]} or as a
+            # bare list of user entries.
+            if isinstance(database, dict):
+                entries = database.get("users", [])
+            else:
+                entries = database
+    
+            for entry in entries:
+                name = entry["name"]
+                self._ensure_user(name)
+    
+                # ``name`` owes ``other``.
+                for other, amount in entry.get("owes", {}).items():
+>                   self._net_owed[name][other] += amount
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   KeyError: 'Bob'
+
+rest_api.py:35: KeyError
+___________ RestApiTest.test_lender_owes_borrower_less_than_new_loan ___________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower_less_than_new_loan>
+
+    def test_lender_owes_borrower_less_than_new_loan(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f49dec69480>
+database = {'users': [{'name': 'Adam', 'owes': {'Bob': 3.0}, 'owed_by': {}, 'balance': -3.0}, {'name': 'Bob', 'owes': {}, 'owed_by': {'Adam': 3.0}, 'balance': 3.0}]}
+
+    def __init__(self, database=None):
+        # net_owed[a][b] = net amount that a owes b
+        self._net_owed = {}
+    
+        if database:
+            # The database may be given either as {"users": [...]} or as a
+            # bare list of user entries.
+            if isinstance(database, dict):
+                entries = database.get("users", [])
+            else:
+                entries = database
+    
+            for entry in entries:
+                name = entry["name"]
+                self._ensure_user(name)
+    
+                # ``name`` owes ``other``.
+                for other, amount in entry.get("owes", {}).items():
+>                   self._net_owed[name][other] += amount
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   KeyError: 'Bob'
+
+rest_api.py:35: KeyError
+____________ RestApiTest.test_lender_owes_borrower_same_as_new_loan ____________
+
+self = <rest_api_test.RestApiTest testMethod=test_lender_owes_borrower_same_as_new_loan>
+
+    def test_lender_owes_borrower_same_as_new_loan(self):
+        database = {
+            "users": [
+                {"name": "Adam", "owes": {"Bob": 3.0}, "owed_by": {}, "balance": -3.0},
+                {"name": "Bob", "owes": {}, "owed_by": {"Adam": 3.0}, "balance": 3.0},
+            ]
+        }
+>       api = RestAPI(database)
+              ^^^^^^^^^^^^^^^^^
+
+rest_api_test.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rest_api.RestAPI object at 0x7f49dec696a0>
+database = {'users': [{'name': 'Adam', 'owes': {'Bob': 3.0}, 'owed_by': {}, 'balance': -3.0}, {'name': 'Bob', 'owes': {}, 'owed_by': {'Adam': 3.0}, 'balance': 3.0}]}
+
+    def __init__(self, database=None):
+        # net_owed[a][b] = net amount that a owes b
+        self._net_owed = {}
+    
+        if database:
+            # The database may be given either as {"users": [...]} or as a
+            # bare list of user entries.
+            if isinstance(database, dict):
+                entries = database.get("users", [])
+            else:
+                entries = database
+    
+            for entry in entries:
+                name = entry["name"]
+                self._ensure_user(name)
+    
+                # ``name`` owes ``other``.
+                for other, amount in entry.get("owes", {}).items():
+>                   self._net_owed[name][other] += amount
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   KeyError: 'Bob'
+
+rest_api.py:35: KeyError
+=========================== short test summary info ============================
+FAILED rest_api_test.py::RestApiTest::test_borrower_has_negative_balance - Ke...
+FAILED rest_api_test.py::RestApiTest::test_both_users_have_0_balance - KeyErr...
+FAILED rest_api_test.py::RestApiTest::test_lender_has_negative_balance - KeyE...
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower - KeyError: '...
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower_less_than_new_loan
+FAILED rest_api_test.py::RestApiTest::test_lender_owes_borrower_same_as_new_loan
+6 failed, 3 passed in 0.03s

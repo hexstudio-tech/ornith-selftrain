@@ -1,0 +1,17 @@
+error[E0382]: use of moved value: `candidate`
+  --> src/lib.rs:36:20
+   |
+34 |         let candidate = random_name(rng);
+   |             --------- move occurs because `candidate` has type `String`, which does not implement the `Copy` trait
+35 |         if used_names.insert(candidate) {
+   |                              --------- value moved here
+36 |             return candidate;
+   |                    ^^^^^^^^^ value used here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+35 |         if used_names.insert(candidate.clone()) {
+   |                                       ++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `robot_name` (lib) due to 1 previous error

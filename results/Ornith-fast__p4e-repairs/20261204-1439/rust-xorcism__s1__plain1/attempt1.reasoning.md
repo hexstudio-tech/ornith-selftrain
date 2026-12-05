@@ -1,0 +1,1 @@
+The errors are clear: I need to dereference `self.pos` since it's `&mut usize`. Let me fix those two lines.

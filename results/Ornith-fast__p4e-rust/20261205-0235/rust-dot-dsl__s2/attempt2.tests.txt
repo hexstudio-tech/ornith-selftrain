@@ -1,0 +1,70 @@
+error[E0425]: cannot find type `Node` in this scope
+  --> src/lib.rs:14:24
+   |
+14 |         pub nodes: Vec<Node>,
+   |                        ^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+10 +     use crate::graph::graph_items::node::Node;
+   |
+
+error[E0425]: cannot find type `Edge` in this scope
+  --> src/lib.rs:15:24
+   |
+15 |         pub edges: Vec<Edge>,
+   |                        ^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+10 +     use crate::graph::graph_items::edge::Edge;
+   |
+
+error[E0425]: cannot find type `Node` in this scope
+  --> src/lib.rs:26:46
+   |
+26 |         pub fn with_nodes(mut self, nodes: &[Node]) -> Self {
+   |                                              ^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+10 +     use crate::graph::graph_items::node::Node;
+   |
+
+error[E0425]: cannot find type `Edge` in this scope
+  --> src/lib.rs:32:46
+   |
+32 |         pub fn with_edges(mut self, edges: &[Edge]) -> Self {
+   |                                              ^^^^ not found in this scope
+   |
+help: consider importing this struct
+   |
+10 +     use crate::graph::graph_items::edge::Edge;
+   |
+
+error[E0308]: arguments to this struct are incorrect
+   --> src/lib.rs:41:31
+    |
+ 41 |                 .map(|(k, v)| NodeAttribute(k.to_owned(), v.to_owned()))
+    |                               ^^^^^^^^^^^^^ ------------  ------------ expected `String`, found `&str`
+    |                                             |
+    |                                             expected `String`, found `&str`
+    |
+note: tuple struct defined here
+   --> src/lib.rs:110:16
+    |
+110 |     pub struct NodeAttribute(pub String, pub String);
+    |                ^^^^^^^^^^^^^
+help: try using a conversion method
+    |
+ 41 |                 .map(|(k, v)| NodeAttribute(k.to_owned().to_string(), v.to_owned()))
+    |                                                         ++++++++++++
+help: try using a conversion method
+    |
+ 41 |                 .map(|(k, v)| NodeAttribute(k.to_owned(), v.to_owned().to_string()))
+    |                                                                       ++++++++++++
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `dot_dsl` (lib) due to 5 previous errors
+error: could not compile `dot_dsl` (lib test) due to 5 previous errors
