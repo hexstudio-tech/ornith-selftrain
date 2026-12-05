@@ -4,13 +4,14 @@
 #   scripts/measure.sh base                  the model without LoRA
 # SETS (default all): exam (bench/tasks, 18), exam2 (8), exam3 (20), heldout (its 11 Rust tasks).
 #   SETS=exam3 scripts/measure.sh NAME ...   only the 20 new tasks
+#   RUNS=a scripts/measure.sh NAME ...       one run only (default: a b)
 # Labels: p4m-NAME-SET-RUN, run a on every set before run b; the same labels for any SETS, so runs add up. Run it again to resume. Needs llama-35b.service stopped.
 cd "$(dirname "$0")/.."
 NAME=${1:?usage: scripts/measure.sh NAME [LORA.gguf]} LORA=${2:-}
 [ -z "$LORA" ] || [ -s "$LORA" ] || { echo "no LoRA file: $LORA"; exit 1; }
 systemctl --user is-active -q llama-35b.service && { echo "llama-35b.service is running: stop it first"; exit 1; }
 MSG=$'\n\nTime is up. Stop thinking and write the final answer now.'
-for r in a b; do
+for r in ${RUNS:-a b}; do
   for set in ${SETS:-exam exam2 exam3 heldout}; do
     case $set in
       exam) DIR=bench/tasks X= ;;
