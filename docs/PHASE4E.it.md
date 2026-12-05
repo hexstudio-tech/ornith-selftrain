@@ -58,7 +58,7 @@ dovrebbe lasciare meno tracce. È un'ipotesi da verificare.
 | B. Dati | Visto il passo A, **senza indizi**: il modello base riparte da 30 conversazioni fallite, con 3 tentativi in più ([`repairs.sh`](../results/phase4/lora2/repairs.sh)). Le 18 correzioni utilizzabili già raccolte sono tutte nel LoRA 1 | solo addestramento |
 | B2. Altri dati | 43 task Rust di addestramento mai usati, 3 campioni, 2 tentativi ([`collect.sh`](../results/phase4/lora2/collect.sh)) | solo addestramento |
 | C. LoRA 2 | Stesso addestramento, con i 42 esempi di prima più quelli nuovi: 162 esempi da 60 task, 141 in Rust ([`train.sh`](../results/phase4/lora2/train.sh)) | – |
-| D. Misura | Per ora solo la LoRA 2, due run ([`measure.sh`](../scripts/measure.sh), lo stesso script per ogni modello). Gli errori che restano diventano la LoRA 3 | esame, `bench/exam2/`, `bench/exam3/` e gli 11 task Rust di `bench/heldout/` |
+| D. Misura | Per ora solo la LoRA 2, due run, solo sui 20 task di `bench/exam3/` ([`measure.sh`](../scripts/measure.sh), lo stesso script per ogni modello). Gli errori che restano diventano la LoRA 3 | esame, `bench/exam2/`, `bench/exam3/` e gli 11 task Rust di `bench/heldout/` |
 
 Il passo A è concluso (3-4 dicembre): [`run.sh`](../results/phase4/hints/run.sh), indizi in
 [`exam-a.json`](../results/phase4/hints/exam-a.json), codice in `scripts/hint_repair.py`. Usa lo stesso modello che ha fatto gli
