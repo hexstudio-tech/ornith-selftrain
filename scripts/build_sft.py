@@ -59,7 +59,7 @@ def main():
     ap.add_argument("--keep")
     a = ap.parse_args()
     tasks = {t["id"]: t for t in load_tasks(set(), a.tasks_dir)}
-    assert tasks and not any((ROOT / "bench" / d / t).exists() for d in ("tasks", "exam2", "heldout") for t in tasks), \
+    assert tasks and not any((ROOT / "bench" / d / t).exists() for d in ("tasks", "exam2", "exam3", "heldout") for t in tasks), \
         "exam tasks must never be trained on"
     by_task = {}
     for run in a.runs:

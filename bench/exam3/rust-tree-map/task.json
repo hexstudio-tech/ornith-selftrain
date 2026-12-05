@@ -1,0 +1,12 @@
+{
+  "id": "rust-tree-map",
+  "category": "rust",
+  "language": "rust",
+  "source": "ornith-selftrain custom",
+  "source_url": "https://github.com/hexstudio-tech/ornith-selftrain/tree/main/bench/exam3/rust-tree-map",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "solution_files": ["src/lib.rs"],
+  "context_files": ["Cargo.toml"],
+  "test_cmd": "cargo test --quiet",
+  "timeout": 300
+}

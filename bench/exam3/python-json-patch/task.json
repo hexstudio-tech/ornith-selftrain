@@ -1,0 +1,12 @@
+{
+  "id": "python-json-patch",
+  "category": "python",
+  "language": "python",
+  "source": "ornith-selftrain custom",
+  "source_url": "https://github.com/hexstudio-tech/ornith-selftrain/tree/main/bench/exam3/python-json-patch",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "solution_files": ["json_patch.py"],
+  "context_files": [],
+  "test_cmd": "python3 -m pytest -q",
+  "timeout": 120
+}

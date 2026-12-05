@@ -58,7 +58,7 @@ dovrebbe lasciare meno tracce. È un'ipotesi da verificare.
 | B. Dati | Visto il passo A, **senza indizi**: il modello base riparte da 30 conversazioni fallite, con 3 tentativi in più ([`repairs.sh`](../results/phase4/lora2/repairs.sh)). Le 18 correzioni utilizzabili già raccolte sono tutte nel LoRA 1 | solo addestramento |
 | B2. Altri dati | 43 task Rust di addestramento mai usati, 3 campioni, 2 tentativi ([`collect.sh`](../results/phase4/lora2/collect.sh)) | solo addestramento |
 | C. LoRA 2 | Stesso addestramento, con i 42 esempi di prima più quelli nuovi: 162 esempi da 60 task, 141 in Rust ([`train.sh`](../results/phase4/lora2/train.sh)) | – |
-| D. Misura | Base, LoRA 1 e LoRA 2, almeno due run ciascuno | esame, `bench/exam2/` e gli 11 task Rust di `bench/heldout/` |
+| D. Misura | Base, LoRA 1 e LoRA 2, almeno due run ciascuno | esame, `bench/exam2/`, `bench/exam3/` e gli 11 task Rust di `bench/heldout/` |
 
 Il passo A è concluso (3-4 dicembre): [`run.sh`](../results/phase4/hints/run.sh), indizi in
 [`exam-a.json`](../results/phase4/hints/exam-a.json), codice in `scripts/hint_repair.py`. Usa lo stesso modello che ha fatto gli
@@ -91,6 +91,24 @@ partenza che fallisce. Non sono mai usati per addestrare: `scripts/build_sft.py`
 
 **Limiti.** 8 task sono pochi: il numero di riferimento sarà la somma di più run, non un task in più o in meno. E sono stati
 scritti conoscendo gli errori di Ornith, quindi dicono se quei difetti migliorano, non quanto è bravo in generale.
+
+## 5. Altri 20 task nuovi (`bench/exam3/`)
+
+Scritti da zero il 5 dicembre per vedere più chiaramente se la LoRA 2 migliora, soprattutto in Rust. Nessuno è usato per
+addestrare (`scripts/build_sft.py` si rifiuta). Difficoltà media: ognuno chiede di rispettare una specifica precisa, con
+errori e casi limite descritti, non un algoritmo raro. Le categorie in cui Ornith passa già tutto (C, ragionamento) sono
+lasciate fuori; il frontend ha un solo task.
+
+| Lingua | Task | Cosa mettono alla prova |
+|---|---|---|
+| Rust (12) | `lru-cache`, `polynomial`, `expr-eval`, `bit-set`, `tree-map`, `task-plan`, `csv`, `semver`, `text-wrap`, `generic-matrix`, `event-bus`, `rate-limiter` | prestiti e `Option<Box<_>>`, trait e operatori su riferimenti, generici con vincoli, closure in `Box<dyn FnMut>`, iteratori con lifetime, errori con `Display`, caratteri e byte |
+| Python (3) | `ini-config`, `cron-next`, `json-patch` | regole precise, ordine degli errori, non modificare l'input |
+| JavaScript (2) | `query-string`, `mini-template` | casi limite, chiavi pericolose, ricerca nei contesti |
+| Bash (2) | `log-report`, `todo` | opzioni, nomi strani, file non leggibili, niente modifiche in caso di errore |
+| Frontend (1) | `tabs` | tastiera, ARIA, cronologia, accessibilità |
+
+Per ognuno la soluzione di riferimento passa i test e il punto di partenza fallisce (`bench/run.py --check-tasks`). Non sono
+ancora stati provati con Ornith: la difficoltà vera si vedrà dalla prima run del modello base.
 
 ## Risultati del passo A (4 dic 2026)
 

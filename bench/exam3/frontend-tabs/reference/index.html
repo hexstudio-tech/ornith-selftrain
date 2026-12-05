@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Settings</h1>
+    <div role="tablist" aria-label="Settings sections">
+      <button role="tab" id="tab-general" aria-controls="panel-general">General</button>
+      <button role="tab" id="tab-privacy" aria-controls="panel-privacy">Privacy</button>
+      <button role="tab" id="tab-notifications" aria-controls="panel-notifications" aria-disabled="true">Notifications</button>
+      <button role="tab" id="tab-advanced" aria-controls="panel-advanced">Advanced</button>
+    </div>
+    <section role="tabpanel" id="panel-general" aria-labelledby="tab-general" tabindex="0">
+      <h2>General</h2>
+      <p>Language, theme and start page.</p>
+    </section>
+    <section role="tabpanel" id="panel-privacy" aria-labelledby="tab-privacy" tabindex="0">
+      <h2>Privacy</h2>
+      <p>Who can see your profile and your activity.</p>
+    </section>
+    <section role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" tabindex="0">
+      <h2>Notifications</h2>
+      <p>Notifications are managed by your organisation.</p>
+    </section>
+    <section role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" tabindex="0">
+      <h2>Advanced</h2>
+      <p>Data export and account deletion.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

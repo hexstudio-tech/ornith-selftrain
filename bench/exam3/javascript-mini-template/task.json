@@ -1,0 +1,12 @@
+{
+  "id": "javascript-mini-template",
+  "category": "javascript",
+  "language": "javascript",
+  "source": "ornith-selftrain custom",
+  "source_url": "https://github.com/hexstudio-tech/ornith-selftrain/tree/main/bench/exam3/javascript-mini-template",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "solution_files": ["mini-template.js"],
+  "context_files": [],
+  "test_cmd": "npx jest --ci --rootDir .",
+  "timeout": 120
+}

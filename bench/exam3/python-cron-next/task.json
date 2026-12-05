@@ -1,0 +1,12 @@
+{
+  "id": "python-cron-next",
+  "category": "python",
+  "language": "python",
+  "source": "ornith-selftrain custom",
+  "source_url": "https://github.com/hexstudio-tech/ornith-selftrain/tree/main/bench/exam3/python-cron-next",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "solution_files": ["cron_next.py"],
+  "context_files": [],
+  "test_cmd": "python3 -m pytest -q",
+  "timeout": 120
+}

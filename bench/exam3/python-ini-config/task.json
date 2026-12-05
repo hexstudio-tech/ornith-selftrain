@@ -1,0 +1,12 @@
+{
+  "id": "python-ini-config",
+  "category": "python",
+  "language": "python",
+  "source": "ornith-selftrain custom",
+  "source_url": "https://github.com/hexstudio-tech/ornith-selftrain/tree/main/bench/exam3/python-ini-config",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "solution_files": ["ini_config.py"],
+  "context_files": [],
+  "test_cmd": "python3 -m pytest -q",
+  "timeout": 120
+}

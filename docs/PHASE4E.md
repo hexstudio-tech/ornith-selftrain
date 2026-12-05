@@ -58,7 +58,7 @@ traces. This is a hypothesis to check.
 | B. Data | Given step A, **no hints**: the base model restarts from 30 failed conversations, with 3 more attempts ([`repairs.sh`](../results/phase4/lora2/repairs.sh)). The 18 usable repairs collected so far are all in LoRA 1 | training only |
 | B2. More data | 43 Rust training tasks never used before, 3 samples, 2 attempts ([`collect.sh`](../results/phase4/lora2/collect.sh)) | training only |
 | C. LoRA 2 | Same training, with the previous 42 examples plus the new ones: 162 examples from 60 tasks, 141 in Rust ([`train.sh`](../results/phase4/lora2/train.sh)) | – |
-| D. Measure | Base, LoRA 1 and LoRA 2, at least two runs each | exam, `bench/exam2/` and the 11 Rust tasks of `bench/heldout/` |
+| D. Measure | Base, LoRA 1 and LoRA 2, at least two runs each | exam, `bench/exam2/`, `bench/exam3/` and the 11 Rust tasks of `bench/heldout/` |
 
 Step A is finished (3-4 December): [`run.sh`](../results/phase4/hints/run.sh), hints in
 [`exam-a.json`](../results/phase4/hints/exam-a.json), code in `scripts/hint_repair.py`. It uses the same model that made the
@@ -91,6 +91,24 @@ fails. They are never trained on: `scripts/build_sft.py` refuses.
 
 **Limits.** 8 tasks are few: the reference number will be the sum of several runs, not one task more or less. And they were
 written knowing Ornith's errors, so they tell whether those flaws improve, not how good it is in general.
+
+## 5. 20 more new tasks (`bench/exam3/`)
+
+Written from scratch on 5 December to see more clearly whether LoRA 2 improves, above all in Rust. None is used for
+training (`scripts/build_sft.py` refuses). Medium difficulty: each asks to follow a precise spec, with errors and edge cases
+described, not a rare algorithm. The categories where Ornith already passes everything (C, reasoning) are left out; frontend
+has a single task.
+
+| Language | Tasks | What they test |
+|---|---|---|
+| Rust (12) | `lru-cache`, `polynomial`, `expr-eval`, `bit-set`, `tree-map`, `task-plan`, `csv`, `semver`, `text-wrap`, `generic-matrix`, `event-bus`, `rate-limiter` | borrows and `Option<Box<_>>`, traits and operators on references, bounded generics, closures in `Box<dyn FnMut>`, iterators with lifetimes, errors with `Display`, chars and bytes |
+| Python (3) | `ini-config`, `cron-next`, `json-patch` | precise rules, order of errors, not changing the input |
+| JavaScript (2) | `query-string`, `mini-template` | edge cases, dangerous keys, context lookup |
+| Bash (2) | `log-report`, `todo` | options, odd names, unreadable files, no change on error |
+| Frontend (1) | `tabs` | keyboard, ARIA, history, accessibility |
+
+For each one the reference solution passes the tests and the starting point fails (`bench/run.py --check-tasks`). Ornith
+has not tried them yet: the real difficulty will show in the first run of the base model.
 
 ## Results of step A (4 Dec 2026)
 

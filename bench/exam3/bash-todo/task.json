@@ -1,0 +1,12 @@
+{
+  "id": "bash-todo",
+  "category": "bash",
+  "language": "bash",
+  "source": "ornith-selftrain custom",
+  "source_url": "https://github.com/hexstudio-tech/ornith-selftrain/tree/main/bench/exam3/bash-todo",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "solution_files": ["todo.sh"],
+  "context_files": [],
+  "test_cmd": "LC_ALL=C.UTF-8 npx bats .",
+  "timeout": 120
+}
