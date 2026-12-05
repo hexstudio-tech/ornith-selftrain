@@ -58,7 +58,7 @@ traces. This is a hypothesis to check.
 | B. Data | Given step A, **no hints**: the base model restarts from 30 failed conversations, with 3 more attempts ([`repairs.sh`](../results/phase4/lora2/repairs.sh)). The 18 usable repairs collected so far are all in LoRA 1 | training only |
 | B2. More data | 43 Rust training tasks never used before, 3 samples, 2 attempts ([`collect.sh`](../results/phase4/lora2/collect.sh)) | training only |
 | C. LoRA 2 | Same training, with the previous 42 examples plus the new ones: 162 examples from 60 tasks, 141 in Rust ([`train.sh`](../results/phase4/lora2/train.sh)) | – |
-| D. Measure | Base, LoRA 1 and LoRA 2, at least two runs each | exam, `bench/exam2/`, `bench/exam3/` and the 11 Rust tasks of `bench/heldout/` |
+| D. Measure | For now only LoRA 2, two runs ([`measure.sh`](../scripts/measure.sh), the same script for every model). The errors left become LoRA 3 | exam, `bench/exam2/`, `bench/exam3/` and the 11 Rust tasks of `bench/heldout/` |
 
 Step A is finished (3-4 December): [`run.sh`](../results/phase4/hints/run.sh), hints in
 [`exam-a.json`](../results/phase4/hints/exam-a.json), code in `scripts/hint_repair.py`. It uses the same model that made the
