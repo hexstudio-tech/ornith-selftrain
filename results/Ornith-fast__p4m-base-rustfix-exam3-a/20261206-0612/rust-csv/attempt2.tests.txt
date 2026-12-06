@@ -1,0 +1,32 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+..... 5/8
+quoted_fields --- FAILED
+reading_back_what_was_written --- FAILED
+.
+failures:
+
+---- quoted_fields stdout ----
+
+thread 'quoted_fields' (93991) panicked at tests/csv.rs:29:46:
+called `Result::unwrap()` on an `Err` value: UnclosedQuote { line: 1 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- reading_back_what_was_written stdout ----
+
+thread 'reading_back_what_was_written' (93992) panicked at tests/csv.rs:66:34:
+called `Result::unwrap()` on an `Err` value: BadQuote { line: 3 }
+
+
+failures:
+    quoted_fields
+    reading_back_what_was_written
+
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test csv`

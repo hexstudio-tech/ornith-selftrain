@@ -8,7 +8,8 @@ One line per example: task, messages (the conversation so far), reasoning, reply
   - the first message is always the plain task: the reference shown by `run.py --hint` is removed, and a hinted trace
     that talks about it is dropped;
   - a repair keeps its history (failed reply, test output), so the model learns to fix from real errors;
-  - per task, the shortest ones; --keep FILE puts the examples of an earlier file first, untouched.
+  - per task, the shortest ones; --keep FILE puts the examples of an earlier file first, untouched;
+  - --concise (LoRA 3, docs/PHASE4F.md §5): no attempt the budget cut, no repeated paragraph, fewest doubts first.
 """
 import argparse
 import json
@@ -23,6 +24,18 @@ from run import first_prompt, load_tasks  # noqa: E402
 
 LEAK = re.compile(r"worked example|(reference|provided|given|example) (solution|implementation|code)|"
                   r"(solution|files?) (is|are|was|were) (already )?(given|provided|shown)|as if i (had|only)", re.I)
+DOUBT = re.compile(r"\b(Wait|Actually|Hmm|Hold on|Let me re(?:consider|think|check|read|-read)|On second thought)\b")
+
+
+def repeats(text):
+    """How many paragraphs (over 80 chars) are an exact copy of an earlier one: the model going round in circles."""
+    paras = [p.strip() for p in text.split("\n\n") if len(p.strip()) > 80]
+    return len(paras) - len(set(paras))
+
+
+def cost(e):
+    """--concise order: length, plus 400 chars for every doubt marker."""
+    return len(e["reasoning"]) + len(e["reply"]) + 400 * len(DOUBT.findall(e["reasoning"]))
 
 
 def example(row, task):
@@ -57,6 +70,7 @@ def main():
     ap.add_argument("--per-task", type=int, default=3)
     ap.add_argument("--unsolved", action="store_true")
     ap.add_argument("--keep")
+    ap.add_argument("--concise", action="store_true")
     a = ap.parse_args()
     tasks = {t["id"]: t for t in load_tasks(set(), a.tasks_dir)}
     assert tasks and not any((ROOT / "bench" / d / t).exists() for d in ("tasks", "exam2", "exam3", "heldout") for t in tasks), \
@@ -65,13 +79,13 @@ def main():
     for run in a.runs:
         for row in attempts(Path(run).resolve(), tasks):
             got = by_task.setdefault(row["task"], [])
-            ex = example(row, tasks[row["task"]]) if row["sft_ok"] else None
-            if ex:
+            ex = example(row, tasks[row["task"]]) if row["sft_ok"] and not (a.concise and row["budget_hit"]) else None
+            if ex and not (a.concise and repeats(ex["reasoning"])):
                 got.append(ex)
     if a.unsolved:
         print(",".join(sorted(t for t, v in by_task.items() if not v)))
         return
-    picked = [e for v in by_task.values() for e in sorted(v, key=lambda e: len(e["reasoning"]) + len(e["reply"]))[:a.per_task]]
+    picked = [e for v in by_task.values() for e in sorted(v, key=cost if a.concise else lambda e: len(e["reasoning"]) + len(e["reply"]))[:a.per_task]]
     if a.keep:
         picked = [json.loads(line) for line in Path(a.keep).read_text().splitlines()] + picked
         assert all(e["task"] in tasks for e in picked)

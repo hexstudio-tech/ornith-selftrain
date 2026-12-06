@@ -1,0 +1,25 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+....... 7/8
+subsets --- FAILED
+
+failures:
+
+---- subsets stdout ----
+
+thread 'subsets' (98737) panicked at tests/bit_set.rs:108:5:
+assertion failed: shrunk.is_subset(&set(&[5]))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    subsets
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test bit_set`

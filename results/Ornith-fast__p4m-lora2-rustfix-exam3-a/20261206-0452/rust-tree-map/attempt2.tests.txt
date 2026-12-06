@@ -1,0 +1,71 @@
+error[E0308]: mismatched types
+  --> src/lib.rs:78:37
+   |
+75 |         let mut cur = self.root.as_ref();
+   |                       ------------------ expected due to this value
+...
+78 |                 Some(left) => cur = left.as_ref(),
+   |                                     ^^^^^^^^^^^^^ expected `Option<&Box<Node<K, V>>>`, found `&Node<K, V>`
+   |
+   = note:   expected enum `Option<&Box<Node<K, V>>>`
+           found reference `&Node<K, V>`
+
+error[E0308]: mismatched types
+  --> src/lib.rs:89:38
+   |
+86 |         let mut cur = self.root.as_ref();
+   |                       ------------------ expected due to this value
+...
+89 |                 Some(right) => cur = right.as_ref(),
+   |                                      ^^^^^^^^^^^^^^ expected `Option<&Box<Node<K, V>>>`, found `&Node<K, V>`
+   |
+   = note:   expected enum `Option<&Box<Node<K, V>>>`
+           found reference `&Node<K, V>`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:141:52
+    |
+141 |                 let (k, v, new_left) = extract_min(left);
+    |                                        ----------- ^^^^ expected `Option<Box<Node<_, _>>>`, found `Box<Node<K, V>>`
+    |                                        |
+    |                                        arguments to this function are incorrect
+    |
+    = note: expected enum `Option<Box<Node<_, _>>>`
+             found struct `Box<Node<K, V>>`
+note: function defined here
+   --> src/lib.rs:133:4
+    |
+133 | fn extract_min<K, V>(
+    |    ^^^^^^^^^^^
+134 |     node: Option<Box<Node<K, V>>>,
+    |     -----------------------------
+help: try wrapping the expression in `Some`
+    |
+141 |                 let (k, v, new_left) = extract_min(Some(left));
+    |                                                    +++++    +
+
+error[E0308]: mismatched types
+   --> src/lib.rs:174:81
+    |
+174 | ...                   let (succ_key, succ_value, new_right) = extract_min(right);
+    |                                                               ----------- ^^^^^ expected `Option<Box<Node<_, _>>>`, found `Box<Node<K, V>>`
+    |                                                               |
+    |                                                               arguments to this function are incorrect
+    |
+    = note: expected enum `Option<Box<Node<_, _>>>`
+             found struct `Box<Node<K, V>>`
+note: function defined here
+   --> src/lib.rs:133:4
+    |
+133 | fn extract_min<K, V>(
+    |    ^^^^^^^^^^^
+134 |     node: Option<Box<Node<K, V>>>,
+    |     -----------------------------
+help: try wrapping the expression in `Some`
+    |
+174 |                             let (succ_key, succ_value, new_right) = extract_min(Some(right));
+    |                                                                                 +++++     +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `tree-map` (lib) due to 4 previous errors
+error: could not compile `tree-map` (lib test) due to 4 previous errors

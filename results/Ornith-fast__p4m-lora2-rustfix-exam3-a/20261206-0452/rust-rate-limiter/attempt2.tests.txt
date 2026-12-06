@@ -1,0 +1,43 @@
+error[E0502]: cannot borrow `*self` as immutable because it is also borrowed as mutable
+  --> src/lib.rs:52:29
+   |
+49 |           let entry = self
+   |  _____________________-
+50 | |             .buckets
+   | |____________________- mutable borrow occurs here
+51 |               .entry(key.clone())
+52 |               .or_insert_with(|| Bucket {
+   |                -------------- ^^ immutable borrow occurs here
+   |                |
+   |                mutable borrow later used by call
+53 |                   raw: self.max_raw(),
+   |                        ---- second borrow occurs due to use of `*self` in closure
+
+error[E0502]: cannot borrow `*self` as immutable because it is also borrowed as mutable
+  --> src/lib.rs:59:62
+   |
+49 |           let entry = self
+   |  _____________________-
+50 | |             .buckets
+   | |____________________- mutable borrow occurs here
+...
+59 |               entry.raw = (entry.raw.saturating_add(gain)).min(self.max_raw());
+   |               -------------------------------------------------^^^^-----------
+   |               |                                                |
+   |               |                                                immutable borrow occurs here
+   |               mutable borrow later used here
+   |
+help: try adding a local storing this...
+  --> src/lib.rs:59:62
+   |
+59 |             entry.raw = (entry.raw.saturating_add(gain)).min(self.max_raw());
+   |                                                              ^^^^^^^^^^^^^^
+help: ...and then using that local here
+  --> src/lib.rs:59:13
+   |
+59 |             entry.raw = (entry.raw.saturating_add(gain)).min(self.max_raw());
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0502`.
+error: could not compile `rate-limiter` (lib) due to 2 previous errors
+error: could not compile `rate-limiter` (lib test) due to 2 previous errors

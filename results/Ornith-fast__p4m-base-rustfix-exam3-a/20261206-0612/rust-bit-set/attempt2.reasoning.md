@@ -1,0 +1,1 @@
+The error is that `Xor` and `XorAssign` don't exist in `std::ops`. In Rust, the XOR operator trait is actually `BitXor` and `BitXorAssign`, not `Xor`/`XorAssign`. Let me fix that.

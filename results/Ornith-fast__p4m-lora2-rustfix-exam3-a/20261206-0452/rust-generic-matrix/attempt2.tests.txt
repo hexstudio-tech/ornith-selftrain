@@ -1,0 +1,60 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+. 1/9
+adding_and_multiplying --- FAILED
+. 3/9
+display_aligns_columns --- FAILED
+other_number_types --- FAILED
+powers --- FAILED
+reading_outside_panics --- FAILED
+transpose_and_scale --- FAILED
+.
+failures:
+
+---- adding_and_multiplying stdout ----
+
+thread 'adding_and_multiplying' (90172) panicked at src/lib.rs:145:28:
+index out of bounds: the len is 0 but the index is 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- display_aligns_columns stdout ----
+
+thread 'display_aligns_columns' (90175) panicked at tests/generic_matrix.rs:88:5:
+assertion `left == right` failed
+  left: "  1 -20   3\n400   5   6"
+ right: "  1 -20 3\n400   5 6"
+
+---- other_number_types stdout ----
+
+thread 'other_number_types' (90176) panicked at src/lib.rs:145:28:
+index out of bounds: the len is 0 but the index is 0
+
+---- powers stdout ----
+
+thread 'powers' (90177) panicked at src/lib.rs:145:28:
+index out of bounds: the len is 0 but the index is 0
+
+---- reading_outside_panics stdout ----
+note: test did not panic as expected at tests/generic_matrix.rs:39:4
+---- transpose_and_scale stdout ----
+
+thread 'transpose_and_scale' (90179) panicked at src/lib.rs:75:28:
+index out of bounds: the len is 0 but the index is 0
+
+
+failures:
+    adding_and_multiplying
+    display_aligns_columns
+    other_number_types
+    powers
+    reading_outside_panics
+    transpose_and_scale
+
+test result: FAILED. 3 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test generic_matrix`

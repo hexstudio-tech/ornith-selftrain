@@ -1,0 +1,25 @@
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+   --> src/lib.rs:247:17
+    |
+244 |         match self.peek() {
+    |               ---- immutable borrow occurs here
+...
+247 |                 self.advance();
+    |                 ^^^^^^^^^^^^^^ mutable borrow occurs here
+248 |                 Ok(*n)
+    |                    -- immutable borrow later used here
+
+error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable
+   --> src/lib.rs:251:17
+    |
+244 |         match self.peek() {
+    |               ---- immutable borrow occurs here
+...
+251 |                 self.advance();
+    |                 ^^^^^^^^^^^^^^ mutable borrow occurs here
+252 |                 match self.vars.get(s.as_str()) {
+    |                                     - immutable borrow later used here
+
+For more information about this error, try `rustc --explain E0502`.
+error: could not compile `expr-eval` (lib test) due to 2 previous errors
+error: could not compile `expr-eval` (lib) due to 2 previous errors

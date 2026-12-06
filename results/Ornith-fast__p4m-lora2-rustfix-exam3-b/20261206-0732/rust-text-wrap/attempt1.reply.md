@@ -1,0 +1,137 @@
+Looking at this task, I need to implement text wrapping and justification with careful handling of paragraphs, greedy line filling, and long-word cutting.
+
+Let me analyze the requirements:
+- Split text into paragraphs (separated by blank lines)
+- Greedily fill lines within `width`
+- Cut words longer than `width` into `width`-sized pieces
+- Justify all lines except the last of each paragraph
+
+Here's my implementation:
+
+src/lib.rs
+```rust
+fn split_paragraphs(text: &str) -> Vec<Vec<&str>> {
+    let mut paragraphs: Vec<Vec<&str>> = Vec::new();
+    let mut current: Vec<&str> = Vec::new();
+    for line in text.lines() {
+        if line.trim().is_empty() {
+            if !current.is_empty() {
+                paragraphs.push(std::mem::take(&mut current));
+            }
+        } else {
+            current.push(line);
+        }
+    }
+    if !current.is_empty() {
+        paragraphs.push(current);
+    }
+    paragraphs
+}
+
+fn wrap_paragraph(words: Vec<&str>, width: usize) -> Vec<String> {
+    let mut lines: Vec<String> = Vec::new();
+    let mut current: String = String::new();
+
+    for word in words {
+        let word_len = word.chars().count();
+
+        if word_len > width {
+            // Word longer than width: start a new line if current is not empty.
+            if !current.is_empty() {
+                lines.push(std::mem::take(&mut current));
+            }
+            // Cut into pieces of `width`; the last piece is a normal line.
+            let chars: Vec<char> = word.chars().collect();
+            let chunks: Vec<&[char]> = chars.chunks(width).collect();
+            for (i, chunk) in chunks.iter().enumerate() {
+                if i + 1 < chunks.len() {
+                    let s: String = chunk.iter().collect();
+                    lines.push(s);
+                } else {
+                    let s: String = chunk.iter().collect();
+                    current = s;
+                }
+            }
+        } else if current.is_empty() {
+            current.push_str(word);
+        } else if current.chars().count() + 1 + word_len <= width {
+            current.push(' ');
+            current.push_str(word);
+        } else {
+            lines.push(std::mem::take(&mut current));
+            current.push_str(word);
+        }
+    }
+
+    if !current.is_empty() {
+        lines.push(current);
+    }
+
+    lines
+}
+
+fn justify_line(line: &str, width: usize) -> String {
+    let words: Vec<&str> = line.split_whitespace().collect();
+    if words.len() <= 1 {
+        return line.to_string();
+    }
+
+    let n = words.len();
+    let gaps = n - 1;
+    let word_len_sum: usize = words.iter().map(|w| w.chars().count()).sum();
+    let extra = width - word_len_sum - gaps;
+    let base = extra / gaps;
+    let remainder = extra % gaps;
+
+    let mut result = String::new();
+    for (i, word) in words.iter().enumerate() {
+        if i > 0 {
+            let spaces = base + 1 + if i < remainder { 1 } else { 0 };
+            for _ in 0..spaces {
+                result.push(' ');
+            }
+        }
+        result.push_str(word);
+    }
+    result
+}
+
+pub fn wrap(text: &str, width: usize) -> Vec<String> {
+    assert!(width != 0, "width must be non-zero");
+    let paragraphs = split_paragraphs(text);
+    let mut result: Vec<String> = Vec::new();
+    for (i, paragraph) in paragraphs.iter().enumerate() {
+        let words: Vec<&str> =
+            paragraph.iter().flat_map(|l| l.split_whitespace()).collect();
+        let lines = wrap_paragraph(words, width);
+        if i > 0 {
+            result.push(String::new());
+        }
+        result.extend(lines);
+    }
+    result
+}
+
+pub fn justify(text: &str, width: usize) -> Vec<String> {
+    assert!(width != 0, "width must be non-zero");
+    let paragraphs = split_paragraphs(text);
+    let mut result: Vec<String> = Vec::new();
+    for (i, paragraph) in paragraphs.iter().enumerate() {
+        let words: Vec<&str> =
+            paragraph.iter().flat_map(|l| l.split_whitespace()).collect();
+        let lines = wrap_paragraph(words, width);
+        if i > 0 {
+            result.push(String::new());
+        }
+        let last_idx = lines.len().saturating_sub(1);
+        for (j, line) in lines.iter().enumerate() {
+            if j < last_idx {
+                result.push(justify_line(line, width));
+            } else {
+                result.push(line.clone());
+            }
+        }
+    }
+    result
+}
+```

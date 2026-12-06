@@ -1,0 +1,19 @@
+error[E0308]: mismatched types
+   --> src/lib.rs:107:17
+    |
+107 |         for (i, &n) in self.iter().enumerate() {
+    |                 ^^     ----------------------- this is an iterator with items of type `(usize, usize)`
+    |                 |
+    |                 expected `usize`, found `&_`
+    |
+    = note:   expected type `usize`
+            found reference `&_`
+help: consider removing `&` from the pattern
+    |
+107 -         for (i, &n) in self.iter().enumerate() {
+107 +         for (i, n) in self.iter().enumerate() {
+    |
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `bit-set` (lib) due to 1 previous error
+error: could not compile `bit-set` (lib test) due to 1 previous error

@@ -1,0 +1,158 @@
+[1/12] rust-bit-set
+  rust-bit-set attempt 1: fail (306.1s)
+  rust-bit-set attempt 2: fail (71.6s)
+[2/12] rust-csv
+  rust-csv attempt 1: PASS (286.7s)
+[3/12] rust-event-bus
+  rust-event-bus attempt 1: PASS (274.7s)
+[4/12] rust-expr-eval
+  rust-expr-eval attempt 1: fail (371.7s)
+  rust-expr-eval attempt 2: fail (334.0s)
+[5/12] rust-generic-matrix
+  rust-generic-matrix attempt 1: fail (290.5s)
+  rust-generic-matrix attempt 2: fail (83.8s)
+[6/12] rust-lru-cache
+  rust-lru-cache attempt 1: fail (293.8s)
+  rust-lru-cache attempt 2: fail (143.7s)
+[7/12] rust-polynomial
+  rust-polynomial attempt 1: fail (294.4s)
+  rust-polynomial attempt 2: fail (63.5s)
+[8/12] rust-rate-limiter
+  rust-rate-limiter attempt 1: fail (276.5s)
+  rust-rate-limiter attempt 2: fail (39.3s)
+[9/12] rust-semver
+  rust-semver attempt 1: fail (371.8s)
+  rust-semver attempt 2: fail (138.7s)
+[10/12] rust-task-plan
+  rust-task-plan attempt 1: fail (282.2s)
+  rust-task-plan attempt 2: PASS (44.4s)
+[11/12] rust-text-wrap
+  rust-text-wrap attempt 1: fail (275.4s)
+  rust-text-wrap attempt 2: PASS (78.8s)
+[12/12] rust-tree-map
+  rust-tree-map attempt 1: fail (314.9s)
+  rust-tree-map attempt 2: fail (152.9s)
+# Results: Ornith-fast__p4m-lora2-rustfix-exam3-a
+
+- Date: 2026-12-06 04:52
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 33, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --lora results/phase4/lora2/lora/lora.gguf
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| rust | 12 | 2 | 4 |
+| **Total** | **12** | **2 (17%)** | **4 (33%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| rust-bit-set | FAIL | 2 | 13343 | 378 |
+| rust-csv | pass@1 | 1 | 10482 | 287 |
+| rust-event-bus | pass@1 | 1 | 10059 | 275 |
+| rust-expr-eval | FAIL | 2 | 25204 | 706 |
+| rust-generic-matrix | FAIL | 2 | 13553 | 374 |
+| rust-lru-cache | FAIL | 2 | 15761 | 438 |
+| rust-polynomial | FAIL | 2 | 12950 | 358 |
+| rust-rate-limiter | FAIL | 2 | 11422 | 316 |
+| rust-semver | FAIL | 2 | 18139 | 510 |
+| rust-task-plan | pass@2 | 2 | 11833 | 327 |
+| rust-text-wrap | pass@2 | 2 | 12918 | 354 |
+| rust-tree-map | FAIL | 2 | 16822 | 468 |
+[1/12] rust-bit-set
+  rust-bit-set attempt 1: fail (294.1s)
+  rust-bit-set attempt 2: fail (64.5s)
+[2/12] rust-csv
+  rust-csv attempt 1: fail (269.7s)
+  rust-csv attempt 2: fail (46.5s)
+[3/12] rust-event-bus
+  rust-event-bus attempt 1: fail (260.3s)
+  rust-event-bus attempt 2: PASS (28.1s)
+[4/12] rust-expr-eval
+  rust-expr-eval attempt 1: fail (300.1s)
+  rust-expr-eval attempt 2: fail (98.4s)
+[5/12] rust-generic-matrix
+  rust-generic-matrix attempt 1: fail (278.4s)
+  rust-generic-matrix attempt 2: fail (58.9s)
+[6/12] rust-lru-cache
+  rust-lru-cache attempt 1: fail (287.8s)
+  rust-lru-cache attempt 2: fail (217.3s)
+[7/12] rust-polynomial
+  rust-polynomial attempt 1: fail (285.1s)
+  rust-polynomial attempt 2: fail (74.7s)
+[8/12] rust-rate-limiter
+  rust-rate-limiter attempt 1: fail (261.7s)
+  rust-rate-limiter attempt 2: fail (132.8s)
+[9/12] rust-semver
+  rust-semver attempt 1: fail (296.7s)
+  rust-semver attempt 2: PASS (74.8s)
+[10/12] rust-task-plan
+  rust-task-plan attempt 1: fail (278.9s)
+  rust-task-plan attempt 2: fail (50.9s)
+[11/12] rust-text-wrap
+  rust-text-wrap attempt 1: fail (269.0s)
+  rust-text-wrap attempt 2: PASS (255.8s)
+[12/12] rust-tree-map
+  rust-tree-map attempt 1: fail (300.5s)
+  rust-tree-map attempt 2: fail (309.2s)
+# Results: Ornith-fast__p4m-base-rustfix-exam3-a
+
+- Date: 2026-12-06 06:12
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 33, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now.
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| rust | 12 | 0 | 3 |
+| **Total** | **12** | **0 (0%)** | **3 (25%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| rust-bit-set | FAIL | 2 | 13379 | 359 |
+| rust-csv | FAIL | 2 | 11833 | 316 |
+| rust-event-bus | pass@2 | 2 | 10836 | 288 |
+| rust-expr-eval | FAIL | 2 | 14870 | 398 |
+| rust-generic-matrix | FAIL | 2 | 12620 | 337 |
+| rust-lru-cache | FAIL | 2 | 18992 | 505 |
+| rust-polynomial | FAIL | 2 | 13358 | 360 |
+| rust-rate-limiter | FAIL | 2 | 14870 | 394 |
+| rust-semver | pass@2 | 2 | 13812 | 372 |
+| rust-task-plan | FAIL | 2 | 12261 | 330 |
+| rust-text-wrap | pass@2 | 2 | 19910 | 525 |
+| rust-tree-map | FAIL | 2 | 22832 | 610 |
+[1/12] rust-bit-set
+  rust-bit-set attempt 1: fail (301.8s)
+  rust-bit-set attempt 2: fail (130.9s)
+[2/12] rust-csv
+  rust-csv attempt 1: fail (293.7s)
+  rust-csv attempt 2: PASS (295.0s)
+[3/12] rust-event-bus
+  rust-event-bus attempt 1: fail (274.9s)
+  rust-event-bus attempt 2: fail (280.2s)
+[4/12] rust-expr-eval
+  rust-expr-eval attempt 1: fail (314.0s)
+  rust-expr-eval attempt 2: fail (75.8s)
+[5/12] rust-generic-matrix
+  rust-generic-matrix attempt 1: fail (293.5s)
+  rust-generic-matrix attempt 2: PASS (269.7s)
+[6/12] rust-lru-cache
+  rust-lru-cache attempt 1: fail (295.5s)
+  rust-lru-cache attempt 2: fail (157.8s)
+[7/12] rust-polynomial
+  rust-polynomial attempt 1: fail (303.8s)
+  rust-polynomial attempt 2: fail (70.8s)
+[8/12] rust-rate-limiter
+  rust-rate-limiter attempt 1: fail (305.7s)
+  rust-rate-limiter attempt 2: fail (40.1s)
+[9/12] rust-semver
+  rust-semver attempt 1: fail (307.6s)
+  rust-semver attempt 2: fail (76.2s)
+[10/12] rust-task-plan
+  rust-task-plan attempt 1: fail (283.9s)
+  rust-task-plan attempt 2: fail (253.3s)
+[11/12] rust-text-wrap
+  rust-text-wrap attempt 1: fail (277.3s)
+  rust-text-wrap attempt 2: PASS (104.6s)
+[12/12] rust-tree-map

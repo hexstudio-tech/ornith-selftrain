@@ -1,0 +1,31 @@
+error[E0106]: missing lifetime specifier
+  --> src/lib.rs:49:11
+   |
+49 |     vars: &HashMap<&str, i64>,
+   |           ^ expected named lifetime parameter
+   |
+help: consider introducing a named lifetime parameter
+   |
+46 ~ struct Parser<'a> {
+47 |     toks: Vec<(Tok, usize)>,
+48 |     pos: usize,
+49 ~     vars: &'a HashMap<&str, i64>,
+   |
+
+error[E0106]: missing lifetime specifier
+  --> src/lib.rs:49:20
+   |
+49 |     vars: &HashMap<&str, i64>,
+   |                    ^ expected named lifetime parameter
+   |
+help: consider introducing a named lifetime parameter
+   |
+46 ~ struct Parser<'a> {
+47 |     toks: Vec<(Tok, usize)>,
+48 |     pos: usize,
+49 ~     vars: &HashMap<&'a str, i64>,
+   |
+
+For more information about this error, try `rustc --explain E0106`.
+error: could not compile `expr-eval` (lib) due to 2 previous errors
+error: could not compile `expr-eval` (lib test) due to 2 previous errors

@@ -1,0 +1,80 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+forget_only_the_full_buckets --- FAILED
+a_denied_request_takes_nothing --- FAILED
+. 3/10
+fractions_add_up --- FAILED
+refill_over_time_up_to_capacity --- FAILED
+. 6/10
+retry_after_is_rounded_up --- FAILED
+starts_full_and_empties --- FAILED
+the_clock_going_back --- FAILED
+.
+failures:
+
+---- forget_only_the_full_buckets stdout ----
+
+thread 'forget_only_the_full_buckets' (102880) panicked at tests/rate_limiter.rs:127:5:
+assertion `left == right` failed
+  left: 0
+ right: 1
+
+---- a_denied_request_takes_nothing stdout ----
+
+thread 'a_denied_request_takes_nothing' (102879) panicked at tests/rate_limiter.rs:102:5:
+assertion `left == right` failed
+  left: Err(RetryAfter(1))
+ right: Err(RetryAfter(1000))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- fractions_add_up stdout ----
+
+thread 'fractions_add_up' (102881) panicked at tests/rate_limiter.rs:68:9:
+assertion failed: l.try_acquire("k", 1).is_err()
+
+---- refill_over_time_up_to_capacity stdout ----
+
+thread 'refill_over_time_up_to_capacity' (102884) panicked at tests/rate_limiter.rs:52:5:
+assertion `left == right` failed
+  left: 5
+ right: 0
+
+---- retry_after_is_rounded_up stdout ----
+
+thread 'retry_after_is_rounded_up' (102885) panicked at tests/rate_limiter.rs:79:5:
+assertion `left == right` failed
+  left: Err(RetryAfter(1))
+ right: Err(RetryAfter(334))
+
+---- starts_full_and_empties stdout ----
+
+thread 'starts_full_and_empties' (102886) panicked at tests/rate_limiter.rs:33:5:
+assertion `left == right` failed
+  left: Err(RetryAfter(1))
+ right: Err(RetryAfter(1000))
+
+---- the_clock_going_back stdout ----
+
+thread 'the_clock_going_back' (102887) panicked at tests/rate_limiter.rs:113:5:
+assertion `left == right` failed
+  left: Err(RetryAfter(1))
+ right: Err(RetryAfter(1000))
+
+
+failures:
+    a_denied_request_takes_nothing
+    forget_only_the_full_buckets
+    fractions_add_up
+    refill_over_time_up_to_capacity
+    retry_after_is_rounded_up
+    starts_full_and_empties
+    the_clock_going_back
+
+test result: FAILED. 3 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test rate_limiter`

@@ -1,0 +1,20 @@
+error[E0507]: cannot move out of `*self` which is behind a mutable reference
+   --> src/lib.rs:132:17
+    |
+132 |         *self = (*self) + rhs;
+    |                 ^^^^^^^------
+    |                 |
+    |                 `*self` moved due to usage in operator
+    |                 move occurs because `*self` has type `Poly`, which does not implement the `Copy` trait
+    |
+note: calling this operator moves the left-hand side
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/arith.rs:91:11
+help: consider cloning the value if the performance cost is acceptable
+    |
+132 -         *self = (*self) + rhs;
+132 +         *self = self.clone() + rhs;
+    |
+
+For more information about this error, try `rustc --explain E0507`.
+error: could not compile `polynomial` (lib) due to 1 previous error
+error: could not compile `polynomial` (lib test) due to 1 previous error

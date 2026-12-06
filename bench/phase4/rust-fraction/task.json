@@ -1,0 +1,13 @@
+{
+  "id": "rust-fraction",
+  "category": "rust",
+  "language": "rust",
+  "split": "phase4",
+  "source": "ornith-selftrain custom (LoRA 3 training, docs/PHASE4F.md §5)",
+  "source_url": "https://github.com/hexstudio-tech/ornith-selftrain/tree/main/bench/phase4/rust-fraction",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "solution_files": ["src/lib.rs"],
+  "context_files": ["Cargo.toml"],
+  "test_cmd": "cargo test --quiet",
+  "timeout": 300
+}

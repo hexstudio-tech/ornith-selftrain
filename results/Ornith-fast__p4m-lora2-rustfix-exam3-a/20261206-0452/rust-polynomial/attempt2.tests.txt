@@ -1,0 +1,58 @@
+error[E0277]: a value of type `Poly` cannot be made by summing an iterator over elements of type `Poly`
+  --> tests/polynomial.rs:65:56
+   |
+65 |     let total: Poly = (0..4).map(|e| Poly::term(1, e)).sum();
+   |                                                        ^^^ value of type `Poly` cannot be made by summing a `std::iter::Iterator<Item=Poly>`
+   |
+   = help: the trait `Sum` is not implemented for `Poly`
+   = help: the following other types implement trait `Sum<A>`:
+             `Duration` implements `Sum<&'a Duration>`
+             `Duration` implements `Sum`
+             `Option<T>` implements `Sum<Option<U>>`
+             `Result<T, E>` implements `Sum<Result<U, E>>`
+             `Saturating<u128>` implements `Sum<&'a Saturating<u128>>`
+             `Saturating<u128>` implements `Sum`
+             `Saturating<u16>` implements `Sum<&'a Saturating<u16>>`
+             `Saturating<u16>` implements `Sum`
+           and 88 others
+note: the method call chain might not have had the expected associated types
+  --> tests/polynomial.rs:65:30
+   |
+65 |     let total: Poly = (0..4).map(|e| Poly::term(1, e)).sum();
+   |                       ------ ^^^^^^^^^^^^^^^^^^^^^^^^^ `Iterator::Item` is `Poly` here
+   |                       |
+   |                       this expression has type `Range<u32>`
+note: required by a bound in `std::iter::Iterator::sum`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:3675:4
+
+error[E0277]: a value of type `Poly` cannot be made by summing an iterator over elements of type `Poly`
+  --> tests/polynomial.rs:67:53
+   |
+67 |     assert_eq!(Vec::<Poly>::new().into_iter().sum::<Poly>(), Poly::default());
+   |                                               ---   ^^^^ value of type `Poly` cannot be made by summing a `std::iter::Iterator<Item=Poly>`
+   |                                               |
+   |                                               required by a bound introduced by this call
+   |
+   = help: the trait `Sum` is not implemented for `Poly`
+   = help: the following other types implement trait `Sum<A>`:
+             `Duration` implements `Sum<&'a Duration>`
+             `Duration` implements `Sum`
+             `Option<T>` implements `Sum<Option<U>>`
+             `Result<T, E>` implements `Sum<Result<U, E>>`
+             `Saturating<u128>` implements `Sum<&'a Saturating<u128>>`
+             `Saturating<u128>` implements `Sum`
+             `Saturating<u16>` implements `Sum<&'a Saturating<u16>>`
+             `Saturating<u16>` implements `Sum`
+           and 88 others
+note: the method call chain might not have had the expected associated types
+  --> tests/polynomial.rs:67:35
+   |
+67 |     assert_eq!(Vec::<Poly>::new().into_iter().sum::<Poly>(), Poly::default());
+   |                ------------------ ^^^^^^^^^^^ `Iterator::Item` is `Poly` here
+   |                |
+   |                this expression has type `Vec<Poly>`
+note: required by a bound in `std::iter::Iterator::sum`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:3675:4
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `polynomial` (test "polynomial") due to 2 previous errors

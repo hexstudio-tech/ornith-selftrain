@@ -1,0 +1,756 @@
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:29:25
+   |
+29 |     assert_eq!(l.tokens("a"), 3);
+   |                  ------ ^^^ expected `&String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+   = note: expected reference `&String`
+              found reference `&'static str`
+note: method defined here
+  --> src/lib.rs:41:12
+   |
+41 |     pub fn tokens(&self, key: &K) -> u64 {
+   |            ^^^^^^
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:31:30
+   |
+31 |     assert_eq!(l.try_acquire("a", 2), Ok(()));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+31 |     assert_eq!(l.try_acquire("a".to_string(), 2), Ok(()));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:32:30
+   |
+32 |     assert_eq!(l.try_acquire("a", 1), Ok(()));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+32 |     assert_eq!(l.try_acquire("a".to_string(), 1), Ok(()));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:33:30
+   |
+33 |     assert_eq!(l.try_acquire("a", 1), Err(Denied::RetryAfter(1000)));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+33 |     assert_eq!(l.try_acquire("a".to_string(), 1), Err(Denied::RetryAfter(1000)));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:34:25
+   |
+34 |     assert_eq!(l.tokens("a"), 0);
+   |                  ------ ^^^ expected `&String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+   = note: expected reference `&String`
+              found reference `&'static str`
+note: method defined here
+  --> src/lib.rs:41:12
+   |
+41 |     pub fn tokens(&self, key: &K) -> u64 {
+   |            ^^^^^^
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:41:30
+   |
+41 |     assert_eq!(l.try_acquire("a", 1), Ok(()));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+41 |     assert_eq!(l.try_acquire("a".to_string(), 1), Ok(()));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:42:30
+   |
+42 |     assert_eq!(l.try_acquire("b", 1), Ok(()));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+42 |     assert_eq!(l.try_acquire("b".to_string(), 1), Ok(()));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:43:27
+   |
+43 |     assert!(l.try_acquire("a", 1).is_err());
+   |               ----------- ^^^ expected `String`, found `&str`
+   |               |
+   |               arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+43 |     assert!(l.try_acquire("a".to_string(), 1).is_err());
+   |                              ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:50:19
+   |
+50 |     l.try_acquire("k", 5).unwrap();
+   |       ----------- ^^^ expected `String`, found `&str`
+   |       |
+   |       arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+50 |     l.try_acquire("k".to_string(), 5).unwrap();
+   |                      ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:52:25
+   |
+52 |     assert_eq!(l.tokens("k"), 0);
+   |                  ------ ^^^ expected `&String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+   = note: expected reference `&String`
+              found reference `&'static str`
+note: method defined here
+  --> src/lib.rs:41:12
+   |
+41 |     pub fn tokens(&self, key: &K) -> u64 {
+   |            ^^^^^^
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:54:25
+   |
+54 |     assert_eq!(l.tokens("k"), 1);
+   |                  ------ ^^^ expected `&String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+   = note: expected reference `&String`
+              found reference `&'static str`
+note: method defined here
+  --> src/lib.rs:41:12
+   |
+41 |     pub fn tokens(&self, key: &K) -> u64 {
+   |            ^^^^^^
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:56:25
+   |
+56 |     assert_eq!(l.tokens("k"), 2);
+   |                  ------ ^^^ expected `&String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+   = note: expected reference `&String`
+              found reference `&'static str`
+note: method defined here
+  --> src/lib.rs:41:12
+   |
+41 |     pub fn tokens(&self, key: &K) -> u64 {
+   |            ^^^^^^
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:58:25
+   |
+58 |     assert_eq!(l.tokens("k"), 5);
+   |                  ------ ^^^ expected `&String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+   = note: expected reference `&String`
+              found reference `&'static str`
+note: method defined here
+  --> src/lib.rs:41:12
+   |
+41 |     pub fn tokens(&self, key: &K) -> u64 {
+   |            ^^^^^^
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:59:30
+   |
+59 |     assert_eq!(l.try_acquire("k", 5), Ok(()));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+59 |     assert_eq!(l.try_acquire("k".to_string(), 5), Ok(()));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:65:19
+   |
+65 |     l.try_acquire("k", 10).unwrap();
+   |       ----------- ^^^ expected `String`, found `&str`
+   |       |
+   |       arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+65 |     l.try_acquire("k".to_string(), 10).unwrap();
+   |                      ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:68:31
+   |
+68 |         assert!(l.try_acquire("k", 1).is_err());
+   |                   ----------- ^^^ expected `String`, found `&str`
+   |                   |
+   |                   arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+68 |         assert!(l.try_acquire("k".to_string(), 1).is_err());
+   |                                  ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:71:30
+   |
+71 |     assert_eq!(l.try_acquire("k", 1), Ok(()));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+71 |     assert_eq!(l.try_acquire("k".to_string(), 1), Ok(()));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:72:30
+   |
+72 |     assert_eq!(l.try_acquire("k", 1), Err(Denied::RetryAfter(333)));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+72 |     assert_eq!(l.try_acquire("k".to_string(), 1), Err(Denied::RetryAfter(333)));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:78:19
+   |
+78 |     l.try_acquire("k", 10).unwrap();
+   |       ----------- ^^^ expected `String`, found `&str`
+   |       |
+   |       arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+78 |     l.try_acquire("k".to_string(), 10).unwrap();
+   |                      ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:79:30
+   |
+79 |     assert_eq!(l.try_acquire("k", 1), Err(Denied::RetryAfter(334)));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+79 |     assert_eq!(l.try_acquire("k".to_string(), 1), Err(Denied::RetryAfter(334)));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:80:30
+   |
+80 |     assert_eq!(l.try_acquire("k", 2), Err(Denied::RetryAfter(667)));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+80 |     assert_eq!(l.try_acquire("k".to_string(), 2), Err(Denied::RetryAfter(667)));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:82:30
+   |
+82 |     assert_eq!(l.try_acquire("k", 2), Ok(()));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+82 |     assert_eq!(l.try_acquire("k".to_string(), 2), Ok(()));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:84:22
+   |
+84 |     fast.try_acquire("k", 1).unwrap();
+   |          ----------- ^^^ expected `String`, found `&str`
+   |          |
+   |          arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+84 |     fast.try_acquire("k".to_string(), 1).unwrap();
+   |                         ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:85:33
+   |
+85 |     assert_eq!(fast.try_acquire("k", 1), Err(Denied::RetryAfter(1)));
+   |                     ----------- ^^^ expected `String`, found `&str`
+   |                     |
+   |                     arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+85 |     assert_eq!(fast.try_acquire("k".to_string(), 1), Err(Denied::RetryAfter(1)));
+   |                                    ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:91:30
+   |
+91 |     assert_eq!(l.try_acquire("k", 5), Err(Denied::TooMany));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+91 |     assert_eq!(l.try_acquire("k".to_string(), 5), Err(Denied::TooMany));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:93:30
+   |
+93 |     assert_eq!(l.try_acquire("k", 4), Ok(()));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+93 |     assert_eq!(l.try_acquire("k".to_string(), 4), Ok(()));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:94:30
+   |
+94 |     assert_eq!(l.try_acquire("k", 5), Err(Denied::TooMany));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+94 |     assert_eq!(l.try_acquire("k".to_string(), 5), Err(Denied::TooMany));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+  --> tests/rate_limiter.rs:95:30
+   |
+95 |     assert_eq!(l.try_acquire("k", 0), Ok(()));
+   |                  ----------- ^^^ expected `String`, found `&str`
+   |                  |
+   |                  arguments to this method are incorrect
+   |
+note: method defined here
+  --> src/lib.rs:54:12
+   |
+54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+   |            ^^^^^^^^^^^
+help: try using a conversion method
+   |
+95 |     assert_eq!(l.try_acquire("k".to_string(), 0), Ok(()));
+   |                                 ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:101:19
+    |
+101 |     l.try_acquire("k", 3).unwrap();
+    |       ----------- ^^^ expected `String`, found `&str`
+    |       |
+    |       arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+101 |     l.try_acquire("k".to_string(), 3).unwrap();
+    |                      ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:102:30
+    |
+102 |     assert_eq!(l.try_acquire("k", 2), Err(Denied::RetryAfter(1000)));
+    |                  ----------- ^^^ expected `String`, found `&str`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+102 |     assert_eq!(l.try_acquire("k".to_string(), 2), Err(Denied::RetryAfter(1000)));
+    |                                 ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:104:30
+    |
+104 |     assert_eq!(l.try_acquire("k", 2), Ok(()));
+    |                  ----------- ^^^ expected `String`, found `&str`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+104 |     assert_eq!(l.try_acquire("k".to_string(), 2), Ok(()));
+    |                                 ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:110:19
+    |
+110 |     l.try_acquire("k", 2).unwrap();
+    |       ----------- ^^^ expected `String`, found `&str`
+    |       |
+    |       arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+110 |     l.try_acquire("k".to_string(), 2).unwrap();
+    |                      ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:112:25
+    |
+112 |     assert_eq!(l.tokens("k"), 0);
+    |                  ------ ^^^ expected `&String`, found `&str`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+    = note: expected reference `&String`
+               found reference `&'static str`
+note: method defined here
+   --> src/lib.rs:41:12
+    |
+ 41 |     pub fn tokens(&self, key: &K) -> u64 {
+    |            ^^^^^^
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:113:30
+    |
+113 |     assert_eq!(l.try_acquire("k", 1), Err(Denied::RetryAfter(1000)));
+    |                  ----------- ^^^ expected `String`, found `&str`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+113 |     assert_eq!(l.try_acquire("k".to_string(), 1), Err(Denied::RetryAfter(1000)));
+    |                                 ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:115:30
+    |
+115 |     assert_eq!(l.try_acquire("k", 1), Ok(()));
+    |                  ----------- ^^^ expected `String`, found `&str`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+115 |     assert_eq!(l.try_acquire("k".to_string(), 1), Ok(()));
+    |                                 ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:121:19
+    |
+121 |     l.try_acquire("a", 1).unwrap();
+    |       ----------- ^^^ expected `String`, found `&str`
+    |       |
+    |       arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+121 |     l.try_acquire("a".to_string(), 1).unwrap();
+    |                      ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:122:19
+    |
+122 |     l.try_acquire("b", 2).unwrap();
+    |       ----------- ^^^ expected `String`, found `&str`
+    |       |
+    |       arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+122 |     l.try_acquire("b".to_string(), 2).unwrap();
+    |                      ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:123:19
+    |
+123 |     l.try_acquire("c", 0).unwrap();
+    |       ----------- ^^^ expected `String`, found `&str`
+    |       |
+    |       arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+123 |     l.try_acquire("c".to_string(), 0).unwrap();
+    |                      ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:128:25
+    |
+128 |     assert_eq!(l.tokens("b"), 1);
+    |                  ------ ^^^ expected `&String`, found `&str`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+    = note: expected reference `&String`
+               found reference `&'static str`
+note: method defined here
+   --> src/lib.rs:41:12
+    |
+ 41 |     pub fn tokens(&self, key: &K) -> u64 {
+    |            ^^^^^^
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:129:25
+    |
+129 |     assert_eq!(l.tokens("a"), 2);
+    |                  ------ ^^^ expected `&String`, found `&str`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+    = note: expected reference `&String`
+               found reference `&'static str`
+note: method defined here
+   --> src/lib.rs:41:12
+    |
+ 41 |     pub fn tokens(&self, key: &K) -> u64 {
+    |            ^^^^^^
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:135:19
+    |
+135 |     l.try_acquire("k", 1_000_000).unwrap();
+    |       ----------- ^^^ expected `String`, found `&str`
+    |       |
+    |       arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+135 |     l.try_acquire("k".to_string(), 1_000_000).unwrap();
+    |                      ++++++++++++
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:137:25
+    |
+137 |     assert_eq!(l.tokens("k"), 1_000_000);
+    |                  ------ ^^^ expected `&String`, found `&str`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+    = note: expected reference `&String`
+               found reference `&'static str`
+note: method defined here
+   --> src/lib.rs:41:12
+    |
+ 41 |     pub fn tokens(&self, key: &K) -> u64 {
+    |            ^^^^^^
+
+error[E0308]: mismatched types
+   --> tests/rate_limiter.rs:138:30
+    |
+138 |     assert_eq!(l.try_acquire("k", 1_000_000), Ok(()));
+    |                  ----------- ^^^ expected `String`, found `&str`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+note: method defined here
+   --> src/lib.rs:54:12
+    |
+ 54 |     pub fn try_acquire(&mut self, key: K, n: u64) -> Result<(), Denied> {
+    |            ^^^^^^^^^^^
+help: try using a conversion method
+    |
+138 |     assert_eq!(l.try_acquire("k".to_string(), 1_000_000), Ok(()));
+    |                                 ++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rate-limiter` (test "rate_limiter") due to 43 previous errors

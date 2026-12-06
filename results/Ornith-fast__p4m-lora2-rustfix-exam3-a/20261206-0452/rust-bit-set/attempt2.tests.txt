@@ -1,0 +1,213 @@
+error[E0407]: method `bit_or` is not a member of trait `BitOr`
+   --> src/lib.rs:126:5
+    |
+126 |       fn bit_or(self, other: &BitSet) -> BitSet {
+    |       ^  ------ help: there is an associated function with a similar name: `bitor`
+    |  _____|
+    | |
+127 | |         let mut result = self.clone();
+128 | |         result |= other;
+129 | |         result
+130 | |     }
+    | |_____^ not a member of trait `BitOr`
+
+error[E0407]: method `bit_or_assign` is not a member of trait `BitOrAssign`
+   --> src/lib.rs:134:5
+    |
+134 |       fn bit_or_assign(&mut self, other: &BitSet) {
+    |       ^  ------------- help: there is an associated function with a similar name: `bitor_assign`
+    |  _____|
+    | |
+135 | |         let len = self.words.len().max(other.words.len());
+136 | |         self.words.resize_with(len, || 0);
+137 | |         for word in other.words.iter() {
+...   |
+140 | |     }
+    | |_____^ not a member of trait `BitOrAssign`
+
+error[E0407]: method `bit_and` is not a member of trait `BitAnd`
+   --> src/lib.rs:145:5
+    |
+145 |       fn bit_and(self, other: &BitSet) -> BitSet {
+    |       ^  ------- help: there is an associated function with a similar name: `bitand`
+    |  _____|
+    | |
+146 | |         let len = self.words.len().min(other.words.len());
+147 | |         let mut result = BitSet { words: Vec::with_capacity(len) };
+148 | |         for i in 0..len {
+...   |
+151 | |         result
+152 | |     }
+    | |_____^ not a member of trait `BitAnd`
+
+error[E0407]: method `bit_and_assign` is not a member of trait `BitAndAssign`
+   --> src/lib.rs:156:5
+    |
+156 |       fn bit_and_assign(&mut self, other: &BitSet) {
+    |       ^  -------------- help: there is an associated function with a similar name: `bitand_assign`
+    |  _____|
+    | |
+157 | |         let len = self.words.len().min(other.words.len());
+158 | |         self.words.truncate(len);
+159 | |         for i in 0..len {
+...   |
+162 | |     }
+    | |_____^ not a member of trait `BitAndAssign`
+
+error[E0407]: method `bit_xor` is not a member of trait `BitXor`
+   --> src/lib.rs:186:5
+    |
+186 |       fn bit_xor(self, other: &BitSet) -> BitSet {
+    |       ^  ------- help: there is an associated function with a similar name: `bitxor`
+    |  _____|
+    | |
+187 | |         let len = self.words.len().max(other.words.len());
+188 | |         let mut result = BitSet { words: Vec::with_capacity(len) };
+189 | |         for i in 0..len {
+...   |
+194 | |         result
+195 | |     }
+    | |_____^ not a member of trait `BitXor`
+
+error[E0407]: method `bit_xor_assign` is not a member of trait `BitXorAssign`
+   --> src/lib.rs:199:5
+    |
+199 |       fn bit_xor_assign(&mut self, other: &BitSet) {
+    |       ^  -------------- help: there is an associated function with a similar name: `bitxor_assign`
+    |  _____|
+    | |
+200 | |         let len = self.words.len().max(other.words.len());
+201 | |         self.words.resize_with(len, || 0);
+202 | |         for word in other.words.iter() {
+...   |
+205 | |     }
+    | |_____^ not a member of trait `BitXorAssign`
+
+error[E0046]: not all trait items implemented, missing: `bitor`
+   --> src/lib.rs:124:1
+    |
+124 | impl BitOr<&BitSet> for &BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitor` in implementation
+    |
+    = help: implement the missing item: `fn bitor(self, _: &BitSet) -> <Self as BitOr<&BitSet>>::Output { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitor_assign`
+   --> src/lib.rs:133:1
+    |
+133 | impl BitOrAssign<&BitSet> for BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitor_assign` in implementation
+    |
+    = help: implement the missing item: `fn bitor_assign(&mut self, _: &BitSet) { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitand`
+   --> src/lib.rs:143:1
+    |
+143 | impl BitAnd<&BitSet> for &BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitand` in implementation
+    |
+    = help: implement the missing item: `fn bitand(self, _: &BitSet) -> <Self as BitAnd<&BitSet>>::Output { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitand_assign`
+   --> src/lib.rs:155:1
+    |
+155 | impl BitAndAssign<&BitSet> for BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitand_assign` in implementation
+    |
+    = help: implement the missing item: `fn bitand_assign(&mut self, _: &BitSet) { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitxor`
+   --> src/lib.rs:184:1
+    |
+184 | impl BitXor<&BitSet> for &BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitxor` in implementation
+    |
+    = help: implement the missing item: `fn bitxor(self, _: &BitSet) -> <Self as BitXor<&BitSet>>::Output { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitxor_assign`
+   --> src/lib.rs:198:1
+    |
+198 | impl BitXorAssign<&BitSet> for BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitxor_assign` in implementation
+    |
+    = help: implement the missing item: `fn bitxor_assign(&mut self, _: &BitSet) { todo!() }`
+
+error[E0308]: mismatched types
+  --> src/lib.rs:78:58
+   |
+78 |                 Some(other_word) if word & other_word == word => {}
+   |                                     -----------------    ^^^^ expected `u64`, found `&u64`
+   |                                     |
+   |                                     expected because this is `u64`
+   |
+help: consider dereferencing the borrow
+   |
+78 |                 Some(other_word) if word & other_word == *word => {}
+   |                                                          +
+
+error[E0502]: cannot borrow `self.words` as immutable because it is also borrowed as mutable
+   --> src/lib.rs:138:24
+    |
+138 |             self.words[self.words.len() - other.words.len()] |= *word;
+    |             -----------^^^^^^^^^^---------------------------
+    |             |         ||
+    |             |         |immutable borrow occurs here
+    |             |         mutable borrow later used here
+    |             mutable borrow occurs here
+    |
+help: try adding a local storing this...
+   --> src/lib.rs:138:24
+    |
+138 |             self.words[self.words.len() - other.words.len()] |= *word;
+    |                        ^^^^^^^^^^^^^^^^
+help: ...and then using that local here
+   --> src/lib.rs:138:23
+    |
+138 |             self.words[self.words.len() - other.words.len()] |= *word;
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0502]: cannot borrow `self.words` as immutable because it is also borrowed as mutable
+   --> src/lib.rs:179:24
+    |
+179 |             self.words[self.words.len() - other.words.len()] &= !*word;
+    |             -----------^^^^^^^^^^---------------------------
+    |             |         ||
+    |             |         |immutable borrow occurs here
+    |             |         mutable borrow later used here
+    |             mutable borrow occurs here
+    |
+help: try adding a local storing this...
+   --> src/lib.rs:179:24
+    |
+179 |             self.words[self.words.len() - other.words.len()] &= !*word;
+    |                        ^^^^^^^^^^^^^^^^
+help: ...and then using that local here
+   --> src/lib.rs:179:23
+    |
+179 |             self.words[self.words.len() - other.words.len()] &= !*word;
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0502]: cannot borrow `self.words` as immutable because it is also borrowed as mutable
+   --> src/lib.rs:203:24
+    |
+203 |             self.words[self.words.len() - other.words.len()] ^= *word;
+    |             -----------^^^^^^^^^^---------------------------
+    |             |         ||
+    |             |         |immutable borrow occurs here
+    |             |         mutable borrow later used here
+    |             mutable borrow occurs here
+    |
+help: try adding a local storing this...
+   --> src/lib.rs:203:24
+    |
+203 |             self.words[self.words.len() - other.words.len()] ^= *word;
+    |                        ^^^^^^^^^^^^^^^^
+help: ...and then using that local here
+   --> src/lib.rs:203:23
+    |
+203 |             self.words[self.words.len() - other.words.len()] ^= *word;
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0046, E0308, E0407, E0502.
+For more information about an error, try `rustc --explain E0046`.
+error: could not compile `bit-set` (lib) due to 16 previous errors
+error: could not compile `bit-set` (lib test) due to 16 previous errors

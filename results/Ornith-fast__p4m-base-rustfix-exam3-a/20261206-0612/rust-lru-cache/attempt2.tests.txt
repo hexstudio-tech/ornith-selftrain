@@ -1,0 +1,23 @@
+error[E0133]: call to unsafe function `Box::<T>::from_raw` is unsafe and requires unsafe function or block
+   --> src/lib.rs:174:24
+    |
+174 |             let node = Box::from_raw(node_ptr);
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+    |
+    = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error[E0596]: cannot borrow `node.key` as mutable, as `node` is not declared as mutable
+   --> src/lib.rs:176:46
+    |
+176 |             unsafe { std::ptr::drop_in_place(&mut (*node).key) };
+    |                                              ^^^^^^^^^^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+174 |             let mut node = Box::from_raw(node_ptr);
+    |                 +++
+
+Some errors have detailed explanations: E0133, E0596.
+For more information about an error, try `rustc --explain E0133`.
+error: could not compile `lru-cache` (lib) due to 2 previous errors
+error: could not compile `lru-cache` (lib test) due to 2 previous errors

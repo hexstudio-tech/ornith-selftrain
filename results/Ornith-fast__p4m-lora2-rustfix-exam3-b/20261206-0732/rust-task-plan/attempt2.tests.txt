@@ -1,0 +1,39 @@
+error[E0599]: no method named `cloned` found for struct `BTreeSet<String>` in the current scope
+  --> src/lib.rs:92:14
+   |
+91 |         let mut cycle_names: Vec<String> = task_set
+92 |             .cloned()
+   |              ^^^^^^ `BTreeSet<String>` is not an iterator
+   |
+help: call `.into_iter()` first
+   |
+92 |             .into_iter().cloned()
+   |              ++++++++++++
+
+error[E0599]: no method named `cloned` found for struct `BTreeSet<String>` in the current scope
+   --> src/lib.rs:114:10
+    |
+113 |     let mut current: Vec<String> = task_set
+114 |         .cloned()
+    |          ^^^^^^ `BTreeSet<String>` is not an iterator
+    |
+help: call `.into_iter()` first
+    |
+114 |         .into_iter().cloned()
+    |          ++++++++++++
+
+error[E0599]: no method named `cloned` found for struct `BTreeSet<String>` in the current scope
+   --> src/lib.rs:140:14
+    |
+139 |         let mut cycle_names: Vec<String> = task_set
+140 |             .cloned()
+    |              ^^^^^^ `BTreeSet<String>` is not an iterator
+    |
+help: call `.into_iter()` first
+    |
+140 |             .into_iter().cloned()
+    |              ++++++++++++
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `task-plan` (lib) due to 3 previous errors
+error: could not compile `task-plan` (lib test) due to 3 previous errors

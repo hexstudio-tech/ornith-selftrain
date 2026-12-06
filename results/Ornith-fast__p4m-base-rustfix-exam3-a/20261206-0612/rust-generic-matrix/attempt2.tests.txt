@@ -1,0 +1,53 @@
+error[E0576]: cannot find associated type `Output` in trait `IndexMut`
+   --> src/lib.rs:168:80
+    |
+168 |     fn index_mut(&mut self, index: (usize, usize)) -> &mut <Self as IndexMut>::Output {
+    |                                                                                ^^^^^^ not found in `IndexMut`
+
+error[E0107]: missing generics for trait `Index`
+   --> src/lib.rs:161:57
+    |
+161 |     fn index(&self, index: (usize, usize)) -> &<Self as Index>::Output {
+    |                                                         ^^^^^ expected 1 generic argument
+    |
+help: add missing generic argument
+    |
+161 |     fn index(&self, index: (usize, usize)) -> &<Self as Index<Idx>>::Output {
+    |                                                              +++++
+
+error[E0368]: binary assignment operation `+=` cannot be applied to type `T`
+   --> src/lib.rs:135:21
+    |
+135 |                     sum += self.data[r * self.cols + k] * other.data[k * other.cols + c];
+    |                     ---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                     |
+    |                     cannot use `+=` on type `T`
+    |
+help: consider further restricting type parameter `T` with trait `AddAssign`
+    |
+ 21 |     T: Copy + From<u8> + Add<Output = T> + Mul<Output = T> + std::ops::AddAssign,
+    |                                                            +++++++++++++++++++++
+
+error[E0382]: borrow of moved value: `rows`
+  --> src/lib.rs:38:19
+   |
+23 |     pub fn from_rows(rows: Vec<Vec<T>>) -> Result<Matrix<T>, MatrixError> {
+   |                      ---- move occurs because `rows` has type `Vec<Vec<T>>`, which does not implement the `Copy` trait
+...
+36 |         let data: Vec<T> = rows.into_iter().flatten().collect();
+   |                                 ----------- `rows` moved due to this method call
+37 |         Ok(Matrix {
+38 |             rows: rows.len(),
+   |                   ^^^^ value borrowed here after move
+   |
+note: `std::iter::IntoIterator::into_iter` takes ownership of the receiver `self`, which moves `rows`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/collect.rs:312:17
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+   |
+36 |         let data: Vec<T> = rows.clone().into_iter().flatten().collect();
+   |                                ++++++++
+
+Some errors have detailed explanations: E0107, E0368, E0382, E0576.
+For more information about an error, try `rustc --explain E0107`.
+error: could not compile `generic-matrix` (lib test) due to 4 previous errors
+error: could not compile `generic-matrix` (lib) due to 4 previous errors
