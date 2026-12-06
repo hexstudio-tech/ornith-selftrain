@@ -98,5 +98,28 @@ descritti nella specifica.
    tentativo finisce sempre il budget. Le strade, in ordine: misurare anche con budget più alto (per vedere se il modello *sa*
    risolvere i task quando ha tempo); addestrare su soluzioni con ragionamento corto ma su task difficili quanto questi.
 
+## 5. Obiettivo della LoRA 3: ragionare meno, con lo stesso risultato
+
+Nei primi tentativi su questi task (base 20, LoRA 2 40) il modello scrive il primo blocco di codice già al **7%** del
+ragionamento; il resto è soprattutto rileggere la specifica e ripensarci. In media per tentativo: **circa 70 segnali di dubbio**
+("Actually" 2304 volte in tutto, "Hmm" 1494, "Wait" 1176, "Let me reconsider" 759) e **paragrafi ripetuti identici: 0,4 nel
+base, 3,0 nella LoRA 2**. La LoRA 2 ha quindi un po' *aumentato* i giri a vuoto. Esempio reale (`rust-csv`): rilegge quattro
+volte la stessa regola su `\r`, con quattro "Wait/Hmm/Actually" di fila, senza cambiare idea.
+
+Come interviene la LoRA 3, valga o no la LoRA 2:
+
+1. **Dati raccolti con un budget stretto.** Le soluzioni di addestramento vengono generate con un budget di ragionamento più
+   basso (4000 token invece di 9000) e si tengono solo quelle che passano i test. Così il modello impara da ragionamenti che
+   arrivano alla soluzione senza girare a vuoto, e il risultato resta verificato dai test.
+2. **Filtro sui dubbi.** A parità di task si tiene la soluzione con meno segnali di dubbio e senza paragrafi ripetuti, non solo
+   la più corta.
+3. **Task difficili quanto `exam3`.** La LoRA 2 ha imparato a ragionare corto solo su task facili. I task Rust nuovi di
+   addestramento devono avere specifiche precise come questi.
+4. **Misura doppia.** Per ogni LoRA, oltre ai task risolti: caratteri di ragionamento, quota di primi tentativi che finiscono
+   il budget, segnali di dubbio e paragrafi ripetuti. Una LoRA migliore risolve almeno quanto il base **ragionando meno**.
+
+Se i dati del punto 1 risultano troppo pochi (il modello non risolve abbastanza task con 4000 token), il passo seguente è
+accorciare ragionamenti lunghi ma corretti togliendo le riletture, e tenerli solo se la risposta finale passa ancora i test.
+
 Limiti: 20 task e 1-2 run per modello; il confronto del primo tentativo è influenzato dal taglio del budget; il secondo
 tentativo dipende da quanto sono chiari i messaggi dei test.

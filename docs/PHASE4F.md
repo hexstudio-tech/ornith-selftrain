@@ -97,5 +97,28 @@ describes.
    always uses up the budget. The ways, in order: also measure with a higher budget (to see whether the model *can* solve the
    tasks when it has time); train on solutions with short reasoning but on tasks as hard as these.
 
+## 5. The goal of LoRA 3: reason less, with the same result
+
+In the first attempts on these tasks (base 20, LoRA 2 40) the model writes its first code block already at **7%** of the
+reasoning; the rest is mostly re-reading the spec and second thoughts. On average per attempt: **about 70 doubt markers**
+("Actually" 2,304 times in all, "Hmm" 1,494, "Wait" 1,176, "Let me reconsider" 759) and **identical repeated paragraphs: 0.4
+for the base, 3.0 for LoRA 2**. So LoRA 2 slightly *increased* the loops. A real example (`rust-csv`): it re-reads the same
+rule about `\r` four times, with four "Wait/Hmm/Actually" in a row, without changing its mind.
+
+How LoRA 3 deals with it, whether LoRA 2 wins or not:
+
+1. **Data collected with a tight budget.** Training solutions are generated with a lower reasoning budget (4,000 tokens
+   instead of 9,000) and only those that pass the tests are kept. So the model learns from reasoning that reaches the solution
+   without looping, and the result is still checked by the tests.
+2. **A filter on doubts.** For the same task the solution with fewer doubt markers and no repeated paragraphs is kept, not
+   only the shortest.
+3. **Tasks as hard as `exam3`.** LoRA 2 learned short reasoning only on easy tasks. The new Rust training tasks must have
+   specs as precise as these.
+4. **Two measures.** For every LoRA, besides solved tasks: reasoning characters, share of first attempts that use up the
+   budget, doubt markers and repeated paragraphs. A better LoRA solves at least as much as the base **while reasoning less**.
+
+If the data of point 1 turns out too small (the model does not solve enough tasks within 4,000 tokens), the next step is to
+shorten long but correct reasoning by removing the re-reads, and keep it only if the final answer still passes the tests.
+
 Limits: 20 tasks and 1-2 runs per model; the first-attempt comparison is shaped by the budget cut; the second attempt depends
 on how clear the test messages are.
