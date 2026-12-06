@@ -2,7 +2,7 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE4F.it.md)
 
-Status: **LoRA 2 is not better than the base; the Rust tasks are being measured again** (6 Dec 2026). LoRA 2 plan and data:
+Status: **LoRA 2 is not better than the base; LoRA 3 running** (6 Dec 2026, §6). LoRA 2 plan and data:
 [PHASE4E.md](PHASE4E.md). The 20 tasks: [`bench/exam3/`](../bench/exam3/), never used for training.
 
 ## In short
@@ -119,6 +119,27 @@ How LoRA 3 deals with it, whether LoRA 2 wins or not:
 
 If the data of point 1 turns out too small (the model does not solve enough tasks within 4,000 tokens), the next step is to
 shorten long but correct reasoning by removing the re-reads, and keep it only if the final answer still passes the tests.
+
+## 6. Status (6 Dec, morning)
+
+**Fixed Rust, measurement stopped.** On the 12 Rust tasks with the fixed stubs: base 3 of 12 (one run), LoRA 2 4 and 3 of 12
+(two runs, the second stopped at 11 tasks). Still even. The measurement was stopped to move to LoRA 3 at once.
+
+**LoRA 3 running**, from the base model (not from LoRA 2: it did not win and it increased the repeats), without the LoRA 2
+data (long reasoning):
+
+1. collection with a 4,000-token budget ([`collect.sh`](../results/phase4/lora3/collect.sh)): the 54 Rust training tasks
+   (2 samples), then **15 new Rust tasks** as hard as `exam3` (3 samples), then Python, JavaScript and Bash (1 sample);
+2. data with [`build_sft.py --concise`](../scripts/build_sft.py): no answers cut by the budget, no repeated paragraphs, for
+   the same task the solution with fewest doubts;
+3. training with the recipe of LoRA 1 and 2, then measuring on `exam3` against the base, alternating, 2 runs each
+   ([`train.sh`](../results/phase4/lora3/train.sh)); the comparison includes the columns of
+   [`reasoning_stats.py`](../scripts/reasoning_stats.py) (budget, characters, doubts, repeats).
+
+The 15 new tasks are in `bench/phase4/` (list in [`new-tasks.txt`](../results/phase4/lora3/new-tasks.txt)): fractions, ring
+buffer, trie, dates, priority queue, tokenizer, ledger, iterator statistics, undo/redo editor, route map, vending machine,
+text index (lifetimes), retry with closures, nested config values, sparse vector. Each has the needed `derive`s in the stub
+and the spec says what the tests need.
 
 Limits: 20 tasks and 1-2 runs per model; the first-attempt comparison is shaped by the budget cut; the second attempt depends
 on how clear the test messages are.

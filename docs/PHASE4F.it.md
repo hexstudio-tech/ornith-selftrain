@@ -2,7 +2,7 @@
 
 🇬🇧 [English](PHASE4F.md) · 🇮🇹 Italiano
 
-Stato: **la LoRA 2 non è migliore del base; nuova misura del Rust in corso** (6 dic 2026). Piano e dati della LoRA 2:
+Stato: **la LoRA 2 non è migliore del base; LoRA 3 in corso** (6 dic 2026, §6). Piano e dati della LoRA 2:
 [PHASE4E.it.md](PHASE4E.it.md). I 20 task: [`bench/exam3/`](../bench/exam3/), mai usati per addestrare.
 
 ## In breve
@@ -120,6 +120,27 @@ Come interviene la LoRA 3, valga o no la LoRA 2:
 
 Se i dati del punto 1 risultano troppo pochi (il modello non risolve abbastanza task con 4000 token), il passo seguente è
 accorciare ragionamenti lunghi ma corretti togliendo le riletture, e tenerli solo se la risposta finale passa ancora i test.
+
+## 6. Stato (6 dic, mattina)
+
+**Rust corretto, misura interrotta.** Sui 12 task Rust con gli stub corretti: base 3 su 12 (una run), LoRA 2 4 e 3 su 12
+(due run, la seconda fermata a 11 task). Ancora pari. La misura è stata fermata per passare subito alla LoRA 3.
+
+**LoRA 3 in corso**, dal modello base (non dalla LoRA 2: non ha vinto e ha aumentato le ripetizioni), senza i dati della
+LoRA 2 (ragionamenti lunghi):
+
+1. raccolta con budget 4000 token ([`collect.sh`](../results/phase4/lora3/collect.sh)): i 54 task Rust di addestramento
+   (2 campioni), poi **15 task Rust nuovi** difficili quanto `exam3` (3 campioni), poi Python, JavaScript e Bash (1 campione);
+2. dati con [`build_sft.py --concise`](../scripts/build_sft.py): niente risposte tagliate dal budget, niente paragrafi
+   ripetuti, a parità di task la soluzione con meno dubbi;
+3. addestramento con la ricetta delle LoRA 1 e 2, poi misura su `exam3` contro il base, alternati, 2 run ciascuno
+   ([`train.sh`](../results/phase4/lora3/train.sh)); il confronto include le colonne di
+   [`reasoning_stats.py`](../scripts/reasoning_stats.py) (budget, caratteri, dubbi, ripetizioni).
+
+I 15 task nuovi sono in `bench/phase4/` (elenco in [`new-tasks.txt`](../results/phase4/lora3/new-tasks.txt)): frazioni,
+buffer circolare, trie, date, coda di priorità, tokenizer, registro contabile, statistiche su iteratori, editor con
+annulla/ripeti, percorsi su mappa, distributore automatico, indice di un testo (lifetime), retry con closure, valori di
+configurazione annidati, vettore sparso. Ognuno ha i `derive` necessari nello stub e la specifica dice cosa serve ai test.
 
 Limiti: 20 task e 1-2 run per modello; il confronto del primo tentativo è influenzato dal taglio del budget; il secondo
 tentativo dipende da quanto sono chiari i messaggi dei test.
