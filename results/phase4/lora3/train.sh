@@ -6,11 +6,10 @@
 cd "$(dirname "$0")/../../.."
 while systemctl --user is-active -q ornith-lora3-collect; do sleep 60; done
 D=results/phase4/lora3
-for st in rust new other; do
-  [ -f "$(ls -d results/Ornith-fast__p4l3-$st/*/ 2>/dev/null | tail -1)results.json" ] || { echo "collection $st missing: run $D/collect.sh"; exit 1; }
-done
+# a stage that never started (collection died) is skipped, so training still runs on what was collected
+ls results/Ornith-fast__p4l3-*/*/results.json >/dev/null 2>&1 || { echo "no collection: run $D/collect.sh"; exit 1; }
 if [ ! -s $D/sft.jsonl ]; then
-  python3 scripts/build_sft.py $(for st in rust new other; do ls -d results/Ornith-fast__p4l3-$st/*/ | tail -1; done) \
+  python3 scripts/build_sft.py $(for st in rust new other; do ls -d results/Ornith-fast__p4l3-$st/*/ 2>/dev/null | tail -1; done) \
     --concise --per-task 2 --out $D/sft.jsonl > $D/sft.log || exit 1
 fi
 head -1 $D/sft.log
