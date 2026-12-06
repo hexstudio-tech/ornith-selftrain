@@ -13,4 +13,5 @@ Implement `Ring<T>`, a fixed-capacity queue that overwrites its oldest element w
   takes them by value. `.iter()` works backwards too (`.iter().rev()`) and knows its length (`.iter().len()`).
 - `.clear()`, and `Ring<T>` is `Clone`, `Debug` (prints like a list: `[1, 2, 3]`, oldest first) and `==` when two rings have
   the same elements in the same order (capacity included).
-- Elements are never cloned or required to be `Clone`/`Default` (only `Clone`/`Debug`/`==` need them for those features).
+- No method may clone elements or require `T: Clone` or `T: Default`; only the `Clone`, `Debug` and `==` features need the
+  matching trait on `T`.

@@ -13,5 +13,5 @@ Implement `Editor`, a text buffer with a cursor and unlimited undo/redo.
   is not recorded.
 - Consecutive `insert` calls of single characters that are not spaces, each right after the previous one (the cursor was
   not moved in between), are **merged** into one undo step: typing `h`, `e`, `y` and undoing once removes `hey`. A space,
-  a cursor move, an insert of more than one character or any other edit starts a new step.
+  a cursor move, an insert of more than one character, an undo or redo, or any other edit starts a new step.
 - Each undo step must store only what changed (the position and the removed/inserted text), not a copy of the whole text.

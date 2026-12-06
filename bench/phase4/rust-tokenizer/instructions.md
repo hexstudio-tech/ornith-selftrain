@@ -5,8 +5,9 @@ Implement `Lexer<'a>`, an iterator over the tokens of a small language, yielding
 Tokens (`Tok<'a>`):
 - `Ident(&'a str)`: a letter or `_`, then letters, digits or `_` (ASCII only). The keywords `let`, `fn`, `if`, `else` and
   `return` are `Keyword(Kw::Let)` and so on instead.
-- `Int(i64)`: decimal digits, optionally with `_` between digits (`1_000`); a value that does not fit `i64` is
-  `LexError::IntOverflow`. A digit directly followed by a letter or `_`-then-letter (`12ab`) is `LexError::BadNumber`.
+- `Int(i64)`: decimal digits, optionally with single `_` between digits (`1_000`); a value that does not fit `i64` is
+  `LexError::IntOverflow`. A number followed directly by a letter, or an `_` that is not between two digits, is
+  `LexError::BadNumber` (`12ab`, `1__0`, `7_`).
 - `Str(String)`: double-quoted, with escapes `\n`, `\t`, `\\` and `\"`; any other escape is `LexError::BadEscape`, a missing
   closing quote is `LexError::UnterminatedString` (strings may not contain a raw line break: that is unterminated too).
 - `Op(&'a str)`: the longest match among `== != <= >= -> && || + - * / % = < > ! ( ) { } , ;`.

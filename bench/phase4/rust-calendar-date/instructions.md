@@ -14,4 +14,5 @@ Implement `Date`, a day of the proleptic Gregorian calendar between year 1 and y
 - Dates are ordered, hashable, `Copy`; `{}` prints `2024-02-09` (four-digit year with leading zeros: `0042-01-01`).
 - `"2024-02-09".parse::<Date>()`: exactly `YYYY-MM-DD` with digits only; `DateError::Format` for any other shape, and the
   errors above for impossible values.
-- `DateError` prints as `year out of range`, `invalid month`, `invalid day` and `expected YYYY-MM-DD`.
+- `DateError` is a standard error and prints as `year out of range`, `invalid month`, `invalid day` and
+  `expected YYYY-MM-DD`.

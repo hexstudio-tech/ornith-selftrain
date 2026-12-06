@@ -2,7 +2,7 @@
 
 Implement `Trie<V>`, a map from string keys to values of any type `V`, built as a tree of characters.
 
-- `Trie::new()` (also `Default`), `.insert(key, value) -> Option<V>` (returns the old value), `.get(key) -> Option<&V>`,
+- `Trie::new()` (also `Default`, for every `V`: values need no traits at all), `.insert(key, value) -> Option<V>` (returns the old value), `.get(key) -> Option<&V>`,
   `.get_mut(key) -> Option<&mut V>`, `.remove(key) -> Option<V>`, `.len()` (number of keys), `.is_empty()`.
 - Keys are `&str` and may contain any Unicode characters; the empty string is a valid key.
 - `.with_prefix(prefix) -> Vec<(String, &V)>`: every key starting with `prefix` (the prefix itself included, if it is a
