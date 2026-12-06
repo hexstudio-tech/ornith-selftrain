@@ -1,0 +1,25 @@
+error[E0499]: cannot borrow `self.nodes` as mutable more than once at a time
+  --> src/lib.rs:71:61
+   |
+71 |             std::mem::swap(&mut self.nodes[lru_index], &mut self.nodes[last_index]);
+   |             --------------      ----------                  ^^^^^^^^^^ second mutable borrow occurs here
+   |             |                   |
+   |             |                   first mutable borrow occurs here
+   |             first borrow later used by call
+   |
+   = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+error[E0499]: cannot borrow `self.nodes` as mutable more than once at a time
+   --> src/lib.rs:180:57
+    |
+180 |             std::mem::swap(&mut self.nodes[index], &mut self.nodes[last_index]);
+    |             --------------      ----------              ^^^^^^^^^^ second mutable borrow occurs here
+    |             |                   |
+    |             |                   first mutable borrow occurs here
+    |             first borrow later used by call
+    |
+    = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+For more information about this error, try `rustc --explain E0499`.
+error: could not compile `lru-cache` (lib test) due to 2 previous errors
+error: could not compile `lru-cache` (lib) due to 2 previous errors

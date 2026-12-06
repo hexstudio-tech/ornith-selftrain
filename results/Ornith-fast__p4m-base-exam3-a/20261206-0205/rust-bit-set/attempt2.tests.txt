@@ -1,0 +1,136 @@
+error[E0407]: method `or` is not a member of trait `BitOr`
+   --> src/lib.rs:201:5
+    |
+201 | /     fn or(self, other: &BitSet) -> BitSet {
+202 | |         combine(self, other, |x, y| x | y)
+203 | |     }
+    | |_____^ not a member of trait `BitOr`
+
+error[E0407]: method `and` is not a member of trait `BitAnd`
+   --> src/lib.rs:208:5
+    |
+208 | /     fn and(self, other: &BitSet) -> BitSet {
+209 | |         combine(self, other, |x, y| x & y)
+210 | |     }
+    | |_____^ not a member of trait `BitAnd`
+
+error[E0407]: method `xor` is not a member of trait `BitXor`
+   --> src/lib.rs:222:5
+    |
+222 | /     fn xor(self, other: &BitSet) -> BitSet {
+223 | |         combine(self, other, |x, y| x ^ y)
+224 | |     }
+    | |_____^ not a member of trait `BitXor`
+
+error[E0407]: method `or_assign` is not a member of trait `BitOrAssign`
+   --> src/lib.rs:228:5
+    |
+228 |       fn or_assign(&mut self, other: &BitSet) {
+    |       ^  --------- help: there is an associated function with a similar name: `bitor_assign`
+    |  _____|
+    | |
+229 | |         self.combine_in_place(other, |x, y| x | y);
+230 | |     }
+    | |_____^ not a member of trait `BitOrAssign`
+
+error[E0407]: method `and_assign` is not a member of trait `BitAndAssign`
+   --> src/lib.rs:234:5
+    |
+234 |       fn and_assign(&mut self, other: &BitSet) {
+    |       ^  ---------- help: there is an associated function with a similar name: `bitand_assign`
+    |  _____|
+    | |
+235 | |         self.combine_in_place(other, |x, y| x & y);
+236 | |     }
+    | |_____^ not a member of trait `BitAndAssign`
+
+error[E0407]: method `xor_assign` is not a member of trait `BitXorAssign`
+   --> src/lib.rs:246:5
+    |
+246 |       fn xor_assign(&mut self, other: &BitSet) {
+    |       ^  ---------- help: there is an associated function with a similar name: `bitxor_assign`
+    |  _____|
+    | |
+247 | |         self.combine_in_place(other, |x, y| x ^ y);
+248 | |     }
+    | |_____^ not a member of trait `BitXorAssign`
+
+error[E0046]: not all trait items implemented, missing: `bitor`
+   --> src/lib.rs:199:1
+    |
+199 | impl BitOr for &BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^ missing `bitor` in implementation
+    |
+    = help: implement the missing item: `fn bitor(self, _: &BitSet) -> <Self as BitOr<&BitSet>>::Output { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitand`
+   --> src/lib.rs:206:1
+    |
+206 | impl BitAnd for &BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^ missing `bitand` in implementation
+    |
+    = help: implement the missing item: `fn bitand(self, _: &BitSet) -> <Self as BitAnd<&BitSet>>::Output { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitxor`
+   --> src/lib.rs:220:1
+    |
+220 | impl BitXor for &BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^ missing `bitxor` in implementation
+    |
+    = help: implement the missing item: `fn bitxor(self, _: &BitSet) -> <Self as BitXor<&BitSet>>::Output { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitor_assign`
+   --> src/lib.rs:227:1
+    |
+227 | impl BitOrAssign for BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitor_assign` in implementation
+    |
+    = help: implement the missing item: `fn bitor_assign(&mut self, _: BitSet) { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitand_assign`
+   --> src/lib.rs:233:1
+    |
+233 | impl BitAndAssign for BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitand_assign` in implementation
+    |
+    = help: implement the missing item: `fn bitand_assign(&mut self, _: BitSet) { todo!() }`
+
+error[E0053]: method `sub_assign` has an incompatible type for trait
+   --> src/lib.rs:240:37
+    |
+240 |     fn sub_assign(&mut self, other: &BitSet) {
+    |                                     ^^^^^^^ expected `BitSet`, found `&BitSet`
+    |
+    = note: expected signature `fn(&mut BitSet, BitSet)`
+               found signature `fn(&mut BitSet, &BitSet)`
+help: change the parameter type to match the trait
+    |
+240 -     fn sub_assign(&mut self, other: &BitSet) {
+240 +     fn sub_assign(&mut self, other: crate::BitSet) {
+    |
+
+error[E0046]: not all trait items implemented, missing: `bitxor_assign`
+   --> src/lib.rs:245:1
+    |
+245 | impl BitXorAssign for BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitxor_assign` in implementation
+    |
+    = help: implement the missing item: `fn bitxor_assign(&mut self, _: BitSet) { todo!() }`
+
+error[E0308]: mismatched types
+  --> src/lib.rs:82:58
+   |
+82 |                 Some(other_word) if word & other_word == word => {}
+   |                                     -----------------    ^^^^ expected `u64`, found `&u64`
+   |                                     |
+   |                                     expected because this is `u64`
+   |
+help: consider dereferencing the borrow
+   |
+82 |                 Some(other_word) if word & other_word == *word => {}
+   |                                                          +
+
+Some errors have detailed explanations: E0046, E0053, E0308, E0407.
+For more information about an error, try `rustc --explain E0046`.
+error: could not compile `bit-set` (lib) due to 14 previous errors
+error: could not compile `bit-set` (lib test) due to 14 previous errors

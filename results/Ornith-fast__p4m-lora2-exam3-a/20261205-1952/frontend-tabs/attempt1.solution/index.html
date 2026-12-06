@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Settings</h1>
+
+    <div role="tablist" aria-label="Settings sections">
+      <button role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true" tabindex="0">General</button>
+      <button role="tab" id="tab-privacy" aria-controls="panel-privacy" aria-selected="false" tabindex="-1">Privacy</button>
+      <button role="tab" id="tab-notifications" aria-controls="panel-notifications" aria-selected="false" aria-disabled="true" tabindex="-1">Notifications</button>
+      <button role="tab" id="tab-advanced" aria-controls="panel-advanced" aria-selected="false" tabindex="-1">Advanced</button>
+    </div>
+
+    <section role="tabpanel" id="panel-general" aria-labelledby="tab-general" tabindex="0">
+      <h2>General</h2>
+      <p>Manage your basic account settings, including your display name, language, and preferred theme.</p>
+    </section>
+
+    <section role="tabpanel" id="panel-privacy" aria-labelledby="tab-privacy" tabindex="0" hidden>
+      <h2>Privacy</h2>
+      <p>Control who can see your activity and how your information is used and shared.</p>
+    </section>
+
+    <section role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" tabindex="0" hidden>
+      <h2>Notifications</h2>
+      <p>This section is currently unavailable.</p>
+    </section>
+
+    <section role="tabpanel" id="panel-advanced" aria-labelledby="tab-advanced" tabindex="0" hidden>
+      <h2>Advanced</h2>
+      <p>Configure advanced options such as developer mode, data export, and API access.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+PASS ./mini-template.spec.js
+  values
+    ✓ names, dots and spaces (2 ms)
+    ✓ escaping
+    ✓ comments
+  sections
+    ✓ lists (1 ms)
+    ✓ false values render nothing
+    ✓ other values render once with the value as context
+    ✓ names are looked up outwards (1 ms)
+    ✓ a dotted name stops at its first part
+    ✓ nested sections with the same name
+  errors
+    ✓ sections that do not match (5 ms)
+    ✓ tags that do not end
+
+Test Suites: 1 passed, 1 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        0.262 s, estimated 1 s
+Ran all test suites.

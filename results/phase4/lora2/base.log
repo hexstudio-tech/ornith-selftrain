@@ -1,0 +1,96 @@
+[1/20] bash-log-report
+  bash-log-report attempt 1: fail (303.7s)
+  bash-log-report attempt 2: fail (278.1s)
+[2/20] bash-todo
+  bash-todo attempt 1: fail (320.3s)
+  bash-todo attempt 2: PASS (293.1s)
+[3/20] frontend-tabs
+  frontend-tabs attempt 1: PASS (286.4s)
+[4/20] javascript-mini-template
+  javascript-mini-template attempt 1: PASS (274.0s)
+[5/20] javascript-query-string
+  javascript-query-string attempt 1: fail (635.3s)
+  javascript-query-string attempt 2: PASS (361.2s)
+[6/20] python-cron-next
+  python-cron-next attempt 1: fail (271.9s)
+  python-cron-next attempt 2: PASS (60.5s)
+[7/20] python-ini-config
+  python-ini-config attempt 1: fail (362.2s)
+  python-ini-config attempt 2: fail (51.4s)
+[8/20] python-json-patch
+  python-json-patch attempt 1: fail (295.7s)
+  python-json-patch attempt 2: fail (303.5s)
+[9/20] rust-bit-set
+  rust-bit-set attempt 1: fail (287.6s)
+  rust-bit-set attempt 2: fail (300.9s)
+[10/20] rust-csv
+  rust-csv attempt 1: fail (317.6s)
+  rust-csv attempt 2: fail (288.9s)
+[11/20] rust-event-bus
+  rust-event-bus attempt 1: fail (265.3s)
+  rust-event-bus attempt 2: fail (27.5s)
+[12/20] rust-expr-eval
+  rust-expr-eval attempt 1: fail (396.7s)
+  rust-expr-eval attempt 2: fail (96.7s)
+[13/20] rust-generic-matrix
+  rust-generic-matrix attempt 1: fail (286.7s)
+  rust-generic-matrix attempt 2: fail (134.0s)
+[14/20] rust-lru-cache
+  rust-lru-cache attempt 1: fail (528.1s)
+  rust-lru-cache attempt 2: fail (200.0s)
+[15/20] rust-polynomial
+  rust-polynomial attempt 1: fail (366.4s)
+  rust-polynomial attempt 2: fail (78.6s)
+[16/20] rust-rate-limiter
+  rust-rate-limiter attempt 1: fail (268.4s)
+  rust-rate-limiter attempt 2: fail (276.0s)
+[17/20] rust-semver
+  rust-semver attempt 1: fail (306.9s)
+  rust-semver attempt 2: fail (85.2s)
+[18/20] rust-task-plan
+  rust-task-plan attempt 1: PASS (273.6s)
+[19/20] rust-text-wrap
+  rust-text-wrap attempt 1: fail (266.6s)
+  rust-text-wrap attempt 2: PASS (49.1s)
+[20/20] rust-tree-map
+  rust-tree-map attempt 1: fail (305.9s)
+  rust-tree-map attempt 2: fail (379.1s)
+# Results: Ornith-fast__p4m-base-exam3-a
+
+- Date: 2026-12-06 02:05
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 33, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now.
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| bash | 2 | 0 | 1 |
+| frontend | 1 | 1 | 1 |
+| javascript | 2 | 1 | 2 |
+| python | 3 | 0 | 1 |
+| rust | 12 | 1 | 2 |
+| **Total** | **20** | **3 (15%)** | **7 (35%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| bash-log-report | FAIL | 2 | 21853 | 582 |
+| bash-todo | pass@2 | 2 | 23023 | 613 |
+| frontend-tabs | pass@1 | 1 | 10953 | 286 |
+| javascript-mini-template | pass@1 | 1 | 10506 | 274 |
+| javascript-query-string | pass@2 | 2 | 35441 | 996 |
+| python-cron-next | pass@2 | 2 | 12490 | 332 |
+| python-ini-config | FAIL | 2 | 15037 | 414 |
+| python-json-patch | FAIL | 2 | 22450 | 599 |
+| rust-bit-set | FAIL | 2 | 22096 | 588 |
+| rust-csv | FAIL | 2 | 22668 | 606 |
+| rust-event-bus | FAIL | 2 | 10995 | 293 |
+| rust-expr-eval | FAIL | 2 | 17990 | 493 |
+| rust-generic-matrix | FAIL | 2 | 15838 | 421 |
+| rust-lru-cache | FAIL | 2 | 26226 | 728 |
+| rust-polynomial | FAIL | 2 | 16336 | 445 |
+| rust-rate-limiter | FAIL | 2 | 20456 | 544 |
+| rust-semver | FAIL | 2 | 14484 | 392 |
+| rust-task-plan | pass@1 | 1 | 10469 | 274 |
+| rust-text-wrap | pass@2 | 2 | 11930 | 316 |
+| rust-tree-map | FAIL | 2 | 25666 | 685 |

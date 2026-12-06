@@ -1,0 +1,1 @@
+The error is clear: calling a boxed `FnMut` stored in a field requires parentheses around the field access. Let me fix that line.

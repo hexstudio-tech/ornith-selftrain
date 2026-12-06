@@ -1,0 +1,853 @@
+{
+  "model": "Ornith-fast__p4m-lora2-exam3-b",
+  "base_url": "http://127.0.0.1:9102/v1",
+  "started": "2026-12-05 23:37",
+  "server": "fast profile (Q4_K_M, -ncmoe 33, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message \n\nTime is up. Stop thinking and write the final answer now. --lora results/phase4/lora2/lora/lora.gguf",
+  "tasks": [
+    {
+      "id": "bash-log-report",
+      "task": "bash-log-report",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10134,
+            "prompt_tokens": 566,
+            "total_tokens": 10700,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 276.9,
+          "reasoning_chars": 30532,
+          "files_written": [
+            "log-report.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9975,
+            "prompt_tokens": 2971,
+            "total_tokens": 12946,
+            "prompt_tokens_details": {
+              "cached_tokens": 562
+            }
+          },
+          "seconds": 280.0,
+          "reasoning_chars": 32370,
+          "files_written": [
+            "log-report.sh"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "bash-todo",
+      "task": "bash-todo",
+      "category": "bash",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10515,
+            "prompt_tokens": 587,
+            "total_tokens": 11102,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 286.8,
+          "reasoning_chars": 32312,
+          "files_written": [
+            "todo.sh"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10580,
+            "prompt_tokens": 2365,
+            "total_tokens": 12945,
+            "prompt_tokens_details": {
+              "cached_tokens": 583
+            }
+          },
+          "seconds": 294.7,
+          "reasoning_chars": 29350,
+          "files_written": [
+            "todo.sh"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "frontend-tabs",
+      "task": "frontend-tabs",
+      "category": "frontend",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11007,
+            "prompt_tokens": 748,
+            "total_tokens": 11755,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 300.9,
+          "reasoning_chars": 27269,
+          "files_written": [
+            "app.js",
+            "index.html",
+            "style.css"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 1
+    },
+    {
+      "id": "javascript-mini-template",
+      "task": "javascript-mini-template",
+      "category": "javascript",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10485,
+            "prompt_tokens": 637,
+            "total_tokens": 11122,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 286.1,
+          "reasoning_chars": 30269,
+          "files_written": [
+            "mini-template.js"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10542,
+            "prompt_tokens": 3489,
+            "total_tokens": 14031,
+            "prompt_tokens_details": {
+              "cached_tokens": 633
+            }
+          },
+          "seconds": 296.9,
+          "reasoning_chars": 30722,
+          "files_written": [
+            "mini-template.js"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "javascript-query-string",
+      "task": "javascript-query-string",
+      "category": "javascript",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10457,
+            "prompt_tokens": 680,
+            "total_tokens": 11137,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 285.9,
+          "reasoning_chars": 30571,
+          "files_written": [
+            "query-string.js"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10226,
+            "prompt_tokens": 3557,
+            "total_tokens": 13783,
+            "prompt_tokens_details": {
+              "cached_tokens": 676
+            }
+          },
+          "seconds": 288.5,
+          "reasoning_chars": 26693,
+          "files_written": [
+            "query-string.js"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "python-cron-next",
+      "task": "python-cron-next",
+      "category": "python",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10448,
+            "prompt_tokens": 557,
+            "total_tokens": 11005,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 284.8,
+          "reasoning_chars": 30040,
+          "files_written": [
+            "cron_next.py"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1449,
+            "prompt_tokens": 3166,
+            "total_tokens": 4615,
+            "prompt_tokens_details": {
+              "cached_tokens": 553
+            }
+          },
+          "seconds": 48.1,
+          "reasoning_chars": 185,
+          "files_written": [
+            "cron_next.py"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "python-ini-config",
+      "task": "python-ini-config",
+      "category": "python",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11385,
+            "prompt_tokens": 673,
+            "total_tokens": 12058,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 311.4,
+          "reasoning_chars": 35435,
+          "files_written": [
+            "ini_config.py"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10264,
+            "prompt_tokens": 4152,
+            "total_tokens": 14416,
+            "prompt_tokens_details": {
+              "cached_tokens": 669
+            }
+          },
+          "seconds": 289.9,
+          "reasoning_chars": 35340,
+          "files_written": [
+            "ini_config.py"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "python-json-patch",
+      "task": "python-json-patch",
+      "category": "python",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10982,
+            "prompt_tokens": 688,
+            "total_tokens": 11670,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 297.3,
+          "reasoning_chars": 33494,
+          "files_written": [
+            "json_patch.py"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 4809,
+            "prompt_tokens": 3307,
+            "total_tokens": 8116,
+            "prompt_tokens_details": {
+              "cached_tokens": 684
+            }
+          },
+          "seconds": 137.9,
+          "reasoning_chars": 9694,
+          "files_written": [
+            "json_patch.py"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "rust-bit-set",
+      "task": "rust-bit-set",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11095,
+            "prompt_tokens": 700,
+            "total_tokens": 11795,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 300.8,
+          "reasoning_chars": 29516,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11115,
+            "prompt_tokens": 4225,
+            "total_tokens": 15340,
+            "prompt_tokens_details": {
+              "cached_tokens": 696
+            }
+          },
+          "seconds": 313.0,
+          "reasoning_chars": 30288,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "rust-csv",
+      "task": "rust-csv",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10703,
+            "prompt_tokens": 669,
+            "total_tokens": 11372,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 291.4,
+          "reasoning_chars": 34096,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1428,
+            "prompt_tokens": 2602,
+            "total_tokens": 4030,
+            "prompt_tokens_details": {
+              "cached_tokens": 665
+            }
+          },
+          "seconds": 45.3,
+          "reasoning_chars": 141,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "rust-event-bus",
+      "task": "rust-event-bus",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 9990,
+            "prompt_tokens": 612,
+            "total_tokens": 10602,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 270.5,
+          "reasoning_chars": 34228,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1785,
+            "prompt_tokens": 2046,
+            "total_tokens": 3831,
+            "prompt_tokens_details": {
+              "cached_tokens": 608
+            }
+          },
+          "seconds": 52.9,
+          "reasoning_chars": 2896,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "rust-expr-eval",
+      "task": "rust-expr-eval",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11626,
+            "prompt_tokens": 808,
+            "total_tokens": 12434,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 315.1,
+          "reasoning_chars": 29060,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 3050,
+            "prompt_tokens": 4580,
+            "total_tokens": 7630,
+            "prompt_tokens_details": {
+              "cached_tokens": 804
+            }
+          },
+          "seconds": 94.7,
+          "reasoning_chars": 1682,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "rust-generic-matrix",
+      "task": "rust-generic-matrix",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10767,
+            "prompt_tokens": 589,
+            "total_tokens": 11356,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 291.6,
+          "reasoning_chars": 31768,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1850,
+            "prompt_tokens": 2676,
+            "total_tokens": 4526,
+            "prompt_tokens_details": {
+              "cached_tokens": 585
+            }
+          },
+          "seconds": 57.0,
+          "reasoning_chars": 579,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "rust-lru-cache",
+      "task": "rust-lru-cache",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10743,
+            "prompt_tokens": 843,
+            "total_tokens": 11586,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 291.2,
+          "reasoning_chars": 30255,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 3447,
+            "prompt_tokens": 2963,
+            "total_tokens": 6410,
+            "prompt_tokens_details": {
+              "cached_tokens": 839
+            }
+          },
+          "seconds": 100.5,
+          "reasoning_chars": 1249,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "rust-polynomial",
+      "task": "rust-polynomial",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 8373,
+            "prompt_tokens": 741,
+            "total_tokens": 9114,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 226.3,
+          "reasoning_chars": 21126,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1943,
+            "prompt_tokens": 3195,
+            "total_tokens": 5138,
+            "prompt_tokens_details": {
+              "cached_tokens": 737
+            }
+          },
+          "seconds": 60.6,
+          "reasoning_chars": 309,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "rust-rate-limiter",
+      "task": "rust-rate-limiter",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10198,
+            "prompt_tokens": 563,
+            "total_tokens": 10761,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 275.7,
+          "reasoning_chars": 30811,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1559,
+            "prompt_tokens": 2245,
+            "total_tokens": 3804,
+            "prompt_tokens_details": {
+              "cached_tokens": 559
+            }
+          },
+          "seconds": 48.0,
+          "reasoning_chars": 1385,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "rust-semver",
+      "task": "rust-semver",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11450,
+            "prompt_tokens": 917,
+            "total_tokens": 12367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 310.7,
+          "reasoning_chars": 29843,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 2480,
+            "prompt_tokens": 4506,
+            "total_tokens": 6986,
+            "prompt_tokens_details": {
+              "cached_tokens": 913
+            }
+          },
+          "seconds": 78.4,
+          "reasoning_chars": 256,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "rust-task-plan",
+      "task": "rust-task-plan",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10456,
+            "prompt_tokens": 574,
+            "total_tokens": 11030,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 283.2,
+          "reasoning_chars": 32815,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 1451,
+            "prompt_tokens": 2237,
+            "total_tokens": 3688,
+            "prompt_tokens_details": {
+              "cached_tokens": 570
+            }
+          },
+          "seconds": 45.4,
+          "reasoning_chars": 565,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "passed_at": 2
+    },
+    {
+      "id": "rust-text-wrap",
+      "task": "rust-text-wrap",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10276,
+            "prompt_tokens": 502,
+            "total_tokens": 10778,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 277.0,
+          "reasoning_chars": 34610,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 10212,
+            "prompt_tokens": 2578,
+            "total_tokens": 12790,
+            "prompt_tokens_details": {
+              "cached_tokens": 498
+            }
+          },
+          "seconds": 283.2,
+          "reasoning_chars": 31527,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    },
+    {
+      "id": "rust-tree-map",
+      "task": "rust-tree-map",
+      "category": "rust",
+      "attempts": [
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 11280,
+            "prompt_tokens": 783,
+            "total_tokens": 12063,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 306.0,
+          "reasoning_chars": 31607,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        },
+        {
+          "finish_reason": "stop",
+          "usage": {
+            "completion_tokens": 8236,
+            "prompt_tokens": 4273,
+            "total_tokens": 12509,
+            "prompt_tokens_details": {
+              "cached_tokens": 779
+            }
+          },
+          "seconds": 234.4,
+          "reasoning_chars": 20596,
+          "files_written": [
+            "src/lib.rs"
+          ],
+          "passed": false
+        }
+      ],
+      "passed": false,
+      "passed_at": null
+    }
+  ]
+}

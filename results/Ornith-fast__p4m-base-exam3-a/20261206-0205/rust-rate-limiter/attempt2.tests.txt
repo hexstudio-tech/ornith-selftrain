@@ -1,0 +1,317 @@
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:31:5
+   |
+31 |     assert_eq!(l.try_acquire("a", 2), Ok(()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:32:5
+   |
+32 |     assert_eq!(l.try_acquire("a", 1), Ok(()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:33:5
+   |
+33 |     assert_eq!(l.try_acquire("a", 1), Err(Denied::RetryAfter(1000)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:41:5
+   |
+41 |     assert_eq!(l.try_acquire("a", 1), Ok(()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:42:5
+   |
+42 |     assert_eq!(l.try_acquire("b", 1), Ok(()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:59:5
+   |
+59 |     assert_eq!(l.try_acquire("k", 5), Ok(()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:71:5
+   |
+71 |     assert_eq!(l.try_acquire("k", 1), Ok(()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:72:5
+   |
+72 |     assert_eq!(l.try_acquire("k", 1), Err(Denied::RetryAfter(333)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:79:5
+   |
+79 |     assert_eq!(l.try_acquire("k", 1), Err(Denied::RetryAfter(334)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:80:5
+   |
+80 |     assert_eq!(l.try_acquire("k", 2), Err(Denied::RetryAfter(667)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:82:5
+   |
+82 |     assert_eq!(l.try_acquire("k", 2), Ok(()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:85:5
+   |
+85 |     assert_eq!(fast.try_acquire("k", 1), Err(Denied::RetryAfter(1)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:91:5
+   |
+91 |     assert_eq!(l.try_acquire("k", 5), Err(Denied::TooMany));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:93:5
+   |
+93 |     assert_eq!(l.try_acquire("k", 4), Ok(()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:94:5
+   |
+94 |     assert_eq!(l.try_acquire("k", 5), Err(Denied::TooMany));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+  --> tests/rate_limiter.rs:95:5
+   |
+95 |     assert_eq!(l.try_acquire("k", 0), Ok(()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<(), Denied>
+   |     Result<(), Denied>
+   |
+note: `Denied` does not implement `PartialEq`
+  --> src/lib.rs:8:1
+   |
+ 8 | pub enum Denied {
+   | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+   --> tests/rate_limiter.rs:102:5
+    |
+102 |     assert_eq!(l.try_acquire("k", 2), Err(Denied::RetryAfter(1000)));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     Result<(), Denied>
+    |     Result<(), Denied>
+    |
+note: `Denied` does not implement `PartialEq`
+   --> src/lib.rs:8:1
+    |
+  8 | pub enum Denied {
+    | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+   --> tests/rate_limiter.rs:104:5
+    |
+104 |     assert_eq!(l.try_acquire("k", 2), Ok(()));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     Result<(), Denied>
+    |     Result<(), Denied>
+    |
+note: `Denied` does not implement `PartialEq`
+   --> src/lib.rs:8:1
+    |
+  8 | pub enum Denied {
+    | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+   --> tests/rate_limiter.rs:113:5
+    |
+113 |     assert_eq!(l.try_acquire("k", 1), Err(Denied::RetryAfter(1000)));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     Result<(), Denied>
+    |     Result<(), Denied>
+    |
+note: `Denied` does not implement `PartialEq`
+   --> src/lib.rs:8:1
+    |
+  8 | pub enum Denied {
+    | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+   --> tests/rate_limiter.rs:115:5
+    |
+115 |     assert_eq!(l.try_acquire("k", 1), Ok(()));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     Result<(), Denied>
+    |     Result<(), Denied>
+    |
+note: `Denied` does not implement `PartialEq`
+   --> src/lib.rs:8:1
+    |
+  8 | pub enum Denied {
+    | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<(), Denied>`
+   --> tests/rate_limiter.rs:138:5
+    |
+138 |     assert_eq!(l.try_acquire("k", 1_000_000), Ok(()));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     Result<(), Denied>
+    |     Result<(), Denied>
+    |
+note: `Denied` does not implement `PartialEq`
+   --> src/lib.rs:8:1
+    |
+  8 | pub enum Denied {
+    | ^^^^^^^^^^^^^^^ `Denied` is defined in another crate
+
+For more information about this error, try `rustc --explain E0369`.
+error: could not compile `rate-limiter` (test "rate_limiter") due to 21 previous errors

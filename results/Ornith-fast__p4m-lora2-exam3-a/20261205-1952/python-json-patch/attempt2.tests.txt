@@ -1,0 +1,34 @@
+......F..                                                                [100%]
+=================================== FAILURES ===================================
+________________________________ test_not_found ________________________________
+
+    def test_not_found():
+        fails([{"op": "remove", "path": "/nope"}], 0, "not found")
+        fails([{"op": "replace", "path": "/a/b/3", "value": 1}], 0, "not found")
+        fails([{"op": "add", "path": "/a/b/4", "value": 1}], 0, "not found")
+        fails([{"op": "add", "path": "/a/b/01", "value": 1}], 0, "not found")
+        fails([{"op": "add", "path": "/a/b/-1", "value": 1}], 0, "not found")
+        fails([{"op": "remove", "path": "/a/b/-"}], 0, "not found")
+        fails([{"op": "add", "path": "/q/r", "value": 1}], 0, "not found")
+        fails([{"op": "add", "path": "/flag/x", "value": 1}], 0, "not found")
+        fails([{"op": "test", "path": "/a/c/x", "value": 1}], 0, "not found")
+        fails([{"op": "copy", "from": "/zz", "path": "/k"}], 0, "not found")
+>       fails([{"op": "remove", "path": ""}], 0, "not found")
+
+json_patch_test.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+patch = [{'op': 'remove', 'path': ''}], index = 0, reason = 'not found'
+doc = {'a': {'b': [1, 2, 3], 'c': None}, 'x/y': 1, 'm~n': 2, '': 3, ...}
+
+    def fails(patch, index, reason, doc=None):
+        doc = copy.deepcopy(DOC) if doc is None else doc
+        before = copy.deepcopy(doc)
+>       with pytest.raises(PatchError) as e:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE PatchError
+
+json_patch_test.py:21: Failed
+=========================== short test summary info ============================
+FAILED json_patch_test.py::test_not_found - Failed: DID NOT RAISE PatchError
+1 failed, 8 passed in 0.02s

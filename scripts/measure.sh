@@ -5,6 +5,7 @@
 # SETS (default all): exam (bench/tasks, 18), exam2 (8), exam3 (20), heldout (its 11 Rust tasks).
 #   SETS=exam3 scripts/measure.sh NAME ...   only the 20 new tasks
 #   RUNS=a scripts/measure.sh NAME ...       one run only (default: a b)
+#   ONLY=id,id SETS=exam3 ...                only these tasks of the set
 # Labels: p4m-NAME-SET-RUN, run a on every set before run b; the same labels for any SETS, so runs add up. Run it again to resume. Needs llama-35b.service stopped.
 cd "$(dirname "$0")/.."
 NAME=${1:?usage: scripts/measure.sh NAME [LORA.gguf]} LORA=${2:-}
@@ -16,7 +17,7 @@ for r in ${RUNS:-a b}; do
     case $set in
       exam) DIR=bench/tasks X= ;;
       heldout) DIR=bench/heldout X="--tasks $(ls bench/heldout | grep '^rust-' | paste -sd,)" ;;
-      *) DIR=bench/$set X= ;;
+      *) DIR=bench/$set X=${ONLY:+--tasks $ONLY} ;;
     esac
     L=p4m-$NAME-$set-$r; last=$(ls -d results/Ornith-fast__$L/*/ 2>/dev/null | tail -1); R=
     [ -f "${last}results.json" ] && R="--resume $last"

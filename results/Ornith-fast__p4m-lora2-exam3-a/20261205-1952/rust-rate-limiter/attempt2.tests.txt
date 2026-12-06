@@ -1,0 +1,18 @@
+error[E0106]: missing lifetime specifier
+  --> src/lib.rs:24:22
+   |
+24 |     buckets: HashMap<&str, Bucket>,
+   |                      ^ expected named lifetime parameter
+   |
+help: consider introducing a named lifetime parameter
+   |
+20 ~ pub struct Limiter<'a, C> {
+21 |     clock: C,
+22 |     capacity: u128,
+23 |     per_second: u64,
+24 ~     buckets: HashMap<&'a str, Bucket>,
+   |
+
+For more information about this error, try `rustc --explain E0106`.
+error: could not compile `rate-limiter` (lib) due to 1 previous error
+error: could not compile `rate-limiter` (lib test) due to 1 previous error

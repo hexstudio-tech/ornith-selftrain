@@ -1,3 +1,4 @@
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CsvError {
     UnclosedQuote { line: usize },
     BadQuote { line: usize },

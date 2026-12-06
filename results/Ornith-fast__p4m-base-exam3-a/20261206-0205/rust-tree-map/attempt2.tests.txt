@@ -1,0 +1,60 @@
+error[E0277]: the trait bound `Box<Node<K, V>>: Clone` is not satisfied
+   --> src/lib.rs:253:49
+    |
+253 |         while let Some(top) = self.stack.last().cloned() {
+    |                                                 ^^^^^^ the trait `Clone` is not implemented for `Box<Node<K, V>>`
+    |
+    = note: required for `Box<Node<K, V>>` to implement `Clone`
+    = note: 1 redundant requirement hidden
+    = note: required for `Option<Box<Node<K, V>>>` to implement `Clone`
+note: required by a bound in `Option::<&T>::cloned`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:2162:4
+help: consider borrowing here
+    |
+253 |         while let Some(top) = (&self.stack.last()).cloned() {
+    |                               ++                 +
+
+error[E0308]: mismatched types
+   --> src/lib.rs:255:52
+    |
+255 |                 Some(left) => self.stack.push(Some(left)),
+    |                                               ---- ^^^^ expected `Box<Node<K, V>>`, found `&Node<K, V>`
+    |                                               |
+    |                                               arguments to this enum variant are incorrect
+    |
+    = note: expected struct `Box<Node<_, _>>`
+            found reference `&Node<_, _>`
+help: the type constructed contains `&Node<K, V>` due to the type of the argument passed
+   --> src/lib.rs:255:47
+    |
+255 |                 Some(left) => self.stack.push(Some(left)),
+    |                                               ^^^^^----^
+    |                                                    |
+    |                                                    this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+error[E0308]: mismatched types
+   --> src/lib.rs:263:34
+    |
+263 |             self.stack.push(Some(right));
+    |                             ---- ^^^^^ expected `Box<Node<K, V>>`, found `&Node<K, V>`
+    |                             |
+    |                             arguments to this enum variant are incorrect
+    |
+    = note: expected struct `Box<Node<_, _>>`
+            found reference `&Node<_, _>`
+help: the type constructed contains `&Node<K, V>` due to the type of the argument passed
+   --> src/lib.rs:263:29
+    |
+263 |             self.stack.push(Some(right));
+    |                             ^^^^^-----^
+    |                                  |
+    |                                  this argument influences the type of `Some`
+note: tuple variant defined here
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/option.rs:606:4
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `tree-map` (lib) due to 3 previous errors
+error: could not compile `tree-map` (lib test) due to 3 previous errors

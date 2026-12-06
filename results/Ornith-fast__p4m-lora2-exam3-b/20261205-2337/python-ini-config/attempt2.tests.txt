@@ -1,0 +1,85 @@
+....F.F...                                                               [100%]
+=================================== FAILURES ===================================
+_____________________________ test_reading_errors ______________________________
+
+    def test_reading_errors():
+        fails("[s\na=1", 1, "unclosed section header")
+        fails("[s]\njust text\n", 2, "missing '='")
+        fails("[s]\n[t]\n[s]\n", 3, "duplicate section: s")
+>       fails("[s]\nKey = 1\nkey = 2\n", 3, "duplicate key: key")
+
+ini_config_test.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '[s]\nKey = 1\nkey = 2\n', line = 3, reason = 'duplicate key: key'
+
+    def fails(text, line, reason):
+>       with pytest.raises(ConfigError) as e:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ConfigError
+
+ini_config_test.py:7: Failed
+_______________ test_default_values_are_found_from_every_section _______________
+
+    def test_default_values_are_found_from_every_section():
+        text = "home = /home/u\n[a]\ncache = ${home}/.cache\n[b]\nhome = /other\npath = ${home}\n"
+>       assert parse(text) == {"DEFAULT": {"home": "/home/u"}, "a": {"cache": "/home/u/.cache"}, "b": {"home": "/other", "path": "/other"}}
+               ^^^^^^^^^^^
+
+ini_config_test.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ini_config.py:139: in parse
+    expanded_cache[(section, key)] = expand_value(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+section = 'a', value = '${home}/.cache', lineno = 3
+
+    def expand_value(section, value, lineno):
+        out = []
+        i = 0
+        n = len(value)
+        while i < n:
+            c = value[i]
+            if c != "$":
+                out.append(c)
+                i += 1
+                continue
+            if i + 1 >= n:
+                out.append("$")
+                i += 1
+                continue
+            nxt = value[i + 1]
+            if nxt == "$":
+                out.append("$")
+                i += 2
+                continue
+            if nxt == "{":
+                end = value.find("}", i + 2)
+                if end == -1:
+                    out.append("$")
+                    i += 1
+                    continue
+                ref = value[i + 2:end]
+                if ":" in ref:
+                    ref_section, ref_key = ref.split(":", 1)
+                    ref_section = ref_section.strip()
+                    ref_key = ref_key.strip().lower()
+                else:
+                    ref_section = section
+                    ref_key = ref.strip().lower()
+                resolved = lookup(ref_section, ref_key)
+                if resolved is None:
+                    raise ConfigError(lineno, f"unknown reference: ${{{ref}}}")
+                key = (ref_section, ref_key)
+                if key in expanding:
+                    raise ConfigError(key_line[key], "reference cycle")
+                expanding.add(key)
+>               out.append(expand_value(ref_section, resolved, key_line[key]))
+                                                               ^^^^^^^^^^^^^
+E               KeyError: ('a', 'home')
+
+ini_config.py:127: KeyError
+=========================== short test summary info ============================
+FAILED ini_config_test.py::test_reading_errors - Failed: DID NOT RAISE Config...
+FAILED ini_config_test.py::test_default_values_are_found_from_every_section
+2 failed, 8 passed in 0.02s

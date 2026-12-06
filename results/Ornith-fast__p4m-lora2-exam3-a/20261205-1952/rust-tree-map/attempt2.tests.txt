@@ -1,0 +1,87 @@
+error[E0425]: cannot find type `K` in this scope
+   --> src/lib.rs:219:40
+    |
+219 | fn collect_owned(node: Option<Box<Node<K, V>>>, out: &mut Vec<(K, V)>) {
+    |                                        ^ not found in this scope
+    |
+help: you might be missing a type parameter
+    |
+219 | fn collect_owned<K>(node: Option<Box<Node<K, V>>>, out: &mut Vec<(K, V)>) {
+    |                 +++
+
+error[E0425]: cannot find type `V` in this scope
+   --> src/lib.rs:219:43
+    |
+219 | fn collect_owned(node: Option<Box<Node<K, V>>>, out: &mut Vec<(K, V)>) {
+    |                                           ^ not found in this scope
+    |
+help: you might be missing a type parameter
+    |
+219 | fn collect_owned<V>(node: Option<Box<Node<K, V>>>, out: &mut Vec<(K, V)>) {
+    |                 +++
+
+error[E0425]: cannot find type `K` in this scope
+   --> src/lib.rs:219:64
+    |
+219 | fn collect_owned(node: Option<Box<Node<K, V>>>, out: &mut Vec<(K, V)>) {
+    |                                                                ^ not found in this scope
+    |
+help: you might be missing a type parameter
+    |
+219 | fn collect_owned<K>(node: Option<Box<Node<K, V>>>, out: &mut Vec<(K, V)>) {
+    |                 +++
+
+error[E0425]: cannot find type `V` in this scope
+   --> src/lib.rs:219:67
+    |
+219 | fn collect_owned(node: Option<Box<Node<K, V>>>, out: &mut Vec<(K, V)>) {
+    |                                                                   ^ not found in this scope
+    |
+help: you might be missing a type parameter
+    |
+219 | fn collect_owned<V>(node: Option<Box<Node<K, V>>>, out: &mut Vec<(K, V)>) {
+    |                 +++
+
+error[E0277]: the trait bound `K: Ord` is not satisfied
+   --> src/lib.rs:239:9
+    |
+239 |         TreeMap::new()
+    |         ^^^^^^^^^^^^^^ the trait `Ord` is not implemented for `K`
+    |
+note: required by a bound in `TreeMap::<K, V>::new`
+   --> src/lib.rs:16:9
+    |
+ 16 | impl<K: Ord, V> TreeMap<K, V> {
+    |         ^^^ required by this bound in `TreeMap::<K, V>::new`
+ 17 |     pub fn new() -> Self {
+    |
+help: consider restricting type parameter `K` with trait `Ord`
+    |
+237 | impl<K: std::cmp::Ord, V> Default for TreeMap<K, V> {
+    |       +++++++++++++++
+
+error[E0382]: use of moved value: `successor_value`
+   --> src/lib.rs:123:30
+    |
+118 |                         let (successor_key, successor_value) =
+    |                                             --------------- move occurs because `successor_value` has type `V`, which does not implement the `Copy` trait
+...
+121 |                         boxed.value = successor_value;
+    |                                       --------------- value moved here
+122 |                         *node = Some(boxed);
+123 |                         Some(successor_value)
+    |                              ^^^^^^^^^^^^^^^ value used here after move
+    |
+help: if `V` implemented `Clone`, you could clone the value
+   --> src/lib.rs:16:14
+    |
+ 16 | impl<K: Ord, V> TreeMap<K, V> {
+    |              ^ consider constraining this type parameter with `Clone`
+...
+121 |                         boxed.value = successor_value;
+    |                                       --------------- you could clone this value
+
+Some errors have detailed explanations: E0277, E0382, E0425.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `tree-map` (lib) due to 6 previous errors
+error: could not compile `tree-map` (lib test) due to 6 previous errors

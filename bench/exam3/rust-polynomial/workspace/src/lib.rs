@@ -1,5 +1,5 @@
 /// A polynomial in x with integer coefficients.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Poly {}
 
 impl Poly {

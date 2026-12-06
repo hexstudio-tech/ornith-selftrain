@@ -1,0 +1,129 @@
+error[E0107]: struct takes 2 generic arguments but 1 generic argument was supplied
+  --> tests/rate_limiter.rs:20:54
+   |
+20 | fn limiter(capacity: u64, per_second: u64) -> (Fake, Limiter<Fake>) {
+   |                                                      ^^^^^^^ ---- supplied 1 generic argument
+   |                                                      |
+   |                                                      expected 2 generic arguments
+   |
+note: struct defined here, with 2 generic parameters: `C`, `K`
+  --> src/lib.rs:34:12
+   |
+34 | pub struct Limiter<C, K> {
+   |            ^^^^^^^ -  -
+help: add missing generic argument
+   |
+20 | fn limiter(capacity: u64, per_second: u64) -> (Fake, Limiter<Fake, K>) {
+   |                                                                  +++
+
+error[E0277]: `Denied` doesn't implement `Debug`
+  --> tests/rate_limiter.rs:33:5
+   |
+33 |     assert_eq!(l.try_acquire("a", 1), Err(Denied::RetryAfter(1000)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Denied`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `Denied: Debug`
+
+error[E0277]: `Denied` doesn't implement `Debug`
+  --> tests/rate_limiter.rs:72:5
+   |
+72 |     assert_eq!(l.try_acquire("k", 1), Err(Denied::RetryAfter(333)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Denied`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `Denied: Debug`
+
+error[E0277]: `Denied` doesn't implement `Debug`
+  --> tests/rate_limiter.rs:79:5
+   |
+79 |     assert_eq!(l.try_acquire("k", 1), Err(Denied::RetryAfter(334)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Denied`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `Denied: Debug`
+
+error[E0277]: `Denied` doesn't implement `Debug`
+  --> tests/rate_limiter.rs:80:5
+   |
+80 |     assert_eq!(l.try_acquire("k", 2), Err(Denied::RetryAfter(667)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Denied`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `Denied: Debug`
+
+error[E0277]: `Denied` doesn't implement `Debug`
+  --> tests/rate_limiter.rs:85:5
+   |
+85 |     assert_eq!(fast.try_acquire("k", 1), Err(Denied::RetryAfter(1)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Denied`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `Denied: Debug`
+
+error[E0277]: `Denied` doesn't implement `Debug`
+  --> tests/rate_limiter.rs:91:5
+   |
+91 |     assert_eq!(l.try_acquire("k", 5), Err(Denied::TooMany));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Denied`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `Denied: Debug`
+
+error[E0277]: `Denied` doesn't implement `Debug`
+  --> tests/rate_limiter.rs:94:5
+   |
+94 |     assert_eq!(l.try_acquire("k", 5), Err(Denied::TooMany));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Denied`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `Denied: Debug`
+
+error[E0277]: `Denied` doesn't implement `Debug`
+   --> tests/rate_limiter.rs:102:5
+    |
+102 |     assert_eq!(l.try_acquire("k", 2), Err(Denied::RetryAfter(1000)));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Denied`
+    |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+    |
+    = note: unsatisfied requirement introduced here: `Denied: Debug`
+
+error[E0277]: `Denied` doesn't implement `Debug`
+   --> tests/rate_limiter.rs:113:5
+    |
+113 |     assert_eq!(l.try_acquire("k", 1), Err(Denied::RetryAfter(1000)));
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Denied`
+    |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+   ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+    |
+    = note: unsatisfied requirement introduced here: `Denied: Debug`
+
+Some errors have detailed explanations: E0107, E0277.
+For more information about an error, try `rustc --explain E0107`.
+error: could not compile `rate-limiter` (test "rate_limiter") due to 10 previous errors

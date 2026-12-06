@@ -1,0 +1,242 @@
+[1/20] bash-log-report
+  bash-log-report attempt 1: fail (286.6s)
+  bash-log-report attempt 2: fail (299.9s)
+[2/20] bash-todo
+  bash-todo attempt 1: fail (307.2s)
+  bash-todo attempt 2: fail (305.5s)
+[3/20] frontend-tabs
+  frontend-tabs attempt 1: PASS (311.3s)
+[4/20] javascript-mini-template
+llama-server died, log: /tmp/llama-p4m-lora2-exam3-a.hkKb.log
+0.00.566.336 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.566.347 W model has unused tensor blk.40.ffn_down_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.566.370 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.566.382 W model has unused tensor blk.40.ffn_up_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.566.394 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.566.406 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.566.418 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.566.431 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.566.444 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 4718592 bytes) -- ignoring
+0.00.566.456 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.566.459 W model has unused tensor blk.40.nextn.hnorm.weight (size = 8192 bytes) -- ignoring
+0.00.566.475 W model has unused tensor blk.40.nextn.shared_head_norm.weight (size = 8192 bytes) -- ignoring
+0.12.235.275 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 4933.06 MiB on device 0: cudaMalloc failed: out of memory
+0.12.235.285 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 5172685312
+0.12.652.751 E llama_model_load: error loading model: unable to allocate CUDA0 buffer
+0.12.652.758 E llama_model_load_from_file_impl: failed to load model
+0.12.652.820 E cmn  common_init_: failed to load model '/home/david/models/ornith-35b/Ornith-1.5-35B-A3B-Q4_K_M.gguf'
+0.12.652.858 E srv    load_model: failed to load model, '/home/david/models/ornith-35b/Ornith-1.5-35B-A3B-Q4_K_M.gguf'
+0.12.653.595 I srv    operator(): operator(): cleaning up before exit...
+0.12.654.314 E srv  server_run_i: exiting due to model loading error
+measure.sh stopped (try 1), again in 60 s
+llama-server died, log: /tmp/llama-p4m-lora2-exam3-a.BYda.log
+0.01.030.705 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.01.030.714 W model has unused tensor blk.40.ffn_down_exps.weight (size = 150994944 bytes) -- ignoring
+0.01.030.731 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 150994944 bytes) -- ignoring
+0.01.030.741 W model has unused tensor blk.40.ffn_up_exps.weight (size = 150994944 bytes) -- ignoring
+0.01.030.751 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.01.030.761 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 589824 bytes) -- ignoring
+0.01.030.771 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 589824 bytes) -- ignoring
+0.01.030.780 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 589824 bytes) -- ignoring
+0.01.030.791 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 4718592 bytes) -- ignoring
+0.01.030.801 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.01.030.804 W model has unused tensor blk.40.nextn.hnorm.weight (size = 8192 bytes) -- ignoring
+0.01.030.816 W model has unused tensor blk.40.nextn.shared_head_norm.weight (size = 8192 bytes) -- ignoring
+0.16.953.891 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 4933.06 MiB on device 0: cudaMalloc failed: out of memory
+0.16.953.900 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 5172685312
+0.17.259.290 E llama_model_load: error loading model: unable to allocate CUDA0 buffer
+0.17.259.303 E llama_model_load_from_file_impl: failed to load model
+0.17.259.351 E cmn  common_init_: failed to load model '/home/david/models/ornith-35b/Ornith-1.5-35B-A3B-Q4_K_M.gguf'
+0.17.259.386 E srv    load_model: failed to load model, '/home/david/models/ornith-35b/Ornith-1.5-35B-A3B-Q4_K_M.gguf'
+0.17.260.073 I srv    operator(): operator(): cleaning up before exit...
+0.17.260.729 E srv  server_run_i: exiting due to model loading error
+measure.sh stopped (try 2), again in 60 s
+[1/17] javascript-mini-template
+[1/17] javascript-mini-template
+  javascript-mini-template attempt 1: fail (294.9s)
+  javascript-mini-template attempt 2: PASS (77.2s)
+[2/17] javascript-query-string
+  javascript-query-string attempt 1: fail (280.5s)
+  javascript-query-string attempt 2: fail (288.5s)
+[3/17] python-cron-next
+  python-cron-next attempt 1: fail (289.5s)
+  python-cron-next attempt 2: PASS (287.8s)
+[4/17] python-ini-config
+  python-ini-config attempt 1: fail (420.8s)
+  python-ini-config attempt 2: PASS (302.3s)
+[5/17] python-json-patch
+  python-json-patch attempt 1: fail (294.9s)
+  python-json-patch attempt 2: fail (78.6s)
+[6/17] rust-bit-set
+  rust-bit-set attempt 1: fail (307.0s)
+  rust-bit-set attempt 2: fail (81.6s)
+[7/17] rust-csv
+  rust-csv attempt 1: fail (293.8s)
+  rust-csv attempt 2: fail (300.1s)
+[8/17] rust-event-bus
+  rust-event-bus attempt 1: fail (242.1s)
+  rust-event-bus attempt 2: fail (28.4s)
+[9/17] rust-expr-eval
+  rust-expr-eval attempt 1: fail (315.7s)
+  rust-expr-eval attempt 2: fail (88.8s)
+[10/17] rust-generic-matrix
+  rust-generic-matrix attempt 1: fail (291.6s)
+  rust-generic-matrix attempt 2: fail (58.5s)
+[11/17] rust-lru-cache
+  rust-lru-cache attempt 1: fail (293.8s)
+  rust-lru-cache attempt 2: fail (82.0s)
+[12/17] rust-polynomial
+  rust-polynomial attempt 1: fail (292.6s)
+  rust-polynomial attempt 2: PASS (56.1s)
+[13/17] rust-rate-limiter
+  rust-rate-limiter attempt 1: fail (273.6s)
+  rust-rate-limiter attempt 2: fail (278.8s)
+[14/17] rust-semver
+  rust-semver attempt 1: fail (313.9s)
+  rust-semver attempt 2: fail (85.5s)
+[15/17] rust-task-plan
+  rust-task-plan attempt 1: fail (280.4s)
+  rust-task-plan attempt 2: fail (107.1s)
+[16/17] rust-text-wrap
+  rust-text-wrap attempt 1: fail (286.5s)
+  rust-text-wrap attempt 2: PASS (44.7s)
+[17/17] rust-tree-map
+  rust-tree-map attempt 1: fail (299.6s)
+  rust-tree-map attempt 2: fail (313.2s)
+# Results: Ornith-fast__p4m-lora2-exam3-a
+
+- Date: 2026-12-05 19:52
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 33, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --lora results/phase4/lora2/lora/lora.gguf
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| bash | 2 | 0 | 0 |
+| frontend | 1 | 1 | 1 |
+| javascript | 2 | 0 | 1 |
+| python | 3 | 0 | 2 |
+| rust | 12 | 0 | 2 |
+| **Total** | **20** | **1 (5%)** | **6 (30%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| bash-log-report | FAIL | 2 | 19923 | 586 |
+| bash-todo | FAIL | 2 | 21322 | 613 |
+| frontend-tabs | pass@1 | 1 | 11156 | 311 |
+| javascript-mini-template | pass@2 | 2 | 13202 | 372 |
+| javascript-query-string | FAIL | 2 | 20472 | 569 |
+| python-cron-next | pass@2 | 2 | 20912 | 577 |
+| python-ini-config | pass@2 | 2 | 25447 | 723 |
+| python-json-patch | FAIL | 2 | 13420 | 374 |
+| rust-bit-set | FAIL | 2 | 13878 | 389 |
+| rust-csv | FAIL | 2 | 21552 | 594 |
+| rust-event-bus | FAIL | 2 | 9798 | 270 |
+| rust-expr-eval | FAIL | 2 | 14507 | 404 |
+| rust-generic-matrix | FAIL | 2 | 12634 | 350 |
+| rust-lru-cache | FAIL | 2 | 13554 | 376 |
+| rust-polynomial | pass@2 | 2 | 12593 | 349 |
+| rust-rate-limiter | FAIL | 2 | 20046 | 552 |
+| rust-semver | FAIL | 2 | 14349 | 399 |
+| rust-task-plan | FAIL | 2 | 14003 | 388 |
+| rust-text-wrap | pass@2 | 2 | 11993 | 331 |
+| rust-tree-map | FAIL | 2 | 22117 | 613 |
+[1/20] bash-log-report
+  bash-log-report attempt 1: fail (276.9s)
+  bash-log-report attempt 2: fail (280.0s)
+[2/20] bash-todo
+  bash-todo attempt 1: fail (286.8s)
+  bash-todo attempt 2: fail (294.7s)
+[3/20] frontend-tabs
+  frontend-tabs attempt 1: PASS (300.9s)
+[4/20] javascript-mini-template
+  javascript-mini-template attempt 1: fail (286.1s)
+  javascript-mini-template attempt 2: fail (296.9s)
+[5/20] javascript-query-string
+  javascript-query-string attempt 1: fail (285.9s)
+  javascript-query-string attempt 2: PASS (288.5s)
+[6/20] python-cron-next
+  python-cron-next attempt 1: fail (284.8s)
+  python-cron-next attempt 2: fail (48.1s)
+[7/20] python-ini-config
+  python-ini-config attempt 1: fail (311.4s)
+  python-ini-config attempt 2: fail (289.9s)
+[8/20] python-json-patch
+  python-json-patch attempt 1: fail (297.3s)
+  python-json-patch attempt 2: PASS (137.9s)
+[9/20] rust-bit-set
+  rust-bit-set attempt 1: fail (300.8s)
+  rust-bit-set attempt 2: fail (313.0s)
+[10/20] rust-csv
+  rust-csv attempt 1: fail (291.4s)
+  rust-csv attempt 2: PASS (45.3s)
+[11/20] rust-event-bus
+  rust-event-bus attempt 1: fail (270.5s)
+  rust-event-bus attempt 2: PASS (52.9s)
+[12/20] rust-expr-eval
+  rust-expr-eval attempt 1: fail (315.1s)
+  rust-expr-eval attempt 2: fail (94.7s)
+[13/20] rust-generic-matrix
+  rust-generic-matrix attempt 1: fail (291.6s)
+  rust-generic-matrix attempt 2: fail (57.0s)
+[14/20] rust-lru-cache
+  rust-lru-cache attempt 1: fail (291.2s)
+  rust-lru-cache attempt 2: fail (100.5s)
+[15/20] rust-polynomial
+  rust-polynomial attempt 1: fail (226.3s)
+  rust-polynomial attempt 2: PASS (60.6s)
+[16/20] rust-rate-limiter
+  rust-rate-limiter attempt 1: fail (275.7s)
+  rust-rate-limiter attempt 2: fail (48.0s)
+[17/20] rust-semver
+  rust-semver attempt 1: fail (310.7s)
+  rust-semver attempt 2: fail (78.4s)
+[18/20] rust-task-plan
+  rust-task-plan attempt 1: fail (283.2s)
+  rust-task-plan attempt 2: PASS (45.4s)
+[19/20] rust-text-wrap
+  rust-text-wrap attempt 1: fail (277.0s)
+  rust-text-wrap attempt 2: fail (283.2s)
+[20/20] rust-tree-map
+  rust-tree-map attempt 1: fail (306.0s)
+  rust-tree-map attempt 2: fail (234.4s)
+# Results: Ornith-fast__p4m-lora2-exam3-b
+
+- Date: 2026-12-05 23:37
+- Endpoint: http://127.0.0.1:9102/v1
+- Server config: fast profile (Q4_K_M, -ncmoe 33, ctx 49152, KV q4_0, temp 0.6, top-p 0.95, top-k 20; later flags win) + overrides: -ctk f16 -ctv f16 --reasoning-budget 9000 --reasoning-budget-message 
+
+Time is up. Stop thinking and write the final answer now. --lora results/phase4/lora2/lora/lora.gguf
+
+| Category | Tasks | Pass@1 | Pass@2 |
+|---|---|---|---|
+| bash | 2 | 0 | 0 |
+| frontend | 1 | 1 | 1 |
+| javascript | 2 | 0 | 1 |
+| python | 3 | 0 | 1 |
+| rust | 12 | 0 | 4 |
+| **Total** | **20** | **1 (5%)** | **7 (35%)** |
+
+| Task | Result | Attempts | Completion tokens | Seconds |
+|---|---|---|---|---|
+| bash-log-report | FAIL | 2 | 20109 | 557 |
+| bash-todo | FAIL | 2 | 21095 | 582 |
+| frontend-tabs | pass@1 | 1 | 11007 | 301 |
+| javascript-mini-template | FAIL | 2 | 21027 | 583 |
+| javascript-query-string | pass@2 | 2 | 20683 | 574 |
+| python-cron-next | FAIL | 2 | 11897 | 333 |
+| python-ini-config | FAIL | 2 | 21649 | 601 |
+| python-json-patch | pass@2 | 2 | 15791 | 435 |
+| rust-bit-set | FAIL | 2 | 22210 | 614 |
+| rust-csv | pass@2 | 2 | 12131 | 337 |
+| rust-event-bus | pass@2 | 2 | 11775 | 323 |
+| rust-expr-eval | FAIL | 2 | 14676 | 410 |
+| rust-generic-matrix | FAIL | 2 | 12617 | 349 |
+| rust-lru-cache | FAIL | 2 | 14190 | 392 |
+| rust-polynomial | pass@2 | 2 | 10316 | 287 |
+| rust-rate-limiter | FAIL | 2 | 11757 | 324 |
+| rust-semver | FAIL | 2 | 13930 | 389 |
+| rust-task-plan | pass@2 | 2 | 11907 | 329 |
+| rust-text-wrap | FAIL | 2 | 20488 | 560 |
+| rust-tree-map | FAIL | 2 | 19516 | 540 |

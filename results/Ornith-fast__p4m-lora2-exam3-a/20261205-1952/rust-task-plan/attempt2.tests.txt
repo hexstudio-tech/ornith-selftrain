@@ -1,0 +1,46 @@
+error[E0277]: a value of type `BTreeMap<&str, usize>` cannot be built from an iterator over elements of type `(usize, &str)`
+  --> src/lib.rs:44:77
+   |
+44 |     let index: BTreeMap<&'a str, usize> = order.iter().copied().enumerate().collect();
+   |                                                                             ^^^^^^^ value of type `BTreeMap<&str, usize>` cannot be built from `std::iter::Iterator<Item=(usize, &str)>`
+   |
+help: the trait `FromIterator<(usize, &str)>` is not implemented for `BTreeMap<&str, usize>`
+      but trait `FromIterator<(&str, usize)>` is implemented for it
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/alloc/src/collections/btree/map.rs:2548:0
+   = help: for that trait implementation, expected `&str`, found `usize`
+note: the method call chain might not have had the expected associated types
+  --> src/lib.rs:44:65
+   |
+27 |     let task_set: BTreeSet<&'a str> = tasks.iter().copied().collect();
+   |                                       ----- ------ -------- `Iterator::Item` changed to `&str` here
+   |                                       |     |
+   |                                       |     `Iterator::Item` is `&&str` here
+   |                                       this expression has type `&[&str]`
+...
+43 |     let order: Vec<&'a str> = task_set.iter().copied().collect();
+   |                                        ------ -------- `Iterator::Item` changed to `&str` here
+   |                                        |
+   |                                        `Iterator::Item` is `&&str` here
+44 |     let index: BTreeMap<&'a str, usize> = order.iter().copied().enumerate().collect();
+   |                                                 ------ -------- ^^^^^^^^^^^ `Iterator::Item` changed to `(usize, &str)` here
+   |                                                 |      |
+   |                                                 |      `Iterator::Item` changed to `&str` here
+   |                                                 `Iterator::Item` is `&&str` here
+note: required by a bound in `collect`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0596]: cannot borrow `deps` as mutable, as it is not declared as mutable
+  --> src/lib.rs:84:13
+   |
+84 |             deps[dep] -= 1;
+   |             ^^^^ cannot borrow as mutable
+   |
+help: consider changing this to be mutable
+   |
+70 |     let (order, mut deps, dependents) = build_graph(tasks, needs)?;
+   |                 +++
+
+Some errors have detailed explanations: E0277, E0596.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `task-plan` (lib) due to 2 previous errors
+error: could not compile `task-plan` (lib test) due to 2 previous errors

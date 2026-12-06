@@ -1,0 +1,13 @@
+error[E0195]: lifetime parameters or bounds on associated function `sum` do not match the trait declaration
+   --> src/lib.rs:261:11
+    |
+261 |     fn sum<'a, I: Iterator<Item = &'a Poly>>(iter: I) -> Poly {
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ lifetimes do not match associated function in trait
+    |
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/accum.rs:22:4
+    |
+    = note: lifetimes in impl do not match this associated function in trait
+
+For more information about this error, try `rustc --explain E0195`.
+error: could not compile `polynomial` (lib) due to 1 previous error
+error: could not compile `polynomial` (lib test) due to 1 previous error

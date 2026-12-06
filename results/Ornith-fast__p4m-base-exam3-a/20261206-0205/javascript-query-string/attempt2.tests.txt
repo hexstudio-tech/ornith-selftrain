@@ -1,0 +1,19 @@
+PASS ./query-string.spec.js
+  parse
+    ✓ plain pairs (2 ms)
+    ✓ decoding
+    ✓ nested objects and arrays (1 ms)
+    ✓ keys that are not bracket keys stay plain
+    ✓ the later pair wins
+    ✓ dangerous keys are ignored (1 ms)
+  stringify
+    ✓ plain values
+    ✓ nested values
+    ✓ nothing for null, undefined and empty containers
+    ✓ round trip (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        0.261 s, estimated 1 s
+Ran all test suites.

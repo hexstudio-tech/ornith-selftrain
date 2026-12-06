@@ -1,0 +1,40 @@
+..F.....                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________ test_lists_ranges_and_steps __________________________
+
+    def test_lists_ranges_and_steps():
+        assert next_run("*/15 * * * *", T) == dt(2026, 3, 14, 15, 15)
+        assert next_run("10-20/5 * * * *", dt(2026, 3, 14, 15, 16)) == dt(2026, 3, 14, 15, 20)
+        assert next_run("7/10 * * * *", dt(2026, 3, 14, 15, 8)) == dt(2026, 3, 14, 16, 7)
+>       assert next_run("0 8-10,14 * * *", T) == dt(2026, 3, 15, 8, 0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+cron_next_test.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cron_next.py:123: in next_run
+    dom_restricted, dow_restricted) = _parse(expression)
+                                      ^^^^^^^^^^^^^^^^^^
+cron_next.py:82: in _parse
+    hour_set = _parse_item(fields[1], 1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+cron_next.py:63: in _parse_item
+    end = _parse_value(rp[1], idx)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = '10,14', idx = 1
+
+    def _parse_value(s, idx):
+        s = s.strip().lower()
+        if idx == 3 and s in MONTHS:
+            return MONTHS[s]
+        if idx == 4 and s in DOW:
+            return DOW[s]
+        if not s.isdigit():
+>           raise CronError("invalid value: %r" % s)
+E           cron_next.CronError: invalid value: '10,14'
+
+cron_next.py:35: CronError
+=========================== short test summary info ============================
+FAILED cron_next_test.py::test_lists_ranges_and_steps - cron_next.CronError: ...
+1 failed, 7 passed in 0.03s

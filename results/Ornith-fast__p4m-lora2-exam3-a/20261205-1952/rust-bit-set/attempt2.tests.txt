@@ -1,0 +1,50 @@
+error[E0308]: mismatched types
+  --> tests/bit_set.rs:89:10
+   |
+89 |     a |= &b;
+   |          ^^ expected `BitSet`, found `&BitSet`
+   |
+help: consider removing the borrow
+   |
+89 -     a |= &b;
+89 +     a |= b;
+   |
+
+error[E0308]: mismatched types
+  --> tests/bit_set.rs:91:10
+   |
+91 |     a &= &set(&[1, 4, 200, 300]);
+   |          ^^^^^^^^^^^^^^^^^^^^^^^ expected `BitSet`, found `&BitSet`
+   |
+help: consider removing the borrow
+   |
+91 -     a &= &set(&[1, 4, 200, 300]);
+91 +     a &= set(&[1, 4, 200, 300]);
+   |
+
+error[E0308]: mismatched types
+  --> tests/bit_set.rs:93:10
+   |
+93 |     a -= &set(&[200]);
+   |          ^^^^^^^^^^^^ expected `BitSet`, found `&BitSet`
+   |
+help: consider removing the borrow
+   |
+93 -     a -= &set(&[200]);
+93 +     a -= set(&[200]);
+   |
+
+error[E0308]: mismatched types
+  --> tests/bit_set.rs:96:10
+   |
+96 |     a ^= &set(&[4, 5]);
+   |          ^^^^^^^^^^^^^ expected `BitSet`, found `&BitSet`
+   |
+help: consider removing the borrow
+   |
+96 -     a ^= &set(&[4, 5]);
+96 +     a ^= set(&[4, 5]);
+   |
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `bit-set` (test "bit_set") due to 4 previous errors

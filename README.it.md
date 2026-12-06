@@ -18,7 +18,7 @@ lanciare e controlla i risultati. Non indipendente: una persona resta al comando
 | 1 | Benchmark di base: 17 task verificati automaticamente, quasi tutti pubblici | ✅ fatto |
 | 2 | Configurazione di inferenza: budget di ragionamento, precisione della KV-cache, sampling ([quaderno di laboratorio](docs/PHASE2.it.md)) | ✅ fatto |
 | 3 | Steering e modifica dei pesi contro l'overthinking ([weight-space programming](docs/weight-space-programming.it.md), con Claude Opus 5.5 come "programmatore dei pesi"; diari: [3](docs/PHASE3.it.md), [3b](docs/PHASE3B.it.md)) | ✅ fatto (risultato negativo) |
-| 4 | Dati di training auto-generati: soluzioni best-of-N filtrate dai test, mai da un LLM giudice ([strategia](docs/PHASE4.it.md)). Prima un [esperimento piccolo su 20 task](docs/PHASE4S.it.md), soprattutto Rust; poi [gli errori e gli indizi](docs/PHASE4E.it.md) | ▶ in corso |
+| 4 | Dati di training auto-generati: soluzioni best-of-N filtrate dai test, mai da un LLM giudice ([strategia](docs/PHASE4.it.md)). Prima un [esperimento piccolo su 20 task](docs/PHASE4S.it.md), soprattutto Rust; poi [gli errori e gli indizi](docs/PHASE4E.it.md) e [la LoRA 2 contro il base](docs/PHASE4F.it.md) | ▶ in corso |
 | 5 | Fine-tuning (SFT con rejection sampling, poi DPO su coppie passa/fallisce), rimisurato sul benchmark | pianificata |
 
 Dettagli, obiettivi e criteri di passaggio di ogni fase: [docs/ROADMAP.it.md](docs/ROADMAP.it.md).

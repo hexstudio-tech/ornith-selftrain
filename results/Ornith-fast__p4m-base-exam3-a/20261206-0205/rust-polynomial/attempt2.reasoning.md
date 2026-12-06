@@ -1,0 +1,1 @@
+The error is about the `Sum<&Poly>` implementation. The `Item = &Poly` needs a lifetime. Let me fix it by adding a named lifetime parameter.

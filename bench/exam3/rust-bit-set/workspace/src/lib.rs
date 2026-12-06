@@ -1,5 +1,5 @@
 /// A set of usize values, one bit each.
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub struct BitSet {
     words: Vec<u64>,
 }

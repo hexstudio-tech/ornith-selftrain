@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum EvalError {
     UnexpectedChar(usize),
     UnexpectedEnd,

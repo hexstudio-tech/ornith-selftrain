@@ -1,0 +1,13 @@
+error: lifetime may not live long enough
+   --> src/lib.rs:106:13
+    |
+102 |     let flush = |paragraph: &mut Vec<&str>| -> Option<Vec<&str>> {
+    |                                      -                    - let's call the lifetime of this reference `'2`
+    |                                      |
+    |                                      let's call the lifetime of this reference `'1`
+...
+106 |             Some(std::mem::take(paragraph))
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ returning this value requires that `'1` must outlive `'2`
+
+error: could not compile `text-wrap` (lib) due to 1 previous error
+error: could not compile `text-wrap` (lib test) due to 1 previous error

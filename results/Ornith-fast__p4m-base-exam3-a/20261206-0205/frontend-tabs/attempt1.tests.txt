@@ -1,0 +1,117 @@
+
+
+Running 9 tests using 1 worker
+
+[1/9] tests/tabs.spec.js:29:1 › structure and relations
+
+
+
+[2/9] tests/tabs.spec.js:50:1 › clicking
+
+
+
+[3/9] tests/tabs.spec.js:63:1 › arrow keys wrap and skip the disabled tab
+
+
+
+[4/9] tests/tabs.spec.js:77:1 › Home and End
+
+
+
+[5/9] tests/tabs.spec.js:88:1 › Tab moves from the selected tab to its panel
+
+
+
+[6/9] tests/tabs.spec.js:97:1 › the hash chooses the first tab
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[7/9] tests/tabs.spec.js:106:1 › changing tabs adds no history entries
+
+
+
+[8/9] tests/tabs.spec.js:116:1 › no accessibility violations on any tab
+
+
+
+
+
+
+
+
+
+
+
+
+[9/9] tests/tabs.spec.js:124:1 › the selected tab looks different
+
+
+
+  9 passed (2.1s)
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:28] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:28] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:28] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:28] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:29] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:30] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:30] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:30] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:30] "GET /index.html HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:30] "GET /style.css HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:30] "GET /app.js HTTP/1.1" 304 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:30] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:30] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [06/Dec/2026 02:30:30] "GET /app.js HTTP/1.1" 200 -

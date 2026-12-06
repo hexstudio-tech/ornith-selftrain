@@ -1,0 +1,248 @@
+error[E0407]: method `or` is not a member of trait `BitOr`
+   --> src/lib.rs:191:5
+    |
+191 | /     fn or(self, other: &BitSet) -> BitSet {
+192 | |         combine(self, other, |x, y| x | y)
+193 | |     }
+    | |_____^ not a member of trait `BitOr`
+
+error[E0407]: method `and` is not a member of trait `BitAnd`
+   --> src/lib.rs:198:5
+    |
+198 | /     fn and(self, other: &BitSet) -> BitSet {
+199 | |         combine(self, other, |x, y| x & y)
+200 | |     }
+    | |_____^ not a member of trait `BitAnd`
+
+error[E0407]: method `xor` is not a member of trait `BitXor`
+   --> src/lib.rs:212:5
+    |
+212 | /     fn xor(self, other: &BitSet) -> BitSet {
+213 | |         combine(self, other, |x, y| x ^ y)
+214 | |     }
+    | |_____^ not a member of trait `BitXor`
+
+error[E0407]: method `or_assign` is not a member of trait `BitOrAssign`
+   --> src/lib.rs:218:5
+    |
+218 |       fn or_assign(&mut self, other: &BitSet) {
+    |       ^  --------- help: there is an associated function with a similar name: `bitor_assign`
+    |  _____|
+    | |
+219 | |         *self = self.clone() | other;
+220 | |     }
+    | |_____^ not a member of trait `BitOrAssign`
+
+error[E0407]: method `and_assign` is not a member of trait `BitAndAssign`
+   --> src/lib.rs:224:5
+    |
+224 |       fn and_assign(&mut self, other: &BitSet) {
+    |       ^  ---------- help: there is an associated function with a similar name: `bitand_assign`
+    |  _____|
+    | |
+225 | |         *self = self.clone() & other;
+226 | |     }
+    | |_____^ not a member of trait `BitAndAssign`
+
+error[E0407]: method `xor_assign` is not a member of trait `BitXorAssign`
+   --> src/lib.rs:236:5
+    |
+236 |       fn xor_assign(&mut self, other: &BitSet) {
+    |       ^  ---------- help: there is an associated function with a similar name: `bitxor_assign`
+    |  _____|
+    | |
+237 | |         *self = self.clone() ^ other;
+238 | |     }
+    | |_____^ not a member of trait `BitXorAssign`
+
+error[E0046]: not all trait items implemented, missing: `bitor`
+   --> src/lib.rs:189:1
+    |
+189 | impl BitOr for &BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^ missing `bitor` in implementation
+    |
+    = help: implement the missing item: `fn bitor(self, _: &BitSet) -> <Self as BitOr<&BitSet>>::Output { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitand`
+   --> src/lib.rs:196:1
+    |
+196 | impl BitAnd for &BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^ missing `bitand` in implementation
+    |
+    = help: implement the missing item: `fn bitand(self, _: &BitSet) -> <Self as BitAnd<&BitSet>>::Output { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitxor`
+   --> src/lib.rs:210:1
+    |
+210 | impl BitXor for &BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^ missing `bitxor` in implementation
+    |
+    = help: implement the missing item: `fn bitxor(self, _: &BitSet) -> <Self as BitXor<&BitSet>>::Output { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitor_assign`
+   --> src/lib.rs:217:1
+    |
+217 | impl BitOrAssign for BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitor_assign` in implementation
+    |
+    = help: implement the missing item: `fn bitor_assign(&mut self, _: BitSet) { todo!() }`
+
+error[E0046]: not all trait items implemented, missing: `bitand_assign`
+   --> src/lib.rs:223:1
+    |
+223 | impl BitAndAssign for BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitand_assign` in implementation
+    |
+    = help: implement the missing item: `fn bitand_assign(&mut self, _: BitSet) { todo!() }`
+
+error[E0053]: method `sub_assign` has an incompatible type for trait
+   --> src/lib.rs:230:37
+    |
+230 |     fn sub_assign(&mut self, other: &BitSet) {
+    |                                     ^^^^^^^ expected `BitSet`, found `&BitSet`
+    |
+    = note: expected signature `fn(&mut BitSet, BitSet)`
+               found signature `fn(&mut BitSet, &BitSet)`
+help: change the parameter type to match the trait
+    |
+230 -     fn sub_assign(&mut self, other: &BitSet) {
+230 +     fn sub_assign(&mut self, other: crate::BitSet) {
+    |
+
+error[E0046]: not all trait items implemented, missing: `bitxor_assign`
+   --> src/lib.rs:235:1
+    |
+235 | impl BitXorAssign for BitSet {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `bitxor_assign` in implementation
+    |
+    = help: implement the missing item: `fn bitxor_assign(&mut self, _: BitSet) { todo!() }`
+
+error[E0308]: mismatched types
+  --> src/lib.rs:82:58
+   |
+82 |                 Some(other_word) if word & other_word == word => {}
+   |                                     -----------------    ^^^^ expected `u64`, found `&u64`
+   |                                     |
+   |                                     expected because this is `u64`
+   |
+help: consider dereferencing the borrow
+   |
+82 |                 Some(other_word) if word & other_word == *word => {}
+   |                                                          +
+
+error[E0599]: no method named `len` found for reference `&Bits<'a>` in the current scope
+   --> src/lib.rs:150:15
+    |
+150 |         (self.len().min(usize::MAX - self.len().max(1)), Some(self.len()))
+    |               ^^^
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `len`, perhaps you need to implement it:
+            candidate #1: `ExactSizeIterator`
+help: there is a method `le` with a similar name, but with different arguments
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:3983:4
+help: one of the expressions' fields has a method of the same name
+    |
+150 |         (self.words.len().min(usize::MAX - self.len().max(1)), Some(self.len()))
+    |               ++++++
+
+error[E0599]: no method named `len` found for reference `&Bits<'a>` in the current scope
+   --> src/lib.rs:150:43
+    |
+150 |         (self.len().min(usize::MAX - self.len().max(1)), Some(self.len()))
+    |                                           ^^^
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `len`, perhaps you need to implement it:
+            candidate #1: `ExactSizeIterator`
+help: there is a method `le` with a similar name, but with different arguments
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:3983:4
+help: one of the expressions' fields has a method of the same name
+    |
+150 |         (self.len().min(usize::MAX - self.words.len().max(1)), Some(self.len()))
+    |                                           ++++++
+
+error[E0599]: no method named `len` found for reference `&Bits<'a>` in the current scope
+   --> src/lib.rs:150:68
+    |
+150 |         (self.len().min(usize::MAX - self.len().max(1)), Some(self.len()))
+    |                                                                    ^^^
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `len`, perhaps you need to implement it:
+            candidate #1: `ExactSizeIterator`
+help: there is a method `le` with a similar name, but with different arguments
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/iter/traits/iterator.rs:3983:4
+help: one of the expressions' fields has a method of the same name
+    |
+150 |         (self.len().min(usize::MAX - self.len().max(1)), Some(self.words.len()))
+    |                                                                    ++++++
+
+error[E0369]: no implementation for `BitSet | &BitSet`
+   --> src/lib.rs:219:30
+    |
+219 |         *self = self.clone() | other;
+    |                 ------------ ^ ----- &BitSet
+    |                 |
+    |                 BitSet
+    |
+note: an implementation of `BitOr<&BitSet>` might be missing for `BitSet`
+   --> src/lib.rs:9:1
+    |
+  9 | pub struct BitSet {
+    | ^^^^^^^^^^^^^^^^^ must implement `BitOr<&BitSet>`
+note: the trait `BitOr` must be implemented
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/bit.rs:254:0
+
+error[E0369]: no implementation for `BitSet & &BitSet`
+   --> src/lib.rs:225:30
+    |
+225 |         *self = self.clone() & other;
+    |                 ------------ ^ ----- &BitSet
+    |                 |
+    |                 BitSet
+    |
+note: an implementation of `BitAnd<&BitSet>` might be missing for `BitSet`
+   --> src/lib.rs:9:1
+    |
+  9 | pub struct BitSet {
+    | ^^^^^^^^^^^^^^^^^ must implement `BitAnd<&BitSet>`
+note: the trait `BitAnd` must be implemented
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/bit.rs:150:0
+
+error[E0369]: cannot subtract `&BitSet` from `BitSet`
+   --> src/lib.rs:231:30
+    |
+231 |         *self = self.clone() - other;
+    |                 ------------ ^ ----- &BitSet
+    |                 |
+    |                 BitSet
+    |
+note: an implementation of `Sub<&BitSet>` might be missing for `BitSet`
+   --> src/lib.rs:9:1
+    |
+  9 | pub struct BitSet {
+    | ^^^^^^^^^^^^^^^^^ must implement `Sub<&BitSet>`
+note: the trait `Sub` must be implemented
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/arith.rs:188:0
+
+error[E0369]: no implementation for `BitSet ^ &BitSet`
+   --> src/lib.rs:237:30
+    |
+237 |         *self = self.clone() ^ other;
+    |                 ------------ ^ ----- &BitSet
+    |                 |
+    |                 BitSet
+    |
+note: an implementation of `BitXor<&BitSet>` might be missing for `BitSet`
+   --> src/lib.rs:9:1
+    |
+  9 | pub struct BitSet {
+    | ^^^^^^^^^^^^^^^^^ must implement `BitXor<&BitSet>`
+note: the trait `BitXor` must be implemented
+   --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/bit.rs:358:0
+
+Some errors have detailed explanations: E0046, E0053, E0308, E0369, E0407, E0599.
+For more information about an error, try `rustc --explain E0046`.
+error: could not compile `bit-set` (lib) due to 21 previous errors
+error: could not compile `bit-set` (lib test) due to 21 previous errors

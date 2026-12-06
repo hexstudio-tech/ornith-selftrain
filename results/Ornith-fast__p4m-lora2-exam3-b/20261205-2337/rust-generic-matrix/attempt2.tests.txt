@@ -1,0 +1,498 @@
+error[E0277]: `MatrixError` doesn't implement `Debug`
+ --> tests/generic_matrix.rs:4:66
+  |
+4 |     Matrix::from_rows(rows.iter().map(|r| r.to_vec()).collect()).unwrap()
+  |                                                                  ^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+  |
+note: required by a bound in `Result::<T, E>::unwrap`
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:1226:4
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:17:92
+   |
+17 |     assert_eq!(Matrix::<i32>::identity(2), Matrix::from_rows(vec![vec![1, 0], vec![0, 1]]).unwrap());
+   |                                                                                            ^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+note: required by a bound in `Result::<T, E>::unwrap`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:1226:4
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:22:5
+   |
+22 |     assert_eq!(Matrix::<i64>::from_rows(vec![]), Err(E::Empty));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:22:5
+   |
+22 |     assert_eq!(Matrix::<i64>::from_rows(vec![]), Err(E::Empty));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:23:5
+   |
+23 |     assert_eq!(Matrix::<i64>::from_rows(vec![vec![]]), Err(E::Empty));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:23:5
+   |
+23 |     assert_eq!(Matrix::<i64>::from_rows(vec![vec![]]), Err(E::Empty));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:24:5
+   |
+24 |     assert_eq!(Matrix::<i64>::from_rows(vec![vec![], vec![1]]), Err(E::Empty));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:24:5
+   |
+24 |     assert_eq!(Matrix::<i64>::from_rows(vec![vec![], vec![1]]), Err(E::Empty));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<{integer}>, MatrixError>`
+  --> tests/generic_matrix.rs:25:5
+   |
+25 |     assert_eq!(Matrix::from_rows(vec![vec![1, 2], vec![3, 4], vec![5]]), Err(E::Ragged(2)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<{integer}>, MatrixError>
+   |     Result<Matrix<{integer}>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:25:5
+   |
+25 |     assert_eq!(Matrix::from_rows(vec![vec![1, 2], vec![3, 4], vec![5]]), Err(E::Ragged(2)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<{integer}>, MatrixError>`
+  --> tests/generic_matrix.rs:26:5
+   |
+26 |     assert_eq!(Matrix::from_rows(vec![vec![1], vec![2, 3], vec![]]), Err(E::Ragged(1)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<{integer}>, MatrixError>
+   |     Result<Matrix<{integer}>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:26:5
+   |
+26 |     assert_eq!(Matrix::from_rows(vec![vec![1], vec![2, 3], vec![]]), Err(E::Ragged(1)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:56:5
+   |
+56 |     assert_eq!(a.try_mul(&b), Ok(m(&[&[58, 64], &[139, 154]])));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:56:5
+   |
+56 |     assert_eq!(a.try_mul(&b), Ok(m(&[&[58, 64], &[139, 154]])));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:57:5
+   |
+57 |     assert_eq!(b.try_mul(&a), Ok(m(&[&[39, 54, 69], &[49, 68, 87], &[59, 82, 105]])));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:57:5
+   |
+57 |     assert_eq!(b.try_mul(&a), Ok(m(&[&[39, 54, 69], &[49, 68, 87], &[59, 82, 105]])));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:58:5
+   |
+58 |     assert_eq!(a.try_mul(&a), Err(E::Shape));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:58:5
+   |
+58 |     assert_eq!(a.try_mul(&a), Err(E::Shape));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:59:5
+   |
+59 |     assert_eq!(a.try_add(&a), Ok(a.scale(2)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:59:5
+   |
+59 |     assert_eq!(a.try_add(&a), Ok(a.scale(2)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:60:5
+   |
+60 |     assert_eq!(a.try_add(&b), Err(E::Shape));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:60:5
+   |
+60 |     assert_eq!(a.try_add(&b), Err(E::Shape));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:61:5
+   |
+61 |     assert_eq!(m(&[&[1, 2, 3]]).try_mul(&m(&[&[4], &[5], &[6]])), Ok(m(&[&[32]])));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:61:5
+   |
+61 |     assert_eq!(m(&[&[1, 2, 3]]).try_mul(&m(&[&[4], &[5], &[6]])), Ok(m(&[&[32]])));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:68:5
+   |
+68 |     assert_eq!(fib.pow(0), Ok(Matrix::identity(2)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:68:5
+   |
+68 |     assert_eq!(fib.pow(0), Ok(Matrix::identity(2)));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:69:5
+   |
+69 |     assert_eq!(fib.pow(1), Ok(fib.clone()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:69:5
+   |
+69 |     assert_eq!(fib.pow(1), Ok(fib.clone()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:70:28
+   |
+70 |     assert_eq!(fib.pow(10).unwrap()[(0, 1)], 55);
+   |                            ^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+note: required by a bound in `Result::<T, E>::unwrap`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:1226:4
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:71:28
+   |
+71 |     assert_eq!(fib.pow(90).unwrap()[(0, 1)], 2_880_067_194_370_816_120);
+   |                            ^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+note: required by a bound in `Result::<T, E>::unwrap`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:1226:4
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:72:5
+   |
+72 |     assert_eq!(m(&[&[1, 2, 3]]).pow(2), Err(E::NotSquare));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:72:5
+   |
+72 |     assert_eq!(m(&[&[1, 2, 3]]).pow(2), Err(E::NotSquare));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<i64>, MatrixError>`
+  --> tests/generic_matrix.rs:73:5
+   |
+73 |     assert_eq!(m(&[&[1, 2, 3]]).pow(0), Err(E::NotSquare));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<i64>, MatrixError>
+   |     Result<Matrix<i64>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:73:5
+   |
+73 |     assert_eq!(m(&[&[1, 2, 3]]).pow(0), Err(E::NotSquare));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:78:69
+   |
+78 |     let f = Matrix::from_rows(vec![vec![0.5, 1.0], vec![2.0, 4.0]]).unwrap();
+   |                                                                     ^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+note: required by a bound in `Result::<T, E>::unwrap`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:1226:4
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:79:86
+   |
+79 |     assert_eq!(f.scale(2.0), Matrix::from_rows(vec![vec![1.0, 2.0], vec![4.0, 8.0]]).unwrap());
+   |                                                                                      ^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+note: required by a bound in `Result::<T, E>::unwrap`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:1226:4
+
+error[E0369]: binary operation `==` cannot be applied to type `Result<Matrix<{float}>, MatrixError>`
+  --> tests/generic_matrix.rs:80:5
+   |
+80 |     assert_eq!(f.try_mul(&Matrix::identity(2)), Ok(f.clone()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     Result<Matrix<{float}>, MatrixError>
+   |     Result<Matrix<{float}>, MatrixError>
+   |
+note: `MatrixError` does not implement `PartialEq`
+  --> src/lib.rs:11:1
+   |
+11 | pub enum MatrixError {
+   | ^^^^^^^^^^^^^^^^^^^^ `MatrixError` is defined in another crate
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:80:5
+   |
+80 |     assert_eq!(f.try_mul(&Matrix::identity(2)), Ok(f.clone()));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+help: the trait `Debug` is conditionally implemented for `Result<T, E>`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:553:15
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:558:19
+   |
+   = note: unsatisfied requirement introduced here: `MatrixError: Debug`
+
+error[E0277]: `MatrixError` doesn't implement `Debug`
+  --> tests/generic_matrix.rs:90:60
+   |
+90 |     let f = Matrix::from_rows(vec![vec![1.5], vec![10.0]]).unwrap();
+   |                                                            ^^^^^^ the trait `Debug` is not implemented for `MatrixError`
+   |
+note: required by a bound in `Result::<T, E>::unwrap`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/result.rs:1226:4
+
+Some errors have detailed explanations: E0277, E0369.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `generic-matrix` (test "generic_matrix") due to 55 previous errors

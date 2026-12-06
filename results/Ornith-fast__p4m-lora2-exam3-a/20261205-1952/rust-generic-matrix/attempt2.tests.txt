@@ -1,0 +1,24 @@
+error[E0277]: `T` doesn't implement `std::fmt::Display`
+   --> src/lib.rs:222:20
+    |
+222 |         write!(f, "{self}")
+    |                    ^^^^^^ `T` cannot be formatted with the default formatter
+    |
+    = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead
+note: required for `Matrix<T>` to implement `std::fmt::Display`
+   --> src/lib.rs:195:36
+    |
+195 | impl<T: fmt::Debug + fmt::Display> fmt::Display for Matrix<T> {
+    |                      ------------  ^^^^^^^^^^^^     ^^^^^^^^^
+    |                      |
+    |                      unsatisfied trait bound introduced here
+    = note: 1 redundant requirement hidden
+    = note: required for `&Matrix<T>` to implement `std::fmt::Display`
+help: consider further restricting type parameter `T` with trait `Display`
+    |
+220 | impl<T: fmt::Debug + std::fmt::Display> fmt::Debug for Matrix<T> {
+    |                    +++++++++++++++++++
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `generic-matrix` (lib test) due to 1 previous error
+error: could not compile `generic-matrix` (lib) due to 1 previous error

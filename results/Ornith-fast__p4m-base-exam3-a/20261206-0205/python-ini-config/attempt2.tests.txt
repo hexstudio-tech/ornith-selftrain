@@ -1,0 +1,101 @@
+.FFF......                                                               [100%]
+=================================== FAILURES ===================================
+___________________ test_default_section_and_empty_sections ____________________
+
+    def test_default_section_and_empty_sections():
+>       assert parse("a = 1\n[s]\n") == {"DEFAULT": {"a": "1"}, "s": {}}
+E       AssertionError: assert {'DEFAULT': {'a': '1'}} == {'DEFAULT': {...'1'}, 's': {}}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'s': {}}
+E         Use -v to get more diff
+
+ini_config_test.py:19: AssertionError
+___________________________ test_continuation_lines ____________________________
+
+    def test_continuation_lines():
+        text = "[s]\nmotd = hello\n  big\n\tworld\nnext = 1\n"
+>       assert parse(text) == {"s": {"motd": "hello\nbig\nworld", "next": "1"}}
+E       AssertionError: assert {'s': {'motd'... 'next': '1'}} == {'s': {'motd'... 'next': '1'}}
+E         
+E         Differing items:
+E         {'s': {'motd': 'hellobigworld', 'next': '1'}} != {'s': {'motd': 'hello\nbig\nworld', 'next': '1'}}
+E         Use -v to get more diff
+
+ini_config_test.py:27: AssertionError
+________________ test_indented_lines_that_are_not_continuations ________________
+
+    def test_indented_lines_that_are_not_continuations():
+        assert parse("[s]\n\n  key = v\n") == {"s": {"key": "v"}}
+>       assert parse("  [s]\n  a = 1\n    b\n") == {"s": {"a": "1\nb"}}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ini_config_test.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '  [s]\n  a = 1\n    b\n'
+
+    def parse(text):
+        lines = text.split('\n')
+    
+        sections = {}
+        order = []
+        current = 'DEFAULT'
+    
+        last_was_key_line = False
+        cur_key = None
+    
+        for idx, raw in enumerate(lines):
+            line_no = idx + 1
+            line = raw
+    
+            if last_was_key_line and (line.startswith(' ') or line.startswith('\t')):
+                sec, key = cur_key
+                sections[sec][key]['value'].append(line.strip())
+                continue
+    
+            last_was_key_line = False
+    
+            if line.strip() == '':
+                continue
+    
+            stripped = line.lstrip()
+            if stripped[:1] in (';', '#'):
+                continue
+    
+            if line.startswith('['):
+                if not line.endswith(']'):
+                    raise ConfigError(line_no, 'unclosed section header')
+                name = line[1:-1].strip()
+                if name in sections:
+                    raise ConfigError(line_no, f'duplicate section: {name}')
+                sections[name] = {}
+                current = name
+                cur_key = None
+                continue
+    
+            if '=' in line:
+                key, value = line.split('=', 1)
+                key = key.strip().lower()
+                value = value.strip()
+                if current not in sections:
+                    sections[current] = {}
+                if key not in sections[current]:
+                    sections[current][key] = {'value': [value], 'line': line_no}
+                    order.append((current, key, line_no))
+                    cur_key = (current, key)
+                else:
+                    raise ConfigError(line_no, f'duplicate key: {key}')
+                last_was_key_line = True
+                continue
+    
+>           raise ConfigError(line_no, "missing '='")
+E           ini_config.ConfigError: line 1: missing '='
+
+ini_config.py:62: ConfigError
+=========================== short test summary info ============================
+FAILED ini_config_test.py::test_default_section_and_empty_sections - Assertio...
+FAILED ini_config_test.py::test_continuation_lines - AssertionError: assert {...
+FAILED ini_config_test.py::test_indented_lines_that_are_not_continuations - i...
+3 failed, 7 passed in 0.02s

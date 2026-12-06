@@ -1,0 +1,78 @@
+..F...F..                                                                [100%]
+=================================== FAILURES ===================================
+___________________________ test_remove_and_replace ____________________________
+
+    def test_remove_and_replace():
+>       out = run([{"op": "remove", "path": "/a/b/0"}, {"op": "remove", "path": "/flag"}])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+json_patch_test.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+json_patch_test.py:13: in run
+    out = apply(doc, patch)
+          ^^^^^^^^^^^^^^^^^
+json_patch.py:228: in apply
+    current = _do_remove(current, tokens, index)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+current = 1, tokens = ['flag'], index = 1
+
+    def _do_remove(current, tokens, index):
+        if not tokens:
+            return None
+        parent, key = _parent_of(tokens, current, index)
+        if isinstance(parent, dict):
+            if key not in parent:
+                raise PatchError(index, "not found")
+            value = parent[key]
+            del parent[key]
+            return value
+        elif isinstance(parent, list):
+            idx = _parse_index(key, allow_dash=False, index=index)
+            if idx < 0 or idx >= len(parent):
+                raise PatchError(index, "not found")
+            value = parent[idx]
+            del parent[idx]
+            return value
+        else:
+>           raise PatchError(index, "not found")
+E           json_patch.PatchError: operation 1: not found
+
+json_patch.py:120: PatchError
+________________________________ test_not_found ________________________________
+
+    def test_not_found():
+        fails([{"op": "remove", "path": "/nope"}], 0, "not found")
+        fails([{"op": "replace", "path": "/a/b/3", "value": 1}], 0, "not found")
+        fails([{"op": "add", "path": "/a/b/4", "value": 1}], 0, "not found")
+        fails([{"op": "add", "path": "/a/b/01", "value": 1}], 0, "not found")
+        fails([{"op": "add", "path": "/a/b/-1", "value": 1}], 0, "not found")
+        fails([{"op": "remove", "path": "/a/b/-"}], 0, "not found")
+        fails([{"op": "add", "path": "/q/r", "value": 1}], 0, "not found")
+        fails([{"op": "add", "path": "/flag/x", "value": 1}], 0, "not found")
+>       fails([{"op": "test", "path": "/a/c/x", "value": 1}], 0, "not found")
+
+json_patch_test.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+patch = [{'op': 'test', 'path': '/a/c/x', 'value': 1}], index = 0
+reason = 'not found'
+doc = {'a': {'b': [1, 2, 3], 'c': None}, 'x/y': 1, 'm~n': 2, '': 3, ...}
+
+    def fails(patch, index, reason, doc=None):
+        doc = copy.deepcopy(DOC) if doc is None else doc
+        before = copy.deepcopy(doc)
+        with pytest.raises(PatchError) as e:
+            apply(doc, patch)
+>       assert (e.value.index, e.value.reason) == (index, reason)
+E       AssertionError: assert (0, 'test failed') == (0, 'not found')
+E         
+E         At index 1 diff: 'test failed' != 'not found'
+E         Use -v to get more diff
+
+json_patch_test.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED json_patch_test.py::test_remove_and_replace - json_patch.PatchError: o...
+FAILED json_patch_test.py::test_not_found - AssertionError: assert (0, 'test ...
+2 failed, 7 passed in 0.03s

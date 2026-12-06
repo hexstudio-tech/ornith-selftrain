@@ -1,0 +1,13 @@
+error[E0204]: the trait `Copy` cannot be implemented for this type
+  --> src/lib.rs:13:10
+   |
+12 | #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+   |                 ---- in this derive macro expansion
+13 | pub enum ParseError {
+   |          ^^^^^^^^^^
+14 |     Version(String),
+   |             ------ this field does not implement `Copy`
+
+For more information about this error, try `rustc --explain E0204`.
+error: could not compile `semver` (lib) due to 1 previous error
+error: could not compile `semver` (lib test) due to 1 previous error

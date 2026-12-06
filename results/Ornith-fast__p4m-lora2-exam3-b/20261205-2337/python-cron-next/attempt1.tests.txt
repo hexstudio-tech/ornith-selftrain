@@ -1,0 +1,464 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+_____________________ test_every_minute_and_strictly_after _____________________
+
+    def test_every_minute_and_strictly_after():
+>       assert next_run("* * * * *", T) == dt(2026, 3, 14, 15, 10)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+cron_next_test.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cron_next.py:122: in next_run
+    dom_restricted, dow_restricted) = _parse(expression)
+                                      ^^^^^^^^^^^^^^^^^^
+cron_next.py:80: in _parse
+    minute_set = _parse_item(fields[0], 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = '*', idx = 0
+
+    def _parse_item(item, idx):
+        lo, hi = RANGES[idx]
+    
+        if '/' in item:
+            parts = item.split('/')
+            if len(parts) != 2:
+                raise CronError("malformed item: %r" % item)
+            base, step_s = parts
+            if not step_s.isdigit():
+                raise CronError("invalid step: %r" % item)
+            step = int(step_s)
+            if step == 0:
+                raise CronError("step must be nonzero: %r" % item)
+        else:
+            base = item
+    
+        if base == '*':
+            start, end = lo, hi
+        elif '-' in base:
+            rp = base.split('-')
+            if len(rp) != 2:
+                raise CronError("malformed range: %r" % base)
+            start = _parse_value(rp[0], idx)
+            end = _parse_value(rp[1], idx)
+            if start > end:
+                raise CronError("range goes down: %r" % base)
+        else:
+            start = _parse_value(base, idx)
+            end = start
+    
+        if start < lo or end > hi:
+            raise CronError("value out of range: %r" % base)
+    
+>       return set(range(start, end + 1, step))
+                                         ^^^^
+E       UnboundLocalError: cannot access local variable 'step' where it is not associated with a value
+
+cron_next.py:72: UnboundLocalError
+_______________________________ test_fixed_times _______________________________
+
+    def test_fixed_times():
+>       assert next_run("30 9 * * *", T) == dt(2026, 3, 15, 9, 30)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+cron_next_test.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cron_next.py:122: in next_run
+    dom_restricted, dow_restricted) = _parse(expression)
+                                      ^^^^^^^^^^^^^^^^^^
+cron_next.py:80: in _parse
+    minute_set = _parse_item(fields[0], 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = '30', idx = 0
+
+    def _parse_item(item, idx):
+        lo, hi = RANGES[idx]
+    
+        if '/' in item:
+            parts = item.split('/')
+            if len(parts) != 2:
+                raise CronError("malformed item: %r" % item)
+            base, step_s = parts
+            if not step_s.isdigit():
+                raise CronError("invalid step: %r" % item)
+            step = int(step_s)
+            if step == 0:
+                raise CronError("step must be nonzero: %r" % item)
+        else:
+            base = item
+    
+        if base == '*':
+            start, end = lo, hi
+        elif '-' in base:
+            rp = base.split('-')
+            if len(rp) != 2:
+                raise CronError("malformed range: %r" % base)
+            start = _parse_value(rp[0], idx)
+            end = _parse_value(rp[1], idx)
+            if start > end:
+                raise CronError("range goes down: %r" % base)
+        else:
+            start = _parse_value(base, idx)
+            end = start
+    
+        if start < lo or end > hi:
+            raise CronError("value out of range: %r" % base)
+    
+>       return set(range(start, end + 1, step))
+                                         ^^^^
+E       UnboundLocalError: cannot access local variable 'step' where it is not associated with a value
+
+cron_next.py:72: UnboundLocalError
+_________________________ test_lists_ranges_and_steps __________________________
+
+    def test_lists_ranges_and_steps():
+>       assert next_run("*/15 * * * *", T) == dt(2026, 3, 14, 15, 15)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+cron_next_test.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cron_next.py:122: in next_run
+    dom_restricted, dow_restricted) = _parse(expression)
+                                      ^^^^^^^^^^^^^^^^^^
+cron_next.py:81: in _parse
+    hour_set = _parse_item(fields[1], 1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = '*', idx = 1
+
+    def _parse_item(item, idx):
+        lo, hi = RANGES[idx]
+    
+        if '/' in item:
+            parts = item.split('/')
+            if len(parts) != 2:
+                raise CronError("malformed item: %r" % item)
+            base, step_s = parts
+            if not step_s.isdigit():
+                raise CronError("invalid step: %r" % item)
+            step = int(step_s)
+            if step == 0:
+                raise CronError("step must be nonzero: %r" % item)
+        else:
+            base = item
+    
+        if base == '*':
+            start, end = lo, hi
+        elif '-' in base:
+            rp = base.split('-')
+            if len(rp) != 2:
+                raise CronError("malformed range: %r" % base)
+            start = _parse_value(rp[0], idx)
+            end = _parse_value(rp[1], idx)
+            if start > end:
+                raise CronError("range goes down: %r" % base)
+        else:
+            start = _parse_value(base, idx)
+            end = start
+    
+        if start < lo or end > hi:
+            raise CronError("value out of range: %r" % base)
+    
+>       return set(range(start, end + 1, step))
+                                         ^^^^
+E       UnboundLocalError: cannot access local variable 'step' where it is not associated with a value
+
+cron_next.py:72: UnboundLocalError
+_________________________ test_months_and_days_by_name _________________________
+
+    def test_months_and_days_by_name():
+>       assert next_run("0 12 * FEB-apr mon", T) == dt(2026, 3, 16, 12, 0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+cron_next_test.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cron_next.py:122: in next_run
+    dom_restricted, dow_restricted) = _parse(expression)
+                                      ^^^^^^^^^^^^^^^^^^
+cron_next.py:80: in _parse
+    minute_set = _parse_item(fields[0], 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = '0', idx = 0
+
+    def _parse_item(item, idx):
+        lo, hi = RANGES[idx]
+    
+        if '/' in item:
+            parts = item.split('/')
+            if len(parts) != 2:
+                raise CronError("malformed item: %r" % item)
+            base, step_s = parts
+            if not step_s.isdigit():
+                raise CronError("invalid step: %r" % item)
+            step = int(step_s)
+            if step == 0:
+                raise CronError("step must be nonzero: %r" % item)
+        else:
+            base = item
+    
+        if base == '*':
+            start, end = lo, hi
+        elif '-' in base:
+            rp = base.split('-')
+            if len(rp) != 2:
+                raise CronError("malformed range: %r" % base)
+            start = _parse_value(rp[0], idx)
+            end = _parse_value(rp[1], idx)
+            if start > end:
+                raise CronError("range goes down: %r" % base)
+        else:
+            start = _parse_value(base, idx)
+            end = start
+    
+        if start < lo or end > hi:
+            raise CronError("value out of range: %r" % base)
+    
+>       return set(range(start, end + 1, step))
+                                         ^^^^
+E       UnboundLocalError: cannot access local variable 'step' where it is not associated with a value
+
+cron_next.py:72: UnboundLocalError
+_______________________ test_day_of_month_or_day_of_week _______________________
+
+    def test_day_of_month_or_day_of_week():
+        # both restricted: the 20th or any Monday
+>       assert next_run("0 0 20 * mon", T) == dt(2026, 3, 16, 0, 0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+cron_next_test.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cron_next.py:122: in next_run
+    dom_restricted, dow_restricted) = _parse(expression)
+                                      ^^^^^^^^^^^^^^^^^^
+cron_next.py:80: in _parse
+    minute_set = _parse_item(fields[0], 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = '0', idx = 0
+
+    def _parse_item(item, idx):
+        lo, hi = RANGES[idx]
+    
+        if '/' in item:
+            parts = item.split('/')
+            if len(parts) != 2:
+                raise CronError("malformed item: %r" % item)
+            base, step_s = parts
+            if not step_s.isdigit():
+                raise CronError("invalid step: %r" % item)
+            step = int(step_s)
+            if step == 0:
+                raise CronError("step must be nonzero: %r" % item)
+        else:
+            base = item
+    
+        if base == '*':
+            start, end = lo, hi
+        elif '-' in base:
+            rp = base.split('-')
+            if len(rp) != 2:
+                raise CronError("malformed range: %r" % base)
+            start = _parse_value(rp[0], idx)
+            end = _parse_value(rp[1], idx)
+            if start > end:
+                raise CronError("range goes down: %r" % base)
+        else:
+            start = _parse_value(base, idx)
+            end = start
+    
+        if start < lo or end > hi:
+            raise CronError("value out of range: %r" % base)
+    
+>       return set(range(start, end + 1, step))
+                                         ^^^^
+E       UnboundLocalError: cannot access local variable 'step' where it is not associated with a value
+
+cron_next.py:72: UnboundLocalError
+_______________________ test_short_months_and_leap_years _______________________
+
+    def test_short_months_and_leap_years():
+>       assert next_run("0 0 31 * *", dt(2026, 4, 1)) == dt(2026, 5, 31, 0, 0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+cron_next_test.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cron_next.py:122: in next_run
+    dom_restricted, dow_restricted) = _parse(expression)
+                                      ^^^^^^^^^^^^^^^^^^
+cron_next.py:80: in _parse
+    minute_set = _parse_item(fields[0], 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = '0', idx = 0
+
+    def _parse_item(item, idx):
+        lo, hi = RANGES[idx]
+    
+        if '/' in item:
+            parts = item.split('/')
+            if len(parts) != 2:
+                raise CronError("malformed item: %r" % item)
+            base, step_s = parts
+            if not step_s.isdigit():
+                raise CronError("invalid step: %r" % item)
+            step = int(step_s)
+            if step == 0:
+                raise CronError("step must be nonzero: %r" % item)
+        else:
+            base = item
+    
+        if base == '*':
+            start, end = lo, hi
+        elif '-' in base:
+            rp = base.split('-')
+            if len(rp) != 2:
+                raise CronError("malformed range: %r" % base)
+            start = _parse_value(rp[0], idx)
+            end = _parse_value(rp[1], idx)
+            if start > end:
+                raise CronError("range goes down: %r" % base)
+        else:
+            start = _parse_value(base, idx)
+            end = start
+    
+        if start < lo or end > hi:
+            raise CronError("value out of range: %r" % base)
+    
+>       return set(range(start, end + 1, step))
+                                         ^^^^
+E       UnboundLocalError: cannot access local variable 'step' where it is not associated with a value
+
+cron_next.py:72: UnboundLocalError
+_________________________________ test_errors __________________________________
+
+    def test_errors():
+        for bad in ["* * * *", "* * * * * *", "60 * * * *", "* 24 * * *", "* * 0 * *", "* * * 13 *", "* * * * 8",
+                    "5-1 * * * *", "*/0 * * * *", "a * * * *", "* * * foo *", "1,,2 * * * *", "-1 * * * *",
+                    "*/x * * * *", "1-2-3 * * * *", "", "* * * * mon-sat/0"]:
+            with pytest.raises(CronError):
+>               next_run(bad, T)
+
+cron_next_test.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cron_next.py:122: in next_run
+    dom_restricted, dow_restricted) = _parse(expression)
+                                      ^^^^^^^^^^^^^^^^^^
+cron_next.py:80: in _parse
+    minute_set = _parse_item(fields[0], 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = '*', idx = 0
+
+    def _parse_item(item, idx):
+        lo, hi = RANGES[idx]
+    
+        if '/' in item:
+            parts = item.split('/')
+            if len(parts) != 2:
+                raise CronError("malformed item: %r" % item)
+            base, step_s = parts
+            if not step_s.isdigit():
+                raise CronError("invalid step: %r" % item)
+            step = int(step_s)
+            if step == 0:
+                raise CronError("step must be nonzero: %r" % item)
+        else:
+            base = item
+    
+        if base == '*':
+            start, end = lo, hi
+        elif '-' in base:
+            rp = base.split('-')
+            if len(rp) != 2:
+                raise CronError("malformed range: %r" % base)
+            start = _parse_value(rp[0], idx)
+            end = _parse_value(rp[1], idx)
+            if start > end:
+                raise CronError("range goes down: %r" % base)
+        else:
+            start = _parse_value(base, idx)
+            end = start
+    
+        if start < lo or end > hi:
+            raise CronError("value out of range: %r" % base)
+    
+>       return set(range(start, end + 1, step))
+                                         ^^^^
+E       UnboundLocalError: cannot access local variable 'step' where it is not associated with a value
+
+cron_next.py:72: UnboundLocalError
+__________________________________ test_never __________________________________
+
+    def test_never():
+        with pytest.raises(CronError):
+>           next_run("0 0 30 2 *", T)
+
+cron_next_test.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+cron_next.py:122: in next_run
+    dom_restricted, dow_restricted) = _parse(expression)
+                                      ^^^^^^^^^^^^^^^^^^
+cron_next.py:80: in _parse
+    minute_set = _parse_item(fields[0], 0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = '0', idx = 0
+
+    def _parse_item(item, idx):
+        lo, hi = RANGES[idx]
+    
+        if '/' in item:
+            parts = item.split('/')
+            if len(parts) != 2:
+                raise CronError("malformed item: %r" % item)
+            base, step_s = parts
+            if not step_s.isdigit():
+                raise CronError("invalid step: %r" % item)
+            step = int(step_s)
+            if step == 0:
+                raise CronError("step must be nonzero: %r" % item)
+        else:
+            base = item
+    
+        if base == '*':
+            start, end = lo, hi
+        elif '-' in base:
+            rp = base.split('-')
+            if len(rp) != 2:
+                raise CronError("malformed range: %r" % base)
+            start = _parse_value(rp[0], idx)
+            end = _parse_value(rp[1], idx)
+            if start > end:
+                raise CronError("range goes down: %r" % base)
+        else:
+            start = _parse_value(base, idx)
+            end = start
+    
+        if start < lo or end > hi:
+            raise CronError("value out of range: %r" % base)
+    
+>       return set(range(start, end + 1, step))
+                                         ^^^^
+E       UnboundLocalError: cannot access local variable 'step' where it is not associated with a value
+
+cron_next.py:72: UnboundLocalError
+=========================== short test summary info ============================
+FAILED cron_next_test.py::test_every_minute_and_strictly_after - UnboundLocal...
+FAILED cron_next_test.py::test_fixed_times - UnboundLocalError: cannot access...
+FAILED cron_next_test.py::test_lists_ranges_and_steps - UnboundLocalError: ca...
+FAILED cron_next_test.py::test_months_and_days_by_name - UnboundLocalError: c...
+FAILED cron_next_test.py::test_day_of_month_or_day_of_week - UnboundLocalErro...
+FAILED cron_next_test.py::test_short_months_and_leap_years - UnboundLocalErro...
+FAILED cron_next_test.py::test_errors - UnboundLocalError: cannot access loca...
+FAILED cron_next_test.py::test_never - UnboundLocalError: cannot access local...
+8 failed in 0.05s

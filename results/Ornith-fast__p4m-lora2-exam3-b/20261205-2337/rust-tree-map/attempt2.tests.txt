@@ -1,0 +1,49 @@
+error: invalid format string: expected `}` but string was terminated
+   --> src/lib.rs:268:21
+    |
+268 |         write!(f, "{")?;
+    |                    -^ expected `}` in format string
+    |                    |
+    |                    because of this opening brace
+    |
+    = note: if you intended to print `{`, you can escape it using `{{`
+
+error: invalid format string: unmatched `}` found
+   --> src/lib.rs:275:20
+    |
+275 |         write!(f, "}")
+    |                    ^ unmatched `}` in format string
+    |
+    = note: if you intended to print `}`, you can escape it using `}}`
+
+error[E0308]: mismatched types
+   --> src/lib.rs:172:61
+    |
+172 |                         let (min_key, min_value) = find_min(&mut right);
+    |                                                    -------- ^^^^^^^^^^ expected `&mut Option<Box<Node<_, _>>>`, found `&mut Box<Node<K, V>>`
+    |                                                    |
+    |                                                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Option<Box<Node<_, _>>>`
+               found mutable reference `&mut Box<Node<K, V>>`
+note: function defined here
+   --> src/lib.rs:188:4
+    |
+188 | fn find_min<K: Ord, V>(node: &mut Option<Box<Node<K, V>>>) -> (K, V) {
+    |    ^^^^^^^^            ----------------------------------
+
+error[E0596]: cannot borrow `n.right` as mutable, as `n` is not declared as mutable
+   --> src/lib.rs:227:24
+    |
+227 |         self.current = n.right.take();
+    |                        ^^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+226 |         let mut n = self.stack.pop()?;
+    |             +++
+
+Some errors have detailed explanations: E0308, E0596.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `tree-map` (lib) due to 4 previous errors
+error: could not compile `tree-map` (lib test) due to 4 previous errors

@@ -1,3 +1,4 @@
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PlanError {
     UnknownTask(String),
     Cycle(Vec<String>),
