@@ -2,7 +2,7 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](PHASE4F.it.md)
 
-Status: **LoRA 2 is not better than the base; LoRA 3 running** (6 Dec 2026, §6). LoRA 2 plan and data:
+Status: **LoRA 2 is not better than the base; LoRA 3 does not reason less either** (7 Dec 2026, §7). LoRA 2 plan and data:
 [PHASE4E.md](PHASE4E.md). The 20 tasks: [`bench/exam3/`](../bench/exam3/), never used for training.
 
 ## In short
@@ -143,3 +143,31 @@ and the spec says what the tests need.
 
 Limits: 20 tasks and 1-2 runs per model; the first-attempt comparison is shaped by the budget cut; the second attempt depends
 on how clear the test messages are.
+
+## 7. Result of LoRA 3 (7 Dec)
+
+Data: 122 examples from 104 tasks (Rust 53, JavaScript 39, Python 25, the 15 new hard tasks only **5**), median reasoning
+1,665 characters. Measured on `exam3` with the fixed stubs, alternating with the base, 2 runs each
+([`compare.md`](../results/phase4/lora3/compare.md)):
+
+| run | solved | pass@1 | budget used up | reasoning chars | doubts | repeats |
+|---|---|---|---|---|---|---|
+| base a | 9 | 4 | 100% | 31,745 | 65.5 | 4.8 |
+| base b | 10 | 5 | 100% | 31,756 | 64.1 | 0.9 |
+| LoRA 3 a | 8 | 3 | 100% | 31,427 | 60.1 | 1.2 |
+| LoRA 3 b | 11 | 2 | 100% | 31,923 | 62.8 | 2.4 |
+
+- **Solved tasks: the same** (9.5 on average for both). First attempt slightly worse (2.5 against 4.5), within the noise of
+  20 tasks.
+- **The goal is not reached:** on these tasks LoRA 3 reasons exactly as long as the base. Every first attempt still uses up
+  the 9,000-token budget; doubt markers drop by only about 5%.
+- Why: the short, clean examples come almost all from **easy** tasks, where the base already reasons briefly. The training
+  loss started at 0.16 and ended at 0.03: the model already wrote almost exactly that text, so there was little to learn. On
+  hard tasks the base almost never passes within 4,000 tokens on the first attempt, so the data has nearly no example of
+  *short reasoning on a hard task*, which is exactly the behaviour we want.
+- The base now solves 9-10 tasks instead of 7: that is the fix of the Rust stubs (§2), not a model change.
+
+Next step (not started): the fallback of §5. Take long but correct reasoning on hard tasks, remove the re-reads and second
+thoughts, and keep it only if the final answer still passes the tests. So the data contains hard tasks solved with short
+reasoning.
+

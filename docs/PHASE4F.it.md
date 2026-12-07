@@ -2,7 +2,7 @@
 
 🇬🇧 [English](PHASE4F.md) · 🇮🇹 Italiano
 
-Stato: **la LoRA 2 non è migliore del base; LoRA 3 in corso** (6 dic 2026, §6). Piano e dati della LoRA 2:
+Stato: **la LoRA 2 non è migliore del base; nemmeno la LoRA 3 ragiona meno** (7 dic 2026, §7). Piano e dati della LoRA 2:
 [PHASE4E.it.md](PHASE4E.it.md). I 20 task: [`bench/exam3/`](../bench/exam3/), mai usati per addestrare.
 
 ## In breve
@@ -144,3 +144,31 @@ configurazione annidati, vettore sparso. Ognuno ha i `derive` necessari nello st
 
 Limiti: 20 task e 1-2 run per modello; il confronto del primo tentativo è influenzato dal taglio del budget; il secondo
 tentativo dipende da quanto sono chiari i messaggi dei test.
+
+## 7. Risultato della LoRA 3 (7 dic)
+
+Dati: 122 esempi da 104 task (Rust 53, JavaScript 39, Python 25, dai 15 task nuovi difficili solo **5**), ragionamento
+mediano di 1665 caratteri. Misura su `exam3` con gli stub corretti, alternata al base, 2 run ciascuno
+([`compare.md`](../results/phase4/lora3/compare.md)):
+
+| run | risolti | pass@1 | budget esaurito | caratteri ragionamento | dubbi | ripetizioni |
+|---|---|---|---|---|---|---|
+| base a | 9 | 4 | 100% | 31.745 | 65,5 | 4,8 |
+| base b | 10 | 5 | 100% | 31.756 | 64,1 | 0,9 |
+| LoRA 3 a | 8 | 3 | 100% | 31.427 | 60,1 | 1,2 |
+| LoRA 3 b | 11 | 2 | 100% | 31.923 | 62,8 | 2,4 |
+
+- **Task risolti: uguali** (9,5 in media per entrambi). Primo tentativo un po' peggiore (2,5 contro 4,5), dentro il rumore
+  di 20 task.
+- **L'obiettivo non è raggiunto:** su questi task la LoRA 3 ragiona esattamente quanto il base. Tutti i primi tentativi
+  esauriscono ancora il budget di 9000 token; i segnali di dubbio calano solo del 5% circa.
+- Perché: gli esempi corti e puliti vengono quasi tutti da task **facili**, dove il base ragiona già poco. La loss di
+  addestramento è partita da 0,16 ed è finita a 0,03: il modello scriveva già quasi esattamente quel testo, quindi c'era poco
+  da imparare. Sui task difficili il base quasi non passa mai al primo tentativo entro 4000 token, quindi nei dati mancano
+  quasi del tutto esempi di *ragionamento corto su un task difficile*, cioè proprio il comportamento che vogliamo.
+- Il base ora risolve 9-10 task invece di 7: è la correzione degli stub Rust (§2), non un cambiamento del modello.
+
+Passo successivo (non avviato): il piano di riserva del §5. Prendere ragionamenti lunghi ma corretti su task difficili,
+togliere riletture e ripensamenti, e tenerli solo se la risposta finale passa ancora i test. Così nei dati ci sono task
+difficili risolti con un ragionamento corto.
+
